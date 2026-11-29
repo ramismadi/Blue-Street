@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T03:55:00Z",
+  "updated": "2026-11-29T11:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "mixed",
-      "ts": "2026-11-28T02:05:00Z",
-      "text": "The euro sits near $1.095, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates before the European Central Bank. Inflation slowed sharply in France and Spain on Friday, November 27, while Spain's general election on Sunday, November 29, where polls favour a conservative government, could add doubt if the result is unclear."
+      "ts": "2026-11-29T11:55:00Z",
+      "text": "The euro sits near $1.095, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates before the European Central Bank. Spain votes on Sunday, November 29 with polls favouring a conservative-led government, and a split result needing long coalition talks could add doubt."
     },
     "GBP": {
       "lean": "mixed",
@@ -34,13 +34,13 @@
     },
     "AUD": {
       "lean": "mixed",
-      "ts": "2026-11-27T02:05:00Z",
-      "text": "The Australian dollar is near 66.4 US cents after its lowest in a year, helped by the biggest jump in business investment since 2011, inflation of 4.9% that keeps rates high, and Chinese factory profits up 20.1% in October. Falls in AI shares and proposed US tariffs on China and others still weigh."
+      "ts": "2026-11-29T11:55:00Z",
+      "text": "The Australian dollar is near 66.4 US cents after its lowest in a year, helped by a big jump in business investment and inflation that keeps rates high. China's factory survey on Monday, November 30 is expected to show a second month of shrinking activity, which would weigh on a currency tied to Chinese demand."
     },
     "NZD": {
       "lean": "bearish",
-      "ts": "2026-11-27T02:05:00Z",
-      "text": "The New Zealand dollar sits near 55 US cents, just above its lowest since 2009, after a 10-day slide stopped on Thursday, November 26. Markets price a likely Reserve Bank of New Zealand rate rise to 3% and Chinese demand looks firmer, but US rates rising faster still pull money away."
+      "ts": "2026-11-29T11:55:00Z",
+      "text": "The New Zealand dollar sits near 55 US cents, just above its lowest since 2009, after a 10-day slide stopped on Thursday, November 26. A likely Reserve Bank of New Zealand rate rise helps, but US rates rising faster and a weak Chinese factory outlook still weigh."
     },
     "XAU": {
       "lean": "bullish",
@@ -49,11 +49,83 @@
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-11-28T02:05:00Z",
-      "text": "Brent crude settled at $95.44 on Friday, November 27, up about 3% on the week, its first weekly rise in November, after Houthi attacks on Saudi refineries and repeated Iranian claims of tankers hit by mines in the Strait of Hormuz. OPEC+ meets on Sunday, November 29 and is expected to leave output unchanged, while forecasts of a surplus still act as a brake."
+      "ts": "2026-11-29T11:55:00Z",
+      "text": "Brent crude settled at $95.44 on Friday, November 27, up about 3% on the week, after Houthi attacks on Saudi refineries, Iranian claims of tankers hit by mines and Iranian vows to break the US blockade. OPEC+ meets on Sunday, November 29 to set 2027 limits, with Iraq pushing to pump more, while forecasts of a surplus still act as a brake."
     }
   },
   "items": [
+    {
+      "id": "kuwaittimes-afp-opecplus-2027-quotas-talks-20261129",
+      "ts": "2026-11-29T03:57:00Z",
+      "source": "Kuwait Times (AFP)",
+      "url": "https://kuwaittimes.com/article/54565/world/opec-faces-tough-talks-on-2027-output-quotas/",
+      "image": "https://kuwaittimes.com/kuwaittimes/uploads/images/2026/11/29/479039.jpg",
+      "headline": "OPEC+ meets online to set 2027 oil output limits, with hard talks expected",
+      "story": "opecplus-2027-quotas",
+      "story_title": "OPEC+ and its 2027 output limits",
+      "pillar": "commodities",
+      "summary": "Saudi Arabia, Russia and 19 other OPEC+ members meet online on Sunday, November 29 to set each country's oil output limit for 2027, and analysts expect difficult talks.",
+      "beats": {
+        "was": "OPEC+ is the group of oil producers led by Saudi Arabia and Russia that agrees how much each member may pump. It has kept output steady for months while the Iran war disrupted Gulf supply, and the United Arab Emirates left OPEC earlier this year after quarrels over its limit.",
+        "happened": "The meeting will also adopt new estimates of how much each member can produce, drawn up by an outside US consultancy for the first time, and those estimates set the base for each limit. Iraq rejects its estimate of under 5 million barrels a day and says it can pump 5.2 million, while Bloomberg reports delegates may simply keep January limits unchanged.",
+        "means": "A quiet roll-over would change little for supply. A public fight over limits, or members pushing to pump more, would point to more oil later in 2027, when the International Energy Agency already expects more supply than demand.",
+        "fx": "Signs of more supply ahead would weigh on crude and on oil exporters like Canada, while an unchanged deal leaves the Gulf war as the main driver of prices."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A roll-over is expected, but quarrels over 2027 limits could point to more supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Canada's export earnings follow the oil price."
+        }
+      ],
+      "watch": "The statement after the meeting on Sunday, November 29, whether Iraq wins a higher limit, and how Brent opens on Monday, November 30."
+    },
+    {
+      "id": "jpost-reuters-irgc-vow-break-us-blockade-20261128",
+      "date": "2026-11-28",
+      "source": "The Jerusalem Post (Reuters)",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-916347",
+      "image": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/734179",
+      "headline": "Iranian leaders vow to break the US naval blockade and say escorts have begun",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Senior Iranian officials said on Friday, November 27 they will break the US naval blockade of Iran's ports, and Iran's navy chief said armed escorts for ships have started.",
+      "beats": {
+        "was": "The US and Israel went to war with Iran on February 28, and the US now blocks ships going to and from Iranian ports, while Iran controls which routes ships may use through the Strait of Hormuz, the lane for about a fifth of the world's oil.",
+        "happened": "Mohammad Mokhber, an adviser to Iran's Supreme Leader, vowed to break the blockade without saying how, and navy commander Shahram Irani said escorts were under way. A day earlier, the US military said one of its aircraft disabled a cargo ship that left Iran's port of Bandar Abbas and tried to slip past the blockade.",
+        "means": "If Iran sends warships to escort cargo past US ships, the risk of a direct clash at sea goes up. For now it is a threat, and President Trump says almost no Iranian ship has got through.",
+        "fx": "A higher chance of naval clashes tends to lift oil and help safe places like the Swiss franc, while dearer oil is a cost for Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Iran threatens to challenge the US blockade, raising the risk of clashes at sea."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan imports almost all its oil, so dearer crude is a cost."
+        },
+        {
+          "ccy": "CHF",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "More war risk tends to draw money to the franc."
+        }
+      ],
+      "watch": "Whether Iranian warships actually escort a ship past the blockade, and any US response."
+    },
     {
       "id": "khaama-irgc-two-tankers-mines-hormuz-20261128",
       "ts": "2026-11-27T23:41:24Z",
@@ -199,6 +271,33 @@
       "watch": "US November jobs figures on Friday, December 4, and the Fed decision on Wednesday, December 9."
     },
     {
+      "id": "fp-canada-q3-gdp-preview-slowdown-20261127",
+      "ts": "2026-11-27T19:51:00Z",
+      "source": "Financial Post (Yahoo Finance)",
+      "url": "https://ca.finance.yahoo.com/news/canadian-gdp-growth-fell-more-195142811.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/d82f81e3820a78fa0a4430e58ff81048eb6a5b122e2e2a6b9c8d6e0c8a7b2e4a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Ffinancial_post_articles_610%2Ff17ee173fa3e92038f90effeca971a0f.jpg_up.jpg",
+      "headline": "Economists expect Canada's growth to have slowed by more than half in July to September, with figures due Monday, November 30",
+      "story": "boc-outlook",
+      "story_title": "Bank of Canada: inflation and the rate path",
+      "pillar": "policy",
+      "summary": "Economists expect Statistics Canada to report on Monday, November 30 that the economy grew at about a 1.3%–1.5% yearly pace in July to September, down from 3.3% in April to June.",
+      "beats": {
+        "was": "Markets and all six of Canada's biggest banks expect the Bank of Canada to raise rates on December 9 to fight inflation, even as the job market has softened and trade talks with the US are unsettled.",
+        "happened": "Ahead of Statistics Canada's growth figures on Monday, November 30, forecasters, including economists at BMO and Desjardins, expect growth of about 1.3% to 1.5% at a yearly pace for the third quarter, down from 3.3%. Canada lost a net 34,900 jobs over the period. Trade Minister Dominic LeBlanc said talks with the US have restarted, with a December 31 deadline.",
+        "means": "A slower economy is already expected, so only a much weaker or stronger number would shift bets on the December rate rise. This is a preview, not the result.",
+        "fx": "A weak growth figure could trim bets on a Bank of Canada rate rise and soften the Canadian dollar, while a solid one would back the case for a December 9 rise."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A preview: slower growth is expected, and the actual figure on Monday, November 30 decides the push."
+        }
+      ],
+      "watch": "Canada's third-quarter growth figures on Monday, November 30, and the Bank of Canada decision on December 9."
+    },
+    {
       "id": "newsquawk-week-ahead-nfp-ism-20261127",
       "ts": "2026-11-27T18:35:00Z",
       "source": "Newsquawk",
@@ -226,31 +325,31 @@
       "watch": "The ISM factory survey on Tuesday, December 1, the US jobs report on Friday, December 4, and the Fed decision on December 9."
     },
     {
-      "id": "fp-canada-q3-gdp-preview-slowdown-20261127",
-      "ts": "2026-11-27T19:51:00Z",
-      "source": "Financial Post (Yahoo Finance)",
-      "url": "https://ca.finance.yahoo.com/news/canadian-gdp-growth-fell-more-195142811.html",
-      "image": "https://s.yimg.com/lo/mysterio/api/d82f81e3820a78fa0a4430e58ff81048eb6a5b122e2e2a6b9c8d6e0c8a7b2e4a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Ffinancial_post_articles_610%2Ff17ee173fa3e92038f90effeca971a0f.jpg_up.jpg",
-      "headline": "Economists expect Canada's growth to have slowed by more than half in July to September, with figures due Monday, November 30",
-      "story": "boc-outlook",
-      "story_title": "Bank of Canada: inflation and the rate path",
-      "pillar": "policy",
-      "summary": "Economists expect Statistics Canada to report on Monday, November 30 that the economy grew at about a 1.3%–1.5% yearly pace in July to September, down from 3.3% in April to June.",
+      "id": "continuum-spain-election-likely-sanchez-defeat-20261127",
+      "ts": "2026-11-27T13:53:52Z",
+      "source": "Continuum Economics",
+      "url": "https://continuumeconomics.com/a/d22efeeb/spain-heads-to-the-polls-with-a-likely-defeat-for-pm-sanchez",
+      "image": null,
+      "headline": "Spain votes on Sunday, November 29, with polls pointing to a conservative-led government",
+      "story": "spain-election-2026",
+      "story_title": "Spain's snap general election",
+      "pillar": "politics",
+      "summary": "Spain holds an early general election on Sunday, November 29, and the latest polls put the conservative People's Party ahead, most likely needing the far-right Vox party to govern.",
       "beats": {
-        "was": "Markets and all six of Canada's biggest banks expect the Bank of Canada to raise rates on December 9 to fight inflation, even as the job market has softened and trade talks with the US are unsettled.",
-        "happened": "Ahead of Statistics Canada's growth figures on Monday, November 30, forecasters, including economists at BMO and Desjardins, expect growth of about 1.3% to 1.5% at a yearly pace for the third quarter, down from 3.3%. Canada lost a net 34,900 jobs over the period. Trade Minister Dominic LeBlanc said talks with the US have restarted, with a December 31 deadline.",
-        "means": "A slower economy is already expected, so only a much weaker or stronger number would shift bets on the December rate rise. This is a preview, not the result.",
-        "fx": "A weak growth figure could trim bets on a Bank of Canada rate rise and soften the Canadian dollar, while a solid one would back the case for a December 9 rise."
+        "was": "Socialist Prime Minister Pedro Sánchez called the vote months early after parliament threw out two of his housing laws. Spain has been one of the euro area's fastest-growing economies, at close to 3% a year, against about 1% for the wider EU.",
+        "happened": "A poll cited by the research firm puts the People's Party of Alberto Núñez Feijóo on about 131 of 350 seats, Sánchez's Socialists on 124 and Vox on 57, with 176 needed for a majority. Polls close at 8 pm Spanish time, and if no prime minister is chosen within two months, Spain votes again.",
+        "means": "A clear People's Party and Vox majority would mostly swap one government for another, with little change for markets. A split result with weeks of coalition talks would add a layer of doubt to the euro at a time when it is already weak.",
+        "fx": "A messy or unclear result could weigh on the euro and on Spanish government bonds, while a clean result would likely be a non-event."
       },
       "impact": [
         {
-          "ccy": "CAD",
+          "ccy": "EUR",
           "dir": "mixed",
           "strength": 1,
-          "why": "A preview: slower growth is expected, and the actual figure on Monday, November 30 decides the push."
+          "why": "A clear result means little, a hung parliament could add doubt."
         }
       ],
-      "watch": "Canada's third-quarter growth figures on Monday, November 30, and the Bank of Canada decision on December 9."
+      "watch": "The first results on the evening of Sunday, November 29, and whether the People's Party and Vox together reach 176 seats."
     },
     {
       "id": "tribune-ani-us-goods-deficit-october-20261127",
@@ -691,6 +790,39 @@
       "watch": "Canada's July to September growth figures on Monday, November 30, and the Bank of Canada decision on December 9."
     },
     {
+      "id": "krro-reuters-china-pmi-poll-november-20261127",
+      "date": "2026-11-27",
+      "source": "KRRO (Reuters)",
+      "url": "https://krro.com/2026/11/27/chinas-factory-slump-likely-extends-to-november-despite-solid-exports/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-11/27/2026-11-27T071500Z_1_LYNXNPEMAQ0EQ_RTROPTP_3_CHINA-ECONOMY-PMI-POLL.JPG",
+      "headline": "China's factories seen shrinking for a second month in November",
+      "story": "china-economy",
+      "story_title": "China's economy and demand",
+      "pillar": "growth",
+      "summary": "Economists polled by Reuters expect China's official factory survey for November, due on Monday, November 30, to show a second month of shrinking activity, at 49.4.",
+      "beats": {
+        "was": "China's official purchasing managers' index, a monthly survey of factory bosses, read 49.3 in October, and any reading under 50 means activity is shrinking. Factory profits grew at their fastest in five months in October, mostly in AI-related industries.",
+        "happened": "The 13 economists polled see the index at 49.4, still below 50, while a private survey due on Tuesday, December 1 is seen easing to 51.5 from 52. They point to high energy costs from the Middle East war, weak household spending and new US tariffs proposed on Wednesday, November 25 that hit Chinese goods hardest.",
+        "means": "A small rise that stays under 50 would show China's factories are still struggling outside the AI boom, and economists do not expect big new support before China's yearly economic planning meeting in December.",
+        "fx": "Weak Chinese demand tends to weigh on the Australian and New Zealand dollars, whose exports depend on China; a surprise above 50 would help them."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A preview of another weak month for China's factories, a big buyer of Australian goods."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "China is New Zealand's largest export market."
+        }
+      ],
+      "watch": "China's official factory survey on Monday, November 30 and the private one on Tuesday, December 1."
+    },
+    {
       "id": "chaincatcher-tokyo-cpi-nov-28-20261126",
       "ts": "2026-11-26T23:30:23Z",
       "source": "ChainCatcher",
@@ -1106,288 +1238,6 @@
         }
       ],
       "watch": "Whether UKMTO names the ship or says who fired, and the OPEC+ meeting on Sunday, November 29, where ministers set 2027 output."
-    },
-    {
-      "id": "whbl-reuters-europe-stocks-rally-tariffs-ease-20261126",
-      "ts": "2026-11-26T08:33:00Z",
-      "source": "WHBL (Reuters)",
-      "url": "https://whbl.com/2026/11/26/european-stocks-rally-as-tech-and-banks-rebound-tariff-fears-ease/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-11/26/2026-11-26T083329Z_2_LYNXNPEMAP0MX_RTROPTP_3_EUROPE-STOCKS.JPG",
-      "headline": "European stocks rally as tech and banks rebound, tariff fears ease",
-      "story": "us-tariffs",
-      "story_title": "New US tariffs",
-      "pillar": "risk",
-      "summary": "European shares rose about 1.4% on Thursday, November 26, as tech and bank stocks bounced and proposed US tariffs on the EU looked likely to stay at the 15% rate agreed last year.",
-      "beats": {
-        "was": "On Wednesday, November 25 European shares fell more than 1% as US inflation came in hot, AI shares slid and the US proposed new import taxes on 14 trading partners, including the EU.",
-        "happened": "The STOXX 600 index of big European companies rose 1.4% early on Thursday, November 26. Chip and tech firms gained nearly 2%, and banks such as Deutsche Bank rose about 3%. Reports suggested US duties on EU goods will likely be capped at the 15% the two sides agreed last year.",
-        "means": "If the EU is spared a fresh jump in US import taxes, one risk to Europe's growth fades. Shares also followed Wall Street's late recovery from its AI sell-off.",
-        "fx": "Calmer trade news and firmer shares are a mild support for the euro and for currencies that track risk appetite, like the Australian dollar. US markets are shut for Thanksgiving, so moves are thin."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "US tariffs on the EU look likely to stay at the agreed 15%, easing a growth worry."
-        },
-        {
-          "ccy": "AUD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Stocks bounced after the AI sell-off, a better mood for risk-sensitive currencies."
-        }
-      ],
-      "watch": "The final US tariff list, with written comments due by January 5, 2027."
-    },
-    {
-      "id": "brecorder-reuters-aud-capex-kiwi-20261126",
-      "ts": "2026-11-26T07:05:00Z",
-      "source": "Business Recorder (Reuters)",
-      "url": "https://www.brecorder.com/news/40450846/australian-dollar-finds-support-in-data-centre-boom-kiwi-edges-away-from-17-year-low",
-      "image": "https://i.brecorder.com/large/2026/04/151031358695b2c.webp",
-      "headline": "Australian dollar finds support in data centre boom, kiwi edges away from 17-year low",
-      "story": "australia-inflation-rba",
-      "story_title": "Australian inflation and the Reserve Bank of Australia",
-      "pillar": "growth",
-      "summary": "Business investment in Australia jumped by the most since 2011 in July to September, driven by data centres, and the Australian dollar edged up to about 66.4 US cents on Thursday, November 26.",
-      "beats": {
-        "was": "The Australian dollar fell to its lowest in a year on Wednesday, November 25, near 65.6 US cents, and is down about 5.6% in November as AI shares slid and US rates looked set to rise. Inflation of 4.9% in October had already ruled out early rate cuts by the Reserve Bank of Australia.",
-        "happened": "Company spending on buildings and equipment rose far more than expected in the third quarter, led by data centres, though much of the money went on imported equipment. The Australian dollar rose 0.2%. The New Zealand dollar was flat near 54.9 US cents, ending a 10-day losing run just above its lowest since 2009.",
-        "means": "Strong investment points to an economy with more pace than feared, which backs the case that Australian rates stay high for longer. Markets do not expect a rate cut for many months. In New Zealand, swaps price about an 80% chance of a quarter-point rate rise to 3% at the next decision.",
-        "fx": "Better local news gives the Australian dollar some footing after a heavy month, though swings in AI shares still drive it day to day. The kiwi has stopped falling but has not turned."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "The biggest jump in business investment since 2011 supports keeping rates high."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A 10-day slide paused near a 17-year low, with a rate rise priced but not yet delivered."
-        }
-      ],
-      "watch": "The Reserve Bank of Australia's last rate decision of the year in December."
-    },
-    {
-      "id": "koreaherald-saudi-downs-riyadh-missiles-20261126",
-      "ts": "2026-11-26T04:25:33Z",
-      "source": "The Korea Herald (AFP)",
-      "url": "https://www.koreaherald.com/article/10950334",
-      "image": "https://wimg.heraldcorp.com/news/cms/2026/11/26/rcv.YNA.20261125.PRU20261125270201009_P1.jpg",
-      "headline": "Saudis down missiles targeting capital after Yemen port strikes",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Saudi Arabia said its air defences shot down two ballistic missiles aimed at Riyadh around midnight going into Thursday, November 26, after Saudi-led strikes on Yemen's Hodeidah port and Houthi attacks on the Red Sea ports of Jeddah and Jazan.",
-      "beats": {
-        "was": "Yemen's Houthi rebels, allied with Iran, have stepped up attacks on Saudi Arabia during the Iran war. They claimed a strike on Saudi Arabia's Ras Tanura refinery on Wednesday, November 25, which Saudi officials have not confirmed, and a drone hit a Riyadh office tower on Tuesday, November 24, injuring 11.",
-        "happened": "An explosion was heard in Riyadh after an air-raid alert. The Saudi-led coalition said it also downed a cruise missile in the west and a drone near Jeddah port, with no civilian injuries. The Houthis said they hit Jeddah and Jazan in reply to coalition strikes on Hodeidah, Yemen's main port.",
-        "means": "The fighting between Saudi Arabia and the Houthis is widening, with the Saudi capital and Red Sea ports now targets. That adds a second risk to Gulf oil supply on top of tanker attacks in the Strait of Hormuz.",
-        "fx": "More risk to Saudi supply keeps a floor under oil, which helps oil-exporting currencies like the Canadian dollar and supports safe places like the Swiss franc."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Attacks reaching Saudi Arabia's capital and Red Sea ports raise the risk to Gulf supply."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer oil supports the currency of a big oil exporter."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A wider Gulf conflict adds demand for safe places."
-        }
-      ],
-      "watch": "The OPEC+ ministers' meeting on Sunday, November 29, which sets oil output for 2027."
-    },
-    {
-      "id": "gulfnews-jazan-refinery-worker-killed-shutdown-20261126",
-      "date": "2026-11-26",
-      "source": "Gulf News",
-      "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-refinery-attack-kills-worker-iran-denies-deadly-kuwait-strike-1.500761343",
-      "image": "https://media.assettype.com/gulfnews%2F2026-11-26%2Fhcnfekgu%2F202611264025437.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "headline": "Houthi strike on Saudi Jazan refinery kills a worker and forces a partial shutdown",
-      "story": "oil-supply",
-      "story_title": "Oil supply: surplus vs Gulf attacks",
-      "pillar": "tot",
-      "summary": "Saudi Arabia's energy ministry said on Thursday, November 26 that a strike on its Jazan refinery killed one worker, injured others and forced part of the plant to shut.",
-      "beats": {
-        "was": "Yemen's Houthi rebels, who are backed by Iran, have been firing missiles and drones at Saudi oil sites during the wider war with Iran, adding to fears about Gulf oil supply.",
-        "happened": "Saudi state news said one worker from Nepal died and several were hurt at the Jazan refinery in the south of the country, and some of its units were halted. The Saudi-led coalition blamed the Houthis, promised a firm military answer and said it destroyed a Houthi missile launcher in Yemen. Iran denied any role in a separate deadly drone attack in Kuwait.",
-        "means": "Saudi fuel output has now been hit directly, not just threatened. Brent crude barely moved on the news early on Friday, November 27, because some of the damage was already in the price after a 3.5% jump on Wednesday, November 25.",
-        "fx": "Lost Saudi refining keeps oil supported, which helps the Canadian dollar and weighs on big energy buyers such as Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Part of a Saudi refinery is shut after a deadly strike."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer oil helps Canada, a big oil exporter."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys almost all its oil abroad, so dearer energy is a cost."
-        }
-      ],
-      "watch": "How fast the Jazan refinery restarts, and what OPEC+ producers decide at their meeting on Sunday, November 29."
-    },
-    {
-      "id": "euronext-reuters-dollar-rally-pauses-thanksgiving-20261126",
-      "date": "2026-11-26",
-      "source": "Euronext (Reuters)",
-      "url": "https://live.euronext.com/en/financial-news/dollar-rally-pauses-thanksgiving",
-      "image": null,
-      "headline": "Dollar rally pauses for Thanksgiving",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "rates",
-      "summary": "The dollar held just below its highest since March 2025 on Thursday, November 26, as US markets shut for Thanksgiving, while the Swiss franc slipped 0.4% against it.",
-      "beats": {
-        "was": "The dollar has climbed for weeks as markets bet the Federal Reserve will raise rates by a quarter point on December 9 and again early in 2027. Hot core PCE inflation for October and a big upward revision to US growth in the third quarter, both out on Wednesday, November 25, added to those bets.",
-        "happened": "With US markets closed, the dollar index sat near 103.7. The euro was steady near $1.098 after its lowest since April 2025 earlier in the week, sterling was about $1.31 and the dollar near 159.25 yen. The franc weakened 0.4% to about 0.834 per dollar. One Mizuho strategist described the dollar's strength as defensive, after the US proposed new tariffs on 14 trading partners on Wednesday, November 25.",
-        "means": "The holiday pause does not change the story: US rates look set to rise faster than elsewhere, which keeps money flowing to the dollar. Thin trading can make moves look bigger than they are until US markets reopen on Friday, November 27.",
-        "fx": "The dollar stays firm against most major currencies. The franc lost ground to the dollar on the day, even as it gained against the euro."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Holds near its highest since March 2025 on bets of more Fed rate rises."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Slipped 0.4% against the dollar in quiet holiday trading."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Steady near $1.098, close to its lowest since April 2025."
-        }
-      ],
-      "watch": "The return of US trading on Friday, November 27, and the Fed rate decision on Wednesday, December 9."
-    },
-    {
-      "id": "investing-reuters-oil-iran-mine-tanker-20261126",
-      "date": "2026-11-26",
-      "source": "Investing.com (Reuters)",
-      "url": "https://za.investing.com/news/commodities-news/oil-rises-on-supply-concerns-as-iran-claims-mine-strikes-on-ships-4597874",
-      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMAP06V_L.jpg",
-      "headline": "Oil rises on supply concerns as Iran claims mine strikes on ships",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Brent crude edged up to about $94.70 a barrel early on Thursday, November 26, after Iranian state media said another oil tanker hit a sea mine and caught fire in the Strait of Hormuz.",
-      "beats": {
-        "was": "Iran has tightened its control of the Strait of Hormuz, the narrow sea route for about a fifth of the world's oil. Brent rose 3.5% on Wednesday, November 25 after Yemen's Houthi rebels said they attacked Saudi Arabia's biggest refinery, Ras Tanura.",
-        "happened": "Iran's Fars news agency, citing the Iranian army, said a tanker struck a mine and caught fire inside a zone Iran calls restricted. The claim was not confirmed by others. Brent rose 0.1% and US crude 0.4% to about $84 a barrel in quiet Asian trade.",
-        "means": "Each new attack claim adds to the risk that Gulf oil flows, which had begun to recover, get cut again. Against that, oil is still down nearly 20% in November on worries about too much supply next year.",
-        "fx": "Dearer oil helps oil exporters like Canada and is a cost for big importers like Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "An unconfirmed claim of another tanker hit by a mine in Hormuz."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Higher oil prices help Canada's export earnings."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys almost all its oil abroad, so dearer crude is a cost."
-        }
-      ],
-      "watch": "The OPEC+ meeting on Sunday, November 29, where ministers set 2027 output, and whether other sources confirm the mine strike."
-    },
-    {
-      "id": "investing-reuters-boj-tamura-faster-hikes-20261126",
-      "date": "2026-11-26",
-      "source": "Investing.com (Reuters)",
-      "url": "https://za.investing.com/news/economy-news/bojs-tamura-signals-chance-of-fasterpace-interest-rate-hikes-4597800",
-      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMAP02Y_L.jpg",
-      "headline": "BOJ's Tamura signals chance of faster-pace interest rate hikes",
-      "story": "yen-boj",
-      "story_title": "The yen, the Bank of Japan and intervention risk",
-      "pillar": "rates",
-      "summary": "Naoki Tamura, one of the Bank of Japan's nine rate-setters, said on Thursday, November 26 the bank may need to raise rates faster if inflation runs too hot, and that a rise could come in December.",
-      "beats": {
-        "was": "The Bank of Japan raised its rate in June and September to 1.25%, then held in October. Markets widely expect a rise to 1.5% at the meeting ending December 18. Tamura is one of the two members most keen on higher rates.",
-        "happened": "Tamura said costlier raw materials from the Middle East conflict, a weak yen and strong demand linked to artificial intelligence are pushing prices up. He said the bank's rate is still some way below a level that neither helps nor holds back the economy.",
-        "means": "His words back a December rate rise and hint at more after it, but he is known for wanting higher rates, and he mostly confirmed what markets already expect. The dollar stayed near 159 yen.",
-        "fx": "Talk of faster Japanese rate rises gives the yen some support, though the gap with much higher US rates still holds it near its weakest levels."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A rate-setter backs a December rise and hints at a faster pace after it."
-        },
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Narrower rate gap with Japan over time, but the Fed is still raising too."
-        }
-      ],
-      "watch": "Tokyo consumer prices on Friday, November 27, an early read on Japan's inflation before the December 18 decision."
-    },
-    {
-      "id": "tmgm-nzd-rebounds-2009-low-20261125",
-      "ts": "2026-11-25T14:58:05Z",
-      "source": "TMGM (FXStreet)",
-      "url": "https://tmgm.com/en-in/analysis/market-news/article/new-zealand-dollar-rebounds-from-2009-low-ahead-of-confidence-data-202611252258",
-      "image": "https://editorial.fxsstatic.com/images/i/NZDUSD-bullish-object_Large.png",
-      "headline": "New Zealand Dollar rebounds from 2009 low ahead of confidence data",
-      "story": "nzd-rbnz",
-      "story_title": "The kiwi and the RBNZ",
-      "pillar": "rates",
-      "summary": "The New Zealand dollar bounced to just under 55 US cents by Wednesday, November 25, after ten straight daily falls took it to its lowest since March 2009 on Monday, November 23.",
-      "beats": {
-        "was": "The Reserve Bank of New Zealand surprised markets on October 28 by holding its rate at 2.75% in a 4-3 vote, when a rise had been almost fully expected. US rates are higher and the Federal Reserve looks set to raise them again on December 9.",
-        "happened": "The kiwi won back about a quarter of its slide over two days, though it dipped near 54.5 cents on Wednesday, November 25 as tech shares fell across Asia, with South Korea's main index down over 6%. A New Zealand consumer confidence survey from ANZ and Roy Morgan comes on Thursday, November 26.",
-        "means": "The bounce is small next to the slide. The gap between New Zealand and US rates still pulls money away from the kiwi.",
-        "fx": "The kiwi stays weighed down by low local rates and by any fall in share markets, with short bounces when selling runs out."
-      },
-      "impact": [
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A small bounce from a 17-year low, but the rate gap with the US still weighs."
-        }
-      ],
-      "watch": "The ANZ-Roy Morgan consumer confidence survey for November on Thursday, November 26."
     }
   ]
 }
