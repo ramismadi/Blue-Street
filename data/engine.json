@@ -1,15 +1,39 @@
 {
- "updated": "2026-11-28T07:58:00-06:00",
+ "updated": "2026-11-29T07:57:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
    "figure": "Fed Dec quarter-point hike ~97% (CME FedWatch via Hercules); ECB Dec ~93%; BoE Dec ~82%; BoJ Dec ~85%; BoC Dec ~80%; RBA Dec hold ~99%",
-   "read": "A December Fed hike is all but certain, which keeps the dollar firm. The European Central Bank, Bank of England, Bank of Japan and Bank of Canada are all still expected to hike in December, though soft French and Spanish inflation weakens the case for more European hikes after that.",
+   "read": "A December Fed hike is all but certain, so this week's US jobs report matters for what comes after it. The European Central Bank, Bank of England, Bank of Japan and Bank of Canada are all still expected to hike in December, and Bank of Japan Governor Kazuo Ueda's speech is the first chance to hear him back it.",
    "sources": [
     {
      "label": "Blue Street central banks and pricing (Hercules, Nov 28)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Nov 29): week of Nov 30 to Dec 4, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Asia Economy (Nov 27): Markets look to Ueda speech for a December signal",
+     "url": "https://www.asiae.co.kr/en/article/2026112714481942303"
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "title": "Growth",
+   "figure": "US jobs fcst Nov +92K (Oct +165K); US ISM manufacturing fcst 55.2; Canada Q3 GDP fcst ~1.3%–1.5% annualized; Australia Q3 GDP fcst +0.5% q/q",
+   "read": "Canada's and Australia's third-quarter growth figures come out this week, with Canada expected to show a sharp slowdown. US factory and services surveys and the jobs report show whether the US economy keeps its lead.",
+   "sources": [
+    {
+     "label": "Blue Street calendar (Hercules, Nov 29): week of Nov 30 to Dec 4, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Financial Post via Yahoo Finance (Nov 27): Canada third-quarter growth preview",
+     "url": "https://ca.finance.yahoo.com/news/canadian-gdp-growth-fell-more-195142811.html"
     },
     {
      "label": "Newsquawk (Nov 27): Week ahead, Nov 30 to Dec 4",
@@ -18,82 +42,62 @@
    ]
   },
   {
-   "id": "growth",
-   "title": "Growth",
-   "figure": "China industrial profits Oct +20.1% y/y; US goods trade gap Oct −$149.5B (fcst −$135.9B); Germany unemployment +9K (fcst +5K); Canada Q3 GDP fcst ~1.3%–1.5% annualized (Mon Nov 30)",
-   "read": "Chinese factory profits grew strongly, good news for Australia. The US goods trade gap widened sharply as imports of artificial intelligence equipment surged, a drag on US growth this quarter. Germany's labour market softened, and Canada's growth figures on Monday are expected to show a sharp slowdown.",
-   "sources": [
-    {
-     "label": "investingLive (Nov 27): China's industrial profits growth speeds up to 20.1% in October",
-     "url": "https://investinglive.com/news/china-s-industrial-profits-growth-speeds-up-to-20-1-y-y-in-october/"
-    },
-    {
-     "label": "US Census Bureau (Nov 27): Advance economic indicators report, October 2026",
-     "url": "https://www.census.gov/econ/indicators/2026/advance_report2610.pdf"
-    },
-    {
-     "label": "Statistics Canada (Nov 27): Canada's balance of international payments, third quarter 2026",
-     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261127/dq261127a-eng.htm"
-    },
-    {
-     "label": "Financial Post via Yahoo Finance (Nov 27): Canada third-quarter growth preview",
-     "url": "https://ca.finance.yahoo.com/news/canadian-gdp-growth-fell-more-195142811.html"
-    }
-   ]
-  },
-  {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "France CPI Nov 2.9% y/y (fcst 3.2%); Spain CPI Nov 4.1% (fcst 4.7%), core 2.6%; Tokyo core CPI Nov 2.9% (fcst 3.0%); Australia CPI Oct 4.9%",
-   "read": "Inflation cooled far more than expected in France and Spain as fuel got cheaper, which weighed on the euro. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
+   "figure": "Euro-area CPI fcst Nov 3.8% y/y (Oct 4.0%), core 2.6%; Germany CPI fcst −0.3% m/m; Swiss CPI fcst −0.3% m/m; France Nov 2.9%, Spain 4.1%",
+   "read": "Euro-area inflation for November is expected to ease after sharp drops in France and Spain, which would weaken the case for more European hikes. Swiss prices are expected to fall on the month. US and Australian inflation still run hot.",
    "sources": [
+    {
+     "label": "Blue Street calendar (Hercules, Nov 29): week of Nov 30 to Dec 4, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
     {
      "label": "The Private Banker (Nov 27): French and Spanish inflation slow sharply in November as fuel prices fall",
      "url": "https://leprivatebanker.com/2026/11/27/french-and-spanish-inflation-slow-sharply-in-november-as-fuel-prices-fall-pressuring-the-euro-against-sterling/"
-    },
-    {
-     "label": "Trading and Investment News (Nov 27): Yen near weekly low after Tokyo inflation",
-     "url": "https://www.tradingandinvestmentnews.co.uk/japanese-yen-weekly-low-tokyo-cpi/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Gold ~$3,652, +3.3% on the week; USD/CHF −0.4% and USD/JPY +0.6% on the week; US 10-year ~4.92%",
-   "read": "A slide in technology shares midweek briefly sent money into the yen and franc, then stocks recovered. Gulf attacks on ships kept worry high, and that worry went into gold rather than currencies.",
+   "figure": "Gold ~$3,652 (Fri close); USD/JPY ~159.5; USD/CHF ~0.836; Iran says Hormuz stays shut (Nov 29)",
+   "read": "Iran said over the weekend that the Strait of Hormuz stays shut and vowed to break the US blockade, which keeps worry high. That worry has gone into gold more than the yen or franc, while stocks stay calm.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Friday Nov 27 New York close; weekly change against Friday Nov 20 close; indicative)",
+     "label": "Dawn (Nov 29): Iran warns Strait of Hormuz to remain closed",
+     "url": "https://www.dawn.com/news/2047881/iran-warns-strait-of-hormuz-to-remain-closed-until-the-enemy-recognises-tehrans-strength"
+    },
+    {
+     "label": "Jerusalem Post (Nov 28): Iranian leaders vow to break the US blockade",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-916347"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, Friday Nov 27 New York close; FX closed for the weekend; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
      "label": "Longbridge (Nov 27): Gold ends Friday up 2.4%, weekly gain",
      "url": "https://longbridge.com/en/news/307064405"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Nov 28)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent January settled $95.44, about +3% on the week; Brent February ~$92.57; WTI $83.08; gold ~$3,652",
-   "read": "Oil rose on the week for the first time in four weeks, which helped the Canadian dollar most. Gold's rebound gives the Aussie a lift. OPEC+'s decision on Sunday sets the tone for both.",
+   "figure": "OPEC+ early 2027 limits unchanged in principle (Nov 29); Brent January settled $95.44, about +3% on the week; Brent February ~$92.57; gold ~$3,652",
+   "read": "OPEC+ kept its output limits steady, as expected, so oil will move on whether Gulf supply is actually lost. That leaves the Canadian dollar without a new push from oil. Gold's rebound last week helps the Aussie.",
    "sources": [
+    {
+     "label": "JBiz News, citing Bloomberg (Nov 29): OPEC+ agrees in principle to keep quotas unchanged in early 2027",
+     "url": "https://jbiznews.com/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027-delegates-say-ratification-due-sunday/"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, Friday Nov 27 New York close; FX closed for the weekend; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
     {
      "label": "Rigzone, citing Bloomberg (Nov 27): Brent settles at $95.44, keeps a weekly gain",
      "url": "https://www.rigzone.com/news/wire/oil_swings_with_rising_me_attacks_in_focus-27-nov-2026-185191-article/"
-    },
-    {
-     "label": "Longbridge (Nov 27): Gold ends Friday up 2.4%, weekly gain",
-     "url": "https://longbridge.com/en/news/307064405"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Friday Nov 27 New York close; weekly change against Friday Nov 20 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
@@ -116,9 +120,17 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "S&P France A+, outlook negative (Nov 27); France Q3 deficit 5.6% of GDP (INSEE via Hercules); NZ coalition 65 of 130 seats, 66 needed",
-   "read": "S&P kept France's credit rating but cut its outlook to negative, so all three big agencies now see a possible downgrade, a weight on the euro. New Zealand's government is one seat short of a majority, which adds doubt over its spending.",
+   "figure": "Spain election Nov 29, 176 of 350 seats for a majority; S&P France A+, outlook negative; NZ coalition 65 of 130 seats, 66 needed",
+   "read": "Spain votes in an early election, with polls pointing to a conservative-led government. S&P's negative outlook on France keeps its debts a weight on the euro, and New Zealand's government is still one seat short of a majority.",
    "sources": [
+    {
+     "label": "Al Jazeera (Nov 29): Spain votes in snap election",
+     "url": "https://www.aljazeera.com/news/2026/11/29/spain-votes-in-snap-election-dominated-by-housing-and-immigration-issues"
+    },
+    {
+     "label": "Continuum Economics (Nov 27): Spain heads to the polls",
+     "url": "https://continuumeconomics.com/a/d22efeeb/spain-heads-to-the-polls-with-a-likely-defeat-for-pm-sanchez"
+    },
     {
      "label": "Blue Street central banks and pricing (Hercules, Nov 28)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
