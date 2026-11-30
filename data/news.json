@@ -1,16 +1,16 @@
 {
-  "updated": "2026-11-30T14:47:00Z",
+  "updated": "2026-11-30T15:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-11-30T03:55:00Z",
-      "text": "The dollar is near a 20-month high and set for a gain of more than 2% in November, because a Federal Reserve rate rise on December 9 looks certain and a rally in AI shares is pulling money into US markets. The US jobs report on Friday, December 4 will shape the odds of a second rise in January."
+      "ts": "2026-11-30T15:50:00Z",
+      "text": "The dollar is near a 20-month high and set for a gain of more than 2% in November, because a Federal Reserve rate rise on December 9 looks certain and a rally in AI shares is pulling money into US markets. A stronger than expected Chicago business survey on Monday, November 30 adds to signs the economy can handle it, with the US jobs report on Friday, December 4 shaping the odds of a second rise in January."
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-11-30T14:47:00Z",
-      "text": "The euro sits near $1.09, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates on December 9 while the European Central Bank's December rise is already expected. German inflation eased to 2.7% in November, and a warning from the International Energy Agency on November 30 that Europe's gas stores are low adds a weight, with euro area inflation figures due on Tuesday, December 1."
+      "ts": "2026-11-30T15:50:00Z",
+      "text": "The euro sits near $1.09, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates on December 9 while the European Central Bank's December rise is already expected. European Central Bank President Christine Lagarde on Monday, November 30 kept to a measured approach with no new hint, and German inflation easing to 2.7% plus low European gas stores add weight ahead of euro area inflation figures on Tuesday, December 1."
     },
     "GBP": {
       "lean": "mixed",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "newsquawk-us-chicago-pmi-574-20261130",
+      "ts": "2026-11-30T14:45:00Z",
+      "source": "Newsquawk",
+      "url": "https://www.newsquawk.com/headlines/us-chicago-pmi-nov-574-vs-exp-55-prev-553",
+      "image": null,
+      "headline": "Chicago business survey jumps to 57.4 in November, above forecasts",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "growth",
+      "summary": "A survey of businesses in the Chicago area rose to 57.4 in November from 55.3, beating the 55 economists expected, according to figures released on Monday, November 30.",
+      "beats": {
+        "was": "The Federal Reserve is widely expected to raise its rate on December 9, and markets are weighing whether a second rise follows in January. Readings above 50 in this survey mean activity is growing.",
+        "happened": "The Chicago business barometer, a monthly survey of purchasing managers in the US Midwest, climbed to 57.4, its second month of faster growth.",
+        "means": "Midwest businesses picking up speed adds to signs the US economy is strong enough to handle higher rates, though this regional survey often swings from month to month.",
+        "fx": "Firmer US activity gives a small extra lift to the dollar ahead of the national factory survey on Tuesday, December 1."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A regional growth beat backs the case for more Federal Reserve rate rises, but the survey is noisy."
+        }
+      ],
+      "watch": "The national ISM factory survey on Tuesday, December 1, and the US jobs report on Friday, December 4."
+    },
     {
       "id": "devdiscourse-reuters-canada-q3-gdp-22-20261130",
       "ts": "2026-11-30T13:30:00Z",
@@ -386,6 +413,33 @@
         }
       ],
       "watch": "China's private RatingDog factory survey on Tuesday, December 1, and any new support from Beijing."
+    },
+    {
+      "id": "tmgm-fxstreet-lagarde-measured-approach-20261130",
+      "date": "2026-11-30",
+      "source": "FXStreet via TMGM",
+      "url": "https://www.tmgm.com/en/analysis/market-news/article/lagarde-speech-measured-approach-to-policy-decisions-remains-appropriate-202611301445",
+      "image": "https://editorial.fxsstatic.com/images/i/discover-56_Large.png",
+      "headline": "Lagarde tells EU lawmakers a measured approach to rates still fits",
+      "story": "ecb-december",
+      "story_title": "Will the ECB raise rates one last time in December?",
+      "pillar": "policy",
+      "summary": "European Central Bank President Christine Lagarde told the European Parliament's economic affairs committee on Monday, November 30 that a measured approach to rate decisions remains right, with growth this year set to beat the bank's September forecast.",
+      "beats": {
+        "was": "Markets already expect the European Central Bank to raise rates in December, and the euro has slid toward $1.09 as the Federal Reserve looks set to raise its own rate faster.",
+        "happened": "Lagarde said growth in 2026 should come in above the bank's September forecast, and that easing energy prices and a solid jobs market should help spending. She added that higher borrowing costs will likely slow growth in the coming months, and that risks lean toward higher inflation and weaker growth. She gave no new signal on the size or timing of the next move.",
+        "means": "The European Central Bank sounds in no hurry to change course, so her words add little to what markets already expect.",
+        "fx": "With nothing new on rates, the euro stayed under pressure near $1.089, down about 0.4% on the day."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Firmer growth and inflation worries back rate rises, but she gave no new hint beyond what is priced."
+        }
+      ],
+      "watch": "Euro area inflation figures on Tuesday, December 1."
     },
     {
       "id": "aa-japan-output-falls-retail-beats-20261130",
