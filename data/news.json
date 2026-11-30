@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T17:55:00Z",
+  "updated": "2026-11-30T19:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -28,9 +28,9 @@
       "text": "The Swiss franc stays firm against the euro as the Iran war keeps money looking for safe places, but bets on more Federal Reserve rate rises keep it softer against the dollar. A Swiss business outlook gauge fell for a second month in November, a sign the strong franc is starting to hurt exporters."
     },
     "CAD": {
-      "lean": "bullish",
-      "ts": "2026-11-30T14:25:00Z",
-      "text": "The Canadian dollar is finding support as figures on Monday, November 30 showed the economy grew at a 2.2% pace in July to September, faster than the Bank of Canada expected. That strengthens the case for a rate rise on December 9, and Brent oil in the mid-$90s also helps."
+      "lean": "mixed",
+      "ts": "2026-11-30T19:55:00Z",
+      "text": "Canada's economy grew at a 2.2% pace in July to September, faster than the Bank of Canada expected, which firms up a rate rise on December 9. Even so, the Canadian dollar slipped toward 1.43 per US dollar on Monday, November 30, near a 20-month low, because the US dollar is rising faster on Federal Reserve rate-rise bets."
     },
     "AUD": {
       "lean": "bearish",
@@ -49,11 +49,44 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-11-30T11:55:00Z",
-      "text": "Brent is near $96 a barrel but set for a fall of about 18% in November, because Gulf exports keep flowing despite the war, and OPEC+ left its 2027 output plans unsettled on Sunday, November 29. Iranian mine claims, Houthi attacks on Saudi sites and a US strike on an Iranian mine-laying drone keep supply fears alive, while Iran says its offer to reopen the Strait of Hormuz still stands."
+      "ts": "2026-11-30T19:55:00Z",
+      "text": "Brent is near $96 a barrel but set for a fall of nearly 20% in November, because Gulf exports kept flowing despite the war and OPEC+ left its 2027 output plans unsettled on Sunday, November 29. Supply fears have not gone away: tanker traffic through the Strait of Hormuz is down about 40% in two weeks, Iran reports more mine strikes, and Houthi rebels have hit Saudi sites."
     }
   },
   "items": [
+    {
+      "id": "lavoce-third-tanker-mine-iran-threat-20261130",
+      "ts": "2026-11-30T15:57:43Z",
+      "source": "La Voce di New York",
+      "url": "https://lavocedinewyork.com/en/news/2026/11/30/third-tanker-hits-mine-in-hormuz-as-iran-threatens-us-economy/",
+      "image": "https://lavocedinewyork.com/wp-content/uploads/2026/11/9238ebd1890edade2447d832a61b3cc0.webp",
+      "headline": "Oil tanker traffic through Hormuz down about 40% in two weeks as Iran issues new threat",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Oil tanker traffic through the Strait of Hormuz fell about 40% in two weeks, shipping publication Lloyd's List said, as Iran's Revolutionary Guards reported another tanker hit by a mine early on Monday, November 30.",
+      "beats": {
+        "was": "The Strait of Hormuz, between Iran and Oman, carries about a fifth of the world's oil. Since the US-Iran war began, Iran has claimed several tankers hit by sea mines, while the US Navy says the main shipping lanes are clear.",
+        "happened": "Iran's Revolutionary Guards said a tanker struck a mine off Ghanam Island and was abandoned after a fire. A shipping monitoring centre counted 109 crossings in 72 hours, against about 138 a day on average in 2025. Mohsen Rezaei, secretary of Iran's Supreme National Security Council, told CNN that Iran would hit Gulf data centres run by US companies if the war restarts.",
+        "means": "Ships are still crossing, but far fewer than normal, and Iran is widening its list of possible targets. That keeps a supply risk under oil prices even after a steep fall in November.",
+        "fx": "Mild support for oil and for currencies of oil exporters such as the Canadian dollar, and some demand for safe places to park money."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Fewer tankers crossing and fresh mine claims keep Gulf supply risk alive."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "New Iranian threats add to demand for safe assets."
+        }
+      ],
+      "watch": "Daily tanker counts through the Strait of Hormuz and any progress in US-Iran talks."
+    },
     {
       "id": "businessupturn-dallas-fed-mfg-68-20261130",
       "ts": "2026-11-30T15:47:00Z",
@@ -161,6 +194,219 @@
         }
       ],
       "watch": "Euro area inflation figures on Tuesday, December 1, and the ECB decision on Thursday, December 17."
+    },
+    {
+      "id": "tradingeconomics-cad-nears-20-month-low-20261130",
+      "date": "2026-11-30",
+      "source": "Trading Economics",
+      "url": "https://tradingeconomics.com/canada/currency/news/605564",
+      "image": null,
+      "headline": "Canadian dollar slips toward a 20-month low despite a growth beat",
+      "story": "boc-outlook",
+      "story_title": "Bank of Canada: inflation and the rate path",
+      "pillar": "growth",
+      "summary": "The Canadian dollar weakened toward 1.43 per US dollar on Monday, November 30, close to its lowest in 20 months, even after Canada's economy grew faster than expected in July to September.",
+      "beats": {
+        "was": "The Canadian dollar touched 1.436 per US dollar on November 23, its weakest in 20 months, as the US dollar climbed on bets that the Federal Reserve will raise rates. Markets already see a Bank of Canada rate rise on December 9 as almost certain.",
+        "happened": "Statistics Canada reported 2.2% yearly growth for July to September, above the 1.5% economists expected, with the spring quarter revised up to 4.1% and an early 0.2% rise for October. The Canadian dollar still lost ground as the US dollar index rose to levels last seen in March 2025, helped by a rebound in AI-linked shares.",
+        "means": "Good news at home was mostly priced already, since a Bank of Canada rise was expected anyway, so the stronger US dollar set the direction.",
+        "fx": "The growth beat gave the Canadian dollar little lasting lift against a firm US dollar."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A strong US dollar outweighed a growth beat that markets had mostly expected."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The dollar index rose to levels last seen in March 2025."
+        }
+      ],
+      "watch": "Canada's November jobs report and the US jobs report, both on Friday, December 4, then the Bank of Canada decision on Wednesday, December 9."
+    },
+    {
+      "id": "tmgm-fxstreet-lagarde-measured-approach-20261130",
+      "date": "2026-11-30",
+      "source": "FXStreet via TMGM",
+      "url": "https://www.tmgm.com/en/analysis/market-news/article/lagarde-speech-measured-approach-to-policy-decisions-remains-appropriate-202611301445",
+      "image": "https://editorial.fxsstatic.com/images/i/discover-56_Large.png",
+      "headline": "Lagarde tells EU lawmakers a measured approach to rates still fits",
+      "story": "ecb-december",
+      "story_title": "Will the ECB raise rates one last time in December?",
+      "pillar": "policy",
+      "summary": "European Central Bank President Christine Lagarde told the European Parliament's economic affairs committee on Monday, November 30 that a measured approach to rate decisions remains right, with growth this year set to beat the bank's September forecast.",
+      "beats": {
+        "was": "Markets already expect the European Central Bank to raise rates in December, and the euro has slid toward $1.09 as the Federal Reserve looks set to raise its own rate faster.",
+        "happened": "Lagarde said growth in 2026 should come in above the bank's September forecast, and that easing energy prices and a solid jobs market should help spending. She added that higher borrowing costs will likely slow growth in the coming months, and that risks lean toward higher inflation and weaker growth. She gave no new signal on the size or timing of the next move.",
+        "means": "The European Central Bank sounds in no hurry to change course, so her words add little to what markets already expect.",
+        "fx": "With nothing new on rates, the euro stayed under pressure near $1.089, down about 0.4% on the day."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Firmer growth and inflation worries back rate rises, but she gave no new hint beyond what is priced."
+        }
+      ],
+      "watch": "Euro area inflation figures on Tuesday, December 1."
+    },
+    {
+      "id": "aa-japan-output-falls-retail-beats-20261130",
+      "date": "2026-11-30",
+      "source": "Anadolu Agency",
+      "url": "https://www.aa.com.tr/en/economy/japans-industrial-output-unexpectedly-falls-in-october-retail-sales-beat-forecasts/4142472",
+      "image": null,
+      "headline": "Japan's factory output falls unexpectedly in October while shop sales beat forecasts",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "growth",
+      "summary": "Japan's factory output fell 1.6% in October from September, against forecasts of a 2% rise, but shop sales grew 3.6% from a year earlier, well above the 2.7% expected, figures showed on Monday, November 30.",
+      "beats": {
+        "was": "The Bank of Japan has been raising rates slowly, and Governor Kazuo Ueda said on Monday, November 30 it will decide on another rise at its December 17-18 meeting. The yen is near 159 per dollar, close to levels where Japan has stepped in before.",
+        "happened": "Output of chipmaking machines and aircraft parts dropped, pulling factory production down after a 2% gain in September. Shoppers spent more, with car sales up almost 15% from a year earlier, while new home building fell 10%, worse than forecast.",
+        "means": "Strong spending at home supports the case for a December rate rise, while weak factories argue for caution. Taken together the figures do not change much, since markets already expect a rise.",
+        "fx": "Mixed figures leave the yen driven mostly by the wide gap between US and Japanese rates."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Firm spending backs a December rise, weak factory output argues against it."
+        }
+      ],
+      "watch": "The Bank of Japan meeting on December 17-18, and whether the yen nears 160 per dollar."
+    },
+    {
+      "id": "aljazeera-araghchi-two-day-hormuz-offer-20261130",
+      "date": "2026-11-30",
+      "source": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/epa_6b0ce611ecb4-1796007441.jpg?resize=1920%2C1440",
+      "headline": "Iran says its offer to reopen the Strait of Hormuz within two days still stands",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's foreign minister Abbas Araghchi said on Sunday, November 29 that Iran's offer to reopen the Strait of Hormuz within two days remains open if the US meets its demands, though there is no progress in talks with Washington.",
+      "beats": {
+        "was": "The US and Israel went to war with Iran on February 28, and Iran has restricted shipping through the Strait of Hormuz, the lane for about a fifth of the world's oil. The US blocks ships going to and from Iranian ports.",
+        "happened": "Araghchi said nothing new had happened in talks, and President Masoud Pezeshkian said Iran will keep negotiating but not accept humiliation. Iran's navy blamed the three tanker blasts it reported on Sunday, November 29 on ships using routes it had not approved.",
+        "means": "A standing offer keeps a path to reopening the strait, but with no talks moving it changes little for now. Oil supply still depends on fighting at sea rather than diplomacy.",
+        "fx": "Any real step toward reopening the strait would pull oil down and help importers like Japan and the euro area, but this is not that step."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Keeps a route to reopening the strait open, though talks are stuck."
+        }
+      ],
+      "watch": "Whether US-Iran talks restart, and any new tanker incidents in the strait."
+    },
+    {
+      "id": "aa-irgc-third-tanker-mine-hormuz-20261130",
+      "date": "2026-11-30",
+      "source": "Anadolu Agency",
+      "url": "https://www.aa.com.tr/en/middle-east/iran-says-third-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz/4142383",
+      "image": null,
+      "headline": "Iran says three tankers hit mines in the Strait of Hormuz in one day",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's Revolutionary Guards navy said on Sunday, November 29 that three oil tankers hit sea mines and caught fire in the Strait of Hormuz, the third about 2 km off an Omani island.",
+      "beats": {
+        "was": "The US and Israel went to war with Iran on February 28, and Iran declared the strait closed again on July 12. The US blocks ships going to and from Iranian ports, and some tankers try to slip through the strait on routes Iran does not allow.",
+        "happened": "The Guards said two tankers struck mines on the southern side of the strait, and a third later exploded near Oman's Umm Al Ghanam Island and was abandoned. Iran named no ships or crews, and no other source has yet confirmed the claims.",
+        "means": "If confirmed, mines make even the few routes still used through the strait far riskier, after two similar claims on Saturday, November 28. Shippers and insurers may hold back more tankers.",
+        "fx": "More danger in the strait keeps a floor under oil and some demand for the Swiss franc and gold. Dearer oil is a cost for importers like Japan and Europe."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Unconfirmed claims of more mined tankers in the main Gulf oil lane."
+        },
+        {
+          "ccy": "CHF",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "More war risk tends to draw money to the franc."
+        }
+      ],
+      "watch": "Whether ship owners or Oman confirm the damaged tankers, and how many ships still try the strait."
+    },
+    {
+      "id": "investing-reuters-ueda-december-appropriate-20261130",
+      "date": "2026-11-30",
+      "source": "Investing.com (Reuters)",
+      "url": "https://www.investing.com/news/economy-news/boj-will-make-appropriate-rate-decision-including-at-next-meeting-ueda-says-5054797",
+      "image": "https://content-media.investing.com/trkd-images/LYNXMPEMAT03G_L.jpg",
+      "headline": "Bank of Japan's Ueda keeps a December rate rise on the table",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Bank of Japan Governor Kazuo Ueda said in Nagoya on Monday, November 30 that the bank will make the right decision at each meeting, including December's, and stressed the risk that prices rise faster than expected.",
+      "beats": {
+        "was": "The Bank of Japan's rate is 1.25%, and markets put the odds of a rise at its December 17-18 meeting near 75-80%. The yen sits near 159.5 per dollar, close to the 160 level where Japan has stepped in before.",
+        "happened": "Ueda said companies have shifted toward raising both wages and prices, that underlying inflation is now around the 2% goal, and that the bank will keep raising rates if its outlook holds. He did not commit to a date, but named the December meeting directly.",
+        "means": "Ueda left the door to a December rise open without pushing it wider. A rise would be Japan's third this year.",
+        "fx": "The words back what markets already expected, so the yen firmed only slightly, to about 159.4 per dollar. The large gap between US and Japanese rates still weighs on it."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Backs a December rate rise that markets already mostly expected."
+        }
+      ],
+      "watch": "The Bank of Japan's decision on Friday, December 18, and whether the yen passes 160 per dollar before then."
+    },
+    {
+      "id": "investing-reuters-dollar-near-20-month-high-20261130",
+      "date": "2026-11-30",
+      "source": "Investing.com (Reuters)",
+      "url": "https://www.investing.com/news/economy-news/dollar-hovers-near-20month-high-on-ai-rally-hawkish-fed-bets-5054807",
+      "image": "https://content-media.investing.com/trkd-images/LYNXMPEMAT04K_L.jpg",
+      "headline": "Dollar holds near a 20-month high as AI shares rally and a Fed rate rise looks certain",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "rates",
+      "summary": "The dollar index edged up to about 104.1 in early Asian trade on Monday, November 30, on course for a gain of more than 2% in November, as a rally in AI shares drew money into US assets.",
+      "beats": {
+        "was": "The Federal Reserve, the US central bank, is expected to raise rates on December 9 because US inflation and growth are running hot. US tech shares had their best week in months after a sharp fall the week before.",
+        "happened": "South Korea's main share index rose about 3.4% and Japan's Nikkei about 1.5% on Monday, November 30. Futures prices show a Fed rise on December 9 as almost certain, up from 89% a week earlier. The euro slipped to about $1.0925, the pound to $1.3086, the Australian dollar to 66.4 US cents and the New Zealand dollar to 54.6 cents, while the yen firmed a little to 159.4 per dollar after comments from the Bank of Japan's governor.",
+        "means": "The dollar is being lifted from two sides: higher US rates and money chasing the AI boom in US markets. With the December rise priced, the US jobs report on Friday, December 4 matters most for whether the Fed goes again in January.",
+        "fx": "A firm dollar keeps the euro, the pound and the Australian and New Zealand dollars near their lows of the year."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rate rise bets and money flowing into US shares keep the dollar near its highs."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The New Zealand dollar slipped toward its lowest since 2009."
+        },
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The Australian dollar eased as the US dollar firmed."
+        }
+      ],
+      "watch": "The ISM survey of US factories on Tuesday, December 1, the US jobs report on Friday, December 4, and the Fed decision on December 9."
     },
     {
       "id": "aljazeera-iran-double-tap-attacks-hormuz-20261130",
@@ -475,186 +721,6 @@
       "watch": "China's private RatingDog factory survey on Tuesday, December 1, and any new support from Beijing."
     },
     {
-      "id": "tmgm-fxstreet-lagarde-measured-approach-20261130",
-      "date": "2026-11-30",
-      "source": "FXStreet via TMGM",
-      "url": "https://www.tmgm.com/en/analysis/market-news/article/lagarde-speech-measured-approach-to-policy-decisions-remains-appropriate-202611301445",
-      "image": "https://editorial.fxsstatic.com/images/i/discover-56_Large.png",
-      "headline": "Lagarde tells EU lawmakers a measured approach to rates still fits",
-      "story": "ecb-december",
-      "story_title": "Will the ECB raise rates one last time in December?",
-      "pillar": "policy",
-      "summary": "European Central Bank President Christine Lagarde told the European Parliament's economic affairs committee on Monday, November 30 that a measured approach to rate decisions remains right, with growth this year set to beat the bank's September forecast.",
-      "beats": {
-        "was": "Markets already expect the European Central Bank to raise rates in December, and the euro has slid toward $1.09 as the Federal Reserve looks set to raise its own rate faster.",
-        "happened": "Lagarde said growth in 2026 should come in above the bank's September forecast, and that easing energy prices and a solid jobs market should help spending. She added that higher borrowing costs will likely slow growth in the coming months, and that risks lean toward higher inflation and weaker growth. She gave no new signal on the size or timing of the next move.",
-        "means": "The European Central Bank sounds in no hurry to change course, so her words add little to what markets already expect.",
-        "fx": "With nothing new on rates, the euro stayed under pressure near $1.089, down about 0.4% on the day."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Firmer growth and inflation worries back rate rises, but she gave no new hint beyond what is priced."
-        }
-      ],
-      "watch": "Euro area inflation figures on Tuesday, December 1."
-    },
-    {
-      "id": "aa-japan-output-falls-retail-beats-20261130",
-      "date": "2026-11-30",
-      "source": "Anadolu Agency",
-      "url": "https://www.aa.com.tr/en/economy/japans-industrial-output-unexpectedly-falls-in-october-retail-sales-beat-forecasts/4142472",
-      "image": null,
-      "headline": "Japan's factory output falls unexpectedly in October while shop sales beat forecasts",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "growth",
-      "summary": "Japan's factory output fell 1.6% in October from September, against forecasts of a 2% rise, but shop sales grew 3.6% from a year earlier, well above the 2.7% expected, figures showed on Monday, November 30.",
-      "beats": {
-        "was": "The Bank of Japan has been raising rates slowly, and Governor Kazuo Ueda said on Monday, November 30 it will decide on another rise at its December 17-18 meeting. The yen is near 159 per dollar, close to levels where Japan has stepped in before.",
-        "happened": "Output of chipmaking machines and aircraft parts dropped, pulling factory production down after a 2% gain in September. Shoppers spent more, with car sales up almost 15% from a year earlier, while new home building fell 10%, worse than forecast.",
-        "means": "Strong spending at home supports the case for a December rate rise, while weak factories argue for caution. Taken together the figures do not change much, since markets already expect a rise.",
-        "fx": "Mixed figures leave the yen driven mostly by the wide gap between US and Japanese rates."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Firm spending backs a December rise, weak factory output argues against it."
-        }
-      ],
-      "watch": "The Bank of Japan meeting on December 17-18, and whether the yen nears 160 per dollar."
-    },
-    {
-      "id": "aljazeera-araghchi-two-day-hormuz-offer-20261130",
-      "date": "2026-11-30",
-      "source": "Al Jazeera",
-      "url": "https://aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/epa_6b0ce611ecb4-1796007441.jpg?resize=1920%2C1440",
-      "headline": "Iran says its offer to reopen the Strait of Hormuz within two days still stands",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Iran's foreign minister Abbas Araghchi said on Sunday, November 29 that Iran's offer to reopen the Strait of Hormuz within two days remains open if the US meets its demands, though there is no progress in talks with Washington.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and Iran has restricted shipping through the Strait of Hormuz, the lane for about a fifth of the world's oil. The US blocks ships going to and from Iranian ports.",
-        "happened": "Araghchi said nothing new had happened in talks, and President Masoud Pezeshkian said Iran will keep negotiating but not accept humiliation. Iran's navy blamed the three tanker blasts it reported on Sunday, November 29 on ships using routes it had not approved.",
-        "means": "A standing offer keeps a path to reopening the strait, but with no talks moving it changes little for now. Oil supply still depends on fighting at sea rather than diplomacy.",
-        "fx": "Any real step toward reopening the strait would pull oil down and help importers like Japan and the euro area, but this is not that step."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Keeps a route to reopening the strait open, though talks are stuck."
-        }
-      ],
-      "watch": "Whether US-Iran talks restart, and any new tanker incidents in the strait."
-    },
-    {
-      "id": "aa-irgc-third-tanker-mine-hormuz-20261130",
-      "date": "2026-11-30",
-      "source": "Anadolu Agency",
-      "url": "https://www.aa.com.tr/en/middle-east/iran-says-third-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz/4142383",
-      "image": null,
-      "headline": "Iran says three tankers hit mines in the Strait of Hormuz in one day",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Iran's Revolutionary Guards navy said on Sunday, November 29 that three oil tankers hit sea mines and caught fire in the Strait of Hormuz, the third about 2 km off an Omani island.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and Iran declared the strait closed again on July 12. The US blocks ships going to and from Iranian ports, and some tankers try to slip through the strait on routes Iran does not allow.",
-        "happened": "The Guards said two tankers struck mines on the southern side of the strait, and a third later exploded near Oman's Umm Al Ghanam Island and was abandoned. Iran named no ships or crews, and no other source has yet confirmed the claims.",
-        "means": "If confirmed, mines make even the few routes still used through the strait far riskier, after two similar claims on Saturday, November 28. Shippers and insurers may hold back more tankers.",
-        "fx": "More danger in the strait keeps a floor under oil and some demand for the Swiss franc and gold. Dearer oil is a cost for importers like Japan and Europe."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Unconfirmed claims of more mined tankers in the main Gulf oil lane."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More war risk tends to draw money to the franc."
-        }
-      ],
-      "watch": "Whether ship owners or Oman confirm the damaged tankers, and how many ships still try the strait."
-    },
-    {
-      "id": "investing-reuters-ueda-december-appropriate-20261130",
-      "date": "2026-11-30",
-      "source": "Investing.com (Reuters)",
-      "url": "https://www.investing.com/news/economy-news/boj-will-make-appropriate-rate-decision-including-at-next-meeting-ueda-says-5054797",
-      "image": "https://content-media.investing.com/trkd-images/LYNXMPEMAT03G_L.jpg",
-      "headline": "Bank of Japan's Ueda keeps a December rate rise on the table",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "policy",
-      "summary": "Bank of Japan Governor Kazuo Ueda said in Nagoya on Monday, November 30 that the bank will make the right decision at each meeting, including December's, and stressed the risk that prices rise faster than expected.",
-      "beats": {
-        "was": "The Bank of Japan's rate is 1.25%, and markets put the odds of a rise at its December 17-18 meeting near 75-80%. The yen sits near 159.5 per dollar, close to the 160 level where Japan has stepped in before.",
-        "happened": "Ueda said companies have shifted toward raising both wages and prices, that underlying inflation is now around the 2% goal, and that the bank will keep raising rates if its outlook holds. He did not commit to a date, but named the December meeting directly.",
-        "means": "Ueda left the door to a December rise open without pushing it wider. A rise would be Japan's third this year.",
-        "fx": "The words back what markets already expected, so the yen firmed only slightly, to about 159.4 per dollar. The large gap between US and Japanese rates still weighs on it."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Backs a December rate rise that markets already mostly expected."
-        }
-      ],
-      "watch": "The Bank of Japan's decision on Friday, December 18, and whether the yen passes 160 per dollar before then."
-    },
-    {
-      "id": "investing-reuters-dollar-near-20-month-high-20261130",
-      "date": "2026-11-30",
-      "source": "Investing.com (Reuters)",
-      "url": "https://www.investing.com/news/economy-news/dollar-hovers-near-20month-high-on-ai-rally-hawkish-fed-bets-5054807",
-      "image": "https://content-media.investing.com/trkd-images/LYNXMPEMAT04K_L.jpg",
-      "headline": "Dollar holds near a 20-month high as AI shares rally and a Fed rate rise looks certain",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "rates",
-      "summary": "The dollar index edged up to about 104.1 in early Asian trade on Monday, November 30, on course for a gain of more than 2% in November, as a rally in AI shares drew money into US assets.",
-      "beats": {
-        "was": "The Federal Reserve, the US central bank, is expected to raise rates on December 9 because US inflation and growth are running hot. US tech shares had their best week in months after a sharp fall the week before.",
-        "happened": "South Korea's main share index rose about 3.4% and Japan's Nikkei about 1.5% on Monday, November 30. Futures prices show a Fed rise on December 9 as almost certain, up from 89% a week earlier. The euro slipped to about $1.0925, the pound to $1.3086, the Australian dollar to 66.4 US cents and the New Zealand dollar to 54.6 cents, while the yen firmed a little to 159.4 per dollar after comments from the Bank of Japan's governor.",
-        "means": "The dollar is being lifted from two sides: higher US rates and money chasing the AI boom in US markets. With the December rise priced, the US jobs report on Friday, December 4 matters most for whether the Fed goes again in January.",
-        "fx": "A firm dollar keeps the euro, the pound and the Australian and New Zealand dollars near their lows of the year."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Rate rise bets and money flowing into US shares keep the dollar near its highs."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The New Zealand dollar slipped toward its lowest since 2009."
-        },
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The Australian dollar eased as the US dollar firmed."
-        }
-      ],
-      "watch": "The ISM survey of US factories on Tuesday, December 1, the US jobs report on Friday, December 4, and the Fed decision on December 9."
-    },
-    {
       "id": "political-sanchez-concedes-pp-vox-majority-20261129",
       "ts": "2026-11-29T21:59:43Z",
       "source": "Political.org",
@@ -841,6 +907,33 @@
       "watch": "Whether the Houthis answer the offer, any move on Aden or attack on a Saudi port, and how oil opens on Monday, November 30."
     },
     {
+      "id": "aljazeera-spain-votes-snap-election-20261129",
+      "date": "2026-11-29",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/29/spain-votes-in-snap-election-dominated-by-housing-and-immigration-issues",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-29T081016Z_2141965864_RC2KXOABTGT8_RTRMADP_3_SPAIN-ELECTION-1795939941.jpg?resize=1920%2C1440",
+      "headline": "Spain votes in an early election, with some polls pointing to the highest turnout in decades",
+      "story": "spain-election-2026",
+      "story_title": "Spain's snap general election",
+      "pillar": "politics",
+      "summary": "Spaniards are voting on Sunday, November 29 in an early general election, with the conservative People's Party expected to win the most seats and results due before midnight Spanish time.",
+      "beats": {
+        "was": "Socialist Prime Minister Pedro Sánchez called the vote eight months early after parliament rejected his bills on rents and evictions. Housing costs and immigration have dominated the campaign.",
+        "happened": "Polls opened at 9 am and close at 8 pm Spanish time (1 pm US Central). Alberto Núñez Feijóo's People's Party is expected to come first, with the far-right Vox party third, and most projections say the two together could reach the 176 seats needed for a majority out of 350. Some polls see turnout near 74%.",
+        "means": "A clear right-leaning majority would mostly swap one government for another. A result short of 176 seats would mean weeks of coalition talks, and possibly a repeat vote.",
+        "fx": "A clean result is likely a non-event for the euro, while a hung parliament could add a small layer of doubt to Spanish bonds and the euro."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A clear result means little, a split parliament could add doubt."
+        }
+      ],
+      "watch": "The first results after 8 pm Spanish time on Sunday, November 29, and whether the People's Party and Vox together pass 176 seats."
+    },
+    {
       "id": "jbiznews-bloomberg-opecplus-hold-q1-2027-20261129",
       "ts": "2026-11-29T11:34:39Z",
       "source": "JBizNews (Bloomberg)",
@@ -977,33 +1070,6 @@
         }
       ],
       "watch": "The statement after the meeting on Sunday, November 29, whether Iraq wins a higher limit, and how Brent opens on Monday, November 30."
-    },
-    {
-      "id": "aljazeera-spain-votes-snap-election-20261129",
-      "date": "2026-11-29",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/11/29/spain-votes-in-snap-election-dominated-by-housing-and-immigration-issues",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-29T081016Z_2141965864_RC2KXOABTGT8_RTRMADP_3_SPAIN-ELECTION-1795939941.jpg?resize=1920%2C1440",
-      "headline": "Spain votes in an early election, with some polls pointing to the highest turnout in decades",
-      "story": "spain-election-2026",
-      "story_title": "Spain's snap general election",
-      "pillar": "politics",
-      "summary": "Spaniards are voting on Sunday, November 29 in an early general election, with the conservative People's Party expected to win the most seats and results due before midnight Spanish time.",
-      "beats": {
-        "was": "Socialist Prime Minister Pedro Sánchez called the vote eight months early after parliament rejected his bills on rents and evictions. Housing costs and immigration have dominated the campaign.",
-        "happened": "Polls opened at 9 am and close at 8 pm Spanish time (1 pm US Central). Alberto Núñez Feijóo's People's Party is expected to come first, with the far-right Vox party third, and most projections say the two together could reach the 176 seats needed for a majority out of 350. Some polls see turnout near 74%.",
-        "means": "A clear right-leaning majority would mostly swap one government for another. A result short of 176 seats would mean weeks of coalition talks, and possibly a repeat vote.",
-        "fx": "A clean result is likely a non-event for the euro, while a hung parliament could add a small layer of doubt to Spanish bonds and the euro."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A clear result means little, a split parliament could add doubt."
-        }
-      ],
-      "watch": "The first results after 8 pm Spanish time on Sunday, November 29, and whether the People's Party and Vox together pass 176 seats."
     },
     {
       "id": "jpost-reuters-irgc-vow-break-us-blockade-20261128",
@@ -1241,33 +1307,6 @@
         }
       ],
       "watch": "Canada's third-quarter growth figures on Monday, November 30, and the Bank of Canada decision on December 9."
-    },
-    {
-      "id": "newsquawk-week-ahead-nfp-ism-20261127",
-      "ts": "2026-11-27T18:35:00Z",
-      "source": "Newsquawk",
-      "url": "https://www.newsquawk.com/headlines/week-in-focus-nov-30th-dec-4th-2026-highlights-include-us-nfp-ism-pmis-nvda-hearings-and-the-spanish-election",
-      "image": null,
-      "headline": "US jobs report on Friday, December 4 is the main test before the Federal Reserve's December 9 decision",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "policy",
-      "summary": "Economists expect the US jobs report on Friday, December 4 to show about 90,000 jobs added in November, down from 165,000, with unemployment at 4.1%.",
-      "beats": {
-        "was": "Markets see a Federal Reserve rate rise on December 9 as almost certain after hot inflation and strong growth, and that has lifted the dollar near its strongest since March 2025.",
-        "happened": "A week-ahead preview from Newsquawk, published on Friday, November 27, lists the US jobs report on Friday, December 4 as the main event: forecasters expect about 90,000 new jobs, unemployment at 4.1% and pay up 3.0% from a year earlier. The ISM survey of US factories on Tuesday, December 1 is expected near 55, still showing growth.",
-        "means": "The December rise is already priced, so the jobs report matters mostly for whether the Fed keeps going in January. A much weaker number would cast doubt on a second rise. This is a preview, not the result.",
-        "fx": "Strong jobs and pay figures would back the case for more Fed rises and support the dollar, while a clear miss could pull it back from its highs."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A preview: the December rise is priced, and the jobs figures on Friday, December 4 decide the push on January bets."
-        }
-      ],
-      "watch": "The ISM factory survey on Tuesday, December 1, the US jobs report on Friday, December 4, and the Fed decision on December 9."
     }
   ]
 }
