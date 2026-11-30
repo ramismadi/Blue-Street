@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-30T15:50:00Z",
+  "updated": "2026-11-30T17:00:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-11-30T15:50:00Z",
-      "text": "The dollar is near a 20-month high and set for a gain of more than 2% in November, because a Federal Reserve rate rise on December 9 looks certain and a rally in AI shares is pulling money into US markets. A stronger than expected Chicago business survey on Monday, November 30 adds to signs the economy can handle it, with the US jobs report on Friday, December 4 shaping the odds of a second rise in January."
+      "ts": "2026-11-30T17:00:00Z",
+      "text": "The dollar is near a 20-month high and set for a gain of more than 2% in November, because a Federal Reserve rate rise on December 9 looks certain and a rally in AI shares is pulling money into US markets. Regional business surveys on Monday, November 30 were mixed, with Chicago stronger and Texas weaker than expected, so the national factory survey on Tuesday, December 1 and the jobs report on Friday, December 4 matter more for the odds of a second rise in January."
     },
     "EUR": {
       "lean": "bearish",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "businessupturn-dallas-fed-mfg-68-20261130",
+      "ts": "2026-11-30T15:47:00Z",
+      "source": "Business Upturn",
+      "url": "https://businessupturn.com/usa/money/us-markets/dallas-fed-manufacturing-index-falls-to-6-8-in-november-missing-forecasts-as-texas-factory-growth-slows/",
+      "image": "https://businessupturn.com/uploads/media/1796052972955-8vokt6-images---2026-11-30t210549-150.webp",
+      "headline": "Texas factory survey slows to 6.8 in November, below forecasts",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "growth",
+      "summary": "A Federal Reserve Bank of Dallas survey of Texas factories fell to 6.8 in November from 13.4 in October, below the 10.5 economists expected, according to figures released on Monday, November 30.",
+      "beats": {
+        "was": "The Federal Reserve is widely expected to raise its rate on December 9 to fight inflation. In this survey, readings above zero mean more Texas factories say business is improving than worsening.",
+        "happened": "The Dallas Fed's monthly gauge of Texas factory activity roughly halved but stayed above zero, so factories are still growing, just more slowly. It came out shortly after a much stronger Chicago business survey the same day.",
+        "means": "Two regional surveys on the same day pointed in opposite directions, so together they say little new about the US economy. The national factory survey on Tuesday, December 1 carries more weight.",
+        "fx": "A small miss that barely dents the case for a Federal Reserve rate rise, so it does little to the dollar."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Slower Texas factory growth is a mild soft spot, offset by the strong Chicago survey the same day."
+        }
+      ],
+      "watch": "The national ISM factory survey on Tuesday, December 1, and the US jobs report on Friday, December 4."
+    },
     {
       "id": "newsquawk-us-chicago-pmi-574-20261130",
       "ts": "2026-11-30T14:45:00Z",
