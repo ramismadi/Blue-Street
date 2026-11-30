@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T11:55:00Z",
+  "updated": "2026-11-30T14:25:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-11-30T11:55:00Z",
-      "text": "The euro sits near $1.095, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates on December 9 while the European Central Bank's December rise is already expected. Inflation eased in Germany's biggest states in November, which takes a little heat off rises beyond December, and euro area figures land on Tuesday, December 1."
+      "ts": "2026-11-30T14:25:00Z",
+      "text": "The euro sits near $1.09, close to its lowest since April 2025, because the Federal Reserve looks set to raise rates on December 9 while the European Central Bank's December rise is already expected. German inflation eased to 2.7% in November, and a warning from S&P on France's debt adds a weight, with euro area inflation figures due on Tuesday, December 1."
     },
     "GBP": {
       "lean": "mixed",
@@ -29,8 +29,8 @@
     },
     "CAD": {
       "lean": "bullish",
-      "ts": "2026-11-27T23:55:00Z",
-      "text": "The Canadian dollar has bounced from a 19-month low as all six of Canada's biggest banks expect a Bank of Canada rate rise on December 9 and Brent oil holds in the mid-$90s. Growth figures on Monday, November 30 are expected to show the economy slowed sharply in July to September, which could test those rate bets."
+      "ts": "2026-11-30T14:25:00Z",
+      "text": "The Canadian dollar is finding support as figures on Monday, November 30 showed the economy grew at a 2.2% pace in July to September, faster than the Bank of Canada expected. That strengthens the case for a rate rise on December 9, and Brent oil in the mid-$90s also helps."
     },
     "AUD": {
       "lean": "bearish",
@@ -54,6 +54,93 @@
     }
   },
   "items": [
+    {
+      "id": "devdiscourse-reuters-canada-q3-gdp-22-20261130",
+      "ts": "2026-11-30T13:30:00Z",
+      "source": "Reuters via Devdiscourse",
+      "url": "https://www.devdiscourse.com/article/international/4014077-canadas-third-quarter-gdp-grows-22-led-by-government-business-spending",
+      "image": null,
+      "headline": "Canada's economy grows 2.2% in the third quarter, beating forecasts",
+      "story": "boc-outlook",
+      "story_title": "Bank of Canada: inflation and the rate path",
+      "pillar": "growth",
+      "summary": "Canada's economy grew at a 2.2% yearly pace in July to September, faster than the Bank of Canada expected, Statistics Canada said on Monday, November 30, though output fell 0.3% in September alone.",
+      "beats": {
+        "was": "Economists expected growth to slow sharply from a strong spring, and the Bank of Canada had forecast 2%. Before the figures, markets saw about an 80% chance the bank raises its rate to 2.75% on December 9.",
+        "happened": "Government spending led the gain, with building of hospitals and universities up strongly, while household spending rose 0.5% and growth in April to June was revised up to 4.1%. September output fell 0.3%, the biggest monthly drop since December 2022, led by mining, oil and gas and factories, but an early estimate shows a 0.2% rebound in October.",
+        "means": "An economy holding up better than expected makes it easier for the Bank of Canada to raise rates on December 9 to fight inflation.",
+        "fx": "Firmer growth and higher odds of a rate rise support the Canadian dollar."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "A growth beat lifts the odds of a Bank of Canada rate rise on December 9."
+        }
+      ],
+      "watch": "Canada's November jobs report on Friday, December 4, and the Bank of Canada decision on Wednesday, December 9."
+    },
+    {
+      "id": "kelo-reuters-german-inflation-27-november-20261130",
+      "ts": "2026-11-30T13:05:00Z",
+      "source": "Reuters via KELO",
+      "url": "https://kelo.com/2026/11/30/german-inflation-slows-slightly-in-november/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-11/30/2026-11-30T130555Z_1_LYNXMPEMAT13G_RTROPTP_3_GERMANY-DAILYLIFE-FRANKFURT.JPG",
+      "headline": "German inflation eases slightly to 2.7% in November",
+      "story": "ecb-december",
+      "story_title": "Will the ECB raise rates one last time in December?",
+      "pillar": "policy",
+      "summary": "Prices in Germany rose 2.7% from a year earlier in November, down from 2.8% in October, early figures from the country's statistics office showed on Monday, November 30.",
+      "beats": {
+        "was": "The European Central Bank has been raising rates to fight inflation pushed up by the Iran war's hit to energy prices, and markets expect one more rise at its December meeting. Germany is the euro area's biggest economy, so its figures are a guide to the region's.",
+        "happened": "German inflation slowed a little in November, in line with earlier readings from its biggest states that pointed the same way.",
+        "means": "A small easing in prices does not change the case for a December rise, but it makes further rises after that a harder sell for the bank's more cautious members.",
+        "fx": "A slight cooling takes a little support away from the euro, which is already near its lowest against the dollar since April 2025."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Slightly softer German prices trim the case for ECB rises beyond December."
+        }
+      ],
+      "watch": "Euro area inflation figures on Tuesday, December 1, and the ECB decision on Thursday, December 17."
+    },
+    {
+      "id": "aljazeera-iran-double-tap-attacks-hormuz-20261130",
+      "ts": "2026-11-30T10:53:00Z",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/30/is-iran-carrying-out-double-tap-attacks-on-ships-passing-through-hormuz",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6afcccf9-1794952441.jpg?resize=1200%2C630",
+      "headline": "Ships near the Strait of Hormuz are being hit more than once, raising questions about Iran's aims",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "At least six ships near the Strait of Hormuz have been struck more than once in the past two months, and October and November saw more attacks on merchant ships than any month since the war began in February.",
+      "beats": {
+        "was": "The US and Israel began striking Iran at the end of February. Iran has in effect closed the Strait of Hormuz, the sea lane for about a fifth of the world's oil and gas, and most ships now use a route along Oman's coast under US Navy guard.",
+        "happened": "Shipping trackers count more than 50 attacks in October and November, with some tankers, including one owned by the UAE's state oil company, struck repeatedly. Even so, ship trips into the Gulf hit a wartime high of 237 in October, as tankers shuttle oil to ships waiting outside, though oil traffic through the strait fell about 40% in recent weeks.",
+        "means": "Repeat strikes on the same ships suggest Iran wants to show it controls the route, which keeps shipping and insurance costs high even as some oil still gets out.",
+        "fx": "More attacks keep a risk premium in oil prices, which helps oil exporters like Canada and Norway and adds to costs for importers like Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rising attacks on tankers keep supply fears in the price."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys most of its oil from the Gulf, so a pricier route costs it more."
+        }
+      ],
+      "watch": "Whether attacks keep rising, and whether Gulf oil exports recover or fall further."
+    },
     {
       "id": "aol-reuters-oil-rebounds-opecplus-no-deal-20261130",
       "ts": "2026-11-30T10:49:00Z",
@@ -850,6 +937,33 @@
       "watch": "Whether the UK Navy's shipping office (UKMTO) or ship owners confirm the fires, and how Brent opens on Monday, November 30 after the OPEC+ meeting on Sunday, November 29."
     },
     {
+      "id": "aol-reuters-sp-france-outlook-negative-20261127",
+      "ts": "2026-11-27T22:12:00Z",
+      "source": "Reuters via AOL",
+      "url": "https://www.aol.com/articles/p-revises-france-outlook-negative-212701000.html",
+      "image": "https://hermes.media.transform.aol.com/17f1299dc0d7c0684a846affc8b0fe78162f5bbe/w_1200,c_scale,f_auto,q_auto/https://hermes.media.static.aol.com/media/2026/11/27/ab408a6b-21ef-3881-afb1-b50d17640600/9d25f6bd-90ed-44c8-b72a-3a857809abeb.jpg",
+      "headline": "S&P keeps France's A+ rating but turns its outlook negative",
+      "story": "france-budget",
+      "story_title": "France's budget and its borrowing costs",
+      "pillar": "politics",
+      "summary": "Ratings agency S&P Global kept France's credit grade at A+ on Friday, November 27, but changed its outlook to negative, warning that weak growth, higher interest costs and political splits make the budget deficit harder to cut.",
+      "beats": {
+        "was": "France's minority government is trying to pass its 2027 budget through a deeply divided parliament, about five months before a presidential election. The economy shrank in July to September, and the country's 10-year borrowing cost rose above 5.1% in October, its highest since 2002.",
+        "happened": "S&P now expects bigger deficits this year and next than it did before, and said political splits may block savings and reforms even after the 2027 election. The deficit is about 5.4% of the economy this year, and the budget aims for 5.0% next year. Finance Minister Roland Lescure called it a sign the budget must be passed.",
+        "means": "A negative outlook means a downgrade is possible within the next year or two, which could push French borrowing costs higher still.",
+        "fx": "Worry over France's debt is a weight on the euro, since it raises the extra cost France pays to borrow compared with Germany."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A step toward a French downgrade adds to worries about euro area debt."
+        }
+      ],
+      "watch": "Whether parliament passes the 2027 budget, and how French borrowing costs move against Germany's."
+    },
+    {
       "id": "longbridge-gold-jumps-24-weekly-gain-20261127",
       "ts": "2026-11-27T22:03:06Z",
       "source": "Longbridge",
@@ -1007,120 +1121,6 @@
         }
       ],
       "watch": "The ISM factory survey on Tuesday, December 1, the US jobs report on Friday, December 4, and the Fed decision on December 9."
-    },
-    {
-      "id": "continuum-spain-election-likely-sanchez-defeat-20261127",
-      "ts": "2026-11-27T13:53:52Z",
-      "source": "Continuum Economics",
-      "url": "https://continuumeconomics.com/a/d22efeeb/spain-heads-to-the-polls-with-a-likely-defeat-for-pm-sanchez",
-      "image": null,
-      "headline": "Spain votes on Sunday, November 29, with polls pointing to a conservative-led government",
-      "story": "spain-election-2026",
-      "story_title": "Spain's snap general election",
-      "pillar": "politics",
-      "summary": "Spain holds an early general election on Sunday, November 29, and the latest polls put the conservative People's Party ahead, most likely needing the far-right Vox party to govern.",
-      "beats": {
-        "was": "Socialist Prime Minister Pedro Sánchez called the vote months early after parliament threw out two of his housing laws. Spain has been one of the euro area's fastest-growing economies, at close to 3% a year, against about 1% for the wider EU.",
-        "happened": "A poll cited by the research firm puts the People's Party of Alberto Núñez Feijóo on about 131 of 350 seats, Sánchez's Socialists on 124 and Vox on 57, with 176 needed for a majority. Polls close at 8 pm Spanish time, and if no prime minister is chosen within two months, Spain votes again.",
-        "means": "A clear People's Party and Vox majority would mostly swap one government for another, with little change for markets. A split result with weeks of coalition talks would add a layer of doubt to the euro at a time when it is already weak.",
-        "fx": "A messy or unclear result could weigh on the euro and on Spanish government bonds, while a clean result would likely be a non-event."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A clear result means little, a hung parliament could add doubt."
-        }
-      ],
-      "watch": "The first results on the evening of Sunday, November 29, and whether the People's Party and Vox together reach 176 seats."
-    },
-    {
-      "id": "tribune-ani-us-goods-deficit-october-20261127",
-      "ts": "2026-11-27T13:52:39Z",
-      "source": "The Tribune (ANI)",
-      "url": "https://www.tribuneindia.com/news/economic-growth/us-goods-trade-deficit-widens-10-7-to-usd-149-5-billion-in-october-as-imports-surge",
-      "image": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWQzYzE5MWEwLWVhNjktMTFmMS05MzQzLTdiNzlkNDBmMWQ3OC5qcGc=",
-      "headline": "US goods trade gap widens to $149.5 billion in October as imports jump",
-      "story": "us-trade-gap",
-      "story_title": "America's widening trade gap",
-      "pillar": "growth",
-      "summary": "The US bought far more goods from abroad than it sold in October, leaving a gap of $149.5 billion, up 10.7% from September and well above forecasts, as imports of machines and computers for AI kept surging.",
-      "beats": {
-        "was": "US imports have climbed through 2026 as companies buy chips, servers and equipment to build AI data centres, while the US has proposed new tariffs on several trading partners.",
-        "happened": "Early figures from the US Census Bureau, released on Friday, November 27, showed the goods trade gap widened to $149.5 billion in October from $135.1 billion in September, against forecasts near $133 billion. Imports rose 6.1% and exports 3.2%, and imports of capital goods were 80% higher than a year earlier.",
-        "means": "A much bigger trade gap takes a little off US growth in October to December, because money spent on imports does not count as US output. It also shows how much the AI buildout relies on foreign-made equipment.",
-        "fx": "A wider gap means more dollars flowing abroad, a mild weight on the dollar, but it barely dents the view that the Federal Reserve raises rates on December 9."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A far wider goods trade gap than forecast slightly trims the US growth picture."
-        }
-      ],
-      "watch": "The full US trade report, including services, and US jobs data for November on Friday, December 4."
-    },
-    {
-      "id": "gbaf-reuters-nagel-dolenc-ecb-more-hikes-20261127",
-      "ts": "2026-11-27T13:15:01Z",
-      "source": "Global Banking & Finance Review (Reuters)",
-      "url": "https://www.globalbankingandfinance.com/ecb-raise-rates-inflation-stays-3/",
-      "image": "https://www.globalbankingandfinance.com/i/cloud-161a1624-5b2b-431b-a2c2-35a461628d40/width=1200,height=630,quality=80,format=auto,fit=cover/",
-      "headline": "Two ECB rate-setters say rates may need to rise again as soon as December",
-      "story": "ecb-december",
-      "story_title": "Will the ECB raise rates one last time in December?",
-      "pillar": "policy",
-      "summary": "Joachim Nagel, head of Germany's Bundesbank, said euro area inflation could stay above 3% into 2027 and rates may need to rise again in December, and Slovenia's central bank governor said two rises so far may not be enough.",
-      "beats": {
-        "was": "The European Central Bank has raised its deposit rate twice this year, to 2.5%, as the Iran war pushed energy costs up, then held in October. Its next decision is on December 17.",
-        "happened": "On Friday, November 27, Bundesbank President Joachim Nagel said the ECB may have to do more and could raise rates as soon as December, since he expects inflation to stay above 3% in 2027. Primoz Dolenc, Slovenia's central bank governor and also an ECB rate-setter, said the two rises so far are not enough and that dearer energy is spreading into service prices.",
-        "means": "These comments came hours after inflation in France and Spain slowed far more than forecast. They tell markets that some ECB members still see inflation lasting well above the 2% goal and are not ready to stop raising rates.",
-        "fx": "Firm talk of another ECB rise supports the euro and softens the blow from the weaker inflation figures, though the Federal Reserve still looks set to move first on December 9."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Two ECB rate-setters, including Germany's central bank head, pointed to another rate rise as soon as December."
-        }
-      ],
-      "watch": "Germany's November inflation on Monday, November 30, the euro area figure on Tuesday, December 1, and the ECB decision on December 17."
-    },
-    {
-      "id": "tradinginvestment-yen-159-tokyo-cpi-20261127",
-      "ts": "2026-11-27T12:09:52Z",
-      "source": "Trading and Investment News",
-      "url": "https://www.tradingandinvestmentnews.co.uk/japanese-yen-weekly-low-tokyo-cpi/",
-      "image": "https://www.tradingandinvestmentnews.co.uk/wp-content/uploads/2026/11/Yen-Under-Neon-Skies.png",
-      "headline": "Yen slips near its weakest of the week after Tokyo inflation comes in a little soft",
-      "story": "yen-boj",
-      "story_title": "The yen, the Bank of Japan and intervention risk",
-      "pillar": "rates",
-      "summary": "The yen weakened to about 159.6 per dollar on Friday, November 27, close to its weakest of the week, after Tokyo's main inflation measure rose less than expected.",
-      "beats": {
-        "was": "The Bank of Japan's rate is 1.25%, and markets expect a rise at its December 17-18 meeting. Japan stepped into the currency market to buy yen in late July and early August, and traders see 160 per dollar as the level where it may do so again.",
-        "happened": "Tokyo prices excluding fresh food rose 2.9% from a year earlier in November, the most in 16 months but just short of the 3.0% forecast. Leaving out energy as well, the rate eased to 2.5% from 2.6%, so much of the rise came from dearer fuel.",
-        "means": "Inflation driven mainly by energy gives the Bank of Japan a weaker case for raising rates quickly. Meanwhile the US Federal Reserve is expected to raise rates on December 9, keeping the gap in interest rates wide in the dollar's favour.",
-        "fx": "The yen drifts back towards 160 per dollar, the area where Japan's warnings of action carry most weight, so further falls may be slower."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Tokyo's core inflation came in just under forecast and was driven mostly by energy."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "An expected Fed rate rise keeps US rates far above Japan's."
-        }
-      ],
-      "watch": "Whether the yen reaches 160 per dollar, and the Bank of Japan meeting on December 17-18."
     }
   ]
 }
