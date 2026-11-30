@@ -1,39 +1,47 @@
 {
- "updated": "2026-11-30T07:58:00-06:00",
+ "updated": "2026-11-30T15:35:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~99% (Hercules); ECB Dec ~92%–95%; BoE Dec ~82%; BoJ Dec ~86%; BoC Dec ~80%–83%; RBA Dec hold ~99%",
-   "read": "A December Fed hike is all but certain. Soft inflation in Germany, France and Spain leaves a December European Central Bank hike likely but weakens the case for more after it. The Bank of Japan, Bank of England and Bank of Canada are all still expected to hike in December.",
+   "figure": "Fed Dec quarter-point hike ~99%; ECB Dec ~93%; BoE Dec ~82%; BoJ Dec ~86%; BoC Dec ~80%–83%; RBA Dec hold ~99%; RBNZ Dec hike <50% (Hercules, 3:00 PM CT)",
+   "read": "A December Fed hike is all but certain, and a strong US business survey firmed bets on more after it. European Central Bank President Christine Lagarde gave no new signal, leaving a December hike likely but later ones in doubt. Pricing for the other banks barely moved.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Nov 30)",
+     "label": "Blue Street central banks and pricing (Hercules, 3:07 PM CT Nov 30)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals, incl. Canada GDP and German CPI",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "FXStreet via TMGM (Nov 30): Lagarde says a measured approach to policy decisions remains appropriate",
+     "url": "https://www.tmgm.com/en/analysis/market-news/article/lagarde-speech-measured-approach-to-policy-decisions-remains-appropriate-202611301445"
     },
     {
-     "label": "Investing.com, Reuters (Nov 30): BoJ will make appropriate rate decision, including at next meeting, Ueda says",
-     "url": "https://www.investing.com/news/economy-news/boj-will-make-appropriate-rate-decision-including-at-next-meeting-ueda-says-5054797"
+     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Canada GDP Sep −0.3% m/m (fcst −0.1%), Q3 +2.2% annualized (fcst 1.5%); China official manufacturing PMI below 50 for a second month; Swiss KOF Nov 106.1 (fcst 108.0)",
-   "read": "Canada's economy grew faster than expected over the third quarter, though it shrank in September. China's factories shrank for a second month, a worry for Australia and New Zealand. Japan's factory output and a Swiss outlook gauge also slipped.",
+   "figure": "Chicago PMI Nov 57.4 (fcst 55.0); Dallas Fed 6.8 (fcst 10.1); Canada Q3 +2.2% annualized (fcst 1.5%), Sep −0.3% m/m; China official manufacturing PMI below 50 for a second month",
+   "read": "A Chicago business survey showed Midwest firms speeding up, while a Texas factory survey slowed, so US growth still looks solid. Canada grew faster than expected over the summer but shrank in September. China's factories shrank again, a worry for Australia and New Zealand.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals, incl. Canada GDP and German CPI",
+     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "ActionForex (Nov 30): Swiss KOF economic barometer falls to 106.1",
-     "url": "https://www.actionforex.com/live-comments/662483-swiss-kof-economic-barometer-falls-to-106-1-outlook-remains-moderately-positive/"
+     "label": "Newsquawk (Nov 30): US Chicago PMI (Nov) 57.4 vs exp. 55, prev. 55.3",
+     "url": "https://www.newsquawk.com/headlines/us-chicago-pmi-nov-574-vs-exp-55-prev-553"
+    },
+    {
+     "label": "Business Upturn (Nov 30): Dallas Fed manufacturing index falls to 6.8 in November",
+     "url": "https://businessupturn.com/usa/money/us-markets/dallas-fed-manufacturing-index-falls-to-6-8-in-november-missing-forecasts-as-texas-factory-growth-slows/"
+    },
+    {
+     "label": "Devdiscourse, Reuters (Nov 30): Canada's third-quarter GDP grows 2.2%",
+     "url": "https://www.devdiscourse.com/article/international/4014077-canadas-third-quarter-gdp-grows-22-led-by-government-business-spending"
     },
     {
      "label": "PiQMarkets (Nov 30): China's official manufacturing PMI stays below 50 in November",
@@ -44,27 +52,23 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Germany CPI Nov −0.5% m/m (fcst −0.3%), 2.6% y/y (fcst 2.8%); France Nov 2.9%; Spain Nov 4.1%; euro-area flash fcst ~3.8%–3.9% (Tue)",
-   "read": "Inflation slowed more than expected in Germany, after France and Spain, as fuel got cheaper. That weighs on the euro. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
+   "figure": "Germany CPI Nov −0.5% m/m (fcst −0.3%); euro-area flash Nov fcst 3.8% (Oct 4.0%), core 2.6%; Swiss CPI Nov fcst −0.3% m/m",
+   "read": "Inflation slowed more than expected in Germany, after France and Spain, as fuel got cheaper. That weighs on the euro before the euro-area figure on Tuesday. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals, incl. Canada GDP and German CPI",
+     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "WHBL, citing Reuters (Nov 30): Inflation dips in key German states in November",
-     "url": "https://whbl.com/2026/11/30/inflation-dips-in-key-german-states-in-november-pointing-to-national-fall/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Gold ~$3,666 (+0.34%), early-Asia high ~$3,705; USD/JPY ~159.8; USD/CHF ~0.8375; AUD/USD −0.57%",
-   "read": "Stocks stayed calm as shares tied to artificial intelligence rallied, so the yen and franc got little help. Gulf clashes over mines in the Strait of Hormuz kept some worry in gold.",
+   "figure": "Gold ~$3,654 (−0.13%), range ~$3,609–$3,700; USD/CHF ~0.8413 (+0.61%); USD/JPY ~159.59; Hormuz tanker traffic down ~40% in two weeks (Lloyd's List)",
+   "read": "Stocks stayed calm, so the yen and franc got little help even as Gulf tensions rose. Gold swung on attack headlines but ended flat as higher US yields held it back. Fewer tankers crossing the Strait of Hormuz is the main worry to watch.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:42 AM CT Nov 30, after the 7:30 AM data; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run, levels at ~3:00 PM CT Nov 30; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
@@ -72,36 +76,32 @@
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Al Jazeera (Nov 30): Iran's two-day proposal to open Strait of Hormuz on table, Araghchi says",
-     "url": "https://aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says"
+     "label": "La Voce di New York (Nov 30): Third tanker hits mine in Hormuz as Iran threatens US economy",
+     "url": "https://lavocedinewyork.com/en/news/2026/11/30/third-tanker-hits-mine-in-hormuz-as-iran-threatens-us-economy/"
     },
     {
      "label": "Reuters (Nov 30): Gold poised for third monthly decline as focus shifts to US jobs data",
      "url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/"
-    },
-    {
-     "label": "CEOWORLD (Nov 30): Gold touched $3,703 in early Asia, first above $3,700 in nearly two weeks",
-     "url": "https://ceoworld.biz/2026/11/30/from-4036-to-3426-and-back-to-3700-golds-brutal-november-in-three-numbers/"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent February ~$91.88 (+1.21%); WTI ~$83.99; Brent down ~18% in November; OPEC+ Q1 2027 limits rolled over, rest deferred to June 2027",
-   "read": "OPEC+ kept its limits for early 2027 and put off the rest until June, so oil moves on Gulf headlines. Brent is set for its first monthly fall since June, a small weight on the Canadian dollar.",
+   "figure": "WTI ~$82.74 (−0.41%); Brent February ~$91.96 (~10 AM CT); Brent January expired ~$95.8; Brent down ~18% in November",
+   "read": "Oil rose on new Gulf attacks, then gave it back as exports kept flowing. Crude is set for its first monthly fall since June, a small weight on the Canadian dollar and a help to oil buyers like Japan and the euro area.",
    "sources": [
     {
-     "label": "AOL, citing Reuters (Nov 30): Oil heads for first monthly loss",
-     "url": "https://www.aol.com/articles/oil-heads-first-monthly-loss-013827000.html"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:42 AM CT Nov 30, after the 7:30 AM data; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run, levels at ~3:00 PM CT Nov 30; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "24 News HD, AFP (Nov 29): OPEC+ puts off production capacity decision",
-     "url": "https://www.24newshd.tv/29-Nov-2026/opec-puts-contentious-production-capacity-decision"
+     "label": "La Voce di New York (Nov 30): Third tanker hits mine in Hormuz as Iran threatens US economy",
+     "url": "https://lavocedinewyork.com/en/news/2026/11/30/third-tanker-hits-mine-in-hormuz-as-iran-threatens-us-economy/"
+    },
+    {
+     "label": "FinScans (Nov 30, 18:57 UTC): US dollar index hits 104.60 as EUR/USD slides to 19-month lows",
+     "url": "https://finscans.com/news/2026/11/30/us-dollar-index-hits-10460-as-eurusd-slides-to-19-month-lows"
     }
    ]
   },
@@ -125,7 +125,7 @@
    "id": "fiscal",
    "title": "Fiscal",
    "figure": "Spain: People's Party and Vox win a majority (Nov 29); S&P France A+, outlook negative; NZ coalition 65 of 130 seats, 66 needed",
-   "read": "Spain's right-wing parties won a majority in Sunday's election, close to what polls expected. S&P's negative outlook on France keeps its debts a weight on the euro, and New Zealand's government is still one seat short of a majority.",
+   "read": "Spain's right-wing parties won a majority in the election on Sunday, November 29, close to what polls expected. S&P's negative outlook on France keeps its debts a weight on the euro, and New Zealand's government is still one seat short of a majority.",
    "sources": [
     {
      "label": "Catalan News (Nov 29, updated Nov 30): Spanish election results, right-wing bloc wins Congress majority",
