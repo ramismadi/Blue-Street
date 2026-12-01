@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T15:50:00Z",
+  "updated": "2026-12-01T16:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -14,8 +14,8 @@
     },
     "GBP": {
       "lean": "mixed",
-      "ts": "2026-12-01T12:00:00Z",
-      "text": "UK factories grew at their fastest pace since May in November with costs still rising, which backs a Bank of England rate rise in mid-December. The pound is strong against the euro but sits near $1.31, close to a one-year low against the dollar."
+      "ts": "2026-12-01T16:55:00Z",
+      "text": "UK factories grew at their fastest pace since May in November with costs still rising, which backs a Bank of England rate rise on December 17. Deputy Governor Sarah Breeden said on Tuesday, December 1 that a rise is possible but not certain, and the pound sits near $1.31, close to a one-year low against the dollar."
     },
     "JPY": {
       "lean": "bearish",
@@ -43,9 +43,9 @@
       "text": "The New Zealand dollar fell to about 54.3 US cents on Tuesday, December 1, its lowest since March 2009, after the Reserve Bank of New Zealand held rates in October while the Federal Reserve keeps raising them. Its December 9 decision is the main thing that could turn the slide."
     },
     "XAU": {
-      "lean": "bearish",
-      "ts": "2026-12-01T12:50:00Z",
-      "text": "Gold slipped to about $3,611 an ounce on Tuesday, December 1 after losing 6.4% in November, its third monthly fall in a row. Gulf war news brings short bursts of buying, but a dollar near a 20-month high and a near-certain Federal Reserve rate rise on December 9 weigh more on a metal that pays no interest."
+      "lean": "mixed",
+      "ts": "2026-12-01T16:55:00Z",
+      "text": "Gold climbed back to about $3,654 an ounce on Tuesday, December 1 as the dollar eased from a 20-month high, after losing 6.4% in November. A near-certain Federal Reserve rate rise on December 9 still weighs on a metal that pays no interest, so the bounce looks like a pause rather than a turn."
     },
     "OIL": {
       "lean": "mixed",
@@ -54,6 +54,60 @@
     }
   },
   "items": [
+    {
+      "id": "aol-reuters-breeden-hike-in-play-20261201",
+      "ts": "2026-12-01T14:39:00Z",
+      "source": "Reuters via AOL",
+      "url": "https://www.aol.com/articles/bank-englands-breeden-says-another-131143000.html",
+      "image": "https://hermes.media.transform.aol.com/9e23baa785d2f10e9be3c8e96704d150de910f12/w_1200,c_scale,f_auto,q_auto/https://hermes.media.static.aol.com/media/2026/12/01/bf734a96-a375-379a-bd7f-fa30fce0473f/5a75a700-02c6-4e6b-944f-74b7f437cea3.jpg",
+      "headline": "Bank of England deputy says a December rate rise is possible but not certain",
+      "story": "boe-hikes",
+      "story_title": "Bank of England: how far do rates rise?",
+      "pillar": "policy",
+      "summary": "Sarah Breeden, a Deputy Governor of the Bank of England, said on Tuesday, December 1 that the bank may need to raise rates again as soon as December 17, but that the case is not settled.",
+      "beats": {
+        "was": "The Bank of England raised its rate by a quarter point to 4% in November, its first rise in three years, on an 8-1 vote. Markets put the odds of another rise to 4.25% on December 17 above 80%.",
+        "happened": "In a speech to economists, Breeden said a further rise is a real option but not a done deal, and that she does not think the bank has fallen behind on inflation. She named a 26% jump in household energy bills in January and early figures on 2027 pay deals as the things she will watch before the meeting.",
+        "means": "A senior policymaker leaving the door open but not pushing through it keeps the December decision tied to the next few data points. It does little to change the view that rates rise again in December and a few more times in 2027.",
+        "fx": "The pound slipped a little against the dollar and the euro after the speech, since it sounded less firm than markets had priced."
+      },
+      "impact": [
+        {
+          "ccy": "GBP",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Keeps a December rise likely but adds doubt, and the pound eased slightly on the words."
+        }
+      ],
+      "watch": "UK pay and energy-bill news before the Bank of England decision on December 17."
+    },
+    {
+      "id": "kitco-gold-rises-dollar-eases-20261201",
+      "ts": "2026-12-01T13:36:35Z",
+      "source": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-01/gold-rises-silver-rallies-dollar-eases-ahead-key-us-jobs-data-kitco-am",
+      "image": "https://images.kitco.com/img/extract_0_0_1024_575,width_1200,enlarge,format_jpeg/icms/8329ee1b-e903-4905-90ce-ccd6fe5d1c38.jpeg",
+      "headline": "Gold climbs back above $3,650 and silver jumps as the dollar eases",
+      "story": "gold-fed",
+      "story_title": "Gold and Federal Reserve rate rises",
+      "pillar": "rates",
+      "summary": "Gold rose about 0.8% to roughly $3,654 an ounce on Tuesday, December 1, recovering from an early dip near $3,587, while silver jumped 2.7% to about $44 as the dollar eased from a 20-month high.",
+      "beats": {
+        "was": "Gold lost 6.4% in November, its third monthly fall in a row, because a Federal Reserve rate rise on December 9 looks almost certain and higher US rates make a metal that pays no interest less attractive.",
+        "happened": "The dollar slipped back from its high and Gulf tanker attacks lifted oil about 2%, which helped gold recover from its early low. Silver rose faster than gold.",
+        "means": "The bounce is a pause in the slide rather than a turn, because nothing has changed the outlook for a Fed rise. The US jobs report on Friday, December 4 is the next big test of how far US rates go.",
+        "fx": "Mild support for gold while the dollar eases, with the Fed outlook still pulling the other way."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A softer dollar and Gulf risk gave gold a lift after a weak November."
+        }
+      ],
+      "watch": "US jobs report on Friday, December 4 and the Fed decision on December 9."
+    },
     {
       "id": "stockanalysis-us-ism-mfg-554-november-20261201",
       "ts": "2026-12-01T15:26:38Z",
@@ -1193,60 +1247,6 @@
         }
       ],
       "watch": "Whether ships start moving through the Strait of Hormuz again, and how cold the first weeks of December turn out in Europe."
-    },
-    {
-      "id": "aol-reuters-sterling-steadies-confidence-falls-20261130",
-      "ts": "2026-11-30T10:17:00Z",
-      "source": "Reuters via AOL",
-      "url": "https://www.aol.com/articles/sterling-steadies-investors-weigh-risk-101511000.html",
-      "image": "https://hermes.media.transform.aol.com/18900d3dfa0a13718bbd1bd3e4d4c8654df5aec9/w_1200,c_scale,f_auto,q_auto/https://hermes.media.static.aol.com/media/2026/11/30/170c8e9d-fdb0-3abd-a174-0f964823b118/a0220f92-c50e-441e-9915-03d48b2edf54.jpg",
-      "headline": "The pound holds steady as UK business confidence slips",
-      "story": "boe-hikes",
-      "story_title": "Bank of England: how far do rates rise?",
-      "pillar": "policy",
-      "summary": "The pound eased slightly to about $1.308 on Monday, November 30 and held near 83.45 pence per euro, its strongest against the euro since March 2025, as a UK survey showed business confidence fell in November.",
-      "beats": {
-        "was": "The Bank of England (BoE) has been raising rates to fight inflation and markets expect another rise in mid-December. Against the dollar the pound touched about $1.301 last week, its lowest in a year, as the Federal Reserve looks set to raise rates on December 9.",
-        "happened": "Firms in the survey said higher costs and the Bank of England's rate rises are weighing on them. BoE Governor Andrew Bailey sounded slightly softer last week, while policymakers Catherine Mann and Clare Lombardelli still warned that inflation is proving stubborn.",
-        "means": "Falling confidence hints that higher rates are starting to bite, which could limit how far the BoE goes after December. For now the pound holds up against the euro but stays weak against a strong dollar.",
-        "fx": "The pound is firm against the euro on BoE rise bets, but soft against the dollar."
-      },
-      "impact": [
-        {
-          "ccy": "GBP",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Rate-rise bets support it, while weaker business confidence and a strong dollar weigh."
-        }
-      ],
-      "watch": "The Bank of England meeting in mid-December and comments from its policymakers before it."
-    },
-    {
-      "id": "actionforex-swiss-kof-falls-1061-20261130",
-      "ts": "2026-11-30T08:07:59Z",
-      "source": "ActionForex",
-      "url": "https://www.actionforex.com/live-comments/662483-swiss-kof-economic-barometer-falls-to-106-1-outlook-remains-moderately-positive/",
-      "image": "https://www.actionforex.com/wp-content/uploads/featured-images/f-swiss4.jpg",
-      "headline": "Swiss business outlook gauge falls for a second month, missing forecasts",
-      "story": "swiss-economy",
-      "story_title": "Switzerland's economy and the franc",
-      "pillar": "growth",
-      "summary": "The KOF Economic Barometer, a monthly gauge of where Switzerland's economy is heading, fell to 106.1 in November from 107.6, below the 108.0 expected, the KOF institute at ETH Zurich said on Monday, November 30.",
-      "beats": {
-        "was": "The Swiss franc has been strong this year as the Iran war and falling AI shares sent money to safe places, which makes Swiss exports dearer abroad. The KOF gauge reads above 100 when growth is expected to be above normal.",
-        "happened": "The gauge fell for a second month, with the weakness in factories and business services. Exports, order books and production slipped, chemicals, medicines and food makers struggled, while metals improved and household spending held steady.",
-        "means": "Swiss growth is still expected to be a bit above normal, but the strong franc and weaker exports are starting to show. That gives the Swiss National Bank more reason to keep rates low.",
-        "fx": "A softer economy is a mild weight on the franc, though war news still drives most of its moves."
-      },
-      "impact": [
-        {
-          "ccy": "CHF",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Weaker exports and factories support keeping Swiss rates low."
-        }
-      ],
-      "watch": "Swiss inflation figures in early December and the Swiss National Bank meeting later in the month."
     }
   ]
 }
