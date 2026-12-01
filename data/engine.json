@@ -1,62 +1,58 @@
 {
- "updated": "2026-11-30T15:35:00-06:00",
+ "updated": "2026-12-01T01:40:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~99%; ECB Dec ~93%; BoE Dec ~82%; BoJ Dec ~86%; BoC Dec ~80%–83%; RBA Dec hold ~99%; RBNZ Dec hike <50% (Hercules, 3:00 PM CT)",
-   "read": "A December Fed hike is all but certain, and a strong US business survey firmed bets on more after it. European Central Bank President Christine Lagarde gave no new signal, leaving a December hike likely but later ones in doubt. Pricing for the other banks barely moved.",
+   "figure": "Fed Dec quarter-point hike ~99%, January cumulative half-point ~58%–66%; ECB Dec ~93%; BoE Dec ~82%; BoJ Dec ~86%–87%; BoC Dec ~80%–83%; RBA Dec hold ~99%; RBNZ Dec hike <50% (Hercules, 12:45 AM CT)",
+   "read": "A December Fed hike is fully priced, so the debate has moved to whether more hikes follow early next year. Japanese firms spent more than expected on new equipment, firming the case for a Bank of Japan hike in December. Pricing for the other banks did not move overnight.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, 3:07 PM CT Nov 30)",
+     "label": "Blue Street central banks and pricing (Hercules, 12:45 AM CT Dec 1)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "FXStreet via TMGM (Nov 30): Lagarde says a measured approach to policy decisions remains appropriate",
-     "url": "https://www.tmgm.com/en/analysis/market-news/article/lagarde-speech-measured-approach-to-policy-decisions-remains-appropriate-202611301445"
+     "label": "Business Recorder (Reuters, Dec 1): Dollar hovers near 20-month high ahead of US labour data",
+     "url": "https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data"
     },
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
+     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Chicago PMI Nov 57.4 (fcst 55.0); Dallas Fed 6.8 (fcst 10.1); Canada Q3 +2.2% annualized (fcst 1.5%), Sep −0.3% m/m; China official manufacturing PMI below 50 for a second month",
-   "read": "A Chicago business survey showed Midwest firms speeding up, while a Texas factory survey slowed, so US growth still looks solid. Canada grew faster than expected over the summer but shrank in September. China's factories shrank again, a worry for Australia and New Zealand.",
+   "figure": "Japan capex Q3 +5.4% y/y (fcst ~4.3%); China RatingDog PMI 51.6 (fcst 51.4, Oct 52.0); Australia current account Q3 −A$37.7bn (fcst −A$25.5bn); Australia building approvals Oct −1.1% m/m (Reuters; ActionForex; InstaForex)",
+   "read": "Japanese business investment came in strong, and China's private factory survey slipped but beat forecasts. Australia imported a record amount of data-centre servers, which will weigh on its growth figures on paper. US factory and jobs data later this week decide whether American growth still looks strong.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
+     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
+     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
+    },
+    {
+     "label": "ActionForex (Dec 1): China RatingDog manufacturing PMI falls to 51.6",
+     "url": "https://www.actionforex.com/live-comments/662579-china-ratingdog-pmi-manufacturing-falls-to-51-6-as-job-losses-return-and-price-cuts-accelerate/"
+    },
+    {
+     "label": "Investing.com (Reuters, Dec 1): Australia Q3 current account deficit widens more than expected",
+     "url": "https://za.investing.com/news/economic-indicators/australia-q3-current-account-deficit-widens-more-than-expected-4602477"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 1): times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Newsquawk (Nov 30): US Chicago PMI (Nov) 57.4 vs exp. 55, prev. 55.3",
-     "url": "https://www.newsquawk.com/headlines/us-chicago-pmi-nov-574-vs-exp-55-prev-553"
-    },
-    {
-     "label": "Business Upturn (Nov 30): Dallas Fed manufacturing index falls to 6.8 in November",
-     "url": "https://businessupturn.com/usa/money/us-markets/dallas-fed-manufacturing-index-falls-to-6-8-in-november-missing-forecasts-as-texas-factory-growth-slows/"
-    },
-    {
-     "label": "Devdiscourse, Reuters (Nov 30): Canada's third-quarter GDP grows 2.2%",
-     "url": "https://www.devdiscourse.com/article/international/4014077-canadas-third-quarter-gdp-grows-22-led-by-government-business-spending"
-    },
-    {
-     "label": "PiQMarkets (Nov 30): China's official manufacturing PMI stays below 50 in November",
-     "url": "https://piqmarkets.com/story/china-s-official-manufacturing-pmi-stays-below-50-in-november"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Germany CPI Nov −0.5% m/m (fcst −0.3%); euro-area flash Nov fcst 3.8% (Oct 4.0%), core 2.6%; Swiss CPI Nov fcst −0.3% m/m",
-   "read": "Inflation slowed more than expected in Germany, after France and Spain, as fuel got cheaper. That weighs on the euro before the euro-area figure on Tuesday. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
+   "figure": "Euro-area flash CPI Nov forecast 3.8% (Oct 4.0%), core 2.6%; Germany Nov −0.5% m/m (fcst −0.3%); Swiss CPI Nov forecast −0.2% m/m (Hercules calendar)",
+   "read": "Inflation slowed more than expected in Germany, France and Spain, which weighs on the euro before the euro-area figure. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates. Higher oil overnight is a reminder that energy can push prices back up.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Nov 30): times, forecasts and actuals",
+     "label": "Blue Street calendar (Hercules, Dec 1): times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -64,44 +60,36 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Gold ~$3,654 (−0.13%), range ~$3,609–$3,700; USD/CHF ~0.8413 (+0.61%); USD/JPY ~159.59; Hormuz tanker traffic down ~40% in two weeks (Lloyd's List)",
-   "read": "Stocks stayed calm, so the yen and franc got little help even as Gulf tensions rose. Gold swung on attack headlines but ended flat as higher US yields held it back. Fewer tankers crossing the Strait of Hormuz is the main worry to watch.",
+   "figure": "Houthi cruise missiles toward Riyadh and six drones over the Eastern Province intercepted (Saudi-led coalition, Dec 1); gold low ~$3,615 then ~$3,635 (Hercules; Reuters)",
+   "read": "Yemen's Houthi rebels fired missiles and drones at Saudi Arabia, but Asian markets stayed fairly calm. The franc and yen got little extra help, and gold bounced only briefly. Damage to Gulf oil supply would be the trigger for a real flight to safety.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close run, levels at ~3:00 PM CT Nov 30; indicative)",
+     "label": "Business Recorder (Reuters, Dec 1): Oil gains over $1 as Mideast disruptions counter supply glut concern",
+     "url": "https://www.brecorder.com/news/40451496/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
+    },
+    {
+     "label": "Gulf News (Dec 1): Saudi Arabia reports Houthi drone attack on gas plant as oil prices edge higher",
+     "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-arabia-reports-houthi-drone-attack-on-gas-plant-as-oil-prices-edge-higher-1.500766886"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, London open run, ~12:40 AM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Nov 30)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "La Voce di New York (Nov 30): Third tanker hits mine in Hormuz as Iran threatens US economy",
-     "url": "https://lavocedinewyork.com/en/news/2026/11/30/third-tanker-hits-mine-in-hormuz-as-iran-threatens-us-economy/"
-    },
-    {
-     "label": "Reuters (Nov 30): Gold poised for third monthly decline as focus shifts to US jobs data",
-     "url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "WTI ~$82.74 (−0.41%); Brent February ~$91.96 (~10 AM CT); Brent January expired ~$95.8; Brent down ~18% in November",
-   "read": "Oil rose on new Gulf attacks, then gave it back as exports kept flowing. Crude is set for its first monthly fall since June, a small weight on the Canadian dollar and a help to oil buyers like Japan and the euro area.",
+   "figure": "Brent Feb ~$91.8 (+~1.5% vs $90.44 settle); WTI ~$83.6 (+~1.4%); Brent −19% in November; empty Gulf-bound tankers −40% since late August (Hercules; Reuters)",
+   "read": "Oil rose overnight as attacks on Saudi Arabia and mines near Hormuz rebuilt some of the fear premium that November's fall wiped out. That helps the Canadian dollar and weighs on oil buyers like Japan and the euro area. Expected Saudi price cuts for Asian buyers suggest supply is still ample.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close run, levels at ~3:00 PM CT Nov 30; indicative)",
+     "label": "Blue Street market levels (Hercules, London open run, ~12:40 AM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "La Voce di New York (Nov 30): Third tanker hits mine in Hormuz as Iran threatens US economy",
-     "url": "https://lavocedinewyork.com/en/news/2026/11/30/third-tanker-hits-mine-in-hormuz-as-iran-threatens-us-economy/"
-    },
-    {
-     "label": "FinScans (Nov 30, 18:57 UTC): US dollar index hits 104.60 as EUR/USD slides to 19-month lows",
-     "url": "https://finscans.com/news/2026/11/30/us-dollar-index-hits-10460-as-eurusd-slides-to-19-month-lows"
+     "label": "Business Recorder (Reuters, Dec 1): Oil gains over $1 as Mideast disruptions counter supply glut concern",
+     "url": "https://www.brecorder.com/news/40451496/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
     }
    ]
   },
