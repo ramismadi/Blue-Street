@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-01T15:10:00Z",
+  "updated": "2026-12-01T15:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-01T12:00:00Z",
-      "text": "The dollar rose about 2.4% in November and stays near a 20-month high because a Federal Reserve rate rise on December 9 looks all but certain, though it eased a little on Tuesday, December 1. The jobs report on Friday, December 4 matters most for whether a second rise follows in January."
+      "ts": "2026-12-01T15:50:00Z",
+      "text": "The dollar stays near a 20-month high because a Federal Reserve rate rise on December 9 looks all but certain. US job openings at their highest since May 2024 and factories still adding staff, both reported on Tuesday, December 1, keep a second rise in view, and the jobs report on Friday, December 4 matters most for that."
     },
     "EUR": {
       "lean": "mixed",
@@ -54,6 +54,66 @@
     }
   },
   "items": [
+    {
+      "id": "stockanalysis-us-ism-mfg-554-november-20261201",
+      "ts": "2026-12-01T15:26:38Z",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/ism-manufacturing-november-2026/",
+      "image": "https://api.stockanalysis.com/api/assets/photo/social/1b72c68c-abba-49a0-a18d-07ad7b701f71.jpg",
+      "headline": "US factory survey holds near a four-year high in November as hiring picks up",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "growth",
+      "summary": "The Institute for Supply Management's survey of US factories read 55.4 in November, figures out on Tuesday, December 1 showed, barely below October's 55.5 and above the 55.0 forecast. New orders and hiring rose, while the gauge of prices paid fell 5 points.",
+      "beats": {
+        "was": "The survey asks US manufacturers about orders, output, hiring and costs, and readings above 50 mean the sector is growing. It has been above 50 for 11 months in a row and peaked at 55.6 in July, its highest since May 2022. The Federal Reserve is widely expected to raise rates on December 9.",
+        "happened": "New orders climbed to 56.9 from 55.5 and the hiring gauge reached 54.2, its highest since August 2022. Output growth slowed, and the prices paid gauge dropped to 70.2 from 75.2, though tariffs on metals and oil costs from the Middle East still push costs up.",
+        "means": "US factories are still growing at a solid pace and adding staff, which fits with a Fed rate rise next week. Slower cost increases are a small comfort on inflation, but prices paid remain high. The US 10-year yield rose to about 5.03% after the release.",
+        "fx": "Mild support for the US dollar, adding to the case that the US economy can handle higher rates."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Solid orders and hiring back a Fed rise on December 9, though the result was close to what was expected."
+        }
+      ],
+      "watch": "The US jobs report for November on Friday, December 4 and the Fed decision on December 9."
+    },
+    {
+      "id": "reuters-us-job-openings-7739m-october-20261201",
+      "date": "2026-12-01",
+      "source": "Reuters",
+      "url": "https://www.1049thewolf.com/2026/12/01/us-job-openings-increase-to-highest-level-in-nearly-2-1-2-years/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/01/2026-12-01T152645Z_1_LYNXMPEMB03L7_RTROPTP_3_USA-ECONOMY.JPG",
+      "headline": "US job openings climb to their highest in nearly two and a half years",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "growth",
+      "summary": "US employers had 7.74 million open jobs at the end of October, the Labor Department's job openings survey showed on Tuesday, December 1, up from 7.53 million and well above the 7.45 million forecast. It is the highest count since May 2024.",
+      "beats": {
+        "was": "The monthly job openings survey shows how many positions US employers are trying to fill, a sign of how much demand there is for workers. The Federal Reserve is expected to raise rates on December 9, and a firm job market makes a further rise more likely.",
+        "happened": "Openings rose by about 214,000. Hiring slipped to 5.37 million and layoffs fell to 1.57 million, a low layoff rate of 1.0%. Claims for unemployment benefits are near their lowest in decades.",
+        "means": "Companies are still keen to hire and slow to let people go, so the job market is not cooling in a way that would hold the Fed back. That keeps a second rate rise after December 9 on the table.",
+        "fx": "Supports the US dollar by backing the idea that US rates have further to rise."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "A clear beat on job openings strengthens the case for more than one Fed rate rise."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Higher US rate expectations widen the gap with Japan, keeping the yen near 160 per dollar."
+        }
+      ],
+      "watch": "The November jobs report on Friday, December 4, where about 90,000 new jobs are expected."
+    },
     {
       "id": "iux24-canada-factory-pmi-501-20261201",
       "ts": "2026-12-01T14:35:03Z",
@@ -1162,33 +1222,6 @@
       "watch": "The Bank of England meeting in mid-December and comments from its policymakers before it."
     },
     {
-      "id": "whbl-reuters-german-states-inflation-dips-20261130",
-      "ts": "2026-11-30T09:25:31Z",
-      "source": "Reuters via WHBL",
-      "url": "https://whbl.com/2026/11/30/inflation-dips-in-key-german-states-in-november-pointing-to-national-fall/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-11/30/2026-11-30T092531Z_1_LYNXMPEMAT0OW_RTROPTP_3_UKRAINE-CRISIS-GERMANY-TRANSPORT.JPG",
-      "headline": "Inflation eases in Germany's biggest states in November, pointing to a lower national rate",
-      "story": "ecb-december",
-      "story_title": "Will the ECB raise rates one last time in December?",
-      "pillar": "policy",
-      "summary": "Price growth slowed in November in Bavaria, North Rhine-Westphalia, Baden-Wuerttemberg and Lower Saxony, released on Monday, November 30, which suggests Germany's national rate also dipped.",
-      "beats": {
-        "was": "Inflation in the euro area has climbed to about 4% this year, mostly because the Iran war pushed up fuel and gas prices. The European Central Bank (ECB) held rates in October but hinted at a rise at its December meeting.",
-        "happened": "Yearly inflation fell by 0.1 to 0.2 points in all four large states, to between 2.5% and 2.8%. Economists expect the national German figure, due later on Monday, November 30, to slip to 2.7% from 2.8%, and the euro area figure on Tuesday, December 1 to ease to 3.9% from 4.0%.",
-        "means": "Prices are still rising far faster than the ECB's 2% goal, so a small dip is unlikely to stop a December rise that markets almost fully expect. It does make further rises after December a little less likely.",
-        "fx": "Cooling inflation takes a little support away from the euro, which already sits near its lowest since April 2025 against the dollar."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Slower price growth trims the case for ECB rises beyond December."
-        }
-      ],
-      "watch": "Germany's national inflation figure on Monday, November 30 and the euro area figure on Tuesday, December 1."
-    },
-    {
       "id": "actionforex-swiss-kof-falls-1061-20261130",
       "ts": "2026-11-30T08:07:59Z",
       "source": "ActionForex",
@@ -1214,39 +1247,6 @@
         }
       ],
       "watch": "Swiss inflation figures in early December and the Swiss National Bank meeting later in the month."
-    },
-    {
-      "id": "brecorder-reuters-gold-third-monthly-fall-20261130",
-      "ts": "2026-11-30T04:13:17Z",
-      "source": "Business Recorder (Reuters)",
-      "url": "https://www.brecorder.com/news/40451271/gold-poised-for-third-monthly-decline-as-focus-shifts-to-us-jobs-data",
-      "image": "https://i.brecorder.com/large/2026/11/300910439820482.jpg",
-      "headline": "Gold edges up but heads for a third monthly fall on US rate rise bets",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "rates",
-      "summary": "Spot gold rose about 0.6% to near $3,674 an ounce in Asian trade on Monday, November 30, but was still down about 5.4% for November, on course for a third monthly drop in a row.",
-      "beats": {
-        "was": "Gold fell to its lowest since August 2025, near $3,426, in the week of November 23 as markets came to expect a Federal Reserve rate rise on December 9. Gold pays no interest, so higher US rates make it less attractive to hold.",
-        "happened": "Gold bounced for a second session but stayed well below where it started the month. Silver, platinum and palladium also rose on the day and are also set for a third monthly fall.",
-        "means": "The small rebound does not change the bigger picture: a dollar near a 20-month high and rising US rates keep weighing on gold, while the Gulf war keeps some buyers interested.",
-        "fx": "Gold is caught between US rate rises pushing it down and war worries holding it up, with the US jobs report on Friday, December 4 likely to tip the balance."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A small daily gain inside a third straight monthly loss driven by US rate rise bets."
-        },
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Australia is a big gold producer, so a steady gold price neither helps nor hurts much."
-        }
-      ],
-      "watch": "The US jobs report on Friday, December 4, and the Federal Reserve decision on Wednesday, December 9."
     }
   ]
 }
