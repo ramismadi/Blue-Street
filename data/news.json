@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T16:55:00Z",
+  "updated": "2026-12-01T17:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -48,12 +48,51 @@
       "text": "Gold climbed back to about $3,654 an ounce on Tuesday, December 1 as the dollar eased from a 20-month high, after losing 6.4% in November. A near-certain Federal Reserve rate rise on December 9 still weighs on a metal that pays no interest, so the bounce looks like a pause rather than a turn."
     },
     "OIL": {
-      "lean": "mixed",
-      "ts": "2026-12-01T12:00:00Z",
-      "text": "Brent crude rose toward $92 a barrel on Tuesday, December 1 after Saudi Arabia shot down missiles and drones from Yemen and more tankers hit mines near the Strait of Hormuz. That follows the biggest monthly fall since 2020 in November, because Gulf exports kept flowing and supply still looks ample."
+      "lean": "bullish",
+      "ts": "2026-12-01T17:50:00Z",
+      "text": "Brent crude jumped about 5% to near $95 a barrel on Tuesday, December 1 after Iran's Revolutionary Guards said they would soon move against the US naval blockade, on top of more tankers hitting mines near the Strait of Hormuz. That reverses part of November's steep fall, which came because Gulf exports kept flowing and supply looked ample."
     }
   },
   "items": [
+    {
+      "id": "aa-oil-jumps-5pct-irgc-blockade-20261201",
+      "date": "2026-12-01",
+      "source": "Anadolu Agency",
+      "url": "https://www.aa.com.tr/en/economy/oil-prices-jump-nearly-5-as-hormuz-tanker-incidents-fuel-supply-fears/4144445",
+      "image": null,
+      "headline": "Oil jumps about 5% to near $95 as Iran vows to act against the US naval blockade",
+      "story": "oil-supply",
+      "story_title": "Oil supply: surplus vs Gulf attacks",
+      "pillar": "commodities",
+      "summary": "Brent crude rose about 5% to near $95 a barrel by late afternoon in London on Tuesday, December 1, its biggest daily gain in weeks, after a senior officer in Iran's Revolutionary Guards navy said Iran would soon move against the US naval blockade.",
+      "beats": {
+        "was": "The US Navy is blocking Iranian oil shipments, and Iran's war has left mines and attacks around the Strait of Hormuz, which carried about a fifth of the world's oil last year. Even so, Brent fell more than 9% over the past month because exports kept flowing.",
+        "happened": "Ali Mohammadi, a political deputy in the Revolutionary Guards navy, told Iran's Fars news agency that plans to counter the blockade, military or not, would start soon. Iran's foreign minister Abbas Araghchi said on Sunday, November 29 that indirect talks with Washington had made no new progress. US crude rose about 4.7% to near $86.50.",
+        "means": "The market had been betting that Gulf supply would keep getting through. A threat to strike back at the blockade raises the chance of a wider fight at sea, so traders are paying more to hold oil again.",
+        "fx": "Higher oil helps oil-exporting currencies such as the Canadian dollar and Norway's krone, and weighs on big oil importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "Iran's threat against the blockade revives fear for Gulf supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Canada earns more when oil rises."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys nearly all its oil abroad."
+        }
+      ],
+      "watch": "Whether Iran acts against US ships, and any word on the talks brokered by Qatar and Pakistan."
+    },
     {
       "id": "aol-reuters-breeden-hike-in-play-20261201",
       "ts": "2026-12-01T14:39:00Z",
@@ -1214,39 +1253,6 @@
         }
       ],
       "watch": "Whether OPEC+ settles 2027 limits, and whether Gulf exports keep rising."
-    },
-    {
-      "id": "aawsat-reuters-birol-europe-gas-storage-20261130",
-      "ts": "2026-11-30T10:29:00Z",
-      "source": "Reuters via Asharq Al-Awsat",
-      "url": "https://english.aawsat.com/business/5347262-iea%E2%80%99s-birol-european-gas-storage-levels-are-%E2%80%98not-comforting-all%E2%80%99",
-      "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-11/1896732.jpeg.webp?VersionId=cISrokDAzHXD9Ym_aDt.tuXroOqn_FjJ",
-      "headline": "IEA head says Europe's gas storage is worryingly low",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Fatih Birol, head of the International Energy Agency, said in Paris on Monday, November 30 that Europe's gas stores are low enough to worry him, and that gas prices could climb if the Strait of Hormuz stays shut through a cold winter.",
-      "beats": {
-        "was": "The Iran war has largely closed the Strait of Hormuz, the sea lane that carries much of the liquefied gas shipped from Qatar and the UAE. Europe buys a lot of that gas, and went into this winter with its stores lower than usual for the time of year.",
-        "happened": "The head of the world's main energy watchdog said he does not expect Europe to actually run out of gas, but that prices could rise if the strait does not reopen properly soon and the winter turns harsh.",
-        "means": "Europe and the UK import most of their energy, so dearer gas lifts household bills and business costs while pushing up inflation, a bad mix that squeezes growth.",
-        "fx": "A gas price scare tends to weigh on the euro and the pound, because it worsens what these economies pay for imports compared with what they earn from exports."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Low gas stores and the risk of dearer imports weigh on the euro area's growth outlook."
-        },
-        {
-          "ccy": "GBP",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The UK also relies on imported gas, so higher prices squeeze its economy too."
-        }
-      ],
-      "watch": "Whether ships start moving through the Strait of Hormuz again, and how cold the first weeks of December turn out in Europe."
     }
   ]
 }
