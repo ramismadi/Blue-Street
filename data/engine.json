@@ -1,95 +1,107 @@
 {
- "updated": "2026-12-01T01:40:00-06:00",
+ "updated": "2026-12-01T07:57:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~99%, January cumulative half-point ~58%–66%; ECB Dec ~93%; BoE Dec ~82%; BoJ Dec ~86%–87%; BoC Dec ~80%–83%; RBA Dec hold ~99%; RBNZ Dec hike <50% (Hercules, 12:45 AM CT)",
-   "read": "A December Fed hike is fully priced, so the debate has moved to whether more hikes follow early next year. Japanese firms spent more than expected on new equipment, firming the case for a Bank of Japan hike in December. Pricing for the other banks did not move overnight.",
+   "figure": "Fed Dec quarter-point hike ~98%–99% (Hercules); ECB Dec ~95%; BoE Dec ~82%; BoJ Dec ~86%–87%; BoC Dec ~80%; RBA Dec hold ~99%; US 10-year ~5.00%",
+   "read": "A December Fed hike is fully priced, and US yields near 5% show markets looking for more next year. Soft euro-area inflation leaves a December European Central Bank hike likely but weakens the case after it. Reserve Bank of Australia Governor Michele Bullock kept more hikes on the table.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, 12:45 AM CT Dec 1)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 1)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Business Recorder (Reuters, Dec 1): Dollar hovers near 20-month high ahead of US labour data",
-     "url": "https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data"
+     "label": "Urgent News (Dec 1): RBA governor warns of more pain to bring inflation down",
+     "url": "https://urgent.news/2026/12/01/rba-governor-warns-of-more-pain-to-bring-inflation-down"
     },
     {
-     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
-     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Japan capex Q3 +5.4% y/y (fcst ~4.3%); China RatingDog PMI 51.6 (fcst 51.4, Oct 52.0); Australia current account Q3 −A$37.7bn (fcst −A$25.5bn); Australia building approvals Oct −1.1% m/m (Reuters; ActionForex; InstaForex)",
-   "read": "Japanese business investment came in strong, and China's private factory survey slipped but beat forecasts. Australia imported a record amount of data-centre servers, which will weigh on its growth figures on paper. US factory and jobs data later this week decide whether American growth still looks strong.",
+   "figure": "Euro-area manufacturing PMI Nov 53.0 (54-month high); UK manufacturing PMI Nov 53.0; Swiss retail sales Oct +3.8% y/y; Australia Q3 current account −A$37.7B (fcst −A$25.5B)",
+   "read": "Factory surveys in the euro area and the UK showed their fastest growth in years, led by Germany. Japanese business investment beat forecasts and Swiss shop sales jumped. Australia's gap with the rest of the world widened sharply on imports of data-centre servers.",
    "sources": [
     {
-     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
-     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
+     "label": "KFGO, citing Reuters (Dec 1): Euro zone manufacturing growth at 4-1/2-year high",
+     "url": "https://kfgo.com/2026/12/01/euro-zone-manufacturing-growth-at-4-1-2-year-high-in-november-but-supply-strains-push-up-prices-pmi-shows/"
     },
     {
-     "label": "ActionForex (Dec 1): China RatingDog manufacturing PMI falls to 51.6",
-     "url": "https://www.actionforex.com/live-comments/662579-china-ratingdog-pmi-manufacturing-falls-to-51-6-as-job-losses-return-and-price-cuts-accelerate/"
+     "label": "Global Banking & Finance Review (Dec 1): UK manufacturers report strongest growth",
+     "url": "https://www.globalbankingandfinance.com/uk-manufacturers-report-strongest-growth-since-pmi-survey/"
     },
     {
-     "label": "Investing.com (Reuters, Dec 1): Australia Q3 current account deficit widens more than expected",
+     "label": "Bluewin (Dec 1): Swiss retail sales show clear growth in October",
+     "url": "https://www.bluewin.ch/en/news/swiss-retail-sales-show-clear-growth-in-october-li.3694002"
+    },
+    {
+     "label": "Investing.com (Dec 1): Australia Q3 current account deficit widens more than expected",
      "url": "https://za.investing.com/news/economic-indicators/australia-q3-current-account-deficit-widens-more-than-expected-4602477"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 1): times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
+     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Euro-area flash CPI Nov forecast 3.8% (Oct 4.0%), core 2.6%; Germany Nov −0.5% m/m (fcst −0.3%); Swiss CPI Nov forecast −0.2% m/m (Hercules calendar)",
-   "read": "Inflation slowed more than expected in Germany, France and Spain, which weighs on the euro before the euro-area figure. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates. Higher oil overnight is a reminder that energy can push prices back up.",
+   "figure": "Euro-area CPI Nov 3.7% y/y (fcst 3.8%, Oct 4.0%), core 2.4% (fcst 2.6%), services 3.1%; Germany Nov 2.6%; Australia CPI Oct 4.9%",
+   "read": "Euro-area inflation slowed to 3.7%, its first drop in five months, as energy got cheaper and services eased. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 1): times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Eurostat (Dec 1): Euro area flash inflation, November 2026",
+     "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+    },
+    {
+     "label": "KRRO, citing Reuters (Dec 1): Euro zone inflation eases but December rate hike still likely",
+     "url": "https://krro.com/2026/12/01/euro-zone-inflation-eases-but-december-rate-hike-still-likely/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Houthi cruise missiles toward Riyadh and six drones over the Eastern Province intercepted (Saudi-led coalition, Dec 1); gold low ~$3,615 then ~$3,635 (Hercules; Reuters)",
-   "read": "Yemen's Houthi rebels fired missiles and drones at Saudi Arabia, but Asian markets stayed fairly calm. The franc and yen got little extra help, and gold bounced only briefly. Damage to Gulf oil supply would be the trigger for a real flight to safety.",
+   "figure": "Gold ~$3,665 (+1.05%), overnight low ~$3,589; USD/JPY ~159.9; USD/CHF ~0.843; US 10-year ~5.00%",
+   "read": "Stocks stayed calm and US yields rose, so the yen and franc slipped again. Missiles and drones aimed at Saudi Arabia kept Gulf worry alive, and that went into gold and oil.",
    "sources": [
     {
-     "label": "Business Recorder (Reuters, Dec 1): Oil gains over $1 as Mideast disruptions counter supply glut concern",
-     "url": "https://www.brecorder.com/news/40451496/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
-    },
-    {
-     "label": "Gulf News (Dec 1): Saudi Arabia reports Houthi drone attack on gas plant as oil prices edge higher",
-     "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-arabia-reports-houthi-drone-attack-on-gas-plant-as-oil-prices-edge-higher-1.500766886"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, London open run, ~12:40 AM CT Dec 1; indicative)",
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 1)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Arab News (Dec 1): Oil gains as Mideast disruptions counter supply glut concern",
+     "url": "https://www.arabnews.com/energy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern-3014703"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent Feb ~$91.8 (+~1.5% vs $90.44 settle); WTI ~$83.6 (+~1.4%); Brent −19% in November; empty Gulf-bound tankers −40% since late August (Hercules; Reuters)",
-   "read": "Oil rose overnight as attacks on Saudi Arabia and mines near Hormuz rebuilt some of the fear premium that November's fall wiped out. That helps the Canadian dollar and weighs on oil buyers like Japan and the euro area. Expected Saudi price cuts for Asian buyers suggest supply is still ample.",
+   "figure": "Brent February ~$92.50 (+2.5%); WTI ~$84.40 (+2.4%); gold ~$3,665 (+1.05%)",
+   "read": "Oil rose sharply on attacks aimed at Saudi Arabia, which helps the Canadian dollar. Gold's rebound helps the Aussie.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, ~12:40 AM CT Dec 1; indicative)",
+     "label": "Arab News (Dec 1): Oil gains as Mideast disruptions counter supply glut concern",
+     "url": "https://www.arabnews.com/energy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern-3014703"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Business Recorder (Reuters, Dec 1): Oil gains over $1 as Mideast disruptions counter supply glut concern",
-     "url": "https://www.brecorder.com/news/40451496/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
+     "label": "Blue Street breaking watch (Hercules, Dec 1)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
