@@ -1,22 +1,26 @@
 {
- "updated": "2026-12-01T07:57:00-06:00",
+ "updated": "2026-12-01T15:32:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~98%–99% (Hercules); ECB Dec ~95%; BoE Dec ~82%; BoJ Dec ~86%–87%; BoC Dec ~80%; RBA Dec hold ~99%; US 10-year ~5.00%",
-   "read": "A December Fed hike is fully priced, and US yields near 5% show markets looking for more next year. Soft euro-area inflation leaves a December European Central Bank hike likely but weakens the case after it. Reserve Bank of Australia Governor Michele Bullock kept more hikes on the table.",
+   "figure": "Fed Dec quarter-point hike ~95%, any hike ~98%; ECB Dec ~95%; BoE Dec ~82%–85%; BoJ Dec ~86%–87%; BoC Dec ~80%–83%; RBA Dec hold ~99%; US 2-year ~4.85%",
+   "read": "Strong US figures firmed bets that the Fed hikes in December and may go again early next year. The Bank of England's deputy governor called a December hike possible but not certain, and Japan's low rates left the yen at its weakest since July. Widening rate gaps keep favouring the dollar.",
    "sources": [
     {
      "label": "Blue Street central banks and pricing (Hercules, Dec 1)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Urgent News (Dec 1): RBA governor warns of more pain to bring inflation down",
-     "url": "https://urgent.news/2026/12/01/rba-governor-warns-of-more-pain-to-bring-inflation-down"
+     "label": "KFGO, citing Reuters (Dec 1): Bank of England's Breeden says a December rate hike is 'in play' but not assured",
+     "url": "https://kfgo.com/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
+     "label": "Yahoo Finance (Bloomberg, Dec 1): US 10-year yield rises past 5%",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/us-10-yield-rises-past-145401381.html"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close run ~3:00 PM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -24,55 +28,47 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Euro-area manufacturing PMI Nov 53.0 (54-month high); UK manufacturing PMI Nov 53.0; Swiss retail sales Oct +3.8% y/y; Australia Q3 current account −A$37.7B (fcst −A$25.5B)",
-   "read": "Factory surveys in the euro area and the UK showed their fastest growth in years, led by Germany. Japanese business investment beat forecasts and Swiss shop sales jumped. Australia's gap with the rest of the world widened sharply on imports of data-centre servers.",
+   "figure": "US ISM manufacturing Nov 55.4 (fcst 55.0); US job openings Oct 7.74M (fcst 7.44M); Canada manufacturing PMI Nov 50.1",
+   "read": "US factories kept growing and job openings rose to their highest in about two and a half years, a sign the US economy is not cooling. Canadian factories edged back into growth. Strong US growth backs more Fed hikes, which supports the dollar.",
    "sources": [
     {
-     "label": "KFGO, citing Reuters (Dec 1): Euro zone manufacturing growth at 4-1/2-year high",
-     "url": "https://kfgo.com/2026/12/01/euro-zone-manufacturing-growth-at-4-1-2-year-high-in-november-but-supply-strains-push-up-prices-pmi-shows/"
+     "label": "StockAnalysis (Dec 1): ISM manufacturing, November 2026",
+     "url": "https://stockanalysis.com/news/ism-manufacturing-november-2026/"
     },
     {
-     "label": "Global Banking & Finance Review (Dec 1): UK manufacturers report strongest growth",
-     "url": "https://www.globalbankingandfinance.com/uk-manufacturers-report-strongest-growth-since-pmi-survey/"
+     "label": "The Wolf, citing Reuters (Dec 1): US job openings rise to highest in nearly 2-1/2 years",
+     "url": "https://www.1049thewolf.com/2026/12/01/us-job-openings-increase-to-highest-level-in-nearly-2-1-2-years/"
     },
     {
-     "label": "Bluewin (Dec 1): Swiss retail sales show clear growth in October",
-     "url": "https://www.bluewin.ch/en/news/swiss-retail-sales-show-clear-growth-in-october-li.3694002"
-    },
-    {
-     "label": "Investing.com (Dec 1): Australia Q3 current account deficit widens more than expected",
-     "url": "https://za.investing.com/news/economic-indicators/australia-q3-current-account-deficit-widens-more-than-expected-4602477"
-    },
-    {
-     "label": "piQ Markets (Reuters, Dec 1): Japan corporate capex rose 5.4% in third quarter",
-     "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says"
+     "label": "IUX24 (Dec 1): Canada manufacturing PMI rises to 50.1 in November",
+     "url": "https://www.iux24.com/news/canada-manufacturing-sector-exits-contraction-in-november-as-pmi-rises-to-50-1-20261201/"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Euro-area CPI Nov 3.7% y/y (fcst 3.8%, Oct 4.0%), core 2.4% (fcst 2.6%), services 3.1%; Germany Nov 2.6%; Australia CPI Oct 4.9%",
-   "read": "Euro-area inflation slowed to 3.7%, its first drop in five months, as energy got cheaper and services eased. US and Australian inflation still run hot, keeping their central banks leaning toward higher rates.",
+   "figure": "Euro-area CPI Nov 3.7% y/y (fcst 3.8%, Oct 4.0%), core 2.4% (fcst 2.6%); US ISM prices paid 70.2 (Oct 75.2); Australia CPI Oct 4.9%",
+   "read": "Euro-area inflation slowed for the first time in five months as energy got cheaper, which weakens the case for European Central Bank hikes after December. US and Australian inflation still run hot, and the jump in oil adds fresh pressure on importers.",
    "sources": [
     {
      "label": "Eurostat (Dec 1): Euro area flash inflation, November 2026",
      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
     },
     {
-     "label": "KRRO, citing Reuters (Dec 1): Euro zone inflation eases but December rate hike still likely",
-     "url": "https://krro.com/2026/12/01/euro-zone-inflation-eases-but-december-rate-hike-still-likely/"
+     "label": "StockAnalysis (Dec 1): ISM manufacturing, November 2026",
+     "url": "https://stockanalysis.com/news/ism-manufacturing-november-2026/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Gold ~$3,665 (+1.05%), overnight low ~$3,589; USD/JPY ~159.9; USD/CHF ~0.843; US 10-year ~5.00%",
-   "read": "Stocks stayed calm and US yields rose, so the yen and franc slipped again. Missiles and drones aimed at Saudi Arabia kept Gulf worry alive, and that went into gold and oil.",
+   "figure": "USD/JPY ~160.89 (+0.8%); USD/CHF ~0.8472 (+0.7%); gold ~$3,635, range ~$3,589–$3,676; US 10-year ~5.06%",
+   "read": "Stocks stayed calm even as Gulf tensions rose, so the yen and franc got no safe-haven lift and fell with rising US yields. Gold gave back its morning gain. Markets are treating the Gulf as an oil story, not a broad scare.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run ~3:00 PM CT Dec 1; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
@@ -80,24 +76,24 @@
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Arab News (Dec 1): Oil gains as Mideast disruptions counter supply glut concern",
-     "url": "https://www.arabnews.com/energy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern-3014703"
+     "label": "Wisevoter (Dec 1): Yen weakens past 160 per dollar",
+     "url": "https://wisevoter.com/world/2026/12/01/yen-weakens-past-160-per-dollar"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent February ~$92.50 (+2.5%); WTI ~$84.40 (+2.4%); gold ~$3,665 (+1.05%)",
-   "read": "Oil rose sharply on attacks aimed at Saudi Arabia, which helps the Canadian dollar. Gold's rebound helps the Aussie.",
+   "figure": "Brent February settled $94.79 (+4.8%); WTI ~$86.41 (+4.9%); Brent down ~18% in November",
+   "read": "Oil jumped nearly 5% after President Trump dropped talks with Iran, which helps the Canadian dollar and hurts oil importers like Japan and the euro area. Oil is still well below its October peak.",
    "sources": [
     {
-     "label": "Arab News (Dec 1): Oil gains as Mideast disruptions counter supply glut concern",
-     "url": "https://www.arabnews.com/energy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern-3014703"
+     "label": "GlobalEye24 (Dec 1): Trump abandons Iran talks, oil jumps; Brent settles $94.79",
+     "url": "https://globaleye24.com/news/trump-abandons-iran-talks-oil-jumps-4031"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:40 AM CT Dec 1; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Anadolu Agency (Dec 1): Oil prices jump nearly 5% as Hormuz tanker incidents fuel supply fears",
+     "url": "https://www.aa.com.tr/en/economy/oil-prices-jump-nearly-5-as-hormuz-tanker-incidents-fuel-supply-fears/4144445"
     },
     {
      "label": "Blue Street breaking watch (Hercules, Dec 1)",
