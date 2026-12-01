@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T23:55:00Z",
+  "updated": "2026-12-01T01:48:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-11-30T11:55:00Z",
-      "text": "The yen is near 159.5 per dollar, close to the 160 level where Japan has stepped in before, as US rates stay far above Japan's. Bank of Japan Governor Kazuo Ueda said on Monday, November 30 the bank will decide on a rise at its December 17-18 meeting, and strong shop sales but weak factory output that day left the picture mixed."
+      "ts": "2026-12-01T01:48:00Z",
+      "text": "The yen is near 159.5 per dollar, close to the 160 level where Japan has stepped in before, as US rates stay far above Japan's. Bank of Japan Governor Kazuo Ueda said on Monday, November 30 the bank will decide on a rise at its December 17-18 meeting, and strong company spending figures on Tuesday, December 1 make that rise easier to justify."
     },
     "CHF": {
       "lean": "mixed",
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-11-30T23:55:00Z",
-      "text": "The Australian dollar is near 66.4 US cents, close to its lowest in a year, as a firm US dollar and a soft Chinese factory survey outweigh rising inflation at home. Reserve Bank of Australia Governor Michele Bullock speaks on Tuesday, December 1 and growth figures follow on Wednesday, December 2, ahead of a rate decision on December 8 where another rise is possible."
+      "ts": "2026-12-01T01:48:00Z",
+      "text": "The Australian dollar is near 66.4 US cents, close to its lowest in a year, as a firm US dollar and a soft Chinese factory survey weigh on it. Falling house prices and fewer building approvals in figures out on Tuesday, December 1 show rate rises are starting to bite, ahead of Governor Michele Bullock's speech that day and a rate decision on December 8."
     },
     "NZD": {
       "lean": "bearish",
@@ -54,6 +54,60 @@
     }
   },
   "items": [
+    {
+      "id": "instaforex-australia-building-approvals-oct-20261201",
+      "ts": "2026-12-01T00:30:00Z",
+      "source": "InstaForex",
+      "url": "https://www.instaforex.com/forex-news/3315616",
+      "image": null,
+      "headline": "Australian building approvals fall 1.1% in October after a September jump",
+      "story": "rba-hikes",
+      "story_title": "Reserve Bank of Australia: inflation and rate rises",
+      "pillar": "growth",
+      "summary": "Approvals to build new homes in Australia fell 1.1% in October from September, figures out on Tuesday, December 1 showed, undoing part of a 3.4% rise the month before. Compared with a year earlier, growth slowed to 7.4% from 16%.",
+      "beats": {
+        "was": "The Reserve Bank of Australia has been raising rates to bring down inflation, and higher borrowing costs tend to cool home building first.",
+        "happened": "Building approvals, an early sign of future construction, dipped 1.1% in October after rising 3.4% in September, and yearly growth roughly halved.",
+        "means": "A small sign that rate rises are slowing the housing side of the economy. It is one month of a jumpy series, so it changes little on its own before the rate decision on December 8.",
+        "fx": "A mild drag on the Australian dollar, which already sits near its lowest in a year against the US dollar."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Softer home building hints rate rises are starting to slow the economy."
+        }
+      ],
+      "watch": "Governor Michele Bullock's speech on Tuesday, December 1 and growth figures on Wednesday, December 2."
+    },
+    {
+      "id": "piqmarkets-reuters-japan-capex-54-q3-20261201",
+      "ts": "2026-11-30T23:58:54Z",
+      "source": "piQ Markets / Reuters",
+      "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says",
+      "image": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says/opengraph-image?e8c9552b12d0ac57",
+      "headline": "Japanese companies raised spending on plants and equipment 5.4% in July to September",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "growth",
+      "summary": "Japanese companies spent 5.4% more on factories, equipment and software in July to September than a year earlier, Japan's finance ministry said on Tuesday, December 1. That beat forecasts of about 4.3% and was well up from 1.6% in April to June.",
+      "beats": {
+        "was": "Japan's first estimate of July to September growth showed the economy shrank slightly, at a 0.1% yearly pace, mostly because households spent less. The Bank of Japan is weighing a rate rise at its December 17-18 meeting.",
+        "happened": "Business spending on plants and equipment rose 5.4% from a year earlier and about 2.2% from the quarter before, and company profits rose about 12%. The figures feed into revised growth numbers due on Tuesday, December 8.",
+        "means": "Strong company spending suggests the economy is sturdier than the first growth estimate showed, which makes a Bank of Japan rate rise in December easier to justify.",
+        "fx": "A small support for the yen, though it stays near 159.5 per dollar because US rates are still far higher."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firm business spending backs the case for a December Bank of Japan rise."
+        }
+      ],
+      "watch": "Revised Japanese growth figures on Tuesday, December 8 and the Bank of Japan decision on December 18."
+    },
     {
       "id": "thelibrary-dollar-enters-december-19-month-high-20261130",
       "ts": "2026-11-30T23:38:54Z",
@@ -158,6 +212,33 @@
         }
       ],
       "watch": "Weekly US oil stock figures on Wednesday, December 2 and any new attacks on Gulf shipping."
+    },
+    {
+      "id": "abc-australia-house-prices-fall-20261201",
+      "ts": "2026-11-30T20:51:23Z",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-01/asx-markets-business-live-news-december-1-2026/107445458",
+      "image": "https://live-production.wcms.abc-cdn.net.au/2bcc5de27112144035164dd51dacf77e?impolicy=wcms_watermark_news&cropH=530&cropW=942&xPos=0&yPos=14&width=862&height=485&imformat=generic",
+      "headline": "Australian house prices post their steepest fall in at least 40 years",
+      "story": "rba-hikes",
+      "story_title": "Reserve Bank of Australia: inflation and rate rises",
+      "pillar": "growth",
+      "summary": "Australian home prices fell 5.8% in the year to November and 4.5% over the last three months, property data firm Cotality said, reported on Tuesday, December 1. The national middle price slipped below A$900,000.",
+      "beats": {
+        "was": "The Reserve Bank of Australia has raised rates this year to fight inflation, and buyers are expecting more rises.",
+        "happened": "Cotality's figures show house prices down 5.8% from a year earlier, which the ABC called the steepest fall in at least 40 years, with expected rate rises named as a main cause.",
+        "means": "Falling home values make households feel poorer and spend less, which could make the central bank more careful about raising rates much further.",
+        "fx": "A mild weight on the Australian dollar, because it adds to the case for the Reserve Bank of Australia to slow its rate rises."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Sharp house price falls could make the central bank more careful about further rises."
+        }
+      ],
+      "watch": "Whether Governor Michele Bullock mentions housing in her speech on Tuesday, December 1, and the December 8 rate decision."
     },
     {
       "id": "lavoce-third-tanker-mine-iran-threat-20261130",
@@ -1039,33 +1120,6 @@
       "watch": "Whether the Houthis answer the offer, any move on Aden or attack on a Saudi port, and how oil opens on Monday, November 30."
     },
     {
-      "id": "aljazeera-spain-votes-snap-election-20261129",
-      "date": "2026-11-29",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/11/29/spain-votes-in-snap-election-dominated-by-housing-and-immigration-issues",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-29T081016Z_2141965864_RC2KXOABTGT8_RTRMADP_3_SPAIN-ELECTION-1795939941.jpg?resize=1920%2C1440",
-      "headline": "Spain votes in an early election, with some polls pointing to the highest turnout in decades",
-      "story": "spain-election-2026",
-      "story_title": "Spain's snap general election",
-      "pillar": "politics",
-      "summary": "Spaniards are voting on Sunday, November 29 in an early general election, with the conservative People's Party expected to win the most seats and results due before midnight Spanish time.",
-      "beats": {
-        "was": "Socialist Prime Minister Pedro Sánchez called the vote eight months early after parliament rejected his bills on rents and evictions. Housing costs and immigration have dominated the campaign.",
-        "happened": "Polls opened at 9 am and close at 8 pm Spanish time (1 pm US Central). Alberto Núñez Feijóo's People's Party is expected to come first, with the far-right Vox party third, and most projections say the two together could reach the 176 seats needed for a majority out of 350. Some polls see turnout near 74%.",
-        "means": "A clear right-leaning majority would mostly swap one government for another. A result short of 176 seats would mean weeks of coalition talks, and possibly a repeat vote.",
-        "fx": "A clean result is likely a non-event for the euro, while a hung parliament could add a small layer of doubt to Spanish bonds and the euro."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A clear result means little, a split parliament could add doubt."
-        }
-      ],
-      "watch": "The first results after 8 pm Spanish time on Sunday, November 29, and whether the People's Party and Vox together pass 176 seats."
-    },
-    {
       "id": "jbiznews-bloomberg-opecplus-hold-q1-2027-20261129",
       "ts": "2026-11-29T11:34:39Z",
       "source": "JBizNews (Bloomberg)",
@@ -1229,45 +1283,6 @@
         }
       ],
       "watch": "The statement after the meeting on Sunday, November 29, whether Iraq wins a higher limit, and how Brent opens on Monday, November 30."
-    },
-    {
-      "id": "jpost-reuters-irgc-vow-break-us-blockade-20261128",
-      "date": "2026-11-28",
-      "source": "The Jerusalem Post (Reuters)",
-      "url": "https://www.jpost.com/middle-east/iran-news/article-916347",
-      "image": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/734179",
-      "headline": "Iranian leaders vow to break the US naval blockade and say escorts have begun",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Senior Iranian officials said on Friday, November 27 they will break the US naval blockade of Iran's ports, and Iran's navy chief said armed escorts for ships have started.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and the US now blocks ships going to and from Iranian ports, while Iran controls which routes ships may use through the Strait of Hormuz, the lane for about a fifth of the world's oil.",
-        "happened": "Mohammad Mokhber, an adviser to Iran's Supreme Leader, vowed to break the blockade without saying how, and navy commander Shahram Irani said escorts were under way. A day earlier, the US military said one of its aircraft disabled a cargo ship that left Iran's port of Bandar Abbas and tried to slip past the blockade.",
-        "means": "If Iran sends warships to escort cargo past US ships, the risk of a direct clash at sea goes up. For now it is a threat, and President Trump says almost no Iranian ship has got through.",
-        "fx": "A higher chance of naval clashes tends to lift oil and help safe places like the Swiss franc, while dearer oil is a cost for Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Iran threatens to challenge the US blockade, raising the risk of clashes at sea."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan imports almost all its oil, so dearer crude is a cost."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More war risk tends to draw money to the franc."
-        }
-      ],
-      "watch": "Whether Iranian warships actually escort a ship past the blockade, and any US response."
     }
   ]
 }
