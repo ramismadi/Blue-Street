@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T23:50:00Z",
+  "updated": "2026-12-02T01:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-01T23:50:00Z",
-      "text": "The yen ended Tuesday, December 1 near 160.9 per dollar, its weakest since the joint US-Japan yen buying in late July, as US yields topped 5% and oil jumped. That raises the chance Japan steps in again, and the Bank of Japan decides on a rate rise at its December 17-18 meeting."
+      "ts": "2026-12-02T01:55:00Z",
+      "text": "The yen sits near 161 per dollar, its weakest since the joint US-Japan yen buying in late July, as US yields stay above 5%. Finance Minister Satsuki Katayama said on Wednesday, December 2 that Japan is still ready to act firmly, and the Bank of Japan decides on a rate rise at its December 17-18 meeting."
     },
     "CHF": {
       "lean": "mixed",
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-01T23:50:00Z",
-      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after its worst month since 2022. Governor Michele Bullock said on Tuesday, December 1 that inflation is uncomfortably high, and growth figures on Wednesday, December 2, with banks expecting 0.4% to 0.8%, will shape the December 8 decision."
+      "ts": "2026-12-02T01:55:00Z",
+      "text": "Australia's economy grew just 0.3% in July to September, less than expected, and the Australian dollar slipped to about 66.1 US cents, near its lowest in a year. Weaker growth and slower pay rises make a Reserve Bank of Australia rate rise on December 8 less likely, even with inflation still high."
     },
     "NZD": {
       "lean": "bearish",
@@ -44,8 +44,8 @@
     },
     "XAU": {
       "lean": "bearish",
-      "ts": "2026-12-01T23:50:00Z",
-      "text": "Gold briefly climbed back above $3,650 an ounce on Tuesday, December 1, then fell to around $3,606 to $3,631 as US yields topped 5% and the dollar firmed. A near-certain Federal Reserve rate rise on December 9 keeps weighing on a metal that pays no interest, even with war in the Gulf."
+      "ts": "2026-12-02T01:55:00Z",
+      "text": "Gold fell below $3,600 an ounce late on Tuesday, December 1, down about 1% on the day, as US yields topped 5% and the dollar reached its highest since March 2025. A near-certain Federal Reserve rate rise on December 9 keeps weighing on a metal that pays no interest, even with war in the Gulf."
     },
     "OIL": {
       "lean": "bullish",
@@ -55,31 +55,64 @@
   },
   "items": [
     {
-      "id": "abc-australia-q3-gdp-preview-20261202",
-      "ts": "2026-12-01T21:00:00Z",
-      "source": "ABC News (Australia)",
-      "url": "https://www.abc.net.au/news/2026-12-02/asx-markets-business-live-news/107449496",
-      "image": "https://live-production.wcms.abc-cdn.net.au/44afee941376b92b142cc4da8c148ec4?impolicy=wcms_watermark_news&cropH=1438&cropW=2556&xPos=29&yPos=285&width=862&height=485&imformat=generic",
-      "headline": "Australia's big banks expect growth of 0.4% to 0.8% in the July to September quarter",
+      "id": "longbridge-katayama-decisive-action-20261202",
+      "ts": "2026-12-02T00:51:20Z",
+      "source": "Longbridge",
+      "url": "https://longbridge.com/en/news/307413948",
+      "image": null,
+      "headline": "Japan's finance minister says she is still ready to act firmly on the yen",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Japan's Finance Minister Satsuki Katayama said on Wednesday, December 2 that Japan stands ready to take firm action in currency markets if needed, as the yen hovered near 161 per dollar.",
+      "beats": {
+        "was": "In late July the US Treasury and Japan's finance ministry bought yen together when it slid to around 160 per dollar. On Tuesday, December 1 the yen fell back past 160 as US 10-year yields rose above 5%.",
+        "happened": "Katayama told reporters that Japan's readiness to act firmly has not changed. She did not say Japan had bought yen, and the yen stayed close to 161, its weakest in four months.",
+        "means": "The warning repeats her earlier stance rather than signalling a fresh step. It reminds the market that Japan may buy yen again if the slide goes further.",
+        "fx": "A mild support for the yen. The rate gap with the US still pulls the other way until Japan actually acts."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A repeat warning raises the chance of yen buying but brings no action yet."
+        }
+      ],
+      "watch": "Any yen buying by Japan's finance ministry, and the Bank of Japan decision on December 17-18."
+    },
+    {
+      "id": "finscans-australia-q3-gdp-03-miss-20261202",
+      "ts": "2026-12-02T00:31:40Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/02/australian-dollar-slips-to-06610-as-q3-gdp-growth-misses",
+      "image": null,
+      "headline": "Australia's economy grew 0.3% in July to September, less than expected",
       "story": "rba-hikes",
       "story_title": "Reserve Bank of Australia: inflation and rate rises",
       "pillar": "growth",
-      "summary": "Australia's economic growth figures for July to September come out on Wednesday, December 2, and the four big banks expect the economy grew between 0.4% and 0.8% in the quarter.",
+      "summary": "Australia's economy grew 0.3% in the July to September quarter, below the 0.5% expected and its slowest pace in over a year, and the Australian dollar slipped to about 66.1 US cents.",
       "beats": {
-        "was": "The Reserve Bank of Australia raised its rate to 4.85% in November and meets again on December 8. Governor Michele Bullock said on Tuesday, December 1 that inflation is uncomfortably high, and a wider trade gap released the same day hinted at softer growth.",
-        "happened": "ANZ expects growth of 0.4%, NAB and Commonwealth Bank 0.6%, and Westpac 0.8%, so most forecasts sit around 0.4% to 0.6%. The Australian dollar was near 66.3 US cents ahead of the release.",
-        "means": "Growth at the top of that range would back the case for another rate rise on December 8. A weak figure would give the central bank room to wait.",
-        "fx": "A preview only. The figure itself decides the push on the Australian dollar."
+        "was": "The Reserve Bank of Australia raised its rate to 4.85% in November and meets again on December 8. Governor Michele Bullock said on Tuesday, December 1 that inflation is still uncomfortably high.",
+        "happened": "Official figures released on Wednesday, December 2 showed growth of 0.3% in the quarter and 1.9% over the year, both under forecasts. Household spending was held back by high borrowing costs, and wage growth slowed.",
+        "means": "A slower economy and cooler pay growth give the central bank a reason to wait rather than raise rates again on December 8, even with inflation still high.",
+        "fx": "A clear miss that weakens the case for another rate rise, which weighs on the Australian dollar."
       },
       "impact": [
         {
           "ccy": "AUD",
-          "dir": "mixed",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "Weaker growth than expected makes a December 8 rate rise less likely."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
           "strength": 1,
-          "why": "Strong growth would support another rate rise, weak growth would argue for a pause."
+          "why": "The New Zealand dollar often follows the Australian dollar when Australia's outlook softens."
         }
       ],
-      "watch": "The growth figures on Wednesday, December 2, and the Reserve Bank of Australia's decision on December 8."
+      "watch": "The Reserve Bank of Australia's decision on December 8, and whether Governor Michele Bullock still sounds ready to raise rates."
     },
     {
       "id": "finscans-gold-slips-3606-yields-505-20261201",
@@ -1070,33 +1103,6 @@
         }
       ],
       "watch": "Euro area inflation figures on Tuesday, December 1, and the ECB decision on Thursday, December 17."
-    },
-    {
-      "id": "fortune-gold-ends-november-third-monthly-fall-20261130",
-      "date": "2026-11-30",
-      "source": "Fortune",
-      "url": "https://fortune.com/article/current-price-of-gold-11-30-2026/",
-      "image": "https://fortune.com/img-assets/wp-content/uploads/2026/11/Price-of-Gold-Nov-30.jpg?resize=1200,600",
-      "headline": "Gold slips back toward $3,625, ending a third losing month",
-      "story": "gold-fed",
-      "story_title": "Gold and Federal Reserve rate rises",
-      "pillar": "rates",
-      "summary": "Gold fell back to about $3,625 an ounce on Monday, November 30, giving up an early rise in Asia. It ends November down about 7%, its third monthly fall in a row.",
-      "beats": {
-        "was": "Gold reached record highs earlier in the US-Iran war but has slid since, because the Federal Reserve is raising rates and the dollar is strong. Gold pays no interest, so higher rates make it less attractive.",
-        "happened": "Gold rose in Asian trade on Monday, November 30 but fell about 0.8% by the US session, near $3,625. A month ago it was close to $3,900.",
-        "means": "War news gives gold some short bursts of buying, but rising US rates are the bigger force for now.",
-        "fx": "A weak gold price tends to go with a strong dollar, and takes a little support from the Australian dollar, since Australia is a big gold producer."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Third monthly fall as Fed rate rises outweigh war-driven buying."
-        }
-      ],
-      "watch": "The US jobs report on Friday, December 4 and the Fed decision on Wednesday, December 9."
     },
     {
       "id": "tradingeconomics-cad-nears-20-month-low-20261130",
