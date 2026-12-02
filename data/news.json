@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T15:50:00Z",
+  "updated": "2026-12-02T16:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "mixed",
-      "ts": "2026-12-02T15:50:00Z",
-      "text": "Euro area inflation cooled to 3.7% in November and unemployment rose to 6.6% in October, but policymaker Martin Kocher said the softer inflation does not change the case for another European Central Bank rise on December 17. The euro sits near $1.085 as the dollar holds close to its highest since March 2025."
+      "ts": "2026-12-02T16:50:00Z",
+      "text": "Euro area inflation cooled to 3.7% in November and unemployment rose to 6.6% in October, but chief economist Philip Lane and policymaker Martin Kocher both back another European Central Bank rate rise on December 17. The euro sits near $1.087, held down by a dollar close to its highest since March 2025."
     },
     "GBP": {
       "lean": "bearish",
@@ -49,11 +49,71 @@
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-12-02T12:05:00Z",
-      "text": "Brent crude rose to about $96 a barrel on Wednesday, December 2, after Iran said two more tankers caught fire after hitting mines near the Strait of Hormuz. With Iran keeping the strait shut and President Trump saying the US no longer seeks a deal, the risk to Gulf supply looks set to last."
+      "ts": "2026-12-02T16:50:00Z",
+      "text": "Brent crude rose to about $96 a barrel on Wednesday, December 2, after Iran said two more tankers hit mines near the Strait of Hormuz, and it kept rising even as US stocks grew more than expected. With the strait shut and President Trump saying the US no longer seeks a deal, the risk to Gulf supply looks set to last."
     }
   },
   "items": [
+    {
+      "id": "whtc-reuters-lane-backs-december-hike-20261202",
+      "ts": "2026-12-02T16:08:00Z",
+      "source": "Reuters via WHTC",
+      "url": "https://whtc.com/2026/12/02/ecb-chief-economist-tells-die-zeit-he-backs-december-rate-hike/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/02/2026-12-02T160858Z_1_LYNXMPEMB11M7_RTROPTP_3_GLOBAL-CENBANK.JPG",
+      "headline": "ECB chief economist Philip Lane backs a rate rise on December 17",
+      "story": "ecb-december",
+      "story_title": "European Central Bank's December decision",
+      "pillar": "rates",
+      "summary": "Philip Lane, the European Central Bank's chief economist, told the German weekly Die Zeit that raising rates by a quarter point on December 17 would be the sensible step unless something unexpected happens.",
+      "beats": {
+        "was": "Euro area inflation eased to 3.7% in November from 4.0%, and some wondered if that would give the European Central Bank reason to pause. Markets already expected a rise at its meeting on Thursday, December 17.",
+        "happened": "In an interview published on Wednesday, December 2, Lane said a normal quarter-point rise looks prudent, though the final call depends on the figures. He expects inflation to peak in early 2027 and ease over the two years after, and warned that low gas stocks and a cold winter could push energy prices up again.",
+        "means": "Lane is one of the bank's most influential voices, so his backing makes a December rise close to settled. It also tells markets the softer November inflation reading did not change the plan.",
+        "fx": "Support for the euro is limited because the rise is already expected and the Federal Reserve is raising rates too."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The chief economist's support firms up a December rate rise, though markets already expected it."
+        }
+      ],
+      "watch": "Euro area figures and more European Central Bank speakers before the decision on Thursday, December 17."
+    },
+    {
+      "id": "piqmarkets-eia-crude-build-brent-96-20261202",
+      "ts": "2026-12-02T15:39:00Z",
+      "source": "PiQ Markets",
+      "url": "https://piqmarkets.com/story/us-crude-stocks-rose-3-3-million-barrels-eia-says-brent-trades-at-96-19",
+      "image": "https://piqmarkets.com/story/us-crude-stocks-rose-3-3-million-barrels-eia-says-brent-trades-at-96-19/opengraph-image?e8c9552b12d0ac57",
+      "headline": "Oil stays near $96 even as US crude stocks rise 3.3 million barrels",
+      "story": "iran-war-hormuz",
+      "story_title": "Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "US crude stocks rose 3.3 million barrels in the week to November 27, the Energy Information Administration said on Wednesday, December 2, against forecasts of a small fall, yet Brent crude still traded up near $96 a barrel.",
+      "beats": {
+        "was": "Oil has climbed since late November as Iran keeps the Strait of Hormuz closed and more tankers are reported hitting mines there. A private industry survey a day earlier had pointed to a small drop in US stocks.",
+        "happened": "The Energy Information Administration's weekly report showed US commercial crude stocks up 3.3 million barrels to about 422 million. Brent still rose about $1.40 to near $96 a barrel and US crude to near $88.",
+        "means": "A fuller US store of oil would normally pull prices down, so the rise shows that worries about Gulf supply are outweighing it. Stocks of diesel and heating oil remain about 8% below normal for the season.",
+        "fx": "Higher oil helps the Canadian dollar and Norway's krone, and hurts big energy importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Prices rose despite the bigger US stock build, as Gulf supply fears dominate."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firm oil prices help Canada's export earnings."
+        }
+      ],
+      "watch": "News from the Strait of Hormuz and the next weekly US stock report on Wednesday, December 9."
+    },
     {
       "id": "newsquawk-gold-recovers-after-adp-20261202",
       "ts": "2026-12-02T15:20:00Z",
@@ -1217,60 +1277,6 @@
         }
       ],
       "watch": "China's private services survey on Thursday, December 3."
-    },
-    {
-      "id": "instaforex-australia-building-approvals-oct-20261201",
-      "ts": "2026-12-01T00:30:00Z",
-      "source": "InstaForex",
-      "url": "https://www.instaforex.com/forex-news/3315616",
-      "image": null,
-      "headline": "Australian building approvals fall 1.1% in October after a September jump",
-      "story": "rba-hikes",
-      "story_title": "Reserve Bank of Australia: inflation and rate rises",
-      "pillar": "growth",
-      "summary": "Approvals to build new homes in Australia fell 1.1% in October from September, figures out on Tuesday, December 1 showed, undoing part of a 3.4% rise the month before. Compared with a year earlier, growth slowed to 7.4% from 16%.",
-      "beats": {
-        "was": "The Reserve Bank of Australia has been raising rates to bring down inflation, and higher borrowing costs tend to cool home building first.",
-        "happened": "Building approvals, an early sign of future construction, dipped 1.1% in October after rising 3.4% in September, and yearly growth roughly halved.",
-        "means": "A small sign that rate rises are slowing the housing side of the economy. It is one month of a jumpy series, so it changes little on its own before the rate decision on December 8.",
-        "fx": "A mild drag on the Australian dollar, which already sits near its lowest in a year against the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Softer home building hints rate rises are starting to slow the economy."
-        }
-      ],
-      "watch": "Governor Michele Bullock's speech on Tuesday, December 1 and growth figures on Wednesday, December 2."
-    },
-    {
-      "id": "piqmarkets-reuters-japan-capex-54-q3-20261201",
-      "ts": "2026-11-30T23:58:54Z",
-      "source": "piQ Markets / Reuters",
-      "url": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says",
-      "image": "https://piqmarkets.com/story/japan-corporate-capex-rose-5-4-in-third-quarter-finance-ministry-says/opengraph-image?e8c9552b12d0ac57",
-      "headline": "Japanese companies raised spending on plants and equipment 5.4% in July to September",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "growth",
-      "summary": "Japanese companies spent 5.4% more on factories, equipment and software in July to September than a year earlier, Japan's finance ministry said on Tuesday, December 1. That beat forecasts of about 4.3% and was well up from 1.6% in April to June.",
-      "beats": {
-        "was": "Japan's first estimate of July to September growth showed the economy shrank slightly, at a 0.1% yearly pace, mostly because households spent less. The Bank of Japan is weighing a rate rise at its December 17-18 meeting.",
-        "happened": "Business spending on plants and equipment rose 5.4% from a year earlier and about 2.2% from the quarter before, and company profits rose about 12%. The figures feed into revised growth numbers due on Tuesday, December 8.",
-        "means": "Strong company spending suggests the economy is sturdier than the first growth estimate showed, which makes a Bank of Japan rate rise in December easier to justify.",
-        "fx": "A small support for the yen, though it stays near 159.5 per dollar because US rates are still far higher."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firm business spending backs the case for a December Bank of Japan rise."
-        }
-      ],
-      "watch": "Revised Japanese growth figures on Tuesday, December 8 and the Bank of Japan decision on December 18."
     }
   ]
 }
