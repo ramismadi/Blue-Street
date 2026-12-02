@@ -1,23 +1,27 @@
 {
- "updated": "2026-12-02T01:40:00-06:00",
+ "updated": "2026-12-02T07:57:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~99%, half-point ~12%; ECB Dec ~95%; BoE Dec ~85%; BoJ Dec ~87%; BoC Dec ~88%; RBA Dec hold ~97%; US 10-year ~5.08%",
-   "read": "Bets on Fed hikes beyond December firmed as US yields kept rising, which keeps the dollar strong. Japan's finance minister warned she is ready to act for the yen, and Australia's weak growth all but settled a hold by its central bank. Widening rate gaps still favour the dollar.",
+   "figure": "Fed Dec quarter-point hike ~99% (Hercules); ECB Dec ~96%; BoE Dec ~82%; BoJ Dec ~86%; SNB Dec hike ~17%; RBA Dec hold ~97%; US 10-year ~5.06%",
+   "read": "A December Fed hike is fully priced, and US yields above 5% show markets expecting more after it. Soft Swiss inflation means the Swiss National Bank holds on December 10, and weak Australian growth points the Reserve Bank of Australia to a hold. The European Central Bank and Bank of England are still expected to hike in December.",
    "sources": [
     {
      "label": "Blue Street central banks and pricing (Hercules, Dec 2)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Investing.com (Reuters, Hong Kong, Dec 2): Dollar holds near 21-month high, yen faces rising intervention risk",
-     "url": "https://www.investing.com/news/economy-news/dollar-holds-near-21month-high-yen-faces-rising-intervention-risk-5060214"
+     "label": "Swissinfo (Dec 2): Swiss inflation slowed in November for first time in four months",
+     "url": "https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579"
     },
     {
-     "label": "Reuters via TradingView (Dec 2): Japan ready to take decisive action on forex, finance minister says",
-     "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N47D02E:0-japan-ready-to-take-decisive-action-on-forex-finance-minister-says/"
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Australian Bureau of Statistics (Dec 2): GDP rose 0.3% in the September quarter",
+     "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
     },
     {
      "label": "FXStreet (Dec 2): Australian dollar slides below 0.6620 as GDP miss backs RBA pause",
@@ -28,76 +32,84 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US ISM manufacturing Nov 55.4 (fcst 55.0); US job openings Oct 7.74M (fcst 7.44M); Australia Q3 GDP +0.3% q/q (fcst 0.5%), 1.9% y/y",
-   "read": "The US economy shows no sign of cooling, with factories growing and job openings high. Australia grew less than expected in the summer quarter, which takes some heat off its central bank. Strong US growth backs more Fed hikes, which supports the dollar.",
+   "figure": "ADP private payrolls Nov +76K (fcst +80K), Oct revised to +67K; Australia Q3 GDP +0.3% q/q (fcst 0.5%); euro-area unemployment Oct 6.6%",
+   "read": "US private hiring slowed and October was revised lower, though the official jobs report on Friday counts more. Australia grew less than expected, and euro-area unemployment rose to its highest since 2023.",
    "sources": [
     {
-     "label": "StockAnalysis (Dec 1): ISM manufacturing, November 2026",
-     "url": "https://stockanalysis.com/news/ism-manufacturing-november-2026/"
+     "label": "ADP via PR Newswire (Dec 2): Private sector employment increased by 76,000 jobs in November",
+     "url": "https://www.prnewswire.com/news-releases/adp-national-employment-report-private-sector-employment-increased-by-76-000-jobs-in-november-302955374.html"
     },
     {
-     "label": "The Wolf, citing Reuters (Dec 1): US job openings rise to highest in nearly 2-1/2 years",
-     "url": "https://www.1049thewolf.com/2026/12/01/us-job-openings-increase-to-highest-level-in-nearly-2-1-2-years/"
+     "label": "Trading Economics (Dec 2): Euro area unemployment rate rises to 6.6%",
+     "url": "https://tradingeconomics.com/euro-area/unemployment-rate/news/606276"
     },
     {
      "label": "Australian Bureau of Statistics (Dec 2): GDP rose 0.3% in the September quarter",
      "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
+    },
+    {
+     "label": "FXStreet (Dec 2): Australian dollar slides below 0.6620 as GDP miss backs RBA pause",
+     "url": "https://www.fxstreet.com/news/australian-dollar-slides-below-06620-as-gdp-miss-backs-rba-pause-202612020038"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Euro-area CPI Nov 3.7% y/y (fcst 3.8%, Oct 4.0%), core 2.4% (fcst 2.6%); US ISM prices paid 70.2; Australia CPI Oct 4.9%; Swiss CPI Oct 1.5%",
-   "read": "Euro-area inflation slowed as energy got cheaper, which weakens the case for European Central Bank hikes after December. US and Australian inflation still run hot, and oil's jump adds fresh pressure on importers. Swiss inflation is due early Wednesday, December 2.",
+   "figure": "Swiss CPI Nov −0.3% m/m (fcst −0.2%), 1.4% y/y; euro-area CPI Nov 3.7%; Brent ~$95.85",
+   "read": "Swiss inflation slowed to 1.4%, far below everyone else's, which keeps Swiss rates at zero. Higher oil from Gulf tanker attacks keeps inflation worries alive in big importers like Japan and the euro area.",
    "sources": [
     {
-     "label": "Eurostat (Dec 1): Euro area flash inflation, November 2026",
-     "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+     "label": "Swissinfo (Dec 2): Swiss inflation slowed in November for first time in four months",
+     "url": "https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579"
     },
     {
-     "label": "StockAnalysis (Dec 1): ISM manufacturing, November 2026",
-     "url": "https://stockanalysis.com/news/ism-manufacturing-november-2026/"
-    },
-    {
-     "label": "Trading Economics: Swiss inflation, November figures due Dec 2",
-     "url": "https://tradingeconomics.com/switzerland/inflation-cpi"
+     "label": "Business Recorder (Dec 2): Oil prices rise about 1% on shipping attacks in Strait of Hormuz",
+     "url": "https://www.brecorder.com/news/40451697/oil-prices-rise-about-1-on-shipping-attacks-in-strait-of-hormuz"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "USD/JPY ~160.7; USD/CHF ~0.847; spot gold ~$3,600, overnight low ~$3,570; US 10-year ~5.08%",
-   "read": "Asian markets stayed calm overnight even as Gulf tanker attacks kept oil high. The yen and franc got no safe-haven lift, and gold slipped as yields rose. Markets still treat the Gulf as an oil story, not a broad scare.",
+   "figure": "USD/JPY ~161.1 (+0.23%); USD/CHF ~0.849 (+0.21%); gold ~$3,641 (+0.94%); US 10-year ~5.06%",
+   "read": "Iran's threats against Gulf oil and more tanker fires kept worry high, but stocks held up, so the yen and franc kept sliding. The yen's fall past 161 per dollar brings the risk of Japan stepping in.",
    "sources": [
     {
-     "label": "Investing.com (Reuters, Hong Kong, Dec 2): Dollar holds near 21-month high, yen faces rising intervention risk",
-     "url": "https://www.investing.com/news/economy-news/dollar-holds-near-21month-high-yen-faces-rising-intervention-risk-5060214"
+     "label": "piQ Markets (Dec 1): Iran threatens Gulf oil tankers, terminals and pipelines over US blockade",
+     "url": "https://piqmarkets.com/story/iran-threatens-gulf-oil-tankers-terminals-and-pipelines-over-us-blockade"
     },
     {
-     "label": "Blue Street market levels (Hercules, overnight run 12:45 AM CT Dec 2; indicative)",
+     "label": "Longbridge (Dec 2): Japan finance minister still ready to act firmly on the yen",
+     "url": "https://longbridge.com/en/news/307413948"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "GoldPrice.com: spot gold near $3,601 at 11:01 PM CT Dec 1",
-     "url": "https://goldprice.com/gold-price-today"
+     "label": "Blue Street breaking watch (Hercules, Dec 2)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent February ~$95.00 in Asia, settled $94.79 Dec 1 (+4.8%); WTI ~$86.54; Brent down ~18% in November",
-   "read": "Oil held near its highest in weeks after Iran said three tankers hit mines leaving the Strait of Hormuz. That helps the Canadian dollar and hurts oil importers like Japan and the euro area. Oil is still well below its October peak.",
+   "figure": "Brent February ~$95.85 (+1.1%); WTI ~$87.42 (+1.2%); gold ~$3,641 (+0.94%)",
+   "read": "Oil climbed again on Gulf tanker attacks, which helps the Canadian dollar and hurts importers like Japan. Gold recovered above $3,600, a small help for the Aussie.",
    "sources": [
     {
-     "label": "KFGO (Reuters, Perth, Dec 2): Oil prices extend gains on shipping attacks in Strait of Hormuz",
-     "url": "https://kfgo.com/2026/12/01/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz/"
+     "label": "Business Recorder (Dec 2): Oil prices rise about 1% on shipping attacks in Strait of Hormuz",
+     "url": "https://www.brecorder.com/news/40451697/oil-prices-rise-about-1-on-shipping-attacks-in-strait-of-hormuz"
     },
     {
-     "label": "Investing.com (Reuters, Dec 1): Brent settled $94.79, WTI $86.41",
-     "url": "https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254"
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Business Recorder (Dec 2): Gold drops as the dollar firms before US jobs data",
+     "url": "https://www.brecorder.com/news/40451710/gold-drops-as-dollar-firms-us-jobs-data-in-focus"
     }
    ]
   },
