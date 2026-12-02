@@ -1,39 +1,35 @@
 {
- "updated": "2026-12-02T07:57:00-06:00",
+ "updated": "2026-12-02T15:35:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~99% (Hercules); ECB Dec ~96%; BoE Dec ~82%; BoJ Dec ~86%; SNB Dec hike ~17%; RBA Dec hold ~97%; US 10-year ~5.06%",
-   "read": "A December Fed hike is fully priced, and US yields above 5% show markets expecting more after it. Soft Swiss inflation means the Swiss National Bank holds on December 10, and weak Australian growth points the Reserve Bank of Australia to a hold. The European Central Bank and Bank of England are still expected to hike in December.",
+   "figure": "Fed Dec quarter-point ~91.5%, half-point ~8.5% (CME FedWatch via Hercules); BoC Dec hike ~88%; ECB ~95%; BoE ~85%; BoJ ~95%; SNB hold ~83%; RBA hold ~97%",
+   "read": "A Fed hike next week is fully priced, and the only open question is whether it is a quarter or half a point. The Bank of Canada looks set to hike too, while soft figures point the Swiss and Australian central banks to holds. Japan, the euro area and the UK are still expected to hike in December.",
    "sources": [
     {
      "label": "Blue Street central banks and pricing (Hercules, Dec 2)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
+     "label": "Blue Street market levels (Hercules, New York close run ~3:07 PM CT Dec 2; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
      "label": "Swissinfo (Dec 2): Swiss inflation slowed in November for first time in four months",
      "url": "https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
      "label": "Australian Bureau of Statistics (Dec 2): GDP rose 0.3% in the September quarter",
      "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
-    },
-    {
-     "label": "FXStreet (Dec 2): Australian dollar slides below 0.6620 as GDP miss backs RBA pause",
-     "url": "https://www.fxstreet.com/news/australian-dollar-slides-below-06620-as-gdp-miss-backs-rba-pause-202612020038"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "ADP private payrolls Nov +76K (fcst +80K), Oct revised to +67K; Australia Q3 GDP +0.3% q/q (fcst 0.5%); euro-area unemployment Oct 6.6%",
-   "read": "US private hiring slowed and October was revised lower, though the official jobs report on Friday counts more. Australia grew less than expected, and euro-area unemployment rose to its highest since 2023.",
+   "figure": "ADP private payrolls Nov +76K (fcst +80K), Oct revised to +67K; euro-area unemployment Oct 6.6% (fcst 6.5%); Australia Q3 GDP +0.3% q/q (fcst 0.5%)",
+   "read": "US private hiring slowed a little ahead of Friday's official jobs report, which counts for more. Euro-area unemployment rose to a three-year high and Australia grew less than expected, both reasons for their central banks to go slow.",
    "sources": [
     {
      "label": "ADP via PR Newswire (Dec 2): Private sector employment increased by 76,000 jobs in November",
@@ -48,68 +44,60 @@
      "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
     },
     {
-     "label": "FXStreet (Dec 2): Australian dollar slides below 0.6620 as GDP miss backs RBA pause",
-     "url": "https://www.fxstreet.com/news/australian-dollar-slides-below-06620-as-gdp-miss-backs-rba-pause-202612020038"
+     "label": "Blue Street calendar (Hercules, Dec 2): times, forecasts and actuals",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Swiss CPI Nov −0.3% m/m (fcst −0.2%), 1.4% y/y; euro-area CPI Nov 3.7%; Brent ~$95.85",
-   "read": "Swiss inflation slowed to 1.4%, far below everyone else's, which keeps Swiss rates at zero. Higher oil from Gulf tanker attacks keeps inflation worries alive in big importers like Japan and the euro area.",
+   "figure": "Swiss CPI Nov −0.3% m/m (fcst −0.2%), 1.4% y/y; euro-area CPI Nov 3.7%; Brent February settled $95.33",
+   "read": "Swiss inflation slowed to 1.4%, far below everyone else's, which keeps Swiss rates at zero. Oil near $95 keeps inflation worries alive for the Fed and for big importers like Japan and the euro area.",
    "sources": [
     {
      "label": "Swissinfo (Dec 2): Swiss inflation slowed in November for first time in four months",
      "url": "https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579"
     },
     {
-     "label": "Business Recorder (Dec 2): Oil prices rise about 1% on shipping attacks in Strait of Hormuz",
-     "url": "https://www.brecorder.com/news/40451697/oil-prices-rise-about-1-on-shipping-attacks-in-strait-of-hormuz"
+     "label": "Rigzone (Bloomberg, Dec 2): Oil climbs as supply risks intensify. Brent settled $95.33, WTI $86.99",
+     "url": "https://www.rigzone.com/news/oil_climbs_as_supply_risks_intensify-02-dec-2026-185224-article"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "USD/JPY ~161.1 (+0.23%); USD/CHF ~0.849 (+0.21%); gold ~$3,641 (+0.94%); US 10-year ~5.06%",
-   "read": "Iran's threats against Gulf oil and more tanker fires kept worry high, but stocks held up, so the yen and franc kept sliding. The yen's fall past 161 per dollar brings the risk of Japan stepping in.",
+   "figure": "USD/JPY ~160.83 after ~161.48 high; USD/CHF ~0.8493 after ~0.8511 (19-month high); gold ~$3,658 (+1.5%); US 10-year ~5.05%",
+   "read": "Another tanker was hit near the Strait of Hormuz, yet stocks held up and the franc stayed weak, so Gulf fears are not sending money into safe havens. The yen bounced because Japan set talks with the US Treasury, not because of fear. Gold did draw some of the worry.",
    "sources": [
-    {
-     "label": "piQ Markets (Dec 1): Iran threatens Gulf oil tankers, terminals and pipelines over US blockade",
-     "url": "https://piqmarkets.com/story/iran-threatens-gulf-oil-tankers-terminals-and-pipelines-over-us-blockade"
-    },
-    {
-     "label": "Longbridge (Dec 2): Japan finance minister still ready to act firmly on the yen",
-     "url": "https://longbridge.com/en/news/307413948"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
     {
      "label": "Blue Street breaking watch (Hercules, Dec 2)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "piQ Markets (Dec 2): Japan's Katayama to meet Bessent online Thursday on yen weakness",
+     "url": "https://piqmarkets.com/story/japan-s-katayama-to-meet-bessent-online-thursday-on-yen-weakness"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close run ~3:07 PM CT Dec 2; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent February ~$95.85 (+1.1%); WTI ~$87.42 (+1.2%); gold ~$3,641 (+0.94%)",
-   "read": "Oil climbed again on Gulf tanker attacks, which helps the Canadian dollar and hurts importers like Japan. Gold recovered above $3,600, a small help for the Aussie.",
+   "figure": "Brent February settled $95.33 (+0.6%); WTI January $86.99 (+0.7%); gold ~$3,658 (+1.5%)",
+   "read": "Oil rose for a second day on Gulf tanker attacks, which helps Canada and hurts importers like Japan. Gold's climb gave a small lift to the Aussie.",
    "sources": [
     {
-     "label": "Business Recorder (Dec 2): Oil prices rise about 1% on shipping attacks in Strait of Hormuz",
-     "url": "https://www.brecorder.com/news/40451697/oil-prices-rise-about-1-on-shipping-attacks-in-strait-of-hormuz"
+     "label": "Rigzone (Bloomberg, Dec 2): Oil climbs as supply risks intensify. Brent settled $95.33, WTI $86.99",
+     "url": "https://www.rigzone.com/news/oil_climbs_as_supply_risks_intensify-02-dec-2026-185224-article"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:24 AM CT Dec 2; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run ~3:07 PM CT Dec 2; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Business Recorder (Dec 2): Gold drops as the dollar firms before US jobs data",
-     "url": "https://www.brecorder.com/news/40451710/gold-drops-as-dollar-firms-us-jobs-data-in-focus"
     }
    ]
   },
