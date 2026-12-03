@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-03T14:55:00Z",
+  "updated": "2026-12-03T16:00:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-03T14:55:00Z",
-      "text": "The dollar index rose above 105 on Thursday, December 3, its highest in 21 months, because a Federal Reserve rate rise on December 9 looks all but certain. Hiring is slowing, but new jobless claims fell to their lowest since 1969, so firms are not letting people go, and the official jobs report on Friday, December 4 is the main test."
+      "ts": "2026-12-03T16:00:00Z",
+      "text": "The dollar index is above 105, its highest in 21 months, because a Federal Reserve rate rise on December 9 looks all but certain. US service firms grew faster than expected in November and layoffs are rare, though hiring is slowing, so the official jobs report on Friday, December 4 is the main test."
     },
     "EUR": {
       "lean": "bearish",
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-03T14:55:00Z",
-      "text": "The yen steadied near 160.3 per dollar on Thursday, December 3, after a four-month low near 161.5, as Finance Minister Satsuki Katayama held talks with US Treasury Secretary Scott Bessent and traders worried about official buying like July's. The wide gap between US and Japanese rates still weighs on it, and a Bank of Japan rate rise on December 18 is possible."
+      "ts": "2026-12-03T16:00:00Z",
+      "text": "The yen is near 160.5 per dollar after a four-month low near 161.5 on Wednesday, December 2. Finance Minister Satsuki Katayama agreed with US Treasury Secretary Scott Bessent on Thursday, December 3 to work closely on currencies, which keeps official buying possible, but the wide gap between US and Japanese rates still weighs on it before the Bank of Japan's decision on December 18."
     },
     "CHF": {
       "lean": "bearish",
@@ -54,6 +54,66 @@
     }
   },
   "items": [
+    {
+      "id": "actionforex-us-ism-services-558-20261203",
+      "ts": "2026-12-03T15:08:00Z",
+      "source": "ActionForex",
+      "url": "https://www.actionforex.com/live-comments/662993-us-ism-services-rises-to-55-8-as-new-orders-surge-but-employment-contracts/",
+      "image": "https://www.actionforex.com/wp-content/uploads/featured-images/f-usa4.jpg",
+      "headline": "US service firms grow faster in November as new orders jump",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "growth",
+      "summary": "The Institute for Supply Management's survey of US service firms rose to 55.8 in November from 54.5, beating forecasts, with new orders the strongest since December 2021.",
+      "beats": {
+        "was": "The Federal Reserve is expected to raise interest rates on Wednesday, December 9, and the dollar is at a 21-month high on signs the US economy is still running hot. Readings above 50 in this survey mean service firms are growing.",
+        "happened": "The survey, out on Thursday, December 3, showed business activity and new orders climbing sharply. Hiring at service firms shrank, with the jobs part falling to 48.9, and the prices firms pay eased but stayed high at 68.5.",
+        "means": "Demand for US services is picking up rather than fading, and price pressure is still strong. That backs the case for more Fed rate rises, even though firms are cautious about hiring.",
+        "fx": "Strong demand and high prices support the dollar. The weak hiring part is a reminder that the official November jobs report on Friday, December 4 matters more."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "Services demand beat forecasts, backing more Fed rate rises."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Higher expected US rates make gold, which pays no interest, less attractive."
+        }
+      ],
+      "watch": "The US jobs report for November on Friday, December 4, and the Fed decision on Wednesday, December 9."
+    },
+    {
+      "id": "newsquawk-katayama-bessent-urgency-20261203",
+      "ts": "2026-12-03T14:55:00Z",
+      "source": "Newsquawk",
+      "url": "https://www.newsquawk.com/headlines/japanese-finance-minister-katayama-says-she-held-an-online-meeting-with-us-treasury-secretary-bessent",
+      "image": null,
+      "headline": "Japan and US finance chiefs agree to work closely on the yen",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Japan's Finance Minister Satsuki Katayama said after video talks with US Treasury Secretary Scott Bessent on Thursday, December 3 that both sides will work closely and urgently on currencies, but the yen barely moved.",
+      "beats": {
+        "was": "The yen fell to about 161.5 per dollar on Wednesday, December 2, a four-month low, because US interest rates are far above Japan's. Japan and the US bought yen together in July to stop a similar slide.",
+        "happened": "Katayama said Japan would take bold action against fast, one-sided moves that do not match the economy. A US Treasury summary said the two discussed the yen's outlook and the importance of sound economic fundamentals. No joint plan was announced.",
+        "means": "The warning keeps the threat of official yen buying alive, but it added little new. The dollar slipped briefly toward 160.5 yen and then recovered.",
+        "fx": "Words alone tend to slow the yen's fall rather than reverse it. Actual buying by officials or a Bank of Japan rate rise on December 18 would matter more."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Renewed warning of official buying, but no new action."
+        }
+      ],
+      "watch": "Any sign of official yen buying, the Fed decision on Wednesday, December 9, and the Bank of Japan's decision on Friday, December 18."
+    },
     {
       "id": "tipranks-yen-firms-before-katayama-bessent-20261203",
       "ts": "2026-12-03T13:40:00Z",
@@ -950,60 +1010,6 @@
         }
       ],
       "watch": "The ECB decision and new forecasts on Thursday, December 17."
-    },
-    {
-      "id": "brecorder-reuters-gold-drops-dollar-firms-20261202",
-      "ts": "2026-12-02T03:27:00Z",
-      "source": "Business Recorder (Reuters)",
-      "url": "https://www.brecorder.com/news/40451710/gold-drops-as-dollar-firms-us-jobs-data-in-focus",
-      "image": "https://i.brecorder.com/large/2026/12/02082528ae909db.jpg",
-      "headline": "Gold slipped to about $3,587 as the dollar held near a 21-month high",
-      "story": "gold-fed",
-      "story_title": "Gold and Federal Reserve rate rises",
-      "pillar": "rates",
-      "summary": "Gold slipped to about $3,587 an ounce early on Wednesday, December 2, as the dollar stayed near its highest since March 2025. The Swiss bank UBS also lowered its year-end forecast for gold.",
-      "beats": {
-        "was": "Gold has slid as US 10-year yields climbed above 5% and traders bet on a Federal Reserve rate rise on December 9. Gold pays no interest, so higher rates make it less attractive.",
-        "happened": "Futures prices put the chance of a quarter-point Fed rise on December 9 near 88%, with about 12% on a half-point move. Silver fell about 1% to near $42.70.",
-        "means": "Until US rates stop rising, gold struggles to gain even with war in the Gulf. The US jobs report on Friday, December 4 could shift those bets.",
-        "fx": "A firm dollar and rising US rates keep weighing on gold."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A strong dollar and expected Fed rate rises weigh on gold."
-        }
-      ],
-      "watch": "The US jobs report on Friday, December 4; a weak number could ease rate-rise bets and help gold."
-    },
-    {
-      "id": "longbridge-katayama-decisive-action-20261202",
-      "ts": "2026-12-02T00:51:20Z",
-      "source": "Longbridge",
-      "url": "https://longbridge.com/en/news/307413948",
-      "image": null,
-      "headline": "Japan's finance minister says she is still ready to act firmly on the yen",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "policy",
-      "summary": "Japan's Finance Minister Satsuki Katayama said on Wednesday, December 2 that Japan stands ready to take firm action in currency markets if needed, as the yen hovered near 161 per dollar.",
-      "beats": {
-        "was": "In late July the US Treasury and Japan's finance ministry bought yen together when it slid to around 160 per dollar. On Tuesday, December 1 the yen fell back past 160 as US 10-year yields rose above 5%.",
-        "happened": "Katayama told reporters that Japan's readiness to act firmly has not changed. She did not say Japan had bought yen, and the yen stayed close to 161, its weakest in four months.",
-        "means": "The warning repeats her earlier stance rather than signalling a fresh step. It reminds the market that Japan may buy yen again if the slide goes further.",
-        "fx": "A mild support for the yen. The rate gap with the US still pulls the other way until Japan actually acts."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A repeat warning raises the chance of yen buying but brings no action yet."
-        }
-      ],
-      "watch": "Any yen buying by Japan's finance ministry, and the Bank of Japan decision on December 17-18."
     },
     {
       "id": "finscans-australia-q3-gdp-03-miss-20261202",
