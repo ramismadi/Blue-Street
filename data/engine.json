@@ -1,66 +1,62 @@
 {
- "updated": "2026-12-03T08:00:00-06:00",
+ "updated": "2026-12-03T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike fully priced, ~three hikes by mid-2027 (Hercules); ECB Dec ~95%; BoE Dec ~85%; BoJ Dec ~95%; BoC Dec ~88%; SNB hold ~83%; RBA hold ~97%; US 2-year ~4.81%",
-   "read": "A December Fed hike is fully priced, and markets see about three by the middle of 2027. European Central Bank officials, even cautious ones, back a December hike but not much after it. The Bank of England and Bank of Japan are also expected to hike, while Switzerland and Australia hold.",
+   "figure": "Fed Dec quarter-point hike ~92%, half-point ~7% (CME FedWatch via Hercules); ECB Dec ~95%; BoE Dec ~85%; BoJ Dec ~95%; BoC Dec ~88%; SNB hold ~83%; RBA hold ~97%; US 2-year ~4.87%",
+   "read": "Strong US figures kept a December Fed hike all but certain, with about three hikes expected by the middle of 2027. Europe, Britain, Japan and Canada are also expected to hike this month, but none is seen going as far as the Fed. That gap keeps money flowing into the dollar.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 3)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 3 close run)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "FXStreet via TMGM (Dec 3): ECB's Stournaras says December rate hike highly likely, 2027 path uncertain",
-     "url": "https://www.tmgm.com/en-eu/analysis/market-news/article/ecbs-stournaras-says-december-rate-hike-highly-likely-2027-path-uncertain-202612031025"
+     "label": "Blue Street market levels (Hercules, New York close run, 3:00 PM CT Dec 3; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "The Library (Dec 3): Dollar breaks 105 as sterling and kiwi set new lows",
-     "url": "https://thelibraryestate.com/forex-london-morning-update-dollar-breaks-105-as-sterling-and-kiwi-set-new-lows-dec-3-2026/"
+     "label": "Newsquawk (Dec 3): BoE's Greene says inflation is more likely to feed through to wages and prices",
+     "url": "https://www.newsquawk.com/headlines/boes-greene-says-inflation-is-more-likely-to-feed-through-to-wages-and-prices"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US initial claims 181K (fcst 192K), continuing ~1.73M (+44K); planned job cuts Nov 75,321 (+71% m/m); UK services Nov 53.3; euro-area services Nov 51.4",
-   "read": "Few Americans are being laid off, with weekly claims at 181,000, but planned job cuts jumped and more people are staying on benefits. UK service firms did better than expected, while euro-area firms barely grew and cut staff at the fastest pace in almost six years.",
+   "figure": "US ISM services Nov 55.8 (fcst 54.6), new orders 61.9, employment 48.9; initial claims 181K (fcst 192K); US factory orders beat; euro-area services Nov 51.4",
+   "read": "The US economy looks firm: service firms grew faster than expected and very few people are filing new jobless claims. That gives the Fed room to keep hiking and supports the dollar. Euro-area firms, by contrast, are barely growing.",
    "sources": [
+    {
+     "label": "Econoday (Dec 3): ISM services index, November",
+     "url": "https://fidelityfiplus.econoday.com/byevent?fid=682820&year=2026&lid=0"
+    },
+    {
+     "label": "Reuters (Dec 3): US weekly jobless claims decline further",
+     "url": "https://www.reuters.com/world/us/us-weekly-jobless-claims-decline-further-2026-12-03/"
+    },
     {
      "label": "Blue Street calendar (Hercules, Dec 3): times, forecasts and actuals",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Challenger, Gray & Christmas (Dec 3): November job cut plans rise 71%",
-     "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
-    },
-    {
-     "label": "Reuters via WHTC (Dec 3): UK services firms performed better than thought in November",
-     "url": "https://whtc.com/2026/12/03/uk-services-firms-performed-better-than-thought-in-november-pmi-shows/"
-    },
-    {
-     "label": "Reuters via KFGO (Dec 3): Euro zone services growth constrained by high costs and political uncertainty",
-     "url": "https://kfgo.com/2026/12/03/euro-zone-services-growth-constrained-by-high-costs-and-political-uncertainty-pmi-shows/"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Brent ~$93.20 (−2.2%); WTI ~$84.86; UK service firms' selling prices slowest rise since July (S&P Global)",
-   "read": "Oil fell back near $93, which eases some price worries for big importers like Japan and the euro area. UK service firms raised their prices at the slowest pace since July.",
+   "figure": "Brent ~$92.78 (−2.7%); WTI ~$84.21 (−3.2%); ISM services prices paid 68.5 (eased) (Hercules)",
+   "read": "Oil fell almost 3%, which eases some price worries for big importers like Japan and the euro area. US service firms said the prices they pay rose more slowly. Inflation still runs well above target almost everywhere, so central banks are not ready to stop.",
    "sources": [
     {
      "label": "Reuters via Euronext (Dec 3): Oil falls as investors weigh mounting supply against Gulf shipping attacks",
      "url": "https://live.euronext.com/en/financial-news/oil-falls-investors-weigh-mounting-supply-against-gulf-shipping-attacks"
     },
     {
-     "label": "Reuters via WHTC (Dec 3): UK services firms performed better than thought in November",
-     "url": "https://whtc.com/2026/12/03/uk-services-firms-performed-better-than-thought-in-november-pmi-shows/"
+     "label": "Econoday (Dec 3): ISM services index, November",
+     "url": "https://fidelityfiplus.econoday.com/byevent?fid=682820&year=2026&lid=0"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run, 3:00 PM CT Dec 3; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -68,48 +64,40 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Gold ~$3,768 (+2.9%); USD/CHF ~0.849; USD/JPY ~160.35; US 10-year ~5.03%; dollar index ~104.99",
-   "read": "Iran said another tanker hit a mine near Hormuz, yet money did not run to the franc or the yen. Gold jumped above $3,700 as US yields eased, while the dollar stayed near its highest since March 2025.",
+   "figure": "Gold Feb futures ~$3,769 (+2.4%); USD/CHF ~0.8527 (20-month high); USD/JPY ~160.88; US 10-year ~5.09%; dollar index ~105.04",
+   "read": "Markets stayed calm despite more reports of attacks on ships near Hormuz, so the franc and yen got no safe-haven lift. Gold rose anyway, partly as money left a slumping Bitcoin. Calm markets and rising US rates keep favoring the dollar over low-rate currencies.",
    "sources": [
     {
-     "label": "Reuters via Yahoo (Dec 3): Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
-     "url": "https://www.yahoo.com/news/world/articles/irans-revolutionary-guards-tanker-hit-105648452.html"
+     "label": "Reuters via Kitco (Dec 3): Dollar rallies on Fed rate hike bets, holds above 160 yen",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-03/dollar-rallies-fed-rate-hike-bets-holds-above-160-yen"
     },
     {
-     "label": "SEE News (Dec 3): Gold extends gains, ounce tops $3,700 ahead of Fed rate call",
-     "url": "https://see.news/gold-extends-gains-ounce-tops-3700-ahead-of-fed-rate-call"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Reuters via WHBL (Dec 3): Gold extends gains as markets brace for key US jobs report",
+     "url": "https://whbl.com/2026/12/03/gold-extends-gains-as-markets-brace-for-key-us-jobs-report/"
     },
     {
      "label": "Blue Street breaking watch (Hercules, Dec 3)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close run, 3:00 PM CT Dec 3; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent February ~$93.20 (−2.2%); WTI ~$84.86 (−2.5%); gold ~$3,768 (+2.9%)",
-   "read": "Oil dropped about 2% as US supplies grew, which weighs on the Canadian dollar. Gold's jump above $3,700 is a small help for the Aussie, since gold is one of Australia's big exports.",
+   "figure": "Brent February ~$92.78 (−2.7%); WTI ~$84.21 (−3.2%); gold futures ~$3,769 (+2.4%)",
+   "read": "Oil dropped as US supplies grew, which weighs on the Canadian dollar and helps oil importers. Gold's jump is a small plus for Australia, one of its big exporters, but it did not stop the Aussie from falling.",
    "sources": [
     {
      "label": "Reuters via Euronext (Dec 3): Oil falls as investors weigh mounting supply against Gulf shipping attacks",
      "url": "https://live.euronext.com/en/financial-news/oil-falls-investors-weigh-mounting-supply-against-gulf-shipping-attacks"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close run, 3:00 PM CT Dec 3; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "SEE News (Dec 3): Gold extends gains, ounce tops $3,700 ahead of Fed rate call",
-     "url": "https://see.news/gold-extends-gains-ounce-tops-3700-ahead-of-fed-rate-call"
-    },
-    {
-     "label": "Reuters via Investing.com (Dec 3): Australia trade balance falls more than expected in October",
-     "url": "https://ca.investing.com/news/economic-indicators/australia-trade-balance-falls-more-than-expected-in-oct-4991979"
     }
    ]
   },
