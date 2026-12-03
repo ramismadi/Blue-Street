@@ -1,62 +1,66 @@
 {
- "updated": "2026-12-03T01:40:00-06:00",
+ "updated": "2026-12-03T08:00:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point ~91%, half-point ~9%, about three hikes priced by mid-2027 (CME FedWatch, Reuters via Hercules); BoC Dec hike ~88%; ECB ~95%; BoE ~85%; BoJ ~95%; SNB hold ~83%; RBA hold ~97%",
-   "read": "Markets now expect the Fed to keep raising rates well into 2027, not just next week. Most other banks are expected to hike once in December and then wait, so the gap in rates is moving in the dollar's favour.",
+   "figure": "Fed Dec quarter-point hike fully priced, ~three hikes by mid-2027 (Hercules); ECB Dec ~95%; BoE Dec ~85%; BoJ Dec ~95%; BoC Dec ~88%; SNB hold ~83%; RBA hold ~97%; US 2-year ~4.81%",
+   "read": "A December Fed hike is fully priced, and markets see about three by the middle of 2027. European Central Bank officials, even cautious ones, back a December hike but not much after it. The Bank of England and Bank of Japan are also expected to hike, while Switzerland and Australia hold.",
    "sources": [
-    {
-     "label": "Reuters (Dec 3): Dollar climbs as traders bet on US growth, interest rate hikes",
-     "url": "https://www.reuters.com/world/africa/dollar-climbs-traders-bet-us-growth-interest-rate-hikes-2026-12-03/"
-    },
     {
      "label": "Blue Street central banks and pricing (Hercules, Dec 3)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, London open run ~12:55 AM CT Dec 3; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "FXStreet via TMGM (Dec 3): ECB's Stournaras says December rate hike highly likely, 2027 path uncertain",
+     "url": "https://www.tmgm.com/en-eu/analysis/market-news/article/ecbs-stournaras-says-december-rate-hike-highly-likely-2027-path-uncertain-202612031025"
+    },
+    {
+     "label": "The Library (Dec 3): Dollar breaks 105 as sterling and kiwi set new lows",
+     "url": "https://thelibraryestate.com/forex-london-morning-update-dollar-breaks-105-as-sterling-and-kiwi-set-new-lows-dec-3-2026/"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Japan services survey Nov 50.9 (from 51.7); China RatingDog services Nov 51.4 (from 50.8), jobs cut; Australia trade surplus Oct A$1.54bn (from A$2.78bn)",
-   "read": "Asia's figures were mixed overnight. Japan's service firms grew at their slowest in six months, China's service firms grew a bit faster but cut staff, and Australia's trade surplus shrank. None of it changes the big picture, which hinges on Friday's US jobs report.",
+   "figure": "US initial claims 181K (fcst 192K), continuing ~1.73M (+44K); planned job cuts Nov 75,321 (+71% m/m); UK services Nov 53.3; euro-area services Nov 51.4",
+   "read": "Few Americans are being laid off, with weekly claims at 181,000, but planned job cuts jumped and more people are staying on benefits. UK service firms did better than expected, while euro-area firms barely grew and cut staff at the fastest pace in almost six years.",
    "sources": [
     {
-     "label": "Reuters via WHTC (Dec 3): Japan's services expansion slows to six-month low in November",
-     "url": "https://whtc.com/2026/12/02/japans-services-expansion-slows-to-six-month-low-in-november-pmi-shows/"
+     "label": "Blue Street calendar (Hercules, Dec 3): times, forecasts and actuals",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Reuters via Newsbeep (Dec 3): China's RatingDog services survey 51.4 in November",
-     "url": "https://www.newsbeep.com/us/937359/"
+     "label": "Challenger, Gray & Christmas (Dec 3): November job cut plans rise 71%",
+     "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
     },
     {
-     "label": "Reuters via Investing.com (Dec 3): Australia trade balance falls more than expected in October",
-     "url": "https://ca.investing.com/news/economic-indicators/australia-trade-balance-falls-more-than-expected-in-oct-4991979"
+     "label": "Reuters via WHTC (Dec 3): UK services firms performed better than thought in November",
+     "url": "https://whtc.com/2026/12/03/uk-services-firms-performed-better-than-thought-in-november-pmi-shows/"
+    },
+    {
+     "label": "Reuters via KFGO (Dec 3): Euro zone services growth constrained by high costs and political uncertainty",
+     "url": "https://kfgo.com/2026/12/03/euro-zone-services-growth-constrained-by-high-costs-and-political-uncertainty-pmi-shows/"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Brent ~$95.3, third day of gains; Japan service-firm prices still rising fast (S&P Global); US 10-year ~5.08%",
-   "read": "Oil near $95 keeps inflation worries alive for the Fed and for big importers like Japan and the euro area. Japanese service firms are still raising prices quickly, which backs a Bank of Japan hike in December.",
+   "figure": "Brent ~$93.20 (−2.2%); WTI ~$84.86; UK service firms' selling prices slowest rise since July (S&P Global)",
+   "read": "Oil fell back near $93, which eases some price worries for big importers like Japan and the euro area. UK service firms raised their prices at the slowest pace since July.",
    "sources": [
     {
-     "label": "Reuters via Business Recorder (Dec 3): Oil rises for a third day as Gulf shipping attacks increase supply worries",
-     "url": "https://www.brecorder.com/news/40451875/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries"
+     "label": "Reuters via Euronext (Dec 3): Oil falls as investors weigh mounting supply against Gulf shipping attacks",
+     "url": "https://live.euronext.com/en/financial-news/oil-falls-investors-weigh-mounting-supply-against-gulf-shipping-attacks"
     },
     {
-     "label": "Reuters via WHTC (Dec 3): Japan's services expansion slows to six-month low in November",
-     "url": "https://whtc.com/2026/12/02/japans-services-expansion-slows-to-six-month-low-in-november-pmi-shows/"
+     "label": "Reuters via WHTC (Dec 3): UK services firms performed better than thought in November",
+     "url": "https://whtc.com/2026/12/03/uk-services-firms-performed-better-than-thought-in-november-pmi-shows/"
     },
     {
-     "label": "Blue Street market levels (Hercules, London open run ~12:55 AM CT Dec 3; indicative)",
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -64,36 +68,48 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Houthi missile debris hits Riyadh tower, 4 injured (Dec 3); USD/CHF ~0.8518 (20-month high); USD/JPY ~160.88; gold ~$3,651 (−0.2%)",
-   "read": "A Houthi missile shot down over Riyadh added to Gulf worries, yet money did not run to the franc or the yen. The dollar is the currency drawing money, because its rates are rising, not because of fear.",
+   "figure": "Gold ~$3,768 (+2.9%); USD/CHF ~0.849; USD/JPY ~160.35; US 10-year ~5.03%; dollar index ~104.99",
+   "read": "Iran said another tanker hit a mine near Hormuz, yet money did not run to the franc or the yen. Gold jumped above $3,700 as US yields eased, while the dollar stayed near its highest since March 2025.",
    "sources": [
     {
-     "label": "Reuters via NextUp (Dec 3): Houthi missile debris injures four in Riyadh",
-     "url": "https://www.nextupnews.pk/2026/12/houthi-missile-debris-injures-four-in.html"
+     "label": "Reuters via Yahoo (Dec 3): Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
+     "url": "https://www.yahoo.com/news/world/articles/irans-revolutionary-guards-tanker-hit-105648452.html"
     },
     {
-     "label": "Blue Street market levels (Hercules, London open run ~12:55 AM CT Dec 3; indicative)",
+     "label": "SEE News (Dec 3): Gold extends gains, ounce tops $3,700 ahead of Fed rate call",
+     "url": "https://see.news/gold-extends-gains-ounce-tops-3700-ahead-of-fed-rate-call"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 3)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$95.3, WTI ~$87.0; gold ~$3,651; Australia exports −0.9% m/m in October",
-   "read": "Oil held near $95 on Gulf supply fears, which helps Canada and hurts importers like Japan. Australia's export earnings slipped in October as iron ore and gold shipments fell.",
+   "figure": "Brent February ~$93.20 (−2.2%); WTI ~$84.86 (−2.5%); gold ~$3,768 (+2.9%)",
+   "read": "Oil dropped about 2% as US supplies grew, which weighs on the Canadian dollar. Gold's jump above $3,700 is a small help for the Aussie, since gold is one of Australia's big exports.",
    "sources": [
     {
-     "label": "Reuters via Business Recorder (Dec 3): Oil rises for a third day as Gulf shipping attacks increase supply worries",
-     "url": "https://www.brecorder.com/news/40451875/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries"
+     "label": "Reuters via Euronext (Dec 3): Oil falls as investors weigh mounting supply against Gulf shipping attacks",
+     "url": "https://live.euronext.com/en/financial-news/oil-falls-investors-weigh-mounting-supply-against-gulf-shipping-attacks"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York pre-open run ~7:43 AM CT Dec 3; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "SEE News (Dec 3): Gold extends gains, ounce tops $3,700 ahead of Fed rate call",
+     "url": "https://see.news/gold-extends-gains-ounce-tops-3700-ahead-of-fed-rate-call"
     },
     {
      "label": "Reuters via Investing.com (Dec 3): Australia trade balance falls more than expected in October",
      "url": "https://ca.investing.com/news/economic-indicators/australia-trade-balance-falls-more-than-expected-in-oct-4991979"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, London open run ~12:55 AM CT Dec 3; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
