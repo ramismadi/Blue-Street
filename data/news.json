@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-03T12:55:00Z",
+  "updated": "2026-12-03T14:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-03T12:55:00Z",
-      "text": "The dollar index rose above 105 on Thursday, December 3, its highest in 21 months, because a Federal Reserve rate rise on December 9 looks all but certain and markets expect about three rises by mid-2027. Signs of a cooling job market are building, with slower private hiring and the most announced November layoffs since 2022, so the official jobs report on Friday, December 4 is the main test."
+      "ts": "2026-12-03T14:55:00Z",
+      "text": "The dollar index rose above 105 on Thursday, December 3, its highest in 21 months, because a Federal Reserve rate rise on December 9 looks all but certain. Hiring is slowing, but new jobless claims fell to their lowest since 1969, so firms are not letting people go, and the official jobs report on Friday, December 4 is the main test."
     },
     "EUR": {
       "lean": "bearish",
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-03T11:48:00Z",
-      "text": "The yen is near 161 per dollar, its weakest in four months, as bets on more US rate rises grow. Finance Minister Satsuki Katayama holds online talks with US Treasury Secretary Scott Bessent at 14:00 GMT on Thursday, December 3, after the two countries bought yen together in July, and a Bank of Japan rate rise on December 18 is possible."
+      "ts": "2026-12-03T14:55:00Z",
+      "text": "The yen steadied near 160.3 per dollar on Thursday, December 3, after a four-month low near 161.5, as Finance Minister Satsuki Katayama held talks with US Treasury Secretary Scott Bessent and traders worried about official buying like July's. The wide gap between US and Japanese rates still weighs on it, and a Bank of Japan rate rise on December 18 is possible."
     },
     "CHF": {
       "lean": "bearish",
@@ -48,12 +48,66 @@
       "text": "Gold rose to near $3,740 an ounce on Thursday, December 3, its third straight gain, with silver up more than 3%, as softer US hiring signs eased fears of many more Federal Reserve rate rises. The US jobs report on Friday, December 4 could quickly reverse that if it comes in strong."
     },
     "OIL": {
-      "lean": "bullish",
-      "ts": "2026-12-03T11:48:00Z",
-      "text": "Brent crude rose for a third day to near $96 a barrel on Thursday, December 3, as Iran said another tanker hit a mine leaving the Strait of Hormuz and claimed it shot down a US drone. Fighting in the Gulf is at its most intense yet and US emergency oil stocks are at a 44-year low, which keeps supply risk high even as US crude stocks grow."
+      "lean": "mixed",
+      "ts": "2026-12-03T14:55:00Z",
+      "text": "Brent crude fell back toward $92-94 a barrel on Thursday, December 3 after three days of gains, as record US output and rising US stocks outweighed more attacks on tankers near the Strait of Hormuz. Supply from outside the Gulf caps prices, while the war keeps the risk of sudden jumps high."
     }
   },
   "items": [
+    {
+      "id": "tipranks-yen-firms-before-katayama-bessent-20261203",
+      "ts": "2026-12-03T13:40:00Z",
+      "source": "TipRanks",
+      "url": "https://www.tipranks.com/news/the-fly-forex/katayama-and-bessent-talks-keep-yen-intervention-watch-alive",
+      "image": "https://blog.tipranks.com/cdn-cgi/image/width=1200,height=675,fit=cover/wp-content/uploads/2026/11/tr-27143-fx-newsdesk-07.webp",
+      "headline": "Yen firms to about 160.3 per dollar before Japan-US finance talks",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "The yen recovered to about 160.3 per dollar on Thursday, December 3, from a four-month low near 161.5, as traders grew wary ahead of online talks between Japan's and America's finance chiefs.",
+      "beats": {
+        "was": "The yen has slid for weeks because US interest rates are far higher than Japan's. Japan and the US bought yen together in July to stop a similar slide, and Finance Minister Satsuki Katayama has warned she could act again.",
+        "happened": "The dollar fell about 0.3% against the yen during European and early US trading. Katayama and US Treasury Secretary Scott Bessent were due to speak by video around 14:00 GMT on Thursday, December 3, with the weak yen expected on the agenda.",
+        "means": "Traders are less willing to sell the yen when officials might step in. No result from the talks was public yet, and the gap between US and Japanese rates still pulls the yen down.",
+        "fx": "Talk of action tends to steady the yen for a while. Lasting strength would likely need actual buying by officials or a Bank of Japan rate rise on December 18."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Fear of official yen buying keeps sellers cautious."
+        }
+      ],
+      "watch": "Any statement from Katayama after the talks, and the Bank of Japan's decision on Friday, December 18."
+    },
+    {
+      "id": "ksat-ap-us-jobless-claims-181k-20261203",
+      "ts": "2026-12-03T13:31:00Z",
+      "source": "AP via KSAT",
+      "url": "https://www.ksat.com/business/2026/12/03/us-unemployment-claims-tumble-to-181000-lowest-since-1969-as-layoffs-remain-scarce/",
+      "image": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/R44IVDP4FZANJCYKUP2NM55Y74.jpg",
+      "headline": "US weekly jobless claims fall to 181,000, the lowest since 1969",
+      "story": "us-jobs",
+      "story_title": "US jobs and the Federal Reserve",
+      "pillar": "growth",
+      "summary": "New US claims for unemployment benefits fell to 181,000 in the week of Thanksgiving, the fewest since May 1969, a sign that layoffs are still rare.",
+      "beats": {
+        "was": "Figures on Wednesday, December 2 and Thursday, December 3 pointed to a cooling job market, with slower private hiring and more planned job cuts in November. The Federal Reserve is expected to raise rates on Wednesday, December 9.",
+        "happened": "The Labor Department said on Thursday, December 3 that new claims dropped from 189,000 the week before. The four-week average, which smooths out swings, was 194,000. Holiday weeks often give unusually low readings.",
+        "means": "Firms are slow to hire but are not letting many people go, so the job market is cooling rather than breaking. That fits the case for the Fed to keep raising rates.",
+        "fx": "Few layoffs support the dollar, though the holiday timing means markets will put more weight on the official November jobs report on Friday, December 4."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Very few layoffs back further Fed rate rises."
+        }
+      ],
+      "watch": "The US jobs report for November on Friday, December 4, expected to show about 90,000 new jobs and 4.1% unemployment."
+    },
     {
       "id": "seenews-gold-tops-3700-20261203",
       "ts": "2026-12-03T12:06:00Z",
@@ -278,6 +332,39 @@
         }
       ],
       "watch": "Euro area wage and inflation figures before the ECB meeting on Thursday, December 17, and any word from ECB policymakers on 2027."
+    },
+    {
+      "id": "brecorder-reuters-oil-falls-supply-vs-attacks-20261203",
+      "ts": "2026-12-03T09:04:00Z",
+      "source": "Business Recorder (Reuters)",
+      "url": "https://www.brecorder.com/news/40451875/oil-falls-as-investors-weigh-mounting-supply-against-gulf-shipping-attacks",
+      "image": "https://i.brecorder.com/large/2026/10/150112595e7d71e.webp",
+      "headline": "Oil slips as record US output weighs against Gulf shipping attacks",
+      "story": "oil-supply",
+      "story_title": "Oil supply: surplus vs Gulf attacks",
+      "pillar": "commodities",
+      "summary": "Oil fell on Thursday, December 3 after three days of gains, with Brent near $94 a barrel, as record US production and rising US stocks offset more attacks on ships near the Strait of Hormuz.",
+      "beats": {
+        "was": "The US-Iran war has hurt shipping through the Strait of Hormuz, the narrow route for much of the world's oil. Brent rose for three days to near $96 as attacks on tankers grew.",
+        "happened": "Brent dropped about 1% to near $94.40 by mid-morning in Europe and kept sliding later. US crude output hit a record for a sixth week, and US crude and fuel stocks rose. Flows through Hormuz in November stayed near 80% of pre-war levels, even as attacks almost matched October's record.",
+        "means": "Plenty of oil from outside the Gulf is capping prices, while the risk of attacks keeps a floor under them. Prices swing with each new strike or supply report.",
+        "fx": "Softer oil takes a little support from the Canadian and Norwegian currencies. It also eases inflation worries for big oil buyers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Record US output and rising stocks outweigh attack risk."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Canada is a big oil exporter."
+        }
+      ],
+      "watch": "New attacks near the Strait of Hormuz and weekly US stock figures on Wednesday, December 9."
     },
     {
       "id": "brecorder-reuters-oil-third-day-riyadh-missile-20261203",
@@ -952,33 +1039,6 @@
       "watch": "The Reserve Bank of Australia's decision on December 8, and whether Governor Michele Bullock still sounds ready to raise rates."
     },
     {
-      "id": "wifc-reuters-poll-cad-rebound-20261202",
-      "date": "2026-12-02",
-      "source": "WIFC (Reuters)",
-      "url": "https://wifc.com/2026/12/02/canadian-dollar-seen-rebounding-as-fiscal-spending-boosts-growth-outlook-reuters-poll/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/02/2026-12-02T140851Z_2_LYNXMPEMB11CM_RTROPTP_3_MARKETS-CANADA-CURRENCY.JPG",
-      "headline": "Currency analysts expect the Canadian dollar to recover over the next year, a Reuters poll shows",
-      "story": "boc-outlook",
-      "story_title": "Bank of Canada: inflation and the rate path",
-      "pillar": "growth",
-      "summary": "A Reuters poll of 29 currency analysts, published on Wednesday, December 2, expects the Canadian dollar to gain about 1% in three months and about 4% in a year, helped by government spending and better growth.",
-      "beats": {
-        "was": "The Canadian dollar fell close to its weakest in 19 months in late November and is down almost 4% this year, hurt by lower oil prices since October, a strong US dollar and US rates sitting well above Canada's.",
-        "happened": "The poll's middle forecast is about 1.41 per US dollar in three months and 1.37 in a year. Analysts point to Prime Minister Mark Carney's plan to spend extra oil income on infrastructure and the Bank of Canada's forecast that growth doubles to 2% in 2027. The loonie edged up to about 1.4256 on the day as oil rose.",
-        "means": "Analysts see the recent slide as overdone, but the forecasts depend on growth picking up and the US rate gap not widening further.",
-        "fx": "A mild support for the Canadian dollar. A Bank of Canada rate rise to 2.75% is widely expected on December 9."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Analysts expect better growth and government spending to lift the loonie over a year."
-        }
-      ],
-      "watch": "The Bank of Canada decision on December 9 and Canada's November jobs report on Friday, December 4."
-    },
-    {
       "id": "swissinfo-swiss-inflation-14-november-20261202",
       "date": "2026-12-02",
       "source": "swissinfo.ch",
@@ -1031,45 +1091,6 @@
         }
       ],
       "watch": "The European Central Bank's decision on December 17, and whether it hints at more rises in 2027."
-    },
-    {
-      "id": "brecorder-reuters-oil-rises-tanker-mines-20261202",
-      "date": "2026-12-02",
-      "source": "Business Recorder (Reuters)",
-      "url": "https://www.brecorder.com/news/40451697/oil-prices-rise-about-1-on-shipping-attacks-in-strait-of-hormuz",
-      "image": "https://i.brecorder.com/large/2026/07/270739152a8a32c.webp",
-      "headline": "Oil rose about 1% to near $96 after two more tankers caught fire near the Strait of Hormuz",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Brent crude rose about 1.3% to around $96 a barrel by midday in London on Wednesday, December 2, after Iran's Revolutionary Guards said two oil tankers caught fire after hitting sea mines in the Strait of Hormuz.",
-      "beats": {
-        "was": "Iran closed the Strait of Hormuz, the route for about a fifth of the world's oil, after the US and Israel attacked it in late February, and the US is blockading Iran's ports. Brent jumped nearly 5% on Tuesday, December 1 after Iran threatened Gulf pipelines and ports.",
-        "happened": "Iran's Revolutionary Guards navy said one tanker caught fire near Oman's Khasab port and another in the eastern part of the strait. Iran says the strait stays shut to normal shipping until the US lifts its blockade and ends the war.",
-        "means": "Each new attack keeps the risk to Gulf supply high. The Dutch bank ING said this supports a risk premium but expects only limited further gains, with a supply surplus building for 2027.",
-        "fx": "Higher oil helps oil exporters such as Canada and hurts big oil buyers such as Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More tanker attacks keep Gulf supply at risk."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Canada earns more from its oil sales when prices rise."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan imports almost all its oil, so a higher bill weighs on the yen."
-        }
-      ],
-      "watch": "Any move by the US and Iran toward talks, or attacks spreading to Gulf pipelines and ports."
     },
     {
       "id": "piqmarkets-qalibaf-threatens-gulf-oil-20261201",
@@ -1142,33 +1163,6 @@
         }
       ],
       "watch": "Any warning or yen buying from Japan's finance ministry, and the Bank of Japan decision on December 17-18."
-    },
-    {
-      "id": "aol-reuters-breeden-hike-in-play-20261201",
-      "ts": "2026-12-01T14:39:00Z",
-      "source": "Reuters via AOL",
-      "url": "https://www.aol.com/articles/bank-englands-breeden-says-another-131143000.html",
-      "image": "https://hermes.media.transform.aol.com/9e23baa785d2f10e9be3c8e96704d150de910f12/w_1200,c_scale,f_auto,q_auto/https://hermes.media.static.aol.com/media/2026/12/01/bf734a96-a375-379a-bd7f-fa30fce0473f/5a75a700-02c6-4e6b-944f-74b7f437cea3.jpg",
-      "headline": "Bank of England deputy says a December rate rise is possible but not certain",
-      "story": "boe-hikes",
-      "story_title": "Bank of England: how far do rates rise?",
-      "pillar": "policy",
-      "summary": "Sarah Breeden, a Deputy Governor of the Bank of England, said on Tuesday, December 1 that the bank may need to raise rates again as soon as December 17, but that the case is not settled.",
-      "beats": {
-        "was": "The Bank of England raised its rate by a quarter point to 4% in November, its first rise in three years, on an 8-1 vote. Markets put the odds of another rise to 4.25% on December 17 above 80%.",
-        "happened": "In a speech to economists, Breeden said a further rise is a real option but not a done deal, and that she does not think the bank has fallen behind on inflation. She named a 26% jump in household energy bills in January and early figures on 2027 pay deals as the things she will watch before the meeting.",
-        "means": "A senior policymaker leaving the door open but not pushing through it keeps the December decision tied to the next few data points. It does little to change the view that rates rise again in December and a few more times in 2027.",
-        "fx": "The pound slipped a little against the dollar and the euro after the speech, since it sounded less firm than markets had priced."
-      },
-      "impact": [
-        {
-          "ccy": "GBP",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Keeps a December rise likely but adds doubt, and the pound eased slightly on the words."
-        }
-      ],
-      "watch": "UK pay and energy-bill news before the Bank of England decision on December 17."
     },
     {
       "id": "krro-reuters-euro-zone-inflation-37-november-20261201",
