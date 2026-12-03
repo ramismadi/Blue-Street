@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T01:55:00Z",
+  "updated": "2026-12-03T03:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,13 +34,13 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-03T01:55:00Z",
-      "text": "Australia's economy grew just 0.3% in July to September, less than expected, and its trade surplus roughly halved in October as fuel imports rose. The Australian dollar is near 66 US cents, close to its lowest in a year, and weaker growth makes a Reserve Bank of Australia rate rise on December 8 less likely, even with inflation still high."
+      "ts": "2026-12-03T03:55:00Z",
+      "text": "Australia's economy grew just 0.3% in July to September, less than expected, and its trade surplus roughly halved in October as fuel imports rose. A slightly faster pace in China's service firms gave little help, and the Australian dollar is near 66 US cents, close to its lowest in a year, with weaker growth making a Reserve Bank of Australia rate rise on December 8 less likely."
     },
     "NZD": {
       "lean": "bearish",
-      "ts": "2026-12-01T15:10:00Z",
-      "text": "The New Zealand dollar fell to about 54.3 US cents on Tuesday, December 1, its lowest since March 2009, after the Reserve Bank of New Zealand held rates in October while the Federal Reserve keeps raising them. Its December 9 decision is the main thing that could turn the slide."
+      "ts": "2026-12-03T03:55:00Z",
+      "text": "The New Zealand dollar is near 54 US cents, around its lowest since March 2009, after the Reserve Bank of New Zealand held rates in October while the Federal Reserve keeps raising them. Slightly better news from China, its biggest customer, has not lifted it, so the bank's decision on December 9 is the main thing that could turn the slide."
     },
     "XAU": {
       "lean": "mixed",
@@ -49,11 +49,83 @@
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-12-02T23:55:00Z",
-      "text": "Brent crude ended Wednesday, December 2 near $95 a barrel after Iran said more tankers hit mines near the Strait of Hormuz and a gas tanker was struck there. A New York Times report that the fighting is at its most intense yet, with President Trump weighing a return to major combat, keeps the risk to Gulf supply high even as US crude stocks grow."
+      "ts": "2026-12-03T03:55:00Z",
+      "text": "Brent crude rose for a third day to about $95.50 a barrel on Thursday, December 3, as Iran said more tankers hit mines near the Strait of Hormuz and a Houthi missile aimed at Riyadh was shot down over the city. The fighting is at its most intense yet and US emergency oil stocks are at a 44-year low, which keeps the supply risk high even as US crude stocks grow."
     }
   },
   "items": [
+    {
+      "id": "brecorder-reuters-oil-third-day-riyadh-missile-20261203",
+      "ts": "2026-12-03T02:38:00Z",
+      "source": "Reuters via Business Recorder",
+      "url": "https://www.brecorder.com/news/40451875/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries",
+      "image": "https://i.brecorder.com/large/2026/10/150112595e7d71e.webp",
+      "headline": "Oil edges up for a third day as Gulf shipping attacks and a missile aimed at Riyadh keep supply worries alive",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Brent crude rose for a third straight day to about $95.50 a barrel early on Thursday, December 3, after more tanker attacks near the Strait of Hormuz and a Houthi missile aimed at Saudi Arabia's capital.",
+      "beats": {
+        "was": "The US-Israeli war with Iran has made shipping through the Strait of Hormuz, the narrow route for about a fifth of the world's oil, risky and costly. Flows recovered to more than 80% of pre-war levels in November, but attacks on ships there stayed near October's record.",
+        "happened": "Brent was up about 0.2% in Asian trading after Iran's Revolutionary Guards said several tankers caught fire after hitting mines near the strait, and Iran's armed forces chief threatened energy sites across the region if Iranian ones are hit. Separately, the Saudi-led coalition said it shot down a Houthi cruise missile aimed at Riyadh, with debris falling on an office tower. US emergency oil stocks have fallen to their lowest since 1982.",
+        "means": "The risk to Gulf supply keeps rising, but prices moved only a little because most of this was already expected and US crude stocks grew last week. A low US emergency reserve means less cushion if supply is cut.",
+        "fx": "Mild support for oil and for the Canadian dollar, which tends to follow oil. Higher fuel costs weigh a little on big importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "More attacks near Hormuz and on Saudi Arabia keep the supply risk high."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Canada is a big oil exporter, so firmer oil helps a little."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan imports nearly all its oil, so higher prices are a small drag."
+        }
+      ],
+      "watch": "Any attack on Saudi or other Gulf oil sites, and the US weekly oil stock figures on Wednesday, December 9."
+    },
+    {
+      "id": "newsbeep-reuters-china-services-pmi-514-20261203",
+      "ts": "2026-12-03T02:30:08Z",
+      "source": "Reuters via Newsbeep",
+      "url": "https://www.newsbeep.com/us/937359/",
+      "image": "https://www.newsbeep.com/us/wp-content/uploads/2025/07/newsbeep-1200x1200-2.png",
+      "headline": "China's service firms grew a little faster in November, but cut staff for the first time since April",
+      "story": "china-economy",
+      "story_title": "China's economy and the Australian and New Zealand dollars",
+      "pillar": "growth",
+      "summary": "The RatingDog survey of Chinese service firms rose to 51.4 in November from 50.8, figures out on Thursday, December 3, but new orders grew at their slowest since July and firms cut jobs.",
+      "beats": {
+        "was": "China is the biggest buyer of Australian and New Zealand exports, so signs of its economy speeding up or slowing tend to move both currencies. The Australian dollar is near 66 US cents and the New Zealand dollar near 54 US cents, both close to multi-year lows as US rates climb.",
+        "happened": "The private RatingDog survey of service firms, compiled by S&P Global, read 51.4 in November, up from 50.8, and any reading above 50 means growth. Under the surface it was softer: new business and export orders grew at their slowest in months, staff numbers fell for the first time since April, and firms' confidence about the year ahead dropped to a four-month low.",
+        "means": "China's service sector is still growing, but firms are hiring less and expect less, so the better headline does not point to a strong pickup in demand.",
+        "fx": "A small lift at most for the Australian and New Zealand dollars. The New Zealand dollar still edged down toward 54 US cents after the release, because the gap with rising US rates matters more."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Faster service growth in China, its biggest customer, but weaker orders and job cuts."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A slightly better read on China, offset by softer orders and hiring."
+        }
+      ],
+      "watch": "The Reserve Bank of Australia's decision on Tuesday, December 8 and the Reserve Bank of New Zealand's on Wednesday, December 9."
+    },
     {
       "id": "whtc-reuters-japan-services-pmi-509-20261203",
       "ts": "2026-12-03T00:35:00Z",
@@ -1018,33 +1090,6 @@
       "watch": "UK pay and energy-bill news before the Bank of England decision on December 17."
     },
     {
-      "id": "kitco-gold-rises-dollar-eases-20261201",
-      "ts": "2026-12-01T13:36:35Z",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-01/gold-rises-silver-rallies-dollar-eases-ahead-key-us-jobs-data-kitco-am",
-      "image": "https://images.kitco.com/img/extract_0_0_1024_575,width_1200,enlarge,format_jpeg/icms/8329ee1b-e903-4905-90ce-ccd6fe5d1c38.jpeg",
-      "headline": "Gold climbs back above $3,650 and silver jumps as the dollar eases",
-      "story": "gold-fed",
-      "story_title": "Gold and Federal Reserve rate rises",
-      "pillar": "rates",
-      "summary": "Gold rose about 0.8% to roughly $3,654 an ounce on Tuesday, December 1, recovering from an early dip near $3,587, while silver jumped 2.7% to about $44 as the dollar eased from a 20-month high.",
-      "beats": {
-        "was": "Gold lost 6.4% in November, its third monthly fall in a row, because a Federal Reserve rate rise on December 9 looks almost certain and higher US rates make a metal that pays no interest less attractive.",
-        "happened": "The dollar slipped back from its high and Gulf tanker attacks lifted oil about 2%, which helped gold recover from its early low. Silver rose faster than gold.",
-        "means": "The bounce is a pause in the slide rather than a turn, because nothing has changed the outlook for a Fed rise. The US jobs report on Friday, December 4 is the next big test of how far US rates go.",
-        "fx": "Mild support for gold while the dollar eases, with the Fed outlook still pulling the other way."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A softer dollar and Gulf risk gave gold a lift after a weak November."
-        }
-      ],
-      "watch": "US jobs report on Friday, December 4 and the Fed decision on December 9."
-    },
-    {
       "id": "arabnews-reuters-trump-no-iran-deal-20261201",
       "date": "2026-12-01",
       "source": "Arab News (Reuters)",
@@ -1175,33 +1220,6 @@
         }
       ],
       "watch": "Growth figures on Wednesday, December 2 and the rate decision on December 8."
-    },
-    {
-      "id": "bluewin-swiss-retail-sales-38-october-20261201",
-      "date": "2026-12-01",
-      "source": "blue News (Keystone-SDA)",
-      "url": "https://www.bluewin.ch/en/news/swiss-retail-sales-show-clear-growth-in-october-li.3694002",
-      "image": null,
-      "headline": "Swiss shop sales jump 3.8% in October, beating forecasts",
-      "story": "swiss-economy",
-      "story_title": "Switzerland's economy and the franc",
-      "pillar": "growth",
-      "summary": "Swiss retail sales rose 3.8% from a year earlier in October after adjusting for prices, up from 2.0% in September, the Federal Statistical Office said on Tuesday, December 1. Sales of non-food goods led the rise.",
-      "beats": {
-        "was": "A strong franc has been hurting Swiss exporters, and a business outlook gauge fell for a second month in November.",
-        "happened": "Shoppers spent more on non-food goods, up 3.8%, and on food, up 1.6%. Petrol station sales fell 7.8%.",
-        "means": "Swiss households are still spending even as exporters struggle, which gives the Swiss National Bank less reason to worry about the home economy.",
-        "fx": "Small support for the franc, which firmed after the release."
-      },
-      "impact": [
-        {
-          "ccy": "CHF",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Stronger shop sales show the home economy holding up."
-        }
-      ],
-      "watch": "Swiss November inflation figures, due in early December."
     },
     {
       "id": "krro-reuters-euro-zone-inflation-37-november-20261201",
