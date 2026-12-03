@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T16:55:00Z",
+  "updated": "2026-12-03T17:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-12-03T12:55:00Z",
-      "text": "The euro slipped to about $1.081 on Thursday, December 3, its lowest since April 2025, as US rates kept rising. A European Central Bank rate rise on December 17 looks settled now that even cautious members such as Greece's Yannis Stournaras back it, but they will not promise more in 2027, with inflation easing to 3.7% and service firms cutting jobs."
+      "ts": "2026-12-03T17:50:00Z",
+      "text": "The euro fell for a sixth day on Thursday, December 3, to about $1.082, its lowest since April 2025, as strong US figures kept more Federal Reserve rate rises in view. A European Central Bank rate rise on December 17 looks settled, but with inflation easing to 3.7% its members will not promise more in 2027, and that gap with the Fed weighs on the euro."
     },
     "GBP": {
       "lean": "bearish",
@@ -28,9 +28,9 @@
       "text": "The dollar reached a 20-month high of about 0.852 Swiss francs on Thursday, December 3, making the franc the weakest major against the dollar this week. Swiss inflation easing to 1.4% makes a Swiss National Bank rate rise on December 10 less likely, while the Fed keeps raising, and the Iran war has not drawn much safe-haven buying."
     },
     "CAD": {
-      "lean": "bullish",
-      "ts": "2026-12-02T19:55:00Z",
-      "text": "The Canadian dollar rose to a six-day high near 1.42 per US dollar on Wednesday, December 2, as markets put the chance of a Bank of Canada rate rise on December 9 at about 90% after strong growth figures. It is still close to its weakest in 19 months because US rates are rising faster, and a Reuters poll expects a recovery over the next year."
+      "lean": "mixed",
+      "ts": "2026-12-03T17:50:00Z",
+      "text": "The Canadian dollar gave back part of its gain on Thursday, December 3, to about 1.426 per US dollar, after strong US figures lifted the US dollar. Markets still expect a Bank of Canada rate rise on December 9, and Canada's jobs report on Friday, December 4 decides whether it can push back."
     },
     "AUD": {
       "lean": "bearish",
@@ -54,6 +54,39 @@
     }
   },
   "items": [
+    {
+      "id": "finscans-eurusd-10818-sixth-loss-20261203",
+      "ts": "2026-12-03T16:05:00Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/03/eurusd-slips-to-10818-as-hawkish-fed-outlook-drives-dollar",
+      "image": null,
+      "headline": "Euro falls for a sixth day to about $1.082, its lowest since April 2025",
+      "story": "fed-hikes",
+      "story_title": "The Fed's rate rises and the strong dollar",
+      "pillar": "policy",
+      "summary": "The euro slipped to about $1.082 on Thursday, December 3, heading for a sixth straight daily fall, as strong US figures backed more Federal Reserve rate rises.",
+      "beats": {
+        "was": "Both the Federal Reserve and the European Central Bank are expected to raise rates in December, the Fed on December 9 and the ECB on December 17. Euro area inflation eased to 3.7% in November, below forecasts.",
+        "happened": "US weekly jobless claims fell to 181,000 and a survey of US service firms beat forecasts on Thursday, December 3. The euro dropped to around $1.082, with markets also pricing more Fed rises early in 2027.",
+        "means": "Markets expect the Fed to keep raising rates into 2027, while easing inflation makes it harder for the ECB to promise more after December. That gap favours the dollar over the euro.",
+        "fx": "The euro is under pressure from the gap in rate outlooks, and worries over France's budget add to it. The US jobs report on Friday, December 4 could change the picture if it is weak."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The Fed looks set to raise rates further than the ECB, which draws money to the dollar."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Strong US figures keep more Fed rate rises in view."
+        }
+      ],
+      "watch": "The US jobs report for November on Friday, December 4, and whether ECB members signal more rate rises in 2027."
+    },
     {
       "id": "actionforex-us-ism-services-558-20261203",
       "ts": "2026-12-03T15:08:00Z",
@@ -86,6 +119,39 @@
         }
       ],
       "watch": "The US jobs report for November on Friday, December 4, and the Fed decision on Wednesday, December 9."
+    },
+    {
+      "id": "finscans-usdcad-14263-us-data-20261203",
+      "ts": "2026-12-03T15:08:00Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/03/usdcad-rallies-to-14263-as-us-economic-data-bolsters",
+      "image": null,
+      "headline": "Canadian dollar gives back ground, near 1.426 per US dollar after strong US figures",
+      "story": "boc-outlook",
+      "story_title": "Bank of Canada: inflation and the rate path",
+      "pillar": "policy",
+      "summary": "The Canadian dollar eased to about 1.426 per US dollar on Thursday, December 3, as strong US jobless claims and services figures lifted the US dollar.",
+      "beats": {
+        "was": "The Canadian dollar hit a six-day high on Wednesday, December 2, as markets raised the odds of a Bank of Canada rate rise on December 9. The US dollar is at its strongest in 21 months.",
+        "happened": "US weekly jobless claims fell to 181,000 and a survey of US service firms beat forecasts, pushing the US dollar up against the Canadian dollar. TD Securities expects the Bank of Canada to raise its rate to 2.75% on December 9 and call it the last rise for now.",
+        "means": "A Canadian rate rise is largely expected, so the loonie needs more than that to gain. If the bank hints it may go further, as Governor Tiff Macklem has suggested is possible, that would help it.",
+        "fx": "US strength is pulling the Canadian dollar back. Canada's and the US's jobs reports, both on Friday, December 4, are the next big moves."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Firm US data lifted the US dollar and erased part of the loonie's gain."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Low layoffs and strong service demand back more Fed rate rises."
+        }
+      ],
+      "watch": "Canada's and the US's November jobs reports on Friday, December 4, and the Bank of Canada decision on Wednesday, December 9."
     },
     {
       "id": "newsquawk-katayama-bessent-urgency-20261203",
@@ -1165,39 +1231,6 @@
       "watch": "Any actual attack on a Gulf pipeline or export terminal, or any easing of the US blockade."
     },
     {
-      "id": "wisevoter-yen-past-160-20261201",
-      "ts": "2026-12-01T17:49:15Z",
-      "source": "Wisevoter",
-      "url": "https://wisevoter.com/world/2026/12/01/yen-weakens-past-160-per-dollar",
-      "image": "https://images.highwise.com/stories/466607-1796147805624.jpg",
-      "headline": "The yen weakens past 160 per dollar, its weakest since the July intervention",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "rates",
-      "summary": "The yen fell as far as about 160.5 per dollar on Tuesday, December 1, past the 160 level and its weakest since late July, when the US and Japan stepped in together to support it.",
-      "beats": {
-        "was": "In late July the US Treasury and Japan's finance ministry bought yen together when it slid to around 160 per dollar, so traders treat that level as the point where Japan may act again.",
-        "happened": "The yen lost about half a percent and broke through 160 as US 10-year yields rose back above 5% and the dollar touched its highest since March 2025. No new action from Japan has been confirmed.",
-        "means": "The gap between US and Japanese rates keeps pulling money out of the yen. The deeper it goes past 160, the more likely Japan's finance ministry buys yen again, and the Bank of Japan's expected rate rise at its December 17-18 meeting only narrows the gap a little.",
-        "fx": "Pressure on the yen is clear, but the risk of a sudden sharp bounce is higher than usual if Japan steps in."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A clear break past the level that drew joint US-Japan buying in July."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Higher US yields keep the dollar in demand against low-rate currencies."
-        }
-      ],
-      "watch": "Any warning or yen buying from Japan's finance ministry, and the Bank of Japan decision on December 17-18."
-    },
-    {
       "id": "krro-reuters-euro-zone-inflation-37-november-20261201",
       "ts": "2026-12-01T10:11:00Z",
       "source": "KRRO (Reuters)",
@@ -1223,45 +1256,6 @@
         }
       ],
       "watch": "The European Central Bank's decision on December 17 and its new forecasts."
-    },
-    {
-      "id": "aa-oil-jumps-5pct-irgc-blockade-20261201",
-      "date": "2026-12-01",
-      "source": "Anadolu Agency",
-      "url": "https://www.aa.com.tr/en/economy/oil-prices-jump-nearly-5-as-hormuz-tanker-incidents-fuel-supply-fears/4144445",
-      "image": null,
-      "headline": "Oil jumps about 5% to near $95 as Iran vows to act against the US naval blockade",
-      "story": "oil-supply",
-      "story_title": "Oil supply: surplus vs Gulf attacks",
-      "pillar": "commodities",
-      "summary": "Brent crude rose about 5% to near $95 a barrel by late afternoon in London on Tuesday, December 1, its biggest daily gain in weeks, after a senior officer in Iran's Revolutionary Guards navy said Iran would soon move against the US naval blockade.",
-      "beats": {
-        "was": "The US Navy is blocking Iranian oil shipments, and Iran's war has left mines and attacks around the Strait of Hormuz, which carried about a fifth of the world's oil last year. Even so, Brent fell more than 9% over the past month because exports kept flowing.",
-        "happened": "Ali Mohammadi, a political deputy in the Revolutionary Guards navy, told Iran's Fars news agency that plans to counter the blockade, military or not, would start soon. Iran's foreign minister Abbas Araghchi said on Sunday, November 29 that indirect talks with Washington had made no new progress. US crude rose about 4.7% to near $86.50.",
-        "means": "The market had been betting that Gulf supply would keep getting through. A threat to strike back at the blockade raises the chance of a wider fight at sea, so traders are paying more to hold oil again.",
-        "fx": "Higher oil helps oil-exporting currencies such as the Canadian dollar and Norway's krone, and weighs on big oil importers such as Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Iran's threat against the blockade revives fear for Gulf supply."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Canada earns more when oil rises."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys nearly all its oil abroad."
-        }
-      ],
-      "watch": "Whether Iran acts against US ships, and any word on the talks brokered by Qatar and Pakistan."
     },
     {
       "id": "reuters-us-job-openings-7739m-october-20261201",
@@ -1295,33 +1289,6 @@
         }
       ],
       "watch": "The November jobs report on Friday, December 4, where about 90,000 new jobs are expected."
-    },
-    {
-      "id": "investing-reuters-australia-current-account-gap-20261201",
-      "date": "2026-12-01",
-      "source": "Investing.com (Reuters)",
-      "url": "https://za.investing.com/news/economic-indicators/australia-q3-current-account-deficit-widens-more-than-expected-4602477",
-      "image": "https://content-media.investing.com/news/sydney_800x533_L_1412584346.jpg",
-      "headline": "Australia's gap with the rest of the world widens far more than expected in July to September",
-      "story": "rba-hikes",
-      "story_title": "Reserve Bank of Australia: inflation and rate rises",
-      "pillar": "growth",
-      "summary": "Australia's current account deficit grew to A$37.7 billion in July to September, figures out on Tuesday, December 1 showed, against forecasts of about A$25.5 billion. A record jump in imports of computer servers for data centres did most of the damage.",
-      "beats": {
-        "was": "The current account measures what Australia earns from the rest of the world against what it spends abroad. Growth figures for July to September are due on Wednesday, December 2, and the Reserve Bank of Australia decides on rates on December 8.",
-        "happened": "Imports of computer equipment rose 84%, a record, as data centres were fitted out, and travel spending abroad also climbed. Trade on its own will take about 0.9 percentage point off growth for the quarter, against an expected 0.1.",
-        "means": "Growth for July to September now looks likely to come in weaker than forecast. Much of the gap comes from one-off spending on data centres, so it says less about the wider economy than the headline suggests.",
-        "fx": "A weight on the Australian dollar, which already had its worst month since 2022 in November."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A much bigger trade drag points to weaker growth figures on Wednesday, December 2."
-        }
-      ],
-      "watch": "Growth figures on Wednesday, December 2 and the rate decision on December 8."
     }
   ]
 }
