@@ -1,115 +1,99 @@
 {
- "updated": "2026-12-04T01:45:00-06:00",
+ "updated": "2026-12-04T07:58:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec quarter-point hike ~92.5%, half-point ~8% (CME FedWatch via Reuters); ECB Dec ~95%; BoE Dec ~85%; BoJ Dec ~95%; BoC Dec ~88%; SNB hold ~83%; RBA hold ~97%; RBI +50bp to 6.00% (25bp expected); US 2-year ~4.88%",
-   "read": "A Fed hike on December 9 is all but certain, with about three expected by mid-2027. Europe, Britain, Japan and Canada are also expected to hike this month, but none as far as the Fed, which keeps money flowing into the dollar. India's central bank raised rates twice as much as expected, a sign of how hard banks are fighting inflation.",
+   "figure": "Fed Dec hike fully priced (CME FedWatch via Hercules); BoC Dec ~88%; ECB ~95%; BoE ~80–85%; BoJ ~95%; SNB hike ~20%; RBA hold ~97%; US 2-year ~4.81%",
+   "read": "A December 9 Fed hike is still fully priced, but a weak jobs report raises doubts about how many follow. The Bank of Canada is expected to hike the same day, while Australia and Switzerland are expected to hold.",
    "sources": [
     {
-     "label": "Hercules — central bank meetings and market pricing",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 4)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Hercules — market levels, Dec 4 ~1:00 AM CT (indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Reuters via WBOW (Dec 4): Take Five, a final rate reckoning",
+     "url": "https://1027wbow.com/2026/12/04/take-five-a-final-rate-reckoning/"
     },
     {
-     "label": "Reuters via Business Recorder, Dec 4 — gold eases as dollar firms before US payrolls; Fed December hike 92.5% (CME FedWatch)",
-     "url": "https://www.brecorder.com/news/40452071/gold-eases-as-dollar-firms-ahead-of-us-payrolls-data"
-    },
-    {
-     "label": "Hercules — breaking watch (oil settle, gold, RBI)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street calendar (Hercules, Dec 4): times, forecasts and actuals, including the US and Canada jobs reports",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US jobs report fcst +92K, unemployment 4.1%, pay +0.3% m/m; Canada fcst +19.2K, unemployment 6.7%; US ISM services Nov 55.8, initial claims 181K (Hercules calendar)",
-   "read": "The US economy looks firm, with service firms growing and very few people filing new jobless claims. Jobs reports from the US and Canada will show whether hiring backs that up. Euro-area firms, by contrast, are barely growing.",
+   "figure": "US payrolls Nov −6K (fcst +92K), Oct revised to +144K; unemployment 4.0%; Canada jobs +23.9K, unemployment 6.4%; euro-area retail Oct +0.4% m/m",
+   "read": "The US lost 6,000 jobs in November and October was revised lower, though unemployment fell to 4.0%. Canada added more jobs than expected, and euro-area shop sales rose as forecast.",
    "sources": [
     {
-     "label": "Hercules — calendar, Dec 4 releases and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 4): times, forecasts and actuals, including the US and Canada jobs reports",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Newsquawk — Daily European Opening News, Dec 4 (FX, Asian stocks, OpenAI report, Rehn, Himino, Trump on Warsh, oil, gold, calendar)",
-     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---4th-december-2026"
+     "label": "FinScans (Dec 4): Eurozone retail sales rise 0.4% in October as annual growth slows",
+     "url": "https://finscans.com/news/2026/12/04/eurozone-retail-sales-rise-04-in-october-as-annual-growth"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Brent ~$92.4–93.1 in Asia; US hourly pay fcst +0.3% m/m; RBI hike on Oct CPI 6.09% (Hercules; Newsquawk)",
-   "read": "Oil steadied after its drop, easing some price worries for big importers like Japan and the euro area. Inflation still runs well above target almost everywhere, so most central banks are still raising rates, not cutting them. The US jobs report's pay figure is the next clue on US inflation.",
+   "figure": "US average hourly earnings Nov +0.2% m/m (fcst 0.3%); Brent ~$90.53 (−2.6%); WTI ~$82.18",
+   "read": "US hourly pay rose 0.2% in November, less than expected, which eases worries about wages pushing prices up. Oil near $90.5 also takes some pressure off big importers like Japan and the euro area.",
    "sources": [
     {
-     "label": "Hercules — market levels, Dec 4 ~1:00 AM CT (indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Hercules — calendar, Dec 4 releases and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 4): times, forecasts and actuals, including the US and Canada jobs reports",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Newsquawk — Daily European Opening News, Dec 4 (FX, Asian stocks, OpenAI report, Rehn, Himino, Trump on Warsh, oil, gold, calendar)",
-     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---4th-december-2026"
+     "label": "Reuters via Business Recorder (Dec 4): Oil extends decline as rising US inventories offset Middle East disruptions",
+     "url": "https://www.brecorder.com/news/40452064/oil-extends-decline-as-rising-us-inventories-offset-middle-east-disruptions"
     },
     {
-     "label": "Hercules — breaking watch (oil settle, gold, RBI)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street market levels (Hercules, New York open run ~7:46 AM CT Dec 4, after the jobs reports; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Nikkei −2.6%, KOSPI ~−5%, ASX 200 +0.4% (Newsquawk); spot gold ~$3,633, −2.7%; silver −6% (TokenPost); USD/JPY ~160.8, USD/CHF ~0.853; dollar index ~105.1",
-   "read": "Fear returned overnight as a report that OpenAI is missing its sales goals hit tech stocks across Asia. The yen and franc got little safe-haven lift because rising US rates still favor the dollar, while the Aussie and metals fell. Gold gave back its gains instead of rising.",
+   "figure": "Dollar index ~104.74 (−0.24%); USD/JPY ~160.59; USD/CHF ~0.850; gold ~$3,706 (−0.7%)",
+   "read": "A report that OpenAI is missing its sales goals hit tech stocks overnight, but money did not run to the franc or the yen. The weak US jobs report then pulled the dollar back from its highest since March 2025.",
    "sources": [
     {
-     "label": "Newsquawk — Daily European Opening News, Dec 4 (FX, Asian stocks, OpenAI report, Rehn, Himino, Trump on Warsh, oil, gold, calendar)",
-     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---4th-december-2026"
+     "label": "FinScans (Dec 4): Gold slips to $3,644 as US dollar hits 21-month high",
+     "url": "https://finscans.com/news/2026/12/04/gold-slips-to-3644-as-us-dollar-hits-21-month-high-ahead-of"
     },
     {
-     "label": "Investing.com, Dec 4 — Asian stocks slide as OpenAI revenue shortfall rekindles AI spending fears (with FX and commodity quotes)",
-     "url": "https://za.investing.com/news/stock-market-news/asian-stocks-slide-as-openai-revenue-shortfall-rekindles-ai-spending-fears-4610291"
-    },
-    {
-     "label": "TokenPost, Dec 4 — spot gold falls 2.68% to $3,633, silver down about 6%",
-     "url": "https://www.tokenpost.com/news/investing/68200"
-    },
-    {
-     "label": "Hercules — market levels, Dec 4 ~1:00 AM CT (indicative)",
+     "label": "Blue Street market levels (Hercules, New York open run ~7:46 AM CT Dec 4, after the jobs reports; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 4): times, forecasts and actuals, including the US and Canada jobs reports",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "LME copper −2.7% (Newsquawk); silver ~$43.2, −6% (TokenPost); Brent ~$92.4–93.1, settled $92.94 Thursday (Hercules)",
-   "read": "Metals slid overnight, with silver and copper down sharply, which weighs on Australia's export earnings. Oil steadied after its drop, a small relief for the Canadian dollar. Cheaper oil than earlier in the week still helps importers like Japan and the euro area.",
+   "figure": "Brent ~$90.53 (−2.6%); WTI ~$82.18 (−2.6%); gold ~$3,706 (−0.7%)",
+   "read": "Oil fell for a second day and is heading for a weekly drop of nearly 5%, which weighs on the Canadian dollar. Gold recovered above $3,700 after a steep overnight drop.",
    "sources": [
     {
-     "label": "Newsquawk — Daily European Opening News, Dec 4 (FX, Asian stocks, OpenAI report, Rehn, Himino, Trump on Warsh, oil, gold, calendar)",
-     "url": "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---4th-december-2026"
+     "label": "Reuters via Business Recorder (Dec 4): Oil extends decline as rising US inventories offset Middle East disruptions",
+     "url": "https://www.brecorder.com/news/40452064/oil-extends-decline-as-rising-us-inventories-offset-middle-east-disruptions"
     },
     {
-     "label": "TokenPost, Dec 4 — spot gold falls 2.68% to $3,633, silver down about 6%",
-     "url": "https://www.tokenpost.com/news/investing/68200"
-    },
-    {
-     "label": "Hercules — market levels, Dec 4 ~1:00 AM CT (indicative)",
+     "label": "Blue Street market levels (Hercules, New York open run ~7:46 AM CT Dec 4, after the jobs reports; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Hercules — breaking watch (oil settle, gold, RBI)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters via TradingView (Dec 4): Gold drops over 2% as resilient dollar drags prices ahead of US payrolls",
+     "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47F06K:0-gold-drops-over-2-as-resilient-dollar-drags-prices-ahead-of-us-payrolls/"
     }
    ]
   },
