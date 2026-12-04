@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:55:00Z",
+  "updated": "2026-12-04T19:47:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,13 +34,13 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-04T13:35:00Z",
-      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September and a fall in US tech shares on Friday, December 4. The Reserve Bank of Australia is expected to hold rates on December 8, while the Fed keeps raising."
+      "ts": "2026-12-04T19:47:00Z",
+      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September and a slide in US tech shares on Friday, December 4, led by Nvidia and OpenAI worries. The Reserve Bank of Australia is expected to hold rates on December 8, while the Fed keeps raising."
     },
     "NZD": {
       "lean": "bearish",
-      "ts": "2026-12-04T11:55:00Z",
-      "text": "The New Zealand dollar is near 54 US cents, its lowest since 2009, because its interest rates sit well below US and Australian rates. The Reserve Bank of New Zealand may raise rates on December 9 after holding in October, which is the main thing that could turn the slide."
+      "ts": "2026-12-04T19:47:00Z",
+      "text": "The New Zealand dollar is near 54 US cents, its lowest in almost 18 years, because its interest rates sit well below US and Australian rates. A rate rise to 3.00% by the Reserve Bank of New Zealand on December 9 is widely expected, and what it signals about further rises matters more for the currency than the move itself."
     },
     "XAU": {
       "lean": "mixed",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "finscans-rbnz-expected-hike-300-20261204",
+      "ts": "2026-12-04T17:32:00Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/04/rbnz-expected-to-hike-ocr-to-300-in-december-amid-mixed",
+      "image": null,
+      "headline": "New Zealand's central bank is expected to raise its rate to 3% in December",
+      "story": "rbnz-december",
+      "story_title": "New Zealand's central bank and a record-weak kiwi",
+      "pillar": "rates",
+      "summary": "Analysts at TD Securities expect the Reserve Bank of New Zealand to raise its main interest rate by a quarter point to 3.00% at its December meeting, possibly in a split vote, as inflation runs above the bank's forecasts.",
+      "beats": {
+        "was": "The Reserve Bank of New Zealand held its rate in October while the US Federal Reserve kept raising, and the New Zealand dollar has slid to its lowest level against the US dollar in nearly 18 years.",
+        "happened": "In a preview published on Friday, December 4, TD Securities forecast a rise to 3.00%. It expects inflation near 4.2% at the end of 2026, above the bank's own 3.9% forecast, and notes the currency is weaker than the bank assumed. Markets see about a 40% chance of the rate reaching 3.75% by the end of 2027, more than TD thinks the bank will signal.",
+        "means": "A rate rise is largely expected, so the bigger question is what the bank says about further rises. A cautious message could disappoint markets that have already priced in more.",
+        "fx": "A rise would narrow New Zealand's interest-rate gap with the US and could slow the kiwi's slide. If the bank sounds less keen on more rises than markets expect, the currency could weaken again."
+      },
+      "impact": [
+        {
+          "ccy": "NZD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A largely expected rise is supportive, but a cautious outlook could undo it."
+        }
+      ],
+      "watch": "The Reserve Bank of New Zealand's decision and its rate forecasts on Wednesday, December 9 (New Zealand time)."
+    },
     {
       "id": "eurasiabiz-us-yields-fall-jobs-10yr-504-20261204",
       "ts": "2026-12-04T16:25:38Z",
@@ -208,6 +235,45 @@
       "watch": "The Fed's decision and its new rate forecasts on December 9, then US consumer prices for November on December 10."
     },
     {
+      "id": "yahoo-investing-nvidia-10q-delay-20261204",
+      "ts": "2026-12-04T14:37:00Z",
+      "source": "Investing.com via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-slide-semafor-reports-143734087.html",
+      "image": null,
+      "headline": "Nvidia shares drop on a report it will miss the deadline for its quarterly accounts",
+      "story": "ai-stocks",
+      "story_title": "Doubts over AI spending and US tech shares",
+      "pillar": "risk",
+      "summary": "Shares in Nvidia, the world's biggest maker of AI chips, fell about 7% on Friday, December 4, after the news site Semafor reported the company is expected to delay its quarterly financial filing, due that same day.",
+      "beats": {
+        "was": "Nvidia is the largest company in the US share market and a gauge of AI spending. Its chief executive, Jensen Huang, was questioned by US senators in early December about the company's internal controls.",
+        "happened": "Semafor said Nvidia would not file its quarterly report to US regulators by the December 4 deadline, giving no reason. Nvidia's finance chief had said the company needed more time to check what risks it must disclose. The shares fell 6-8% in the session.",
+        "means": "A late filing raises doubts about Nvidia's accounts and governance on the same day a report said OpenAI is behind its sales goals. Together they add to worry that the AI boom that carried US shares may be wobbling.",
+        "fx": "Falling shares tend to help the yen and the Swiss franc and weigh on the Australian and New Zealand dollars. The effect on the US dollar is split, since it also draws safe-haven money."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A slide in big US tech shares hurts currencies tied to global growth."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Investors often move into the yen when shares fall hard."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Like the Australian dollar, it tends to fall when investors cut risk."
+        }
+      ],
+      "watch": "Whether Nvidia files its report or explains the delay, and how US tech shares trade in the week of December 7."
+    },
+    {
       "id": "finscans-ecb-nagel-more-tightening-20261204",
       "ts": "2026-12-04T14:35:00Z",
       "source": "FinScans",
@@ -233,6 +299,39 @@
         }
       ],
       "watch": "The European Central Bank's decision and new forecasts on December 17."
+    },
+    {
+      "id": "thenational-paris-shadow-fleet-boardings-20261204",
+      "ts": "2026-12-04T14:03:00Z",
+      "source": "The National",
+      "url": "https://www.thenationalnews.com/news/2026/12/04/paris-summit-puts-russian-ships-on-notice-of-boardings-as-far-as-the-arabian-sea/",
+      "image": "https://www.thenationalnews.com/resizer/v2/LDIWQ454R2LNBYAZTYE4YIQTSQ.jpg?auth=a2b83f3490a2ff86ae945e4c5dbe242d25d191d074aec608c2fe7ef80ec4de20&smart=true&width=1200&height=630",
+      "headline": "Forty Western countries meet in Paris to step up boardings of Russia's hidden oil tankers",
+      "story": "oil-supply",
+      "story_title": "Oil: war risk against a growing supply surplus",
+      "pillar": "commodities",
+      "summary": "Officials from 40 Western countries met in Paris on Friday, December 4 to tighten the net on Russia's \"shadow fleet\", the old tankers it uses to ship oil around sanctions, with ships now being boarded as far away as the Arabian Sea.",
+      "beats": {
+        "was": "Russia moves much of its oil exports on aging tankers with unclear owners and flags to get around Western sanctions. France, the UK, the US and Belgium have stopped and inspected 18 such ships since mid-2025.",
+        "happened": "France and the UK hosted the meeting, where allies including Germany, Canada, the US and Japan shared the legal grounds for seizing ships at sea. The EU widened its naval missions in the Red Sea and Mediterranean to check ships' flags, and a Spanish warship boarded a suspect tanker in the Arabian Sea. New EU sanctions on Russian oil are expected in mid-December.",
+        "means": "Tighter checks could make it harder and costlier for Russia to sell oil, which over time can trim supply reaching the market. For now it is a step-up in enforcement, not a cut in flows.",
+        "fx": "Any squeeze on Russian supply leans toward higher oil prices, which helps oil exporters such as Canada and weighs on big importers such as Japan. The effect is small next to the much larger supply risk in the Strait of Hormuz."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Stricter policing of Russia's sanction-dodging tankers could slowly reduce supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firmer oil prices help Canada's export earnings."
+        }
+      ],
+      "watch": "The EU's new sanctions on Russian oil, expected in mid-December, and whether more tankers are seized."
     },
     {
       "id": "fxempire-us-payrolls-fall-6000-20261204",
@@ -1262,93 +1361,6 @@
         }
       ],
       "watch": "UK inflation figures and Bank of England comments before the decision on Thursday, December 17."
-    },
-    {
-      "id": "challengergray-us-job-cuts-75k-november-20261203",
-      "ts": "2026-12-03T10:19:00Z",
-      "source": "Challenger, Gray & Christmas",
-      "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
-      "image": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-Nov26hero.png",
-      "headline": "US employers' planned job cuts rise 71% in November, most for the month since 2022",
-      "story": "us-jobs",
-      "story_title": "US jobs and the Federal Reserve",
-      "pillar": "growth",
-      "summary": "US employers announced 75,321 planned job cuts in November, up 71% from October and the most for a November since 2022, with artificial intelligence blamed for more than a quarter of them.",
-      "beats": {
-        "was": "The Federal Reserve is raising interest rates because inflation is high and the job market has stayed firm. The payroll firm ADP showed slower private hiring on Wednesday, December 2, and the official jobs report comes out on Friday, December 4.",
-        "happened": "The job-placement firm Challenger, Gray & Christmas counted 75,321 announced cuts in November, up from 43,994 in October and 6% more than a year earlier. Weak business conditions were the main reason given, and AI was named for about 21,000 cuts, up from about 1,300 in October. Across the year so far, cuts are still 41% lower than in 2025, and hiring plans are up.",
-        "means": "A jump in announced layoffs is a sign that companies are getting more careful. But the year as a whole still shows far fewer cuts than 2025, so it points to a cooling job market rather than a sharp turn.",
-        "fx": "A small weight on the dollar, because softer jobs would make the Fed less eager to keep raising rates after December 9."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "More layoffs hint at a cooling job market and fewer Fed rises later."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Gold gains when bets on further Fed rises ease."
-        }
-      ],
-      "watch": "The official US jobs report on Friday, December 4, which counts actual hiring rather than announced plans."
-    },
-    {
-      "id": "whbl-reuters-gold-extends-gains-payrolls-20261203",
-      "ts": "2026-12-03T10:01:00Z",
-      "source": "Reuters via WHBL",
-      "url": "https://whbl.com/2026/12/03/gold-extends-gains-as-markets-brace-for-key-us-jobs-report/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/03/2026-12-03T100105Z_2_LYNXMPEMB202I_RTROPTP_3_ZIMBABWE-MINING-GOLD-CHINA.JPG",
-      "headline": "Gold extends gains as markets brace for key US jobs report",
-      "story": "gold-fed",
-      "story_title": "Gold and Federal Reserve rate rises",
-      "pillar": "policy",
-      "summary": "Gold rose about 0.6% to near $3,680 an ounce by mid-morning in London on Thursday, December 3, and silver jumped 2.4%, adding to Wednesday's gains after soft US private hiring figures.",
-      "beats": {
-        "was": "Gold has been held back by rising US interest rates, since it pays no interest. On Wednesday, December 2 it rose as much as 2% after the payroll firm ADP reported slower private hiring in November and lowered earlier months.",
-        "happened": "Spot gold was at about $3,680 at 09:50 GMT and silver touched its highest in over two weeks near $46 before easing. The Federal Reserve is still expected to raise rates on Wednesday, December 9, and nearly 60% of economists in a Reuters poll expect another rise after that. ANZ warned that more selling by gold funds could drag prices toward $3,000 to $3,250.",
-        "means": "Buyers are betting that a cooling US job market will limit how far the Fed goes. The official jobs report on Friday, December 4 is likely to decide whether that bet holds.",
-        "fx": "Mild support for gold. A weak jobs report would add to it, a strong one would undo it."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Signs of slower US hiring ease fears of many more Fed rate rises."
-        }
-      ],
-      "watch": "The US jobs report on Friday, December 4."
-    },
-    {
-      "id": "kfgo-reuters-euro-zone-services-pmi-514-20261203",
-      "ts": "2026-12-03T09:05:00Z",
-      "source": "Reuters via KFGO",
-      "url": "https://kfgo.com/2026/12/03/euro-zone-services-growth-constrained-by-high-costs-and-political-uncertainty-pmi-shows/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/03/2026-12-03T090539Z_1_LYNXMPEMB20NA_RTROPTP_3_EUROPE-WEATHER-SPAIN.JPG",
-      "headline": "Euro zone services growth held back by high costs and political uncertainty, survey shows",
-      "story": "ecb-december",
-      "story_title": "The ECB's December decision",
-      "pillar": "growth",
-      "summary": "S&P Global's survey of euro area service firms read 51.4 in November, a touch above the early estimate, but new orders were flat and firms cut staff at the fastest pace in almost six years.",
-      "beats": {
-        "was": "The European Central Bank is expected to raise rates one last time on Thursday, December 17 after inflation stayed high this year. A reading above 50 in these surveys means business is growing.",
-        "happened": "Final figures out on Thursday, December 3 put services at 51.4 against an early 51.2, and the survey of factories and services together rose to 51.9 from 51.7. But demand stalled for a second month, export orders fell faster, business hopes for next year dropped to their lowest since April, and French firms shrank outright amid strikes and election worries. Price rises charged by firms were the slowest in three months.",
-        "means": "The euro area is growing only slowly, about 0.3% a quarter on this survey, and price pressure is easing. That backs a final ECB rise in December but makes further rises in 2027 harder to argue for.",
-        "fx": "Mixed for the euro: the December rise is already expected, and weak demand and job cuts limit how far rates can climb after that."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Growth is slow and price pressure is easing, so few expect more ECB rises after December."
-        }
-      ],
-      "watch": "Euro area wage and inflation figures before the ECB meeting on Thursday, December 17, and any word from ECB policymakers on 2027."
     }
   ]
 }
