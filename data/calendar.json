@@ -1,183 +1,6 @@
 {
-  "updated": "2026-12-03T14:56:00-06:00",
+  "updated": "2026-12-04T00:55:26-06:00",
   "events": [
-    {
-      "id": "aud-jobs-20261119",
-      "ts": "2026-11-19T00:30:00Z",
-      "ccy": "AUD",
-      "impact": "high",
-      "category": "jobs",
-      "title": "Australia employment change + unemployment (Oct)",
-      "focus": false,
-      "actual": "-43.5K; unemployment 4.9%",
-      "forecast": "Unemployment 4.7% (Trading Economics consensus; Sep 4.7%); employment change +25.5K (FF consensus; Sep -39.3K)",
-      "previous": "Unemployment 4.7% (Sep)",
-      "better": "higher",
-      "why": "October jobs a fortnight after the RBA hiked to 4.85% — the labor read that shapes whether December is a pause or a follow-up.",
-      "if_beat": "Beat: labor tight after the hike — AUD supported.",
-      "if_miss": "Miss: hike biting — AUD offered.",
-      "outcome": "Miss — employment -43.5K vs +25.5K forecast; unemployment 4.9% vs 4.7% forecast; participation 66.6% vs 66.8%",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "Trading Economics: Australia Unemployment Rate (consensus 4.7% for Oct; Sep 4.7%)",
-          "url": "https://tradingeconomics.com/australia/unemployment-rate"
-        },
-        {
-          "label": "ABS: Labour Force, Australia, October 2026 (employment -43.5K; unemployment 4.9%)",
-          "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release"
-        }
-      ]
-    },
-    {
-      "id": "eur-lagarde-20261119",
-      "ts": "2026-11-19T13:30:00Z",
-      "ccy": "EUR",
-      "impact": "medium",
-      "category": "central-bank",
-      "title": "ECB President Lagarde speaks",
-      "focus": false,
-      "actual": "Spoke at a financial-literacy conference in Brussels; no monetary-policy signal in major-wire coverage checked",
-      "forecast": null,
-      "previous": null,
-      "better": null,
-      "why": "Lagarde's third appearance of the week — the December ECB debate in her own words.",
-      "if_beat": "Hawkish: Dec ECB hike pricing firms — EUR bid.",
-      "if_miss": "Dovish: hold case grows — EUR offered.",
-      "outcome": "No policy steer — Lagarde's financial-literacy remarks carried no December signal in major-wire coverage checked as of ~14:05Z; the December hike stays the base case in coverage (Reuters Nov 10–12 poll: all 71 economists expect a rise to 2.75% on Dec 17); EUR/USD ~$1.0989 per the Reuters dollar piece (13:36Z crawl), little changed on the day.",
-      "chapter": null,
-      "bank": "ecb",
-      "sources": [
-        {
-          "label": "FXStreet (Nov 19, 09:56Z): Lagarde to take part in a financial-literacy conference in Brussels; may provide further insight into monetary policy",
-          "url": "https://www.fxstreet.com/news/euro-pares-losses-as-risk-appetite-improves-and-oil-prices-remain-low-202611190956"
-        },
-        {
-          "label": "Reuters (Euronext mirror, crawl 13:36Z): Dollar dips as investors pause on Anthropic debut — EUR $1.0989, DXY 103.77",
-          "url": "https://live.euronext.com/en/financial-news/us-dollar-hits-19-month-peak-aussie-drops-after-soft-jobs-data"
-        }
-      ]
-    },
-    {
-      "id": "us-philly-20261119",
-      "ts": "2026-11-19T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "growth",
-      "title": "Philly Fed manufacturing index",
-      "focus": false,
-      "actual": "6.3 (vs 20.6 FF consensus; Oct 20.9); new orders -0.4 (was 4.3); prices paid 58.2 (was 43.2); employment 11.6 (was 9.1); shipments 25.7",
-      "forecast": "20.6 (FF consensus)",
-      "previous": "20.9 (Oct)",
-      "better": "higher",
-      "why": "Regional factory read after the payrolls beat — the growth side of the December hike case.",
-      "if_beat": "Beat: growth resilient — USD supported.",
-      "if_miss": "Miss: demand cooling — USD offered.",
-      "outcome": "Miss — Philly Fed plunged to 6.3 in November from 20.9 in October, far below the 20.6 consensus; new orders slipped into contraction (-0.4) and unfilled orders went negative, though shipments held at 25.7 and employment ticked up to 11.6. Prices paid jumped to 58.2, the hot side of a soft survey — growth soft, cost pressure not. Dollar was already easing into the print (DXY ~103.77 pre-release); no fresh wire reaction in the Reuters dollar piece as of 13:36Z. Future activity 33.6 vs 33.0.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "Federal Reserve Bank of Philadelphia: Manufacturing Business Outlook Survey diffusion indexes (Nov 2026)",
-          "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey"
-        },
-        {
-          "label": "ForexFactory calendar: Philly Fed 6.3 vs 20.6 forecast, prev 20.9",
-          "url": "https://www.forexfactory.com/calendar?day=nov19.2026"
-        }
-      ]
-    },
-    {
-      "id": "us-claims-20261119",
-      "ts": "2026-11-19T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "US initial jobless claims (w/e Nov 14)",
-      "focus": false,
-      "actual": "203K (vs 198K FF consensus; prior week revised up to 202K from 200K)",
-      "forecast": "198K (FF consensus)",
-      "previous": "202K (w/e Nov 7, revised from 200K)",
-      "better": "lower",
-      "why": "Weekly claims after last week's 200K miss — the labor read between the PPI and the FOMC minutes.",
-      "if_beat": "Lower: labor tight — USD supported.",
-      "if_miss": "Higher: cooling case grows — USD offered.",
-      "outcome": "Miss — initial claims rose to 203K for the week ending Nov 14, above the 198K consensus; the prior week was revised up to 202K from 200K. Claims have now printed at or above 200K for three straight weeks, but remain low by historic standards — a softening edge, not a break. Continuing claims jumped 70K to 1,763K.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "DOL: Unemployment Insurance Weekly Claims (w/e Nov 14: initial claims 203K; continuing claims 1,763K)",
-          "url": "https://www.dol.gov/ui/data.pdf"
-        },
-        {
-          "label": "Xoomar jobless claims tracker (DOL figures): 203,000 w/e Nov 14, after 202,000 w/e Nov 7",
-          "url": "https://xoomar.com/markets/calendar/jobless-claims"
-        },
-        {
-          "label": "ForexFactory calendar: claims 203K vs 198K forecast, prev 202K",
-          "url": "https://www.forexfactory.com/calendar?day=nov19.2026"
-        }
-      ]
-    },
-    {
-      "id": "us-lei-20261119",
-      "ts": "2026-11-19T15:00:00Z",
-      "ccy": "USD",
-      "impact": "low",
-      "category": "growth",
-      "title": "Conference Board Leading Economic Index m/m (Oct)",
-      "actual": "-0.3% (vs 0.0% fcst, prev 0.0%)",
-      "forecast": "0.0%",
-      "previous": "0.0%",
-      "better": "higher",
-      "why": "LEI into the December FOMC — a leading read on whether the softening edge in claims and Philly Fed is broadening.",
-      "if_beat": "Rise: leading picture firms — USD supported.",
-      "if_miss": "Fall: leading picture softens — the cooling case grows.",
-      "outcome": "Miss — the Conference Board LEI fell 0.3% in October vs flat expected, after an unchanged September; the softening edge in the morning's claims and Philly Fed prints extended into the leading index.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "RTTNews: U.S. Leading Economic Index Unexpectedly Falls In October",
-          "url": "https://mobile.mfbcdn.net/news/philly-fed-index-plunges-much-more-than-expected-in-november/56741"
-        },
-        {
-          "label": "Barchart: U.S. Stock Futures Rally as Anthropic Revives AI Optimism (LEI forecast flat)",
-          "url": "https://www.barchart.com/story/news/8912708/u-s-stock-futures-rally-as-anthropic-boosts-ai-optimism"
-        }
-      ]
-    },
-    {
-      "id": "jp-cpi-20261119",
-      "ts": "2026-11-19T23:30:00Z",
-      "ccy": "JPY",
-      "impact": "medium",
-      "category": "inflation",
-      "title": "Japan national core CPI (Oct) y/y",
-      "focus": false,
-      "actual": "2.2% y/y (vs 2.3% fcst, Sep 2.1%); headline 2.3% (vs 2.5% fcst, Sep 2.1%); core-core 2.2% (vs 2.3% fcst, Sep 2.4%)",
-      "forecast": "2.3% y/y (FF consensus; Sep 2.1%)",
-      "previous": "2.1% y/y (Sep)",
-      "better": "higher",
-      "why": "October CPI a month before the BoJ's Dec 17-18 decision, where a hike to 1.50% is ~84% priced — the last inflation read before the decision; core above 2% for a second straight month keeps the hike case alive.",
-      "if_beat": "Hotter: Dec hike pricing firms toward fully priced — JPY bid.",
-      "if_miss": "Softer: hike pricing softens at the margin — JPY offered, 160 back in focus.",
-      "outcome": "Miss — core CPI 2.2% y/y vs 2.3% forecast (Sep 2.1%); headline 2.3% vs 2.5% fcst; core-core slowed to 2.2% from 2.4% (vs 2.3% fcst). All three measures below forecast, but core above the BoJ's 2% target for a second straight month — Reuters: the print 'cements the case' for a near-term hike; Dec hike pricing ~84% intact. USD/JPY 159.12 in Asia. (Statistics Bureau of Japan, Nov 19 23:30Z; Reuters, Nov 20)",
-      "chapter": null,
-      "bank": "boj",
-      "sources": [
-        {
-          "label": "Reuters: Japan's core inflation accelerates in October, cementing rate hike expectations (Nov 20)",
-          "url": "https://www.reuters.com/business/japans-core-inflation-accelerates-october-cementing-rate-hike-expectations-2026-11-19/"
-        },
-        {
-          "label": "InvestingLive: Japan CPI misses on all three measures, but core stays above 2% ahead of a BoJ hike call (Nov 20)",
-          "url": "https://investinglive.com/central-banks/japan-cpi-misses-on-all-three-measures-but-core-stays-above-2-ahead-of-a-boj-hike-call/"
-        }
-      ]
-    },
     {
       "id": "gb-retail-20261120",
       "ts": "2026-11-20T07:00:00Z",
@@ -2700,15 +2523,40 @@
       "title": "US Michigan consumer sentiment (Dec, prelim)",
       "focus": false,
       "actual": null,
-      "forecast": "53.4 (FF consensus; Nov 51.0)",
-      "previous": "51.0 (Nov)",
+      "forecast": "53.4 (FF consensus; Nov final 51.5)",
+      "previous": "51.5 (Nov final; prelim 51.0)",
       "better": "higher",
-      "why": "Michigan sentiment — the consumer read after payrolls; 53.1 forecast vs 51.0, plus 1y inflation expectations (4.3% prior) into the FOMC.",
+      "why": "Michigan sentiment — the consumer read after payrolls; 53.4 forecast vs 51.5 final, plus 1y inflation expectations (3.7% prior final) into the FOMC.",
       "if_beat": "Beat: sentiment recovering — USD supported.",
       "if_miss": "Miss: consumer still glum — USD offered.",
       "outcome": null,
       "chapter": null,
       "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec4.2026"
+        }
+      ]
+    },
+    {
+      "id": "us-uom-infl-exp-20261204",
+      "ts": "2026-12-04T15:00:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "sentiment",
+      "title": "Prelim UoM inflation expectations",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "3.7% (1-yr, Nov final; 5-yr 3.3%)",
+      "better": "lower",
+      "why": "Prelim 1-yr inflation expectations — the part of the Michigan release the Fed watches most; Nov final cooled to 3.7% from the 4.3% prelim.",
+      "if_beat": "Lower: expectations cooling — USD offered on softer hike pricing.",
+      "if_miss": "Higher: expectations sticky — USD bid.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
       "sources": [
         {
           "label": "ForexFactory calendar",
@@ -2735,6 +2583,56 @@
       "chapter": null,
       "bank": "rba",
       "sources": []
+    },
+    {
+      "id": "us-productivity-20261208",
+      "ts": "2026-12-08T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "US productivity & unit labor costs (Q3, revised)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": "higher",
+      "why": "Q3 productivity, revised — the second read on output per hour and unit labor costs; feeds the wage-inflation debate into the Dec 9 FOMC.",
+      "if_beat": "Beat: productivity firmer, unit labor costs cooler — USD offered on softer wage pressure.",
+      "if_miss": "Miss: productivity soft, costs hot — USD bid.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "BLS: Schedule of Selected Releases, December 2026",
+          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
+        }
+      ]
+    },
+    {
+      "id": "us-trade-20261208",
+      "ts": "2026-12-08T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "trade",
+      "title": "US international trade balance (Oct)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": "higher",
+      "why": "October full trade balance — the advance goods deficit widened to -$149.5B (widest since March 2025); the services offset decides the Q4 GDP drag.",
+      "if_beat": "Beat: deficit narrower than the goods advance implied — USD supported.",
+      "if_miss": "Miss: deficit wider — USD offered, Q4 GDP tracking cut.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "Exent: US economic calendar, Dec 8 trade (BEA)",
+          "url": "https://www.exent.ai/resources/economic-calendar-explained"
+        }
+      ]
     },
     {
       "id": "rbnz-20261209",
@@ -2815,6 +2713,118 @@
       "category": "central-bank",
       "title": "SNB decision",
       "focus": false
+    },
+    {
+      "id": "us-cpi-20261210",
+      "ts": "2026-12-10T13:30:00Z",
+      "ccy": "USD",
+      "impact": "high",
+      "category": "inflation",
+      "title": "US CPI (Nov) y/y",
+      "focus": true,
+      "actual": null,
+      "forecast": "3.8% y/y (consensus; m/m ~0.0%; core 2.9% y/y, +0.2% m/m)",
+      "previous": "3.7% y/y (Sep; Oct y/y not published — Oct 2025 base missing after the shutdown; Oct m/m +0.4%)",
+      "better": "higher",
+      "why": "November CPI — the first inflation read after the Dec 9 FOMC, and a noisy one: no October y/y exists (shutdown base gap), so the print is a two-month lookback; core m/m is the cleanest signal. Lands a day after the hike and sets January pricing.",
+      "if_beat": "Hotter: inflation sticky above 3.8% — USD bid, January hike pricing firms.",
+      "if_miss": "Softer: disinflation resumes — USD offered, January hike repriced lower.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "BLS: Schedule of Selected Releases, December 2026",
+          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
+        },
+        {
+          "label": "StrateG Update, Week 49: Dec 10 consensus — headline 3.8% y/y, core 2.9% y/y",
+          "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
+        }
+      ]
+    },
+    {
+      "id": "us-core-cpi-20261210",
+      "ts": "2026-12-10T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "inflation",
+      "title": "US core CPI (Nov) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "2.9% y/y (consensus; +0.2% m/m)",
+      "previous": "+0.3% m/m (Oct; Sep +0.3%)",
+      "better": "higher",
+      "why": "Core CPI — the Fed's preferred gauge inside the release; Oct core ran +0.3% m/m for a second month, and the two-month core pace (~0.24%/mo) is what the January pricing debate turns on.",
+      "if_beat": "Hotter: core sticky — USD bid.",
+      "if_miss": "Softer: core cooling — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "BLS: Schedule of Selected Releases, December 2026",
+          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
+        },
+        {
+          "label": "StrateG Update, Week 49: Dec 10 consensus — core 2.9% y/y, +0.2% m/m",
+          "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
+        }
+      ]
+    },
+    {
+      "id": "us-ppi-20261215",
+      "ts": "2026-12-15T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "inflation",
+      "title": "US PPI (Nov) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "6.5% y/y (Oct; +0.3% m/m)",
+      "better": "higher",
+      "why": "November PPI — the pipeline read five days after CPI; feeds the PCE print the Fed actually targets.",
+      "if_beat": "Hotter: pipeline pressure — USD bid.",
+      "if_miss": "Softer: pipeline cooling — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "BLS: Schedule of Selected Releases, December 2026",
+          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
+        },
+        {
+          "label": "eco3min: US PPI November 2026 due Dec 15 (BLS schedule)",
+          "url": "https://eco3min.fr/en/next-us-cpi-release/"
+        }
+      ]
+    },
+    {
+      "id": "us-retail-20261216",
+      "ts": "2026-12-16T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "US retail sales (Nov) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": "higher",
+      "why": "November retail sales — the spending read for the month the Fed hiked; a strong consumer keeps January hike pricing alive, a soft one questions it.",
+      "if_beat": "Beat: consumer resilient — USD supported.",
+      "if_miss": "Miss: spending fading — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "Exent: US economic calendar, Dec 16 retail sales (Census)",
+          "url": "https://www.exent.ai/resources/economic-calendar-explained"
+        }
+      ]
     },
     {
       "id": "boe-20261217",
