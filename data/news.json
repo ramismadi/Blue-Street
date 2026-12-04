@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T11:55:00Z",
+  "updated": "2026-12-04T13:35:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-04T11:55:00Z",
-      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September. The Reserve Bank of Australia is expected to hold rates on December 8, with a cut priced for 2027, while the Fed keeps raising."
+      "ts": "2026-12-04T13:35:00Z",
+      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September and a fall in US tech shares on Friday, December 4. The Reserve Bank of Australia is expected to hold rates on December 8, while the Fed keeps raising."
     },
     "NZD": {
       "lean": "bearish",
@@ -43,9 +43,9 @@
       "text": "The New Zealand dollar is near 54 US cents, its lowest since 2009, because its interest rates sit well below US and Australian rates. The Reserve Bank of New Zealand may raise rates on December 9 after holding in October, which is the main thing that could turn the slide."
     },
     "XAU": {
-      "lean": "mixed",
-      "ts": "2026-12-04T11:55:00Z",
-      "text": "Gold fell about 1% to near $3,690 an ounce on Friday, December 4, giving back part of Thursday's 3% jump as the dollar hit a 21-month high. Safe-haven demand from the Iran war and market swings is pulling against a near-certain Fed rate rise, and the US jobs report that Friday decides which wins for now."
+      "lean": "bearish",
+      "ts": "2026-12-04T13:35:00Z",
+      "text": "Gold fell about 2.6% to near $3,644 an ounce on Friday, December 4, wiping out most of Thursday's jump, as the dollar held a 21-month high and a slide in tech shares led some investors to sell gold for cash. A Federal Reserve rate rise on December 9 is almost certain, and the US jobs report that Friday decides whether more follow in 2027."
     },
     "OIL": {
       "lean": "mixed",
@@ -86,6 +86,39 @@
         }
       ],
       "watch": "The US jobs report on Friday, December 4 and UK growth figures for October on December 11."
+    },
+    {
+      "id": "finscans-gold-slips-3644-dollar-high-20261204",
+      "ts": "2026-12-04T10:51:00Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/04/gold-slips-to-3644-as-us-dollar-hits-21-month-high-ahead-of",
+      "image": null,
+      "headline": "Gold drops below $3,650 as the dollar holds a 21-month high",
+      "story": "gold-fed",
+      "story_title": "Gold and Federal Reserve rate rises",
+      "pillar": "policy",
+      "summary": "Gold fell about 2.6% to near $3,644 an ounce on Friday, December 4, wiping out most of Thursday's jump, as the dollar held at its highest in 21 months and tech shares sold off.",
+      "beats": {
+        "was": "Gold jumped about 3% on Thursday, December 3 as bitcoin crashed and investors looked for safety. The Federal Reserve is expected to raise rates again on December 9, which makes gold, which pays no interest, less attractive.",
+        "happened": "Gold slid to about $3,644 by mid-morning in London on Friday, December 4. The dollar index stayed near 105.25, headed for a sixth straight weekly rise, and Nasdaq futures fell about 2% on doubts about AI spending.",
+        "means": "Investors selling shares often sell gold too to raise cash, and a strong dollar makes gold dearer for buyers outside the US. Rising US rates are winning over the safety demand that lifted gold a day earlier.",
+        "fx": "Gold is back near $3,600, a level where buyers stepped in before. A strong US jobs report could push it lower, while a weak one would help it recover."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A strong dollar and selling to raise cash pulled gold back down."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The dollar held its 21-month high on expected Fed rate rises."
+        }
+      ],
+      "watch": "The US jobs report at 7:30 AM CT on Friday, December 4, and whether gold holds around $3,600."
     },
     {
       "id": "wsls-ap-iran-three-tankers-mines-hormuz-20261204",
@@ -236,6 +269,51 @@
         }
       ],
       "watch": "The Reserve Bank of Australia on December 8, the Fed, Bank of Canada and Reserve Bank of New Zealand on December 9, and the Swiss National Bank on December 10."
+    },
+    {
+      "id": "yahoo-reuters-futures-openai-revenue-ai-20261204",
+      "ts": "2026-12-04T10:37:00Z",
+      "source": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/wall-st-futures-retreat-openai-103740450.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/5e8ba15088f861811b82c7d0a164d2f47e7bcda1d52079023c0fc9926c966f8f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F32bf8e36bfe0763594957b18b392e942.jpg_up.jpg",
+      "headline": "US tech shares slide before the open after a report that OpenAI is behind its sales targets",
+      "story": "ai-stocks",
+      "story_title": "Doubts over AI spending and US tech shares",
+      "pillar": "risk",
+      "summary": "Futures on the tech-heavy Nasdaq 100 index fell about 2% early on Friday, December 4, after the Wall Street Journal reported that OpenAI, the maker of ChatGPT, is falling short of its own sales targets for October to December.",
+      "beats": {
+        "was": "Huge spending on artificial intelligence has carried US share prices for two years. In November, worries about the cost of new data centres and local opposition to building them already shook those shares.",
+        "happened": "Citing people familiar with the matter, the Wall Street Journal said OpenAI's revenue is running behind its internal goals for the final quarter. Chipmakers such as AMD, Intel and Broadcom fell 4-6% before the US open, Nvidia about 4%, and S&P 500 futures about 1%.",
+        "means": "If the biggest AI company is selling less than hoped, investors may question whether the spending boom pays off. A broad fall in share prices tends to pull money toward safer assets and away from currencies tied to global growth.",
+        "fx": "Falling shares usually help the yen and the Swiss franc and weigh on the Australian and New Zealand dollars. The move came hours before the US jobs report, which can quickly change the mood."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A drop in global shares tends to hurt currencies tied to growth and trade."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Investors often buy the yen when shares fall sharply."
+        },
+        {
+          "ccy": "CHF",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The franc also tends to draw money when markets get nervous."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Like the Australian dollar, it suffers when investors cut risk."
+        }
+      ],
+      "watch": "Whether US shares recover after the open on Friday, December 4, and any comment from OpenAI on its sales."
     },
     {
       "id": "gbaf-reuters-boe-dmp-pay-34-inflation-35-20261204",
@@ -1271,66 +1349,6 @@
         }
       ],
       "watch": "What Katayama and Bessent say after their talk on Thursday, December 3, and any sign of yen buying by Japan's finance ministry."
-    },
-    {
-      "id": "finscans-australia-q3-gdp-03-miss-20261202",
-      "ts": "2026-12-02T00:31:40Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/02/australian-dollar-slips-to-06610-as-q3-gdp-growth-misses",
-      "image": null,
-      "headline": "Australia's economy grew 0.3% in July to September, less than expected",
-      "story": "rba-hikes",
-      "story_title": "Reserve Bank of Australia: inflation and rate rises",
-      "pillar": "growth",
-      "summary": "Australia's economy grew 0.3% in the July to September quarter, below the 0.5% expected and its slowest pace in over a year, and the Australian dollar slipped to about 66.1 US cents.",
-      "beats": {
-        "was": "The Reserve Bank of Australia raised its rate to 4.85% in November and meets again on December 8. Governor Michele Bullock said on Tuesday, December 1 that inflation is still uncomfortably high.",
-        "happened": "Official figures released on Wednesday, December 2 showed growth of 0.3% in the quarter and 1.9% over the year, both under forecasts. Household spending was held back by high borrowing costs, and wage growth slowed.",
-        "means": "A slower economy and cooler pay growth give the central bank a reason to wait rather than raise rates again on December 8, even with inflation still high.",
-        "fx": "A clear miss that weakens the case for another rate rise, which weighs on the Australian dollar."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "Weaker growth than expected makes a December 8 rate rise less likely."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The New Zealand dollar often follows the Australian dollar when Australia's outlook softens."
-        }
-      ],
-      "watch": "The Reserve Bank of Australia's decision on December 8, and whether Governor Michele Bullock still sounds ready to raise rates."
-    },
-    {
-      "id": "swissinfo-swiss-inflation-14-november-20261202",
-      "date": "2026-12-02",
-      "source": "swissinfo.ch",
-      "url": "https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579",
-      "image": null,
-      "headline": "Swiss inflation slowed to 1.4% in November, the first slowdown in four months",
-      "story": "swiss-economy",
-      "story_title": "Switzerland's economy and the franc",
-      "pillar": "inflation",
-      "summary": "Swiss prices rose 1.4% from a year earlier in November, down from 1.5% in October, as hotel stays, petrol and heating oil got cheaper. Prices fell 0.3% over the month.",
-      "beats": {
-        "was": "The Swiss National Bank has kept its rate at zero, the lowest of the major central banks, for almost 18 months. October's 1.5% inflation was the highest in nearly three years and led some economists to bet on a rate rise at the December 10 meeting.",
-        "happened": "Figures out on Wednesday, December 2 showed inflation easing to 1.4%, still inside the bank's 0% to 2% target. Core inflation, which leaves out energy and fresh food, edged up to 0.6% from 0.5%.",
-        "means": "With inflation cooling and well inside the target, the bank has less reason to raise rates on December 10. Most economists expect it to hold and wait until next year.",
-        "fx": "A softer reading trims the chance of a Swiss rate rise, a small weight on the franc."
-      },
-      "impact": [
-        {
-          "ccy": "CHF",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Cooler inflation makes a Swiss rate rise on December 10 less likely."
-        }
-      ],
-      "watch": "The Swiss National Bank's decision on December 10, and whether it still worries that higher power and food costs will push up wages and rents."
     }
   ]
 }
