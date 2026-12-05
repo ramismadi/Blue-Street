@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-04T15:30:00-06:00",
+ "updated": "2026-12-05T07:58:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec 25bp ~95%+ priced, 50bp chance gone, 2027 hikes cut to two from three (CME FedWatch via Reuters; Hercules); BoC Dec hike ~88%; ECB ~97%; BoE ~85%; BoJ ~94%; RBNZ hike <50%; SNB hold ~83%; RBA hold ~97%; US 2-year ~4.78%",
-   "read": "Traders still expect the Fed to hike on December 9, but after a weak jobs report they now see fewer hikes next year. The central banks of Canada and New Zealand also decide that week, while Australia and Switzerland are expected to hold.",
+   "figure": "Fed Dec 25bp ~97%, 2027 hikes cut to two from three (Reuters; Hercules); BoC Dec hike ~88%; RBNZ hike <50%; ECB ~95–97%; BoE ~85%; BoJ ~94%; SNB hold ~83%; RBA hold ~97%",
+   "read": "A Fed hike on December 9 is still almost fully expected, but the weak jobs report cut the hikes priced for next year. The Bank of Canada is expected to hike the same day, New Zealand is a close call, and Australia and Switzerland are expected to hold.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 4)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 5)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
@@ -16,7 +16,7 @@
      "url": "https://www.brecorder.com/news/40452110/fed-seen-sticking-to-rate-hike-next-week"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 4): forecasts and actuals, including the US and Canada jobs reports, the Michigan survey and the Ivey survey",
+     "label": "Blue Street calendar (Hercules, Dec 5): the week ahead, with times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -24,55 +24,67 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US payrolls Nov −6K (fcst +92K), Oct revised to +144K; unemployment 4.0%; Michigan sentiment 55.7 (fcst 53.4); Canada jobs +23.9K, unemployment 6.4%; Ivey PMI 55.8 (fcst 58.0)",
-   "read": "The US lost jobs in November when a gain was expected, though American consumers turned more upbeat. Canada hired more than expected, but a survey of its businesses showed growth slowing.",
+   "figure": "US payrolls Nov −6K (fcst +92K); ISM services Nov 55.8; Michigan sentiment 55.7; Canada jobs +23.9K; Australia Q3 GDP +0.3% q/q; euro-area unemployment 6.6%",
+   "read": "US hiring stalled in November, even as service firms and consumers looked healthier. Canada kept beating forecasts, while Australia and the euro area grew only slowly.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 4): forecasts and actuals, including the US and Canada jobs reports, the Michigan survey and the Ivey survey",
+     "label": "Blue Street calendar (Hercules, Dec 5): the week ahead, with times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "KFGO (Dec 4): Canada's Ivey PMI falls to four-month low in November",
-     "url": "https://kfgo.com/2026/12/04/canadas-ivey-pmi-falls-to-four-month-low-in-november/"
+     "label": "Blue Street market levels (Hercules, Friday Dec 4 New York close; weekly change against Friday Nov 27 close; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Rio Times (Dec 4): US Michigan inflation expectations, December",
-     "url": "https://www.riotimesonline.com/united-states-michigan-5-year-inflation-expectations-december-2026/"
+     "label": "Blue Street central banks and pricing (Hercules, Dec 5)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US average hourly earnings Nov +0.2% m/m (fcst 0.3%); Michigan 1-year inflation expectations 3.5% (from 3.7%), 5-year 3.2%; Brent ~$91.58",
-   "read": "US pay rose less than expected in November, and American households now expect less inflation over the next year, which eases pressure on the Fed. In Europe, Bundesbank president Joachim Nagel warned that inflation is still too high.",
+   "figure": "US average hourly earnings Nov +0.2% m/m; Michigan 1-year expectations 3.5%; Swiss CPI Nov 1.4% y/y; euro-area CPI Nov 3.7%; Brent −4.0% on the week",
+   "read": "Cheaper oil, softer US pay growth and lower inflation expectations among American households all ease pressure on the Fed. Swiss inflation slowed further, while euro-area inflation eased but stays far above goal.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 4): forecasts and actuals, including the US and Canada jobs reports, the Michigan survey and the Ivey survey",
+     "label": "Blue Street calendar (Hercules, Dec 5): the week ahead, with times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Rio Times (Dec 4): US Michigan inflation expectations, December",
-     "url": "https://www.riotimesonline.com/united-states-michigan-5-year-inflation-expectations-december-2026/"
+     "label": "Blue Street central banks and pricing (Hercules, Dec 5)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "FinScans (Dec 4): ECB's Nagel signals further tightening as inflation remains high",
-     "url": "https://finscans.com/news/2026/12/04/ecbs-nagel-signals-further-tightening-as-inflation-remains"
+     "label": "The Library (Dec 4): Oil settles lower for a second day as swelling US supply and a payrolls miss weigh",
+     "url": "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-for-a-second-day-as-swelling-u-s-supply-and-a-payrolls-miss-weigh-dec-4-2026/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Nvidia ~−7%; AUD/USD ~0.6583 (−0.61%); AUD/JPY ~105.78 (−0.75%); gold ~$3,784 (+1.35%); USD/CHF ~0.8523; USD/JPY ~160.67",
-   "read": "A slide in tech shares, led by Nvidia, made markets a little nervous, and the Australian and New Zealand dollars fell. Gold drew the safety money, while the franc and the yen gained little.",
+   "figure": "Gold ~$3,795 (+3.9% w/w); USD/CHF ~0.852 (+1.9% w/w); USD/JPY ~160.7 (+0.7% w/w); Nasdaq −2.4% Friday (AP)",
+   "read": "Gulf attacks went on all week and into the weekend, and a slide in AI shares rattled stock markets on Friday. Gold drew most of the safety money, while the franc and yen kept losing ground to a dollar backed by higher rates.",
    "sources": [
     {
-     "label": "Yahoo Finance (Dec 4): Nvidia shares slide after Semafor report on delayed filing",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-slide-semafor-reports-143734087.html"
+     "label": "AP via 96.1 BBB (Dec 4): Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week",
+     "url": "https://www.961bbb.com/2026/12/04/the-closing-bell-sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York close run ~3:00 PM CT Dec 4; indicative)",
+     "label": "Reuters (Dec 5): Iran blames friendly fire for F-16 crash, Mehr retracts claim Iran downed jet",
+     "url": "https://www.reuters.com/business/aerospace-defense/irans-military-blames-friendly-fire-us-f-16-crash-mehr-retracts-claim-iran-2026-12-05/"
+    },
+    {
+     "label": "Reuters via Devdiscourse (Dec 5): Tanker struck by projectile off UAE's Fujairah, UKMTO says",
+     "url": "https://www.devdiscourse.com/article/international/4017046-tanker-struck-by-projectile-off-uaes-fujairah-ukmto-says"
+    },
+    {
+     "label": "Kitco (Dec 4): Gold's recovery faces critical test as Fed and inflation take center stage",
+     "url": "https://www.kitco.com/news/article/2026-12-04/golds-recovery-faces-critical-test-fed-and-inflation-take-center-stage"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, Friday Dec 4 New York close; weekly change against Friday Nov 27 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -80,36 +92,32 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$91.58 (−1.3%); WTI ~$83.19 (−1.2%); gold ~$3,784 (+1.35%)",
-   "read": "Oil slipped again as Iran said it is open to talks with the US, which weighs on the Canadian dollar and helps big importers like Japan and the euro area. Gold rose sharply as US yields fell.",
+   "figure": "Brent ~$91.63 (−4.0% w/w); WTI ~$83.15; gold ~$3,795 (+3.9% w/w); AUD/USD −0.9% w/w; USD/CAD −0.2% w/w",
+   "read": "Oil fell on the week as US supplies grew, which weighs on the Canadian dollar, though strong Canadian figures more than made up for it. Gold rose sharply, but that did little for the Aussie.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close run ~3:00 PM CT Dec 4; indicative)",
+     "label": "The Library (Dec 4): Oil settles lower for a second day as swelling US supply and a payrolls miss weigh",
+     "url": "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-for-a-second-day-as-swelling-u-s-supply-and-a-payrolls-miss-weigh-dec-4-2026/"
+    },
+    {
+     "label": "Kitco (Dec 4): Gold's recovery faces critical test as Fed and inflation take center stage",
+     "url": "https://www.kitco.com/news/article/2026-12-04/golds-recovery-faces-critical-test-fed-and-inflation-take-center-stage"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, Friday Dec 4 New York close; weekly change against Friday Nov 27 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "The American Conservative (Dec 4): Iran war day 280, Tehran ready for dialogue amid Hormuz hostilities",
-     "url": "https://www.theamericanconservative.com/iran-war-day-280-tehran-ready-for-dialogue-amid-hormuz-hostilities/"
-    },
-    {
-     "label": "Kitco (Dec 4): Gold bounces near session lows after US economy lost 6K jobs",
-     "url": "https://www.kitco.com/news/article/2026-12-04/gold-price-bounce-near-session-lows-after-us-economy-lost-6k-jobs-november"
     }
    ]
   },
   {
    "id": "positioning",
    "title": "Positioning",
-   "figure": "Hedge funds (CFTC, Nov 24): USD index −0.6K, EUR −56.2K, GBP +26.9K, JPY −7.7K, CHF −16.8K, CAD −71.8K, AUD +36.0K, NZD −21.1K; asset managers GBP −99.1K, AUD −177.3K, EUR +150.6K",
-   "read": "The latest weekly figures, from late November, show hedge funds betting against the Canadian dollar most. They bet on the pound and the Aussie, where big long-term investors take the other side. A newer report came out on Friday, December 4 and is not added yet.",
+   "figure": "Hedge funds (CFTC, Dec 1): USD index −1.5K, EUR −62.7K, GBP +20.7K, JPY −25.5K (−17.8K w/w), CHF −12.1K, CAD −64.4K, AUD +9.6K (−26.4K w/w), NZD −19.0K; asset managers EUR +188.2K, GBP −94.6K, AUD −137.6K",
+   "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro.",
    "sources": [
     {
-     "label": "Blue Street positioning (CFTC Commitments of Traders, report of Nov 24)",
+     "label": "Blue Street positioning (Hercules, CFTC report for Tuesday, Dec 1)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
-    },
-    {
-     "label": "CFTC Traders in Financial Futures (futures only)",
-     "url": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if"
     }
    ]
   },
