@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:50:00Z",
+  "updated": "2026-12-06T12:00:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -18,9 +18,9 @@
       "text": "The pound climbed back above $1.30 on Friday, December 4 after weak US jobs figures, though it is still heading for its worst week since May. A Bank of England rate rise on December 17 is largely expected, so the pound now leans more on what happens to US rates."
     },
     "JPY": {
-      "lean": "bearish",
-      "ts": "2026-12-04T14:50:00Z",
-      "text": "The yen firmed to about 160.5 per dollar on Friday, December 4 after weak US jobs figures, but it is still near its weakest in more than a year. Finance Minister Satsuki Katayama's warnings keep official yen buying possible, while the wide gap with US rates and oil risk from the Strait of Hormuz weigh on it before the Bank of Japan decides on December 18."
+      "lean": "mixed",
+      "ts": "2026-12-06T12:00:00Z",
+      "text": "The yen is near 160.5 per dollar, still close to its weakest in more than a year. Japan's Kyodo news agency reported on Sunday, December 6 that the Bank of Japan has told the government it will raise rates to 1.5% on December 18, which offers support, but higher oil prices from the Iran war and the Fed's own expected rise on December 9 pull the other way."
     },
     "CHF": {
       "lean": "bearish",
@@ -44,16 +44,148 @@
     },
     "XAU": {
       "lean": "mixed",
-      "ts": "2026-12-04T23:55:00Z",
-      "text": "Gold ended the week of December 4 near $3,780 an ounce, up about 3.5%, after weak US jobs figures cut expectations for Fed rate rises in 2027. A rise on December 9 is still expected, and hot US inflation figures on December 10 could pull gold back."
+      "ts": "2026-12-06T12:00:00Z",
+      "text": "Gold ended the week of December 4 near $3,780 an ounce, up about 3.5%, after weak US jobs figures. More tanker attacks near Hormuz over the weekend add to safe-haven demand, while a Fed rate rise on December 9 and US inflation figures on December 10 could pull it back."
     },
     "OIL": {
-      "lean": "mixed",
-      "ts": "2026-12-05T03:50:00Z",
-      "text": "Brent crude closed near $91.60 a barrel on Friday, December 4, its second daily fall, as record US output and rising US stocks outweighed the war. Iran says tankers keep hitting mines in the Strait of Hormuz, and the US lost an F-16 near Iran that evening, so the risk of a sudden jump has not gone away."
+      "lean": "bullish",
+      "ts": "2026-12-06T12:00:00Z",
+      "text": "Brent crude closed near $91.60 a barrel on Friday, December 4, as record US output weighed on prices. Over the weekend Iran said five more tankers caught fire near the Strait of Hormuz on Saturday, December 5, and the cause of a lost US F-16 is still disputed, so war risk is back in front when trading reopens."
     }
   },
   "items": [
+    {
+      "id": "kelo-reuters-boj-tells-government-hike-15-20261206",
+      "date": "2026-12-06",
+      "source": "KELO (Reuters)",
+      "url": "https://kelo.com/2026/12/06/boj-has-told-japan-government-it-plans-to-raise-rate-to-1-5-next-week-kyodo-reports/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/06/2026-12-06T080334Z_1_LYNXMPEMB5042_RTROPTP_3_JAPAN-BOJ.JPG",
+      "headline": "Bank of Japan has told the government it plans to raise rates to 1.5%, Kyodo reports",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Japan's Kyodo news agency reported on Sunday, December 6 that the Bank of Japan has told the government it plans to raise its main interest rate to 1.5% from 1.25%. The bank meets on December 17 and 18.",
+      "beats": {
+        "was": "The yen has been near its weakest in more than a year, around 160 to 161 per dollar, because Japanese interest rates sit far below US rates. Governor Kazuo Ueda has been hinting at another rise.",
+        "happened": "Kyodo said the central bank has told the government of its plan, after Reuters reported on Friday, December 4 that a rise was all but certain. People familiar with the bank's thinking say it expects price pressure to build in 2027, from high business costs, food prices, the weak yen and heavy government spending.",
+        "means": "A rate rise in December now looks close to settled, and the bank expects more inflation ahead. Many in the market think rates could reach 1.75% or 2% by June 2027 before the bank pauses.",
+        "fx": "Higher Japanese rates make the yen more rewarding to hold and narrow the gap with the US. But a well-flagged move may do little on its own, since the Federal Reserve is also expected to raise rates on December 9, so what the bank says about further rises matters most."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "A near-certain Bank of Japan rate rise, with more expected in 2027, gives the yen some support."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Higher Japanese rates slightly narrow the US rate advantage over the yen."
+        }
+      ],
+      "watch": "Whether the Bank of Japan raises rates to 1.5% on December 18, and what Governor Kazuo Ueda says about rises in 2027."
+    },
+    {
+      "id": "thenational-mi6-iran-could-restart-war-20261206",
+      "date": "2026-12-06",
+      "source": "The National",
+      "url": "https://www.thenationalnews.com/news/gulf/2026/12/06/mi6-chief-warns-irans-actions-could-reignite-war/",
+      "image": "https://www.thenationalnews.com/resizer/v2/GVDCHY75GYHHCUKYEA5RBCSAVE.jpg?auth=4a29abc6fed4fcd078227d681277fa52300bd00592a8bf0816a16556db70a580&smart=true&width=1200&height=630",
+      "headline": "Head of UK spy agency MI6 warns Iran's actions could restart the war",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "risk",
+      "summary": "Blaise Metreweli, head of Britain's foreign intelligence service MI6, said at the Doha Forum in Qatar on Sunday, December 6 that Iran's rearming, pressure on its neighbours and grip on the Strait of Hormuz could restart the war. She expects a tense, unsettled 2027.",
+      "beats": {
+        "was": "The war began on February 28 when the US and Israel attacked Iran. A ceasefire did not settle the main disputes, and fighting has since eased into a contest over shipping through Hormuz.",
+        "happened": "Metreweli said Iran's assertive moves are exactly what could bring back full war. She warned against a deal that only pauses fighting, and said a lasting settlement must let every country in the region live without fear.",
+        "means": "A senior Western official is openly saying the risk of renewed full-scale war is real. It is a warning, not a new event, but it suggests Western governments do not see a peace deal close.",
+        "fx": "On its own it adds little, but it supports the case that oil's war risk will last into 2027."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A public warning that the war could restart keeps a risk premium in oil prices."
+        }
+      ],
+      "watch": "Whether Qatar- and Pakistan-led peace talks make any progress, and whether attacks on ships keep rising."
+    },
+    {
+      "id": "middleeasteye-irgc-five-tankers-fire-hormuz-20261205",
+      "ts": "2026-12-06T00:01:00Z",
+      "source": "Middle East Eye",
+      "url": "https://middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
+      "image": "https://www.middleeasteye.net/sites/default/files/2026-09/Vessels%20near%20the%20Strait%20of%20Hormuz%2C%20as%20seen%20from%20Musandam%2C%20Oman%2C%2031%20August%202026%20%28Reuters%29.JPG",
+      "headline": "Iran says five tankers caught fire near Hormuz on Saturday, December 5",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's Revolutionary Guard said five tankers were hit by explosions and caught fire east of the Strait of Hormuz on Saturday, December 5, while moving oil between ships on a route Iran bans. Only one hit has been confirmed by an outside source so far.",
+      "beats": {
+        "was": "The US and Israel went to war with Iran on February 28, and Iran has since limited shipping through the Strait of Hormuz, the narrow sea lane that carries much of the world's oil. On Friday, December 4, Iran said three tankers struck mines there.",
+        "happened": "The Revolutionary Guard, Iran's main military force, said five tankers that had switched off their tracking systems were hit while passing oil to larger ships. The UK's maritime security agency confirmed one ship was struck by an unknown object in the Gulf of Oman, with the fire put out and the crew safe.",
+        "means": "Iran is now claiming more ships hit each day, a sign it is tightening its hold on who may use the route. Even if some claims prove overstated, ship owners and insurers have more reason to stay away.",
+        "fx": "It came during the weekend, so the first market reaction is when trading reopens in the evening of Sunday, December 6. It adds to the risk of higher oil prices, which tends to help oil-exporting currencies such as the Canadian dollar and hurt big oil importers such as Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "More tankers hit near Hormuz, even if only one is confirmed, raises the risk to Gulf oil supply."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rising danger at sea adds a little to demand for gold as a safe place to hold money."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys almost all its oil abroad, so a higher oil bill is a drag on the yen."
+        }
+      ],
+      "watch": "Whether ship trackers or the UK agency confirm more of the five hits, and where Brent crude opens in the evening of Sunday, December 6."
+    },
+    {
+      "id": "aljazeera-f16-cause-disputed-hormuz-20261205",
+      "date": "2026-12-05",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-02T064709Z_2001710865_RC2HZOAUUI53_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ-1796472500.jpg?resize=1920%2C1440",
+      "headline": "Cause of the US F-16 loss near Hormuz is disputed",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "risk",
+      "summary": "US Central Command said on Friday, December 4 that the pilot of an F-16 that went down near Oman's coast was rescued and the cause is being investigated. A US official told CBS a ground-launched missile was likely to blame, while Iran's military said another US jet shot it down.",
+      "beats": {
+        "was": "The US and Israel have been at war with Iran since February 28. Talks led by Qatar and Pakistan have not produced a peace deal, and the two sides fight mostly over control of the Strait of Hormuz.",
+        "happened": "Central Command, the US military's Middle East headquarters, said the pilot ejected near Oman and is in good condition. Accounts of the cause clash: a US official pointed to a missile fired from the ground, Iran blamed friendly fire, and President Donald Trump said it is not yet known.",
+        "means": "If Iran shot the jet down, it would be its first F-16 kill of the war and could invite a stronger US reply. If not, the incident is likely to fade.",
+        "fx": "Markets were closed for the weekend, so any effect shows when trading reopens in the evening of Sunday, December 6. A confirmed shoot-down would add to oil's war risk."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The chance Iran downed a US jet keeps the risk of wider fighting near Gulf oil routes alive."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Unclear but serious military news adds a little to demand for gold as a safe place to hold money."
+        }
+      ],
+      "watch": "What the US investigation finds about the cause, and whether the US responds."
+    },
     {
       "id": "malaymail-afp-us-f16-lost-near-iran-20261204",
       "ts": "2026-12-05T02:01:00Z",
@@ -1217,150 +1349,6 @@
         }
       ],
       "watch": "The US jobs report for November on Friday, December 4, expected to show about 90,000 new jobs and 4.1% unemployment."
-    },
-    {
-      "id": "investing-bitcoin-selloff-haven-gold-yen-20261203",
-      "ts": "2026-12-03T12:47:00Z",
-      "source": "Investing.com",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-selloff-drives-haven-demand-124715312.html",
-      "image": null,
-      "headline": "Bitcoin slump sends money into gold, silver, the yen and the franc",
-      "story": "gold-fed",
-      "story_title": "Gold and Federal Reserve rate rises",
-      "pillar": "risk",
-      "summary": "Bitcoin fell about 12-15% on Thursday, December 3, to near $51,000, its lowest since 2024, and investors moved money into gold, silver, government bonds, the yen and the Swiss franc.",
-      "beats": {
-        "was": "Gold fell to its lowest in more than a year in late November as the Federal Reserve kept raising rates, and bitcoin had already lost about a third of its value in a month.",
-        "happened": "US security officials and big tech firms urged companies to speed up upgrades to encryption that can withstand future quantum computers, raising doubts about the security of cryptocurrencies. Bitcoin slid to about $51,000, while gold rose more than 2% to near $3,760 an ounce and silver gained about 3%.",
-        "means": "The fall in bitcoin was about fears over its technology, not the wider economy, but it pushed investors toward older safe places to hold money. That adds to the support gold already had from softer US hiring signs.",
-        "fx": "Gold had its biggest daily gain in weeks, and the yen and franc firmed a little against the dollar. The dollar itself still held above 105 on the dollar index."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Money leaving crypto went into gold, lifting it about 2% in a day."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The yen gained a little as investors sought safety."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The franc also drew some safe-haven buying."
-        }
-      ],
-      "watch": "Whether bitcoin steadies, and whether gold holds its gains after the US jobs report on Friday, December 4."
-    },
-    {
-      "id": "investing-reuters-australia-trade-surplus-15bn-20261203",
-      "date": "2026-12-03",
-      "source": "Reuters via Investing.com",
-      "url": "https://ca.investing.com/news/economic-indicators/australia-trade-balance-falls-more-than-expected-in-oct-4991979",
-      "image": "https://content-media.investing.com/news/LYNXMPED0C09A_L.jpg",
-      "headline": "Australia's trade surplus shrank to A$1.5 billion in October as fuel imports rose",
-      "story": "rba-hikes",
-      "story_title": "Reserve Bank of Australia: inflation and rate rises",
-      "pillar": "growth",
-      "summary": "Australia sold A$1.54 billion more goods abroad than it bought in October, figures out on Thursday, December 3, down from A$2.78 billion in September and in line with forecasts, as fuel imports rose and iron ore and gold exports slipped.",
-      "beats": {
-        "was": "Australia earns much of its income from selling iron ore, gas and gold abroad. On Wednesday, December 2 its economy was shown to have grown just 0.3% in July to September, less than expected, ahead of the Reserve Bank of Australia's decision on December 8.",
-        "happened": "Exports fell 0.9% from September and imports rose 1.8%. Higher fuel bills, pushed up by the Iran war, and lower iron ore and gold sales roughly halved the surplus, which matched what economists expected.",
-        "means": "Australia still earns more from trade than it spends, but by less, and costly fuel imports are eating into the gain. Because the figure was expected, it adds little to the rate debate.",
-        "fx": "Slight downward pressure on the Australian dollar, as a smaller surplus means less foreign money coming in to buy it."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A smaller trade surplus, though in line with forecasts."
-        }
-      ],
-      "watch": "The Reserve Bank of Australia's rate decision on December 8, and iron ore prices."
-    },
-    {
-      "id": "yahoo-reuters-irgc-tanker-sea-mine-drone-20261203",
-      "ts": "2026-12-03T10:56:00Z",
-      "source": "Reuters via Yahoo",
-      "url": "https://www.yahoo.com/news/world/articles/irans-revolutionary-guards-tanker-hit-105648452.html",
-      "image": null,
-      "headline": "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Iran's Revolutionary Guards said on Thursday, December 3 that an oil tanker exploded and caught fire after hitting a sea mine in the Strait of Hormuz, and Iranian media said a US drone was shot down nearby.",
-      "beats": {
-        "was": "The US-Israeli war with Iran has made the Strait of Hormuz, the route for about a fifth of the world's oil, dangerous for ships. The US has been escorting tankers out, and Iran calls the route they use unauthorised.",
-        "happened": "The Guards' navy said the unnamed tanker was trying to slip out by the southern route under cover of US military aircraft. The claim was not confirmed by others, and no casualties were reported. Iranian state media also said the army downed a US spy drone west of the strait.",
-        "means": "Mines on the exit route raise the cost and risk of every tanker leaving the Gulf, and a downed US drone is one more step toward direct clashes. Oil had already priced in a lot of this, so the move was small.",
-        "fx": "Keeps oil supported, which helps the Canadian dollar a little and weighs a little on oil importers such as Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Mines on the US-escorted exit route add to supply risk."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Canada exports oil, so firmer prices help a little."
-        }
-      ],
-      "watch": "Whether the tanker is named and confirmed by others, and any US response to the drone claim."
-    },
-    {
-      "id": "thelibrary-dollar-breaks-105-sterling-kiwi-lows-20261203",
-      "ts": "2026-12-03T10:31:00Z",
-      "source": "The Library",
-      "url": "https://thelibraryestate.com/forex-london-morning-update-dollar-breaks-105-as-sterling-and-kiwi-set-new-lows-dec-3-2026/",
-      "image": "https://thelibraryestate.com/wp-content/uploads/2026/11/library-global-markets-graphic.jpg",
-      "headline": "Dollar breaks 105 as sterling and the New Zealand dollar set new lows",
-      "story": "fed-hikes",
-      "story_title": "The Federal Reserve keeps raising rates",
-      "pillar": "policy",
-      "summary": "The dollar index rose above 105 on Thursday, December 3, its highest in 21 months, pushing the pound below $1.30 and the New Zealand dollar to just under 54 US cents, its lowest in 17 years.",
-      "beats": {
-        "was": "The Federal Reserve, the US central bank, is raising interest rates to fight inflation, while most other central banks are close to the end of their rises. That gap has lifted the dollar since October.",
-        "happened": "The dollar index, which tracks the dollar against six major currencies, reached about 105.1 in London trading. The euro slipped to about $1.081, the pound to about $1.297, and the dollar hit a 20-month high of about 0.852 Swiss francs. Markets see a quarter-point Fed rate rise on Wednesday, December 9 as almost certain and expect about three rises by mid-2027.",
-        "means": "Money keeps moving toward the dollar because it pays more and the US economy is still growing. Little stands in the way before the US jobs report on Friday, December 4, though some banks, such as Commerzbank, think hopes for a January Fed rise have gone too far.",
-        "fx": "Pressure for the dollar to keep rising. The New Zealand dollar, the pound, the euro and the Swiss franc are the ones giving the most ground."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A near-certain Fed rate rise keeps money flowing into the dollar."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "At its lowest since 2009 because New Zealand's rates are far below US rates."
-        },
-        {
-          "ccy": "GBP",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Fell below $1.30, near its weakest since April 2025."
-        },
-        {
-          "ccy": "CHF",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The franc is the week's weakest major against the dollar."
-        }
-      ],
-      "watch": "The US jobs report on Friday, December 4: a weak number would cool bets on more Fed rises and could stop the dollar's climb."
     }
   ]
 }
