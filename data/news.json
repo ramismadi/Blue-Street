@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:00:00Z",
+  "updated": "2026-12-06T16:10:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "mixed",
-      "ts": "2026-12-06T12:00:00Z",
-      "text": "The yen is near 160.5 per dollar, still close to its weakest in more than a year. Japan's Kyodo news agency reported on Sunday, December 6 that the Bank of Japan has told the government it will raise rates to 1.5% on December 18, which offers support, but higher oil prices from the Iran war and the Fed's own expected rise on December 9 pull the other way."
+      "ts": "2026-12-06T16:10:00Z",
+      "text": "The yen is near 160.5 per dollar, still close to its weakest in more than a year. Japan's Kyodo news agency reported on Sunday, December 6 that the Bank of Japan has told the government it will raise rates to 1.5% on December 18, which offers support, but the weekend's attacks in Saudi Arabia and near Hormuz threaten a higher oil bill, and the Fed's own expected rise on December 9 pulls the other way."
     },
     "CHF": {
       "lean": "bearish",
@@ -44,16 +44,88 @@
     },
     "XAU": {
       "lean": "mixed",
-      "ts": "2026-12-06T15:00:00Z",
-      "text": "Gold ended the week of December 4 near $3,780 an ounce, up about 3.5%, after weak US jobs figures. More tanker attacks near Hormuz and a new US-Iran incident at sea over the weekend of December 5 add to safe-haven demand, while a Fed rate rise on December 9 and US inflation figures on December 10 could pull it back."
+      "ts": "2026-12-06T16:10:00Z",
+      "text": "Gold ended the week of December 4 near $3,780 an ounce, up about 3.5%, after weak US jobs figures. A drone strike in Riyadh and more tanker attacks near Hormuz over the weekend of December 5 and 6 add to safe-haven demand, while a Fed rate rise on December 9 and US inflation figures on December 10 could pull it back."
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-12-06T15:00:00Z",
-      "text": "Brent crude closed near $91.60 a barrel on Friday, December 4. Over the weekend Iran said five more tankers caught fire near the Strait of Hormuz, a tanker was hit off Fujairah, the UAE's route around the strait, and Iran claimed it seized a US Navy drone boat, so war risk is back in front when trading reopens. Calls for diplomacy from Gulf neighbours and Iran at the Doha Forum offer only a small offset."
+      "ts": "2026-12-06T16:10:00Z",
+      "text": "Brent crude closed near $91.60 a barrel on Friday, December 4. Over the weekend a drone hit a landmark tower in Riyadh after Yemen's Houthis named it and Saudi Aramco's head office as targets, more tankers were hit off the UAE coast and near Hormuz, and Iran claimed it seized a US Navy drone boat, so war risk is back in front when trading reopens. Calls for diplomacy at the Doha Forum offer only a small offset."
     }
   },
   "items": [
+    {
+      "id": "yahoo-reuters-drone-hits-riyadh-faisaliah-tower-20261206",
+      "ts": "2026-12-06T15:33:00Z",
+      "source": "Yahoo News (Reuters)",
+      "url": "https://www.yahoo.com/news/articles/drone-strikes-riyadh-landmark-faisaliah-153330813.html",
+      "image": null,
+      "headline": "Drone hits Riyadh's Faisaliah Tower a day after a Houthi threat",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "risk",
+      "summary": "A drone struck the Faisaliah Tower, a landmark office and hotel skyscraper in central Riyadh, on Sunday, December 6, a Reuters reporter saw. Yemen's Houthi rebels had threatened the tower and Saudi Aramco's head office a day earlier.",
+      "beats": {
+        "was": "The Houthis, an Iran-backed group in Yemen, have fired at Saudi Arabia as part of the wider war with Iran that began on February 28. Saudi air defences shot down a Houthi missile aimed at the Riyadh area on Friday, December 4.",
+        "happened": "On Saturday, December 5 the Saudi-led coalition told people to leave a fuel depot in Sanaa, Yemen's capital, before strikes on it. The Houthis answered by naming the Faisaliah Tower and Aramco's Riyadh office as targets and calling Saudi airspace unsafe. On Sunday, December 6 a drone flew low over Riyadh and hit the tower, causing a fireball. Neither side had commented and no casualties were reported at first.",
+        "means": "This is the first reported hit on a building in the Saudi capital in this round of fighting, and the Houthis have now named the head office of the world's biggest oil company as a target. The war is reaching deeper into Saudi Arabia, not only the sea lanes.",
+        "fx": "It landed during the weekend, so markets first react when trading reopens on the evening of Sunday, December 6. A threat to Saudi Arabia adds to the war premium in oil, which helps the Canadian dollar and weighs on big oil buyers like Japan, and lifts demand for gold."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "A hit in Riyadh and a named threat to Aramco raise the risk to the world's largest oil exporter."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A wider Gulf war adds demand for gold as a safe holding."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys nearly all its oil abroad, so a higher oil price weighs on the yen."
+        }
+      ],
+      "watch": "Whether Saudi Arabia confirms damage or casualties, whether Aramco sites are hit, and where Brent crude opens on the evening of Sunday, December 6."
+    },
+    {
+      "id": "arabnews-reuters-tanker-hit-khor-fakkan-20261206",
+      "ts": "2026-12-06T12:21:00Z",
+      "source": "Arab News (Reuters)",
+      "url": "https://arabnews.com/middle-east/maritime-authority-unknown-projectile-strikes-tanker-off-khor-fakkan-uae-3015451",
+      "image": "https://assets.maestronewsroom.com/media/shared/arabnews-import/2026/08/4743832-1218787090.jpg",
+      "headline": "Another tanker hit off the UAE coast, this time near Khor Fakkan",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "The UK's maritime security agency said a tanker at anchor about 13 nautical miles east of Khor Fakkan in the United Arab Emirates was hit by an unknown projectile on Sunday, December 6. All crew were safe and no oil was spilled.",
+      "beats": {
+        "was": "Since the war with Iran began on February 28, Iran has kept most ships out of the Strait of Hormuz. The UAE's east coast ports, Fujairah and Khor Fakkan, sit outside the strait and have become its main route around it. Tankers off Fujairah were hit on Friday, December 4 and Saturday, December 5.",
+        "happened": "UK Maritime Trade Operations, a British navy office that tracks shipping threats, reported the strike and told ships to move with care while it investigates. No one has said who fired, and no group has claimed it.",
+        "means": "Attacks are moving north along the UAE coast and now reach Khor Fakkan, so the ports Gulf oil relies on to avoid Hormuz look less safe. Ship insurers and owners have more reason to charge more or stay away.",
+        "fx": "More risk on the route around Hormuz supports oil prices when trading reopens on the evening of Sunday, December 6. That helps oil exporters such as Canada and hurts big oil importers such as Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Another hit off the UAE puts the route around Hormuz further at risk."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan imports almost all its oil, so more supply risk weighs on its trade balance."
+        }
+      ],
+      "watch": "Whether the attacks are claimed, and whether oil loadings at Fujairah and Khor Fakkan slow."
+    },
     {
       "id": "kelo-reuters-boj-tells-government-hike-15-20261206",
       "date": "2026-12-06",
@@ -146,6 +218,33 @@
         }
       ],
       "watch": "Whether the US Navy confirms or denies the loss of the drone boat, and how the US responds."
+    },
+    {
+      "id": "1news-isna-iran-army-tanker-mine-hormuz-20261206",
+      "ts": "2026-12-06T11:30:00Z",
+      "source": "1news.az (ISNA)",
+      "url": "https://1news.az/en/news/20261206150505484-ISNA-Another-tanker-hit-a-mine-in-the-Strait-of-Hormuz",
+      "image": "https://1news.az/images/2026/12/06/20261206150505484/thumb.jpg?2026-12-06+15%3A30%3A51",
+      "headline": "Iran's army says another tanker hit a mine near Hormuz",
+      "story": "iran-war-hormuz",
+      "story_title": "The Iran war and the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's army said on Sunday, December 6 that an oil tanker struck a sea mine in the eastern part of the Strait of Hormuz and caught fire, according to the Iranian news agency ISNA. No outside source has confirmed it yet.",
+      "beats": {
+        "was": "Iran has limited shipping through the Strait of Hormuz, the narrow sea lane that carries much of the world's oil, since the war began on February 28. Its forces said three tankers hit mines on Friday, December 4 and five caught fire on Saturday, December 5.",
+        "happened": "The army said the tanker had switched off its tracking system, ignored warnings and sailed into a zone Iran has closed. It gave no ship name or other details.",
+        "means": "Iran keeps reporting hits on ships that use the strait without its permission, which reads as a warning to every owner thinking of trying. The claim is unconfirmed, so its weight depends on whether others back it up.",
+        "fx": "It adds a little to the risk of tighter oil supply when trading reopens on the evening of Sunday, December 6, which leans on oil importers such as Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "An unconfirmed mine strike adds to the danger for ships in the strait."
+        }
+      ],
+      "watch": "Whether ship trackers or the UK agency confirm the mine strike and name the ship."
     },
     {
       "id": "turkiyetoday-six-ministers-doha-deescalate-20261206",
@@ -1268,105 +1367,6 @@
         }
       ],
       "watch": "Further attacks on ships near the Strait of Hormuz, and the next weekly US crude stock figures on Wednesday, December 9."
-    },
-    {
-      "id": "finscans-eurusd-10818-sixth-loss-20261203",
-      "ts": "2026-12-03T16:05:00Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/03/eurusd-slips-to-10818-as-hawkish-fed-outlook-drives-dollar",
-      "image": null,
-      "headline": "Euro falls for a sixth day to about $1.082, its lowest since April 2025",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "policy",
-      "summary": "The euro slipped to about $1.082 on Thursday, December 3, heading for a sixth straight daily fall, as strong US figures backed more Federal Reserve rate rises.",
-      "beats": {
-        "was": "Both the Federal Reserve and the European Central Bank are expected to raise rates in December, the Fed on December 9 and the ECB on December 17. Euro area inflation eased to 3.7% in November, below forecasts.",
-        "happened": "US weekly jobless claims fell to 181,000 and a survey of US service firms beat forecasts on Thursday, December 3. The euro dropped to around $1.082, with markets also pricing more Fed rises early in 2027.",
-        "means": "Markets expect the Fed to keep raising rates into 2027, while easing inflation makes it harder for the ECB to promise more after December. That gap favours the dollar over the euro.",
-        "fx": "The euro is under pressure from the gap in rate outlooks, and worries over France's budget add to it. The US jobs report on Friday, December 4 could change the picture if it is weak."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The Fed looks set to raise rates further than the ECB, which draws money to the dollar."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Strong US figures keep more Fed rate rises in view."
-        }
-      ],
-      "watch": "The US jobs report for November on Friday, December 4, and whether ECB members signal more rate rises in 2027."
-    },
-    {
-      "id": "actionforex-us-ism-services-558-20261203",
-      "ts": "2026-12-03T15:08:00Z",
-      "source": "ActionForex",
-      "url": "https://www.actionforex.com/live-comments/662993-us-ism-services-rises-to-55-8-as-new-orders-surge-but-employment-contracts/",
-      "image": "https://www.actionforex.com/wp-content/uploads/featured-images/f-usa4.jpg",
-      "headline": "US service firms grow faster in November as new orders jump",
-      "story": "fed-hikes",
-      "story_title": "The Fed's rate rises and the strong dollar",
-      "pillar": "growth",
-      "summary": "The Institute for Supply Management's survey of US service firms rose to 55.8 in November from 54.5, beating forecasts, with new orders the strongest since December 2021.",
-      "beats": {
-        "was": "The Federal Reserve is expected to raise interest rates on Wednesday, December 9, and the dollar is at a 21-month high on signs the US economy is still running hot. Readings above 50 in this survey mean service firms are growing.",
-        "happened": "The survey, out on Thursday, December 3, showed business activity and new orders climbing sharply. Hiring at service firms shrank, with the jobs part falling to 48.9, and the prices firms pay eased but stayed high at 68.5.",
-        "means": "Demand for US services is picking up rather than fading, and price pressure is still strong. That backs the case for more Fed rate rises, even though firms are cautious about hiring.",
-        "fx": "Strong demand and high prices support the dollar. The weak hiring part is a reminder that the official November jobs report on Friday, December 4 matters more."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Services demand beat forecasts, backing more Fed rate rises."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher expected US rates make gold, which pays no interest, less attractive."
-        }
-      ],
-      "watch": "The US jobs report for November on Friday, December 4, and the Fed decision on Wednesday, December 9."
-    },
-    {
-      "id": "finscans-usdcad-14263-us-data-20261203",
-      "ts": "2026-12-03T15:08:00Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/03/usdcad-rallies-to-14263-as-us-economic-data-bolsters",
-      "image": null,
-      "headline": "Canadian dollar gives back ground, near 1.426 per US dollar after strong US figures",
-      "story": "boc-outlook",
-      "story_title": "Bank of Canada: inflation and the rate path",
-      "pillar": "policy",
-      "summary": "The Canadian dollar eased to about 1.426 per US dollar on Thursday, December 3, as strong US jobless claims and services figures lifted the US dollar.",
-      "beats": {
-        "was": "The Canadian dollar hit a six-day high on Wednesday, December 2, as markets raised the odds of a Bank of Canada rate rise on December 9. The US dollar is at its strongest in 21 months.",
-        "happened": "US weekly jobless claims fell to 181,000 and a survey of US service firms beat forecasts, pushing the US dollar up against the Canadian dollar. TD Securities expects the Bank of Canada to raise its rate to 2.75% on December 9 and call it the last rise for now.",
-        "means": "A Canadian rate rise is largely expected, so the loonie needs more than that to gain. If the bank hints it may go further, as Governor Tiff Macklem has suggested is possible, that would help it.",
-        "fx": "US strength is pulling the Canadian dollar back. Canada's and the US's jobs reports, both on Friday, December 4, are the next big moves."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Firm US data lifted the US dollar and erased part of the loonie's gain."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Low layoffs and strong service demand back more Fed rate rises."
-        }
-      ],
-      "watch": "Canada's and the US's November jobs reports on Friday, December 4, and the Bank of Canada decision on Wednesday, December 9."
     }
   ]
 }
