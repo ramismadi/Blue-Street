@@ -1,22 +1,18 @@
 {
- "updated": "2026-12-07T07:58:00-06:00",
+ "updated": "2026-12-07T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Dec hike ~97%; BoC ~88% to 2.75%; RBNZ consensus 3.00%, market <50%; RBA hold ~97% at 4.85%; SNB hold ~83%; ECB Dec hike ~95–97%",
-   "read": "Five central banks decide this week. Australia is expected to hold tonight, New Zealand is a close call on Tuesday, and the Fed and the Bank of Canada are expected to hike on Wednesday. In Europe, the head of the Bank of France backed a December hike over the weekend.",
+   "figure": "Fed Dec hike ~95%, 2027 hikes priced two (from three); BoC ~88% to 2.75%; RBNZ 25/27 economists 3.00%, market <50%; RBA hold ~97% at 4.85%; SNB hold ~83%; ECB Dec ~97%; BoE Dec ~85%; BoJ Dec ~94%",
+   "read": "Five central banks decide this week. Australia is expected to hold tonight, New Zealand is a close call on Tuesday, and the Fed and Bank of Canada are expected to hike on Wednesday. The future head of the European Central Bank backed its steady pace of hikes, which helped the euro.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 7)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 7, 3:00 PM CT)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "investingLive (Dec 6): ECB hike probably necessary in December, says Moulin",
-     "url": "https://investinglive.com/central-banks/ecb-hike-probably-necessary-in-december-with-inflation-at-3-7-says-moulin/"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 7): times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 7): times, forecasts and outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -24,35 +20,39 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "German factory orders Oct −3.1% m/m vs +1% fcst; euro-area GDP Q3 +0.4% q/q confirmed; US payrolls Nov −6K",
-   "read": "German factory orders fell sharply in October, and the euro area is growing only slowly. US hiring stalled in November while Canada kept beating forecasts.",
+   "figure": "German factory orders Oct −3.1% m/m vs +1% fcst; euro-area GDP Q3 +0.4% q/q; US payrolls Nov −6K; Nasdaq −1.7% midday Dec 7",
+   "read": "German factories are weak and the euro area is growing only slowly. US hiring stalled in November while Canada kept beating forecasts. A new slide in US tech shares raises questions about the AI spending boom behind US growth.",
    "sources": [
+    {
+     "label": "Blue Street calendar (Hercules, Dec 7): times, forecasts and outcomes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "AP via BNN Bloomberg (Dec 7): Market turmoil hits tech again as Nasdaq slides and Tesla tumbles",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/07/market-turmoil-hits-tech-again-as-nasdaq-slides-17-and-tesla-tumbles-10/"
+    },
     {
      "label": "Reuters via WHBL (Dec 7): German industrial orders fall 3.1% in October",
      "url": "https://whbl.com/2026/12/07/german-industrial-orders-fall-3-1-in-october/"
-    },
-    {
-     "label": "FinScans (Dec 7): Eurozone GDP confirmed at 1.3% annual growth in third quarter",
-     "url": "https://finscans.com/news/2026/12/07/eurozone-gdp-confirmed-at-13-annual-growth-in-third-quarter"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 7): times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US CPI Nov forecast 3.7% y/y, core 2.9% (Thu Dec 10); Swiss CPI Nov 1.4%",
-   "read": "US inflation for November lands on Thursday, a day after the Fed decides, and is expected to stay near 3.7%. Costly energy keeps inflation in Europe and the UK well above goal, though oil gave back its weekend jump on Monday.",
+   "figure": "US CPI Nov forecast 3.7% y/y, core 2.9% (Thu Dec 10); Brent settle $89.89; Swiss CPI Nov 1.4%; euro-area producer prices Oct +13.1% y/y (Hercules)",
+   "read": "US inflation for November lands on Thursday, a day after the Fed decides, and is expected to stay well above the Fed's goal. Oil's slide below $90 a barrel eases some of the energy pressure on prices in Europe, the UK and the US.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 7): times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 7): times, forecasts and outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 7)",
+     "label": "MarketWatch (Dec 7): Oil prices settle at two-week lows as rising supplies outweigh tanker attacks",
+     "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-stocks-investors-await-fed-next-interest-rate-decision/card/rising-crude-supplies-outweigh-concerns-over-middle-east-tanker-attacks-oil-prices-settle-at-two-week-lows--073rlrgw6aTg4vIGcUlN"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 7, 3:00 PM CT)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
@@ -60,23 +60,19 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Five tankers hit off the UAE Dec 4–6 (UKMTO); Faisaliah Tower drone strike Dec 6; US 10Y ~5.02%",
-   "read": "Weekend attacks on tankers and a Riyadh tower rattled the Gulf, but markets shrugged them off on Monday. Calmer tech shares helped the Aussie and kiwi, and the dollar eased.",
+   "figure": "Nasdaq −1.7%, Nvidia −6.5%, Tesla −10.9% midday (AP); UKMTO 236-26 tanker hit in Hormuz, no damage; US 10Y ~5.02%",
+   "read": "US tech shares slid again as Nvidia delayed a filing and Tesla ended merger talks with SpaceX, and Gulf tanker attacks went on. Yet the yen and franc barely gained, so nervous markets are not driving currencies before the Fed.",
    "sources": [
     {
-     "label": "Maritime Executive - US forces disable Iran-linked LPG carrier in Gulf of Oman, Dec 7 (Gas Eliot, Nave Andromeda, Alexandra IDs per Noam Raydan tracking)",
-     "url": "https://maritime-executive.com/article/u-s-forces-disable-iran-linked-tanker-in-gulf-of-oman"
+     "label": "AP via BNN Bloomberg (Dec 7): Market turmoil hits tech again as Nasdaq slides and Tesla tumbles",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/07/market-turmoil-hits-tech-again-as-nasdaq-slides-17-and-tesla-tumbles-10/"
     },
     {
-     "label": "Reuters via ThePrint (Dec 6): Riyadh's Faisaliah Tower struck by drone in Houthi attack",
-     "url": "https://theprint.in/world/riyadhs-faisaliah-tower-struck-by-drone-in-houthi-attack/3119366/"
+     "label": "IANS via Hi India (Dec 7): All 23 Indian seafarers safe after projectile attack on MT Alexandra off Khor Fakkan",
+     "url": "https://hiindia.com/all-23-indian-seafarers-safe-after-projectile-attack-on-tanker-off-uae/"
     },
     {
-     "label": "TradingKey (Dec 7): Asian chip shares steady after Friday US tech rout",
-     "url": "https://www.tradingkey.com/analysis/stocks/more/262336717-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Monday Dec 7, about 7:34 AM CT; change against Friday Dec 4 close; indicative)",
+     "label": "Blue Street market levels (Hercules, Monday Dec 7, 3:00 PM CT New York close; change against Friday Dec 4 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -84,20 +80,20 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$91.90 after ~$93.40 in Asia; WTI ~$83.20; gold ~$3,772 (−0.6%)",
-   "read": "Oil gave back its weekend jump as Gulf shipments keep recovering, which takes away some support for the Canadian dollar. Gold slipped as traders waited for the Fed.",
+   "figure": "Brent $89.89 (−1.9%), WTI $81.59 (−1.9%); gold ~$3,777 (−0.5%)",
+   "read": "Oil closed at its lowest in two weeks as rising supply outweighed Gulf attacks, which takes some support from the Canadian dollar. Gold slipped as traders waited for the Fed.",
    "sources": [
     {
-     "label": "OilPriceAPI — Brent $91.88, day range $91.61–$93.44, Dec 7 11:46 UTC",
-     "url": "https://www.oilpriceapi.com/live/brent-crude-oil-price"
+     "label": "MarketWatch (Dec 7): Oil prices settle at two-week lows as rising supplies outweigh tanker attacks",
+     "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-stocks-investors-await-fed-next-interest-rate-decision/card/rising-crude-supplies-outweigh-concerns-over-middle-east-tanker-attacks-oil-prices-settle-at-two-week-lows--073rlrgw6aTg4vIGcUlN"
     },
     {
-     "label": "Reuters via Business Recorder (Dec 7): Gold retreats from over two-week high, Fed decision ahead",
-     "url": "https://www.brecorder.com/news/40452400/gold-retreats-from-over-two-week-high-fed-decision-in-focus"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Monday Dec 7, about 7:34 AM CT; change against Friday Dec 4 close; indicative)",
+     "label": "Blue Street market levels (Hercules, Monday Dec 7, 3:00 PM CT New York close; change against Friday Dec 4 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "GoldPrice.com: spot gold $3,776.87 at 3:32 PM ET, Dec 7",
+     "url": "https://www.goldprice.com/"
     }
    ]
   },
@@ -108,7 +104,7 @@
    "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro.",
    "sources": [
     {
-     "label": "Blue Street positioning (Hercules, CFTC report for Tuesday, Dec 1)",
+     "label": "Blue Street positioning (CFTC report for Tuesday, Dec 1)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
     }
    ]
@@ -124,7 +120,7 @@
      "url": "https://uk.finance.yahoo.com/news/shutdown-talks-pick-democrats-press-210749384.html"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 3)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 7, 3:00 PM CT)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
