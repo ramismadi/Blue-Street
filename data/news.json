@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T12:48:40Z",
+  "updated": "2026-12-07T14:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -13,14 +13,14 @@
       "text": "The euro is near $1.08, close to its lowest since April 2025, because US rates sit well above euro area rates. Bank of France chief Emmanuel Moulin said on Sunday, December 6 that a European Central Bank rate rise on December 17 is probably needed, but German factory orders fell 3.1% in October, a reminder that the euro area economy is weak."
     },
     "GBP": {
-      "lean": "mixed",
-      "ts": "2026-12-04T14:50:00Z",
-      "text": "The pound climbed back above $1.30 on Friday, December 4 after weak US jobs figures, though it is still heading for its worst week since May. A Bank of England rate rise on December 17 is largely expected, so the pound now leans more on what happens to US rates."
+      "lean": "bearish",
+      "ts": "2026-12-07T14:55:00Z",
+      "text": "The pound is just under $1.30, near its lowest in 20 months, and slipped against the euro on Monday, December 7. A Bank of England rate rise to 4.25% on December 17 is largely expected, but so is a European Central Bank rise the same day, so UK growth figures on Friday, December 11 matter more for the pound."
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-07T12:48:40Z",
-      "text": "The yen is near 160.5 to 161 per dollar on Monday, December 7, close to its weakest in more than a year. Finance Minister Satsuki Katayama repeated that Japan is ready to act, and a reported Bank of Japan plan to raise rates to 1.5% on December 18 helps, but an expected Fed rate rise on December 9 keeps pressure on the yen."
+      "ts": "2026-12-07T14:55:00Z",
+      "text": "The yen is near 160.5 to 161 per dollar, close to its weakest in more than a year. Prime Minister Sanae Takaichi and Finance Minister Satsuki Katayama both warned on Monday, December 7 that Japan, working with the US, is ready to act, and a reported Bank of Japan plan to raise rates to 1.5% on December 18 helps, but an expected Fed rate rise on December 9 keeps pressure on the yen."
     },
     "CHF": {
       "lean": "bearish",
@@ -29,13 +29,13 @@
     },
     "CAD": {
       "lean": "bullish",
-      "ts": "2026-12-07T01:55:00Z",
-      "text": "The Canadian dollar ended Friday, December 4 near a three-week high around 1.42 per US dollar, after Canada added about 24,000 jobs in November and the US lost 6,000. Softer oil is a mild drag, but a Bank of Canada rate rise on December 9 is still expected."
+      "ts": "2026-12-07T14:55:00Z",
+      "text": "The Canadian dollar is near a three-week high around 1.42 per US dollar, after Canada added jobs in November while the US lost them. A Bank of Canada rate rise to 2.75% on Wednesday, December 9 is widely expected, the same day as the Fed, so the gap in rates is not moving against Canada."
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-06T19:55:00Z",
-      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September, a sharp fall in US tech shares and Bitcoin's slide to near a three-year low in the week to December 4. Economists all expect the Reserve Bank of Australia to hold at 4.85% on Tuesday, December 8 despite October inflation of 4.9%, while the Fed is expected to raise rates the next day."
+      "ts": "2026-12-07T14:55:00Z",
+      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year, after weak growth figures for July to September, a sharp fall in US tech shares and Bitcoin's slide in the week to December 4. The Reserve Bank of Australia is expected to hold at 4.85% on Tuesday, December 8, the same day China reports November trade, and the Fed is expected to raise rates the next day."
     },
     "NZD": {
       "lean": "bearish",
@@ -86,6 +86,66 @@
         }
       ],
       "watch": "Whether US tech shares recover when New York opens on Monday, December 7."
+    },
+    {
+      "id": "finscans-eurgbp-0836-ecb-boe-20261207",
+      "ts": "2026-12-07T12:00:27Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/07/eurgbp-rallies-to-08362-as-ecb-rate-hike-expectations",
+      "image": null,
+      "headline": "Euro gains on the pound as both central banks lean toward rate rises on December 17",
+      "story": "boe-ecb-december",
+      "story_title": "The Bank of England and ECB on December 17",
+      "pillar": "rates",
+      "summary": "The euro was the strongest major currency on Monday, December 7, rising to about 0.836 pounds. Markets expect both the European Central Bank and the Bank of England to raise rates on Thursday, December 17.",
+      "beats": {
+        "was": "The pound fell to its lowest against the dollar in 20 months on Friday, December 4, as US rates stayed well above UK rates.",
+        "happened": "The euro rose about 0.3% against both the pound and the dollar, even after weak German factory orders. Markets put the odds of a Bank of England rise to 4.25% at about 85%, and see an ECB rise to 2.75% as almost certain.",
+        "means": "With both banks expected to move on the same day, the pound has little extra rate support over the euro, and UK growth figures for October on Friday, December 11 matter more.",
+        "fx": "Mild support for the euro over the pound. Only a much weaker UK growth figure would likely hit the pound hard."
+      },
+      "impact": [
+        {
+          "ccy": "GBP",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The euro gained on the pound, and UK rate rises are already expected."
+        },
+        {
+          "ccy": "EUR",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Strongest major currency on the day, with an ECB rise almost fully expected."
+        }
+      ],
+      "watch": "UK growth figures for October on Friday, December 11."
+    },
+    {
+      "id": "finscans-usdcad-1421-boc-20261207",
+      "ts": "2026-12-07T11:35:46Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/07/usdcad-slips-to-14210-as-markets-await-boc-rate-decision",
+      "image": null,
+      "headline": "Canadian dollar edges up to about 1.421 per US dollar before the Bank of Canada decides",
+      "story": "boc-december",
+      "story_title": "The Bank of Canada's December decision",
+      "pillar": "policy",
+      "summary": "The Canadian dollar firmed slightly on Monday, December 7, to about 1.421 per US dollar. A Bank of Canada rate rise to 2.75% on Wednesday, December 9 is widely expected.",
+      "beats": {
+        "was": "Canada added jobs in November while the US lost 6,000, which lifted the Canadian dollar to a three-week high on Friday, December 4.",
+        "happened": "The US dollar slipped about 0.1% against the Canadian dollar. Analysts at the bank BBH expect the Bank of Canada to sound firm about further rises when it raises rates on December 9.",
+        "means": "Canada is raising rates on the same day as the Fed, so the gap between the two countries' rates is not widening against the Canadian dollar.",
+        "fx": "Mild support for the Canadian dollar, but the rise is expected, so the tone of the statement matters more than the move."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "An expected rate rise keeps Canadian rates moving with US rates."
+        }
+      ],
+      "watch": "The Bank of Canada and the Fed both decide on Wednesday, December 9."
     },
     {
       "id": "finscans-eurozone-gdp-q3-confirmed-20261207",
@@ -173,6 +233,66 @@
         }
       ],
       "watch": "German industrial output figures and the ECB's new growth forecasts on December 17."
+    },
+    {
+      "id": "kelo-reuters-china-exports-poll-20261207",
+      "ts": "2026-12-07T06:50:16Z",
+      "source": "Reuters via KELO",
+      "url": "https://kelo.com/2026/12/07/chinas-exports-seen-extending-solid-momentum-in-november-reuters-poll/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/07/2026-12-07T065016Z_1_LYNXMPEMB60GI_RTROPTP_3_CHINA-ECONOMY-TRADE.JPG",
+      "headline": "China's exports expected to keep growing fast in November, trade figures due December 8",
+      "story": "china-trade",
+      "story_title": "China's trade and demand for raw materials",
+      "pillar": "growth",
+      "summary": "Economists polled by Reuters expect China's exports grew about 30% from a year earlier in November, a little slower than in October. The figures are due on Tuesday, December 8.",
+      "beats": {
+        "was": "China's exports rose 35% and imports 42% from a year earlier in October, helped by a low starting point a year ago.",
+        "happened": "The poll's middle forecast is export growth of 30.5% and import growth of 40% for November, with the trade surplus widening to about $122 billion.",
+        "means": "Strong Chinese imports mean steady demand for raw materials such as iron ore and coal, which Australia and New Zealand sell to China.",
+        "fx": "A preview only. A big miss on imports would add to pressure on the Australian dollar, which is already near a one-year low."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "China is Australia's biggest buyer, and the figures are still to come."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "China is also a major buyer of New Zealand exports."
+        }
+      ],
+      "watch": "China's trade figures for November on Tuesday, December 8."
+    },
+    {
+      "id": "wtbx-reuters-takaichi-us-coordinate-yen-20261207",
+      "ts": "2026-12-07T06:41:04Z",
+      "source": "Reuters via WTBX",
+      "url": "https://wtbx.com/2026/12/07/japan-us-will-coordinate-closely-on-recent-yen-falls-pm-takaichi-says/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/07/2026-12-07T064104Z_2_LYNXMPEMB60EZ_RTROPTP_3_JAPAN-YEN.JPG",
+      "headline": "Japan's prime minister says Japan and the US will work closely together on the falling yen",
+      "story": "yen-boj",
+      "story_title": "The yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Prime Minister Sanae Takaichi told Japan's parliament on Monday, December 7 that Japan and the US will coordinate closely, with urgency, on the yen's recent fall. She said a weak yen pushes up prices for Japanese households.",
+      "beats": {
+        "was": "Japan and the US bought yen together on July 31 to stop a sharp fall, a rare joint move, and said in August they were ready to do it again.",
+        "happened": "With the yen past 160 per dollar, Takaichi said the two governments will keep working closely on currency moves. She named the weak yen, the Iran war and price expectations as reasons for rising prices.",
+        "means": "Tokyo is reminding markets that a joint US-Japan move to buy yen is still possible, which makes betting on a much weaker yen riskier.",
+        "fx": "Mild support for the yen through the threat of action, but no action yet, and an expected Fed rate rise on December 9 still weighs on it."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Renewed warning of a possible joint US-Japan move to buy yen."
+        }
+      ],
+      "watch": "The yen around 161 per dollar, and the Bank of Japan on Friday, December 18."
     },
     {
       "id": "finscans-usdjpy-1608-katayama-20261207",
@@ -1126,39 +1246,6 @@
       "watch": "Whether Gulf exports keep rising in December, and Aramco's February prices in early January 2027."
     },
     {
-      "id": "malaymail-afp-us-f16-lost-near-iran-20261204",
-      "ts": "2026-12-05T02:01:00Z",
-      "source": "Malay Mail (AFP)",
-      "url": "https://www.malaymail.com/news/world/2026/12/05/trump-says-us-pilot-rescued-after-f-16-goes-missing-near-iran/246010",
-      "image": "https://www.malaymail.com/malaymail/uploads/images/2026/12/05/378069.webp",
-      "headline": "US loses an F-16 near Iran, and Trump says the pilot was rescued",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "President Donald Trump said on the evening of Friday, December 4 that a US F-16 fighter jet was lost near Iran and its pilot was recovered in good health. He said it is not yet clear whether the jet was shot down or had a technical fault.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and the US has lost several crewed aircraft since. A ceasefire collapsed, and Pakistan and Qatar are trying to revive it and reopen the Strait of Hormuz, the sea lane that carries much of the world's oil.",
-        "happened": "Trump told reporters the F-16 went down near Iran and the pilot is safe. He gave no cause, and US Central Command, the US military's Middle East headquarters, had not commented when the report came out.",
-        "means": "The loss shows US forces are still flying close to Iran, so the fighting is far from over. If the jet turns out to have been shot down, it would raise the risk of a sharper US response.",
-        "fx": "It landed after markets closed for the week, so any reaction comes when trading reopens in the evening of Sunday, December 6. A confirmed shoot-down would add to oil's war risk, while a technical fault would change little."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A lost US jet near Iran is a reminder that the war, and the risk to Gulf oil, is still live."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More signs of active fighting add a little to demand for gold as a safe place to hold money."
-        }
-      ],
-      "watch": "Whether US Central Command says what brought the jet down, and how oil opens in the evening of Sunday, December 6."
-    },
-    {
       "id": "finscans-fed-boc-hikes-cpi-preview-20261205",
       "ts": "2026-12-05T01:40:00Z",
       "source": "FinScans",
@@ -1235,72 +1322,6 @@
         }
       ],
       "watch": "The Federal Reserve's decision on Wednesday, December 9 and US inflation figures on Thursday, December 10."
-    },
-    {
-      "id": "thelibrary-oil-settles-brent-9163-20261204",
-      "ts": "2026-12-04T22:12:00Z",
-      "source": "The Library",
-      "url": "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-for-a-second-day-as-swelling-u-s-supply-and-a-payrolls-miss-weigh-dec-4-2026/",
-      "image": "https://thelibraryestate.com/wp-content/uploads/2026/11/library-global-markets-graphic.jpg",
-      "headline": "Oil closes lower for a second day as US supply keeps rising",
-      "story": "oil-supply",
-      "story_title": "Oil supply: surplus vs Gulf attacks",
-      "pillar": "commodities",
-      "summary": "Brent crude closed about 1.4% lower at $91.63 a barrel on Friday, December 4, and US crude at $83.15, a second daily fall, as record US output and weak US jobs figures outweighed the risk to Gulf shipping.",
-      "beats": {
-        "was": "Oil has swung widely since the US and Israel attacked Iran in February, because Iran has threatened and attacked ships in the Strait of Hormuz, the narrow sea lane that carries much of the world's oil.",
-        "happened": "US oil production is at a record of about 14.1 million barrels a day, and US crude stocks rose by about 3.3 million barrels last week. Gulf oil has kept moving through pipelines and ship-to-ship transfers despite the attacks, and the loss of 6,000 US jobs in November added to worries about demand.",
-        "means": "For now, plentiful supply matters more to prices than the war. A single serious attack on shipping could still change that quickly.",
-        "fx": "Cheaper oil helps oil-importing currencies such as the yen and the euro and is a mild drag on the Canadian dollar. Gold and the dollar were affected far more by the US jobs report than by oil."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Record US output and rising stocks keep pushing prices down."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Lower oil prices cut Canada's export income a little."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Japan buys nearly all its oil abroad, so cheaper oil eases pressure on the yen."
-        }
-      ],
-      "watch": "Weekly US oil stock figures on Wednesday, December 9 and any new attacks on ships near the Strait of Hormuz."
-    },
-    {
-      "id": "newsbeep-centcom-iran-mine-drone-hormuz-20261204",
-      "ts": "2026-12-04T20:46:00Z",
-      "source": "News Beep",
-      "url": "https://www.newsbeep.com/835190/",
-      "image": "https://www.newsbeep.com/wp-content/uploads/2026/12/gulfnews2F2026-12-042Ftwuxwtut2FScreenshot-2026-12-04-at-10.15.39-PM.png",
-      "headline": "US forces destroy an Iranian sea drone laying mines in Hormuz",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "US Central Command, the US military's Middle East headquarters, said on Friday, December 4 that it destroyed an Iranian sea drone trying to lay mines in the Strait of Hormuz on Thursday, December 3, and that the shipping lanes are clear of mines.",
-      "beats": {
-        "was": "Iran has kept the Strait of Hormuz, the narrow sea lane that carries much of the world's oil, largely closed since the war began in February, and on Friday, December 4 it said three tankers had struck mines there.",
-        "happened": "It was the second Iranian mine-laying drone US forces have destroyed in a week, after one on Sunday, November 29. The US account that the lanes are clear contrasts with Iran's claim of mine strikes, and no ships were named in either report.",
-        "means": "The two sides are giving conflicting pictures of how dangerous the strait is. The US statement suggests shipping is better protected than Iran's claims imply.",
-        "fx": "Reassurance from the US eases the risk of a sudden oil jump a little. Oil still fell on Friday, December 4, so the report did not change prices much."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Mine-laying attempts show the threat persists, while US forces say the lanes remain clear."
-        }
-      ],
-      "watch": "Further claims of ship strikes, and whether insurers and shipping firms treat the strait as safer."
     },
     {
       "id": "finscans-rbnz-expected-hike-300-20261204",
