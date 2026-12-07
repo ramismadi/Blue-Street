@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-07T19:58:29.658Z",
+ "updated": "2026-12-07T21:03:11.612Z",
  "as_of": "2026-12-07",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -53,6 +53,7 @@
   "aus_export_prices": true,
   "yields": [
    "USD",
+   "EUR",
    "JPY",
    "CAD",
    "AUD",
@@ -67,25 +68,25 @@
   "AUD",
   "USD",
   "NZD",
-  "EUR",
   "CAD",
+  "EUR",
   "JPY",
   "CHF"
  ],
  "currencies": {
   "USD": {
-   "points": 2,
-   "score": 21,
-   "tested_score": 47,
+   "points": 2.8,
+   "score": 29,
+   "tested_score": 60,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.47,
+     "value": 1.9,
      "measured": true,
-     "why": "The Fed's rate is 1.4 points above the middle of the eight, and the US's two-year bond yield is 0.83 points above the middle. Over the past month that yield has risen faster than the others.",
+     "why": "The Fed's rate is 1.4 points above the middle of the eight, and the US's two-year bond yield is 1.5 points above the middle. Over the past month that yield has risen faster than the others.",
      "counted": true,
      "tested": true,
-     "points": 2.6
+     "points": 3.4
     },
     "inflation": {
      "value": 0.27,
@@ -138,18 +139,18 @@
    }
   },
   "EUR": {
-   "points": -2.4,
-   "score": -24,
-   "tested_score": 10,
+   "points": -2.7,
+   "score": -27,
+   "tested_score": 5,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.17,
+     "value": -0.33,
      "measured": true,
-     "why": "The European Central Bank's rate is in the middle of the eight. No daily two-year yield covers the euro area yet.",
+     "why": "The European Central Bank's rate is in the middle of the eight, and the euro area's two-year bond yield is 0.37 points below the middle.",
      "counted": true,
      "tested": true,
-     "points": -0.3
+     "points": -0.6
     },
     "inflation": {
      "value": 0.66,
@@ -202,18 +203,18 @@
    }
   },
   "GBP": {
-   "points": 2.7,
-   "score": 28,
-   "tested_score": 42,
+   "points": 3.5,
+   "score": 36,
+   "tested_score": 55,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.36,
+     "value": 1.79,
      "measured": true,
-     "why": "The Bank of England's rate is 1.4 points above the middle of the eight, and the UK's two-year bond yield is 0.67 points above the middle.",
+     "why": "The Bank of England's rate is 1.4 points above the middle of the eight, and the UK's two-year bond yield is 1.3 points above the middle.",
      "counted": true,
      "tested": true,
-     "points": 2.4
+     "points": 3.2
     },
     "inflation": {
      "value": 0.15,
@@ -274,7 +275,7 @@
     "rates": {
      "value": -1.92,
      "measured": true,
-     "why": "The Bank of Japan's rate is 1.4 points below the middle of the eight, and Japan's two-year bond yield is 2.2 points below the middle. Over the past month that yield has fallen behind the others.",
+     "why": "The Bank of Japan's rate is 1.4 points below the middle of the eight, and Japan's two-year bond yield is 1.5 points below the middle. Over the past month that yield has fallen behind the others.",
      "counted": true,
      "tested": true,
      "points": -3.4
@@ -338,7 +339,7 @@
     "rates": {
      "value": -2,
      "measured": true,
-     "why": "The Swiss National Bank's rate is 2.6 points below the middle of the eight, and Switzerland's two-year bond yield is 3.6 points below the middle.",
+     "why": "The Swiss National Bank's rate is 2.6 points below the middle of the eight, and Switzerland's two-year bond yield is 3 points below the middle.",
      "counted": true,
      "tested": true,
      "points": -3.5
@@ -394,18 +395,18 @@
    }
   },
   "CAD": {
-   "points": -2.9,
-   "score": -29,
-   "tested_score": -38,
+   "points": -2,
+   "score": -21,
+   "tested_score": -25,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.51,
+     "value": -0.08,
      "measured": true,
-     "why": "The Bank of Canada's rate is in the middle of the eight, and Canada's two-year bond yield is 0.65 points below the middle.",
+     "why": "The Bank of Canada's rate is in the middle of the eight, and Canada's two-year bond yield is close to the middle too. Over the past month that yield has risen faster than the others.",
      "counted": true,
      "tested": true,
-     "points": -0.9
+     "points": 0
     },
     "inflation": {
      "value": -0.6,
@@ -458,18 +459,18 @@
    }
   },
   "AUD": {
-   "points": 2.1,
-   "score": 21,
-   "tested_score": 35,
+   "points": 2.9,
+   "score": 29,
+   "tested_score": 48,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": 1.43,
+     "value": 1.86,
      "measured": true,
-     "why": "The Reserve Bank of Australia's rate is 2.2 points above the middle of the eight, and Australia's two-year bond yield is 0.64 points above the middle. Over the past month that yield has fallen behind the others.",
+     "why": "The Reserve Bank of Australia's rate is 2.2 points above the middle of the eight, and Australia's two-year bond yield is 1.3 points above the middle. Over the past month that yield has fallen behind the others.",
      "counted": true,
      "tested": true,
-     "points": 2.5
+     "points": 3.3
     },
     "inflation": {
      "value": -0.15,
@@ -1263,33 +1264,33 @@
   {
    "date": "2026-12-07",
    "points": {
-    "USD": 2,
-    "EUR": -2.4,
-    "GBP": 2.7,
+    "USD": 2.8,
+    "EUR": -2.7,
+    "GBP": 3.5,
     "JPY": -4.4,
     "CHF": -5.4,
-    "CAD": -2.9,
-    "AUD": 2.1,
+    "CAD": -2,
+    "AUD": 2.9,
     "NZD": 1.8
    },
    "scores": {
-    "USD": 21,
-    "EUR": -24,
-    "GBP": 28,
+    "USD": 29,
+    "EUR": -27,
+    "GBP": 36,
     "JPY": -43,
     "CHF": -55,
-    "CAD": -29,
-    "AUD": 21,
+    "CAD": -21,
+    "AUD": 29,
     "NZD": 18
    },
    "tested": {
-    "USD": 47,
-    "EUR": 10,
-    "GBP": 42,
+    "USD": 60,
+    "EUR": 5,
+    "GBP": 55,
     "JPY": -60,
     "CHF": -74,
-    "CAD": -38,
-    "AUD": 35,
+    "CAD": -25,
+    "AUD": 48,
     "NZD": 28
    }
   }
