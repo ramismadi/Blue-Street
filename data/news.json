@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T19:48:00Z",
+  "updated": "2026-12-08T23:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -44,16 +44,82 @@
     },
     "XAU": {
       "lean": "mixed",
-      "ts": "2026-12-08T17:00:00Z",
-      "text": "Gold is near $3,780 an ounce, just below a two-week high reached on Monday, December 7. Gulf tension, Iran's remark that its religious ban on nuclear weapons has lapsed and steady central bank buying support it, while a Fed rate rise on Wednesday, December 9 and signs of more in 2027 could pull it back."
+      "ts": "2026-12-08T23:55:00Z",
+      "text": "Gold is near $3,780 an ounce, a little below a three-week high, after slipping on Tuesday, December 8 as the Fed looks set to keep raising rates. New Houthi attacks on Saudi Arabia, Gulf shipping danger and steady central bank buying support it, while a Fed rise on Wednesday, December 9 and signs of more in 2027 could pull it back."
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-08T19:48:00Z",
-      "text": "Brent crude is near $90 a barrel after four days of falls, with China buying more crude this year. Iran says another tanker hit a mine near the Strait of Hormuz on Tuesday, December 8 and the strait stays shut until its demands are met, but supply worries have eased elsewhere, which keeps a lid on prices."
+      "ts": "2026-12-08T23:55:00Z",
+      "text": "Brent crude closed near $90.75 on Tuesday, December 8, its first rise in five days, as Yemen's Houthi rebels hit a Saudi gas plant and then central Riyadh, and the US added sanctions on Iranian oil. The US energy agency still expects global stocks to keep rising and prices to ease in 2027, which keeps a lid on rallies."
     }
   },
   "items": [
+    {
+      "id": "circuitry-oil-settles-brent-9075-20261208",
+      "ts": "2026-12-08T21:34:00Z",
+      "source": "The Circuitry",
+      "url": "https://thecircuitry.to/article/oil-rises-as-wti-settles-at-8229-and-brent-at-9075-mxf7uxcc",
+      "image": "https://thecircuitry.to/topic-heroes/markets.png",
+      "headline": "Oil ends a four-day slide as Gulf attacks and new US sanctions lift prices",
+      "story": "oil-supply",
+      "story_title": "Oil supply and prices",
+      "pillar": "commodities",
+      "summary": "Brent crude rose about 1% to close at $90.75 a barrel on Tuesday, December 8, its first gain in five days, after new attacks in Saudi Arabia and fresh US sanctions on Iranian oil.",
+      "beats": {
+        "was": "Brent had fallen four days in a row to $89.89 on Monday, December 7, as Gulf output recovered and forecasters warned of more oil than buyers need in 2027.",
+        "happened": "Prices turned up after a Houthi drone hit a Saudi gas plant and the group threatened a Riyadh tower. The US Treasury also punished a shipping network it says carried Iranian oil on ships tied to Iran's Revolutionary Guard, and blocked two more tankers.",
+        "means": "Fears of fresh supply losses beat worries about weak demand for one day. The bigger picture of rising global stocks still keeps a lid on prices.",
+        "fx": "Firmer oil gives a little help to the Canadian dollar and adds a small cost for oil importers like Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Gulf attacks and tighter limits on Iranian sales ended a four-day fall."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Higher oil prices help Canada's export income."
+        }
+      ],
+      "watch": "US government oil stock figures on Wednesday, December 9 and any damage reports from Saudi Arabia."
+    },
+    {
+      "id": "longbridge-eia-steo-brent-85-2027-20261208",
+      "ts": "2026-12-08T21:26:05Z",
+      "source": "Wallstreetcn (via Longbridge)",
+      "url": "https://longbridge.com/en/news/308120562",
+      "image": null,
+      "headline": "US energy agency trims its oil price forecast as global stocks rebuild",
+      "story": "oil-supply",
+      "story_title": "Oil supply and prices",
+      "pillar": "commodities",
+      "summary": "The US Energy Information Administration cut its 2027 Brent forecast by $1 to $85 a barrel in its monthly outlook on Tuesday, December 8, and sees prices near $77 by late 2027.",
+      "beats": {
+        "was": "Oil jumped earlier in 2026 when the Iran war shut the Strait of Hormuz, but output from the rest of the Gulf has been coming back.",
+        "happened": "The agency said world oil stocks have switched from falling to rising, by more than 1.2 million barrels a day this quarter, and expects that build to grow in early 2027. It sees Gulf output outside Iran back to pre-war levels by mid-2027. Its figures stop at December 3, before the latest attacks.",
+        "means": "A major forecaster expects too much oil rather than too little next year, which points to lower prices once the shipping danger fades.",
+        "fx": "A softer oil outlook is a mild drag on the Canadian and Norwegian currencies and a small relief for importers like Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "An official forecast of rising stocks and lower prices in 2027."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower expected oil prices mean less export income for Canada."
+        }
+      ],
+      "watch": "The International Energy Agency's monthly oil report on Friday, December 11 and whether Gulf attacks spread to production sites."
+    },
     {
       "id": "rttnews-ten-year-auction-4977-20261208",
       "ts": "2026-12-08T18:07:00Z",
@@ -496,39 +562,6 @@
       "watch": "Japanese officials' comments as the yen trades near 160, and the Bank of Japan decision on Friday, December 18."
     },
     {
-      "id": "brecorder-reuters-oil-fourth-fall-china-imports-20261208",
-      "ts": "2026-12-08T06:20:00Z",
-      "source": "Reuters (via Business Recorder)",
-      "url": "https://www.brecorder.com/news/40452589/oil-extends-decline-as-surplus-concern-outweighs-hormuz-shipping-risk",
-      "image": "https://i.brecorder.com/large/2026/09/23074917357c51e.webp",
-      "headline": "Oil falls for a fourth day as supply worries outweigh tanker attacks",
-      "story": "oil-supply",
-      "story_title": "Oil supply and prices",
-      "pillar": "commodities",
-      "summary": "Brent crude fell to about $89.60 a barrel on Tuesday, December 8, its lowest since November 24 and a fourth straight fall, as signs of plenty of supply mattered more than attacks on ships near the Strait of Hormuz.",
-      "beats": {
-        "was": "Oil has swung widely in 2026 because of the Iran war, with attacks on tankers near the Strait of Hormuz pushing it up and signs of ample supply pulling it down. Brent closed at $89.89 on Monday, December 7.",
-        "happened": "Brent slipped about 0.3% and US crude about 0.4% to near $81.30. The OPEC+ group of oil producers said it will keep its output limits into 2027, Saudi Aramco cut its January prices for Asian buyers to the lowest in decades, and China bought the most crude per day in November since February.",
-        "means": "Traders see supply catching up with demand, and as long as oil keeps flowing through the Gulf, the attacks are not enough to lift prices. The US emergency oil reserve also fell to its lowest since records began in 1982.",
-        "fx": "Cheaper oil takes some support away from the Canadian dollar and helps energy importers such as Japan and the euro area a little."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A fourth daily fall as supply looks ample despite the attacks."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Lower oil prices trim Canada's export income."
-        }
-      ],
-      "watch": "Any attack that actually stops tankers near Fujairah or in the Strait of Hormuz, and the International Energy Agency's monthly report on Friday, December 11."
-    },
-    {
       "id": "wimz-reuters-china-exports-302-surplus-20261208",
       "ts": "2026-12-08T03:44:00Z",
       "source": "Reuters (via WIMZ)",
@@ -676,6 +709,45 @@
       "watch": "The Fed's decision on Wednesday, December 9 and the Bank of Japan's decision on Friday, December 18."
     },
     {
+      "id": "reuters-missile-central-riyadh-kingdom-centre-20261209",
+      "date": "2026-12-08",
+      "source": "Reuters (via 93.3 The Drive)",
+      "url": "https://www.933thedrive.com/2026/12/08/missile-hits-central-riyadh-after-houthis-threaten-to-attack-tower-reuters-witness-says/",
+      "image": "https://media-cdn.socastsrm.com/uploads/station/2006/fbShare.png?r=56299",
+      "headline": "Missile hits central Riyadh after Houthis name a landmark tower as a target",
+      "story": "houthi-saudi",
+      "story_title": "Houthi attacks on Saudi Arabia",
+      "pillar": "risk",
+      "summary": "A missile struck near the Kingdom Centre tower in central Riyadh early on Wednesday, December 9, local time, hours after a Houthi drone hit a Saudi gas plant.",
+      "beats": {
+        "was": "Fighting between Yemen's Houthi rebels, who are backed by Iran, and Saudi Arabia restarted over the summer after years of truce. The Houthis had already hit five Riyadh office towers since November.",
+        "happened": "On Tuesday, December 8 a Houthi drone set fire to a gas plant in Khamis Mushait in southern Saudi Arabia, hurting four people and halting work for a time. The group then told people to leave Riyadh's Kingdom Centre, and a Reuters reporter saw a missile and heard a large blast near it soon after. Damage was not yet known.",
+        "means": "The Houthis are reaching deeper into the Saudi capital and its energy sites while Gulf shipping is already under attack near the Strait of Hormuz. That widens the area where oil and gas supply could be hit.",
+        "fx": "More risk to Saudi energy sites tends to lift oil and gold and help oil exporters' currencies, while big oil importers such as Japan and the euro area feel the cost."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "Attacks on Saudi energy sites and the capital add to supply worries in the Gulf."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A wider Gulf conflict adds to demand for safe places to hold money."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan imports almost all its oil, so higher energy prices hurt its trade balance."
+        }
+      ],
+      "watch": "Whether Saudi Arabia confirms damage in Riyadh and whether its energy plants keep running."
+    },
+    {
       "id": "ecb-lane-le-monde-proportionate-hike-20261208",
       "date": "2026-12-08",
       "source": "European Central Bank",
@@ -757,39 +829,6 @@
       "watch": "UK growth figures for October on Friday, December 11 and the Bank of England decision on December 17."
     },
     {
-      "id": "thelibraryestate-dollar-eases-consumer-credit-20261207",
-      "ts": "2026-12-07T23:05:59Z",
-      "source": "The Library",
-      "url": "https://thelibraryestate.com/forex-day-close-report-dollar-gives-back-gains-ahead-of-fed-decision-as-consumer-borrowing-slows-sharply-dec-7-2026/",
-      "image": "https://thelibraryestate.com/wp-content/uploads/2026/11/library-global-markets-graphic.jpg",
-      "headline": "Dollar slips before the Fed decision as US consumer borrowing slows sharply",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "The dollar ended Monday, December 7 about 0.2% lower against major currencies, with the euro near $1.087, after figures showed Americans added far less consumer debt in October than expected.",
-      "beats": {
-        "was": "The dollar had risen for six weeks in a row to its highest in 21 months, because the Federal Reserve is raising rates to fight inflation. Markets see about a 94% chance of a quarter-point rise to 4.00–4.25% on Wednesday, December 9.",
-        "happened": "US consumer credit grew by only $6.15 billion in October, against about $14 billion expected, and credit card balances shrank. The US 10-year bond yield eased to about 5.00%, the dollar index closed near 104.7, and the dollar fell to about 160.4 yen.",
-        "means": "Households appear to be borrowing less as rates rise, a sign the Fed's rate rises are starting to slow spending. That does not change Wednesday's expected rise, but it could make the Fed more careful about more rises in 2027.",
-        "fx": "A small pullback for the dollar after a long run up. The bigger moves will come from the Fed's projections on December 9 and US inflation figures on December 10."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Weak borrowing figures and lower yields trim the dollar before the Fed."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The euro gained about 0.4% as the dollar eased."
-        }
-      ],
-      "watch": "The Fed's projections for 2027 on Wednesday, December 9, and US inflation figures on Thursday, December 10."
-    },
-    {
       "id": "gcaptain-lng-carrier-fire-khasab-20261207",
       "ts": "2026-12-07T22:27:00Z",
       "source": "gCaptain",
@@ -815,33 +854,6 @@
         }
       ],
       "watch": "Whether ship owners start avoiding the strait, or the US answers the attacks."
-    },
-    {
-      "id": "defconlevel-spa-riyadh-missile-intercepted-20261207",
-      "ts": "2026-12-07T21:31:44Z",
-      "source": "Defcon Level (Saudi Press Agency)",
-      "url": "https://www.defconlevel.com/alert/2026-12-07-saudi-press-agency-saudi-led-coalition-says-it-intercepts-ballistic-missile-toward-riyadh",
-      "image": "https://www.defconlevel.com/og-image/alert-38285.jpg",
-      "headline": "Saudi air defences shoot down another Houthi missile fired at Riyadh",
-      "story": "houthi-saudi",
-      "story_title": "Houthi attacks on Saudi Arabia",
-      "pillar": "risk",
-      "summary": "The Saudi-led coalition said its air defences destroyed a ballistic missile fired by Yemen's Houthi rebels toward Riyadh late on Monday, December 7. No damage was reported.",
-      "beats": {
-        "was": "Fighting between Saudi Arabia and the Houthis in Yemen has flared since September. A Houthi drone hit the Faisaliah Tower in central Riyadh on Sunday, December 6, and the Houthis have threatened Saudi Aramco's headquarters.",
-        "happened": "Coalition spokesman Maj. Gen. Turki Al-Malki said the missile was intercepted just after midnight Riyadh time. It was the latest in a run of nightly Houthi attacks on the Saudi capital.",
-        "means": "Saudi Arabia, the world's largest oil exporter, is under regular fire, adding to the risks around Gulf supply. So far no oil site has been badly hit.",
-        "fx": "No market move. A hit on a major Saudi oil site would lift oil and help safe havens such as the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Another attack on Saudi Arabia, stopped before it did any damage."
-        }
-      ],
-      "watch": "Whether the Houthis reach a Saudi oil site, or Saudi strikes in Yemen grow."
     },
     {
       "id": "rigzone-bloomberg-oil-settles-8989-20261207",
