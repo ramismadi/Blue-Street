@@ -1306,7 +1306,6 @@
     chs.forEach(function (ch, i) {
       // Hercules flags a chapter `quiet` when nothing really changed since the
       // last edition: it folds into one line under the row.
-      if (ch.quiet) { quiet.push(i); return; }
       var code = chapterCcy(ch, i);
       var href = code ? '#fx/' + code : '#fx';
       var li = el('li');
@@ -1383,7 +1382,7 @@
     (d.chapters || []).forEach(function (ch, i) {
       var code = chapterCcy(ch, i);
       var li = el('li');
-      var a = el('a', 'mini-card card' + (ch.quiet ? ' quiet' : ''));
+      var a = el('a', 'mini-card card');
       a.href = code ? '#fx/' + code : '#fx';
       var head = el('span', 'mc-head');
       if (code) head.appendChild(flagEl(code));
@@ -1391,8 +1390,7 @@
       var lt = leanMark(code);
       if (lt) head.appendChild(lt);
       a.appendChild(head);
-      a.appendChild(el('span', 'mc-read', ch.quiet ? 'Quiet today: no new story since the last edition.'
-        : firstSentences(ch.teaser || ch.fx || '', 1, 40)));
+      a.appendChild(el('span', 'mc-read', firstSentences(ch.teaser || ch.fx || '', 1, 40)));
       // Say it's tappable (Rami, 2026-11-09): same place the tile goes.
       a.appendChild(el('span', 'mc-more', 'See more →'));
       li.appendChild(a);
@@ -2393,6 +2391,29 @@
   }
   var SP_WORD = { good: 'Beat', bad: 'Missed', inline: 'In line' };
 
+  /* The red Now line: the clock, then how long until the next event
+     (Rami, 2026-12-08). The clock and countdown tick in tickCalendar. */
+  function nowLine(now, evs) {
+    var nl = el('div', 'now-line');
+    var pill = el('span', 'now-pill');
+    pill.appendChild(el('b', 'now-clock', 'Now · ' + fmtClock(now)));
+    var next = null;
+    evs.forEach(function (e) {
+      var w = evWhen(e);
+      if (w && w.getTime() > now.getTime() && !e.time_tbd && (!next || w < evWhen(next))) next = e;
+    });
+    if (next) {
+      var w = evWhen(next);
+      pill.appendChild(document.createTextNode(' · next in '));
+      var cd = el('b', 'now-cd', countdown(w - now));
+      cd.setAttribute('data-ts', w.getTime());
+      pill.appendChild(cd);
+      pill.appendChild(document.createTextNode(' · ' + next.ccy + ' ' + next.title));
+    }
+    nl.appendChild(pill);
+    return nl;
+  }
+
   function renderCalendar() {
     if (!cal.data) return;
     var now = new Date();
@@ -2446,17 +2467,13 @@
       if (!shown.length) group.appendChild(el('p', 'meta cr-none', 'No major events.'));
       shown.forEach(function (e) {
         if (k === todayKey && !nowDrawn && evUpcoming(e, now, todayKey) && evWhen(e)) {
-          var nl = el('div', 'now-line');
-          nl.appendChild(el('span', 'now-clock', 'Now · ' + fmtClock(now)));
-          group.appendChild(nl);
+          group.appendChild(nowLine(now, evs));
           nowDrawn = true;
         }
         group.appendChild(eventRow(e, now, todayKey));
       });
       if (k === todayKey && !nowDrawn && shown.length) {
-        var end = el('div', 'now-line');
-        end.appendChild(el('span', 'now-clock', 'Now · ' + fmtClock(now)));
-        group.appendChild(end);
+        group.appendChild(nowLine(now, evs));
       }
       if (small) {
         var more = el('button', 'cr-small', cal.small[k] ? 'Hide smaller events' : 'Show ' + small + ' smaller event' + (small === 1 ? '' : 's'));

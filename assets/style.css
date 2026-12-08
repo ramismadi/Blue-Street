@@ -1406,6 +1406,11 @@ button.btn { border: 1px solid var(--line); }
   border-top: 2px solid var(--bear);
 }
 .now-line span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
   position: relative;
   top: -10px;
   display: inline-block;
