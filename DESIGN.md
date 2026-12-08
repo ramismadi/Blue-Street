@@ -51,19 +51,18 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   beside the row title (hidden when the row fits). Code: `renderEdition`,
   `renderTodayNews`, `renderMiniCards`, `renderGauges` / `gaugeSvg`,
   `initStrips` in app.js; `.t-*`, `.mini-card` in style.css.
-- **Currencies** (Rami, 2026-11-09; grids 2026-12-08): the **strength
-  board** first, as a grid so all eight show at once with no sideways swiping
-  (`.fx-grid.board`: four across, two on phones, where the rank and full name
-  hide to keep the tiles roomy; tiles: rank, flag + code, score and change,
-  name, the bar, the summary), then the pair picker, then **Today by
-  currency** as a grid you scroll down (`.fx-grid.ch-cards`, auto-fill from
-  300px: three across on desktop, one on phones). The picker's
-  sentence and choices (`#picker-dock`) sit in the page flow. Once both
+- **Currencies** (Rami, 2026-11-09): **Today by currency**, then the pair
+  picker, then the **strength board as a side-scrolling row** of tiles (rank,
+  flag + code, score and change, name, the bar, the summary). The picker's
+  sentence and choices (`#picker-dock`) are `position: sticky; bottom` (the
+  section is `display: contents` so it can stick across the page): docked
+  above the fold — over the phone tab bar — until scrolled to. Once both
   blanks are filled, `pickerToTop` scrolls it smoothly to just under the
-  masthead with the pairs below. Today by currency is the full chapter
+  masthead with the pairs below (and settles once the masthead compacts). Today by currency is the full chapter
   cards (flag + title, lean mark, `teaser`, top 3 headlines, "More on … →"),
-  unchanged in design and size (`#fx-cards`, `renderCcyCards`). Rami's
-  favourite tile: don't shrink or trim it.
+  unchanged in design, at full size in a side-scrolling row (`#fx-cards`,
+  `renderCcyCards`). Quiet chapters fold into the "Quiet today" line under
+  the row. Rami's favourite tile: don't shrink or trim it.
 - **Currency hub** (Rami, 2026-11-09, round 3; replaces the old two-column
   currency page). `#fx/<CCY>` is a dashboard for that currency, and the rest
   of the Currencies page steps aside while it's open (`#view-fx.hub-on`).
