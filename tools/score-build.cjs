@@ -232,7 +232,7 @@ async function rbaCommodities() {
       let yCat = null, move = 0;
       if (y2Med != null && y2[c] != null) {
         const gy = y2[c] - y2Med; parts.push(clamp(gy / 1.5, -1, 1));
-        yCat = gy >= 0.4 ? 1 : gy <= -0.4 ? -1 : 0;
+        yCat = gy >= 0.3 ? 1 : gy <= -0.3 ? -1 : 0;
       }
       if (moveMed != null && y[c] && typeof y[c].chg_1m === 'number') {
         const rel = y[c].chg_1m - moveMed;
