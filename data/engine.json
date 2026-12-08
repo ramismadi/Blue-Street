@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-08T07:57:00-06:00",
+ "updated": "2026-12-08T15:40:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "RBA held 4.85% (9–0); RBNZ tonight, consensus 3.00%, market <50%; Fed Dec hike ~97%; BoC ~88% to 2.75%",
-   "read": "Australia held overnight but kept another hike open, and New Zealand decides tonight in a close call. The Fed and the Bank of Canada are expected to hike on Wednesday, and this morning's US figures support a slower pace of Fed hikes next year.",
+   "figure": "RBA held 4.85% (9–0); RBNZ tonight, hike to 3.00% ~92% priced; Fed Dec hike ~95%; BoC ~86% to 2.75%",
+   "read": "Australia held overnight but kept another hike open, and New Zealand is now widely expected to hike tonight. The Fed and the Bank of Canada are expected to hike on Wednesday, so their hints about next year will move currencies more than the decisions.",
    "sources": [
     {
      "label": "RBA: Statement by the Monetary Policy Board, Monetary Policy Decision (Dec 8, 2026)",
      "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 8)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 8, 3:12 PM CT)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 8): times, forecasts and this morning's outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 8): times, forecasts and outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -24,8 +24,8 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US Q3 productivity +4.9% (revised); ADP ~9K/week; German IP Oct −2.8% m/m; Japan Q3 GDP −0.8% ann.",
-   "read": "US workers produced much more per hour in the summer than first thought, while hiring slowed. Germany's factories and Japan's economy shrank, and Australian business conditions fell to their weakest since the pandemic.",
+   "figure": "US Q3 productivity +4.9% (revised); ADP ~9K/week; NFIB Nov 95.2; German IP Oct −2.8% m/m; Japan Q3 GDP −0.8% ann.",
+   "read": "US workers produced much more per hour in the summer than first thought, but hiring slowed and small firms turned gloomier. Germany's factories and Japan's economy shrank, which weighs on the euro and the yen.",
    "sources": [
     {
      "label": "BLS — Productivity and Costs, Q3 2026 Revised, Dec 8 (productivity 4.9%, ULC -2.0%)",
@@ -42,6 +42,10 @@
     {
      "label": "investingLive (Dec 8): Japan Q3 GDP revised to -0.8% annualised as exports drag, BoJ hike stays on track",
      "url": "https://investinglive.com/news/japan-q3-gdp-revised-to-0-8-annualised-as-exports-drag-but-boj-hike-stays-on-track/"
+    },
+    {
+     "label": "JBizNews (Dec 8): Small business optimism falls more than expected in November, NFIB survey",
+     "url": "https://jbiznews.com/small-business-optimism-falls-more-than-expected-in-november-nfib-survey-shows/"
     }
    ]
   },
@@ -49,7 +53,7 @@
    "id": "inflation",
    "title": "Inflation",
    "figure": "US Q3 unit labor costs −2.0% (revised); US CPI Nov forecast 3.7% y/y (Thu Dec 10)",
-   "read": "US labor costs per unit of output fell in the summer, a sign that wages are not adding to inflation. November's US inflation figures land on Thursday, a day after the Fed decides.",
+   "read": "US labor costs per unit of output fell in the summer, a sign that wages are not adding to inflation. US inflation figures for November land on Thursday, a day after the Fed decides.",
    "sources": [
     {
      "label": "BLS — Productivity and Costs, Q3 2026 Revised, Dec 8 (productivity 4.9%, ULC -2.0%)",
@@ -64,15 +68,19 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Qatar blames Iran for Umm Slal tanker hit; US 2Y ~4.68% (derived), 10Y ~5.00%",
-   "read": "Qatar blamed Iran for hitting one of its gas tankers, an official blame from a Gulf neighbour. Markets stayed calm, and the franc kept sliding.",
+   "figure": "Qatar blames Iran for Umm Slal hit; Iran reports tanker mine hit near Hormuz; US 2Y ~4.83%, 10Y ~5.03%",
+   "read": "More Gulf attacks hit tankers and a Saudi gas site, but markets stayed calm ahead of the Fed. The franc and the yen, once havens, kept sliding, so worry is not lifting them.",
    "sources": [
     {
      "label": "The National (Dec 8): Qatar accuses Iran of hitting LNG tanker in Gulf",
      "url": "https://www.thenationalnews.com/news/gulf/2026/12/08/qatar-accuses-iran-of-hitting-lng-tanker-in-gulf/"
     },
     {
-     "label": "Blue Street market levels (Hercules, Tuesday Dec 8, about 7:35 AM CT; change against Monday Dec 7 close; indicative)",
+     "label": "Xinhua (Dec 8): Iran says tanker hit a mine and caught fire in the Strait of Hormuz",
+     "url": "https://english.news.cn/20261208/7da0de4debeb41ef85ebdc1d6c8ae38c/c.html"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close, Tuesday Dec 8, about 3:00 PM CT; change against Monday Dec 7 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -80,16 +88,16 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$90.81 (+1.0%); WTI ~$82.51; gold ~$3,784 (+0.7%)",
-   "read": "Oil bounced back above $90 after three days of falls, but the Canadian dollar still slipped. Gold held its gains as US yields eased.",
+   "figure": "Brent ~$90.70 (+0.9%, intraday); WTI ~$82.24; gold ~$3,759 (−0.6%)",
+   "read": "Oil climbed back above $90 a barrel after three days of falls, but the Canadian dollar did not follow. Gold gave back its morning gain as the dollar firmed.",
    "sources": [
     {
-     "label": "Reuters via Euronext — Oil prices rise as Hormuz shipping risk outweighs surplus concern, Dec 8 (Brent $90.65 at 1125 GMT, WTI $82.45)",
-     "url": "https://live.euronext.com/en/financial-news/oil-prices-rise-hormuz-shipping-risk-outweighs-surplus-concern"
+     "label": "Blue Street market levels (Hercules, New York close, Tuesday Dec 8, about 3:00 PM CT; change against Monday Dec 7 close; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, Tuesday Dec 8, about 7:35 AM CT; change against Monday Dec 7 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Cornerstone Futures (Dec 8): Brent back above $90 after Asian dip as China's crude imports top prewar levels",
+     "url": "https://www.cornerstonefuturesllc.com/post/morning-highlights-brent-back-above-90-after-asian-dip-as-china-s-crude-imports-top-prewar-levels"
     }
    ]
   },
@@ -108,16 +116,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US government funding runs out after Dec 11; stopgap talks stuck on Iran war limits (Bloomberg, Dec 2); S&P France A+, outlook negative; NZ coalition 65 of 130 seats",
-   "read": "US lawmakers have until Friday, December 11 to keep the government funded, with limits on the Iran war the main dispute. France's debts still weigh on the euro, and New Zealand's government is one seat short of a majority.",
+   "figure": "US government funding runs out after Dec 11; House and Senate split on stopgap bills (Newscord, Dec 8); S&P France A+, outlook negative",
+   "read": "US lawmakers have until the end of Friday, December 11 to keep the government funded, and the House and Senate back different bills. France's debts still weigh on the euro.",
    "sources": [
+    {
+     "label": "Newscord (Dec 8): Congress nears another shutdown as Senate postpones funding vote",
+     "url": "https://newscord.org/article/congress-nears-another-shutdown-as-senate-postpones-hr-2913-funding-vote--Story_20261208_50b98053"
+    },
     {
      "label": "Bloomberg via Yahoo Finance (Dec 2): Shutdown talks pick up as Democrats press for Iran war limits",
      "url": "https://uk.finance.yahoo.com/news/shutdown-talks-pick-democrats-press-210749384.html"
-    },
-    {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 7, 3:00 PM CT)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
   }
