@@ -635,9 +635,8 @@ a.chip:hover { border-color: var(--accent-2); background: var(--accent-wash); }
 .mini-card:hover .mc-more { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Currencies: the strength board and the currency cards as side rows */
-.fx-board { margin-top: 4px; }
-.fx-reads { margin-top: 30px; }
-.fx-board > .section-label, .fx-reads > .section-label { margin: 0 0 10px; }
+.fx-board { margin-top: 26px; }
+.fx-reads { margin-top: 8px; }
 .board > li { width: 210px; }
 .board-tile { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 14px 16px; text-decoration: none; color: var(--ink); }
 .board-tile:hover { border-color: var(--accent-2); }
@@ -2521,23 +2520,3 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 .t-strip.t-lessons > li { width: 250px; }
 @media (max-width: 760px) { .t-strip.t-lessons > li { width: 220px; } }
-
-/* Currencies as grids (Rami, 2026-12-08): every currency visible at once, no
-   sideways swiping. The board is four across (two on phones); the full
-   currency cards fill the width and continue downward. */
-.fx-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.fx-grid > li { display: flex; min-width: 0; }
-.board.fx-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.board.fx-grid > li, .ch-cards.fx-grid > li { width: auto; max-width: none; }
-.board.fx-grid .board-tile { min-width: 0; }
-.ch-cards.fx-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.ch-cards.fx-grid .ch-card { width: 100%; min-width: 0; }
-@media (max-width: 760px) {
-  .board.fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .board.fx-grid .board-tile { padding: 11px 12px; gap: 6px; }
-  .board.fx-grid .b-rank, .board.fx-grid .bt-name { display: none; }
-  .board.fx-grid .bt-top { gap: 6px; }
-  .board.fx-grid .board-tile .b-score { font-size: 1.05rem; }
-  .board.fx-grid .board-tile .b-sum { font-size: 0.78rem; -webkit-line-clamp: 3; }
-  .ch-cards.fx-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-}
