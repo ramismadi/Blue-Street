@@ -2447,3 +2447,44 @@ html, body { overflow-x: clip; max-width: 100%; }
   }
 }
 @media (max-width: 760px) { .score-chart .sc-lbl { font-size: 22px; } }
+
+/* Driver hubs (Rami, 2026-12-08): each driver laid out like a currency hub. */
+.drv-hub { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.drv-hub .t-row { margin: 0; }
+.drv-badge-lg { width: 44px; height: 44px; border-radius: 12px; }
+.drv-badge-lg .drv-ico { width: 26px; height: 26px; }
+.drv-means { margin: 12px 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.drv-head .hh-read { margin-top: 12px; }
+.drv-today-lbl { font-weight: 700; color: var(--accent); }
+.metric .mt-val.up { color: var(--bull); }
+.metric .mt-val.dn { color: var(--bear); }
+.metric .mt-val .flag { width: 20px; height: 15px; margin-right: 7px; vertical-align: 0; }
+.drv-pt { padding: 0; }
+.drv-pt-link { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 14px 16px; text-decoration: none; color: inherit; border-radius: inherit; }
+.drv-pt-link:hover .pt-name { color: var(--accent); }
+.drv-pt .pt-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.drv-pt .pt-name .flag { flex: none; }
+.drv-ccys .sources { margin-top: 12px; flex-wrap: wrap; }
+.drv-ccys .sources .chip { max-width: 100%; white-space: normal; }
+.drv-cot .cot-take .more { display: inline-block; margin-top: 8px; }
+.ex-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.ex { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; min-width: 0; }
+.ex-head { display: flex; align-items: center; gap: 6px; }
+.ex-when { margin-left: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.ex-title { margin: 0; font-family: var(--serif); font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+.ex-p { margin: 0; font-family: var(--serif); font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+.ex-lesson { margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
+.drv-hub .learn-card { margin-top: 0; padding: 20px 22px; }
+.drv-evs { list-style: none; margin: 0 0 8px; padding: 6px 18px; max-width: 760px; }
+.drv-evs li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.drv-evs li:first-child { border-top: 0; }
+.drv-ev-when { font-size: 0.8rem; color: var(--ink-2); }
+.drv-ev-t .flag { margin-right: 7px; }
+.drv-tile .chc-head { gap: 9px; }
+.drv-hub .lesson-nav { margin-top: 0; }
+@media (max-width: 640px) {
+  .drv-hub { gap: 18px; }
+  .drv-badge-lg { width: 36px; height: 36px; }
+  .drv-badge-lg .drv-ico { width: 22px; height: 22px; }
+}
+.drv-pt .pt-tag { flex: none; white-space: nowrap; }

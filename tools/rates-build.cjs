@@ -167,10 +167,22 @@ async function collect(plan, maxAge, history) {
 (async () => {
   const history = {};
   const yields = await collect(PLAN, 9, history);
+  const fresh = Object.keys(yields).length;
   const monthly = await collect(MONTHLY, 50);
+  /* A source that fails once must not drop its currency: that moves the
+     "middle of the eight" the score compares against and shifts every other
+     currency's score with it (Dec 8, 2026: the ECB failed and most scores fell
+     0.8). Keep the last good reading while it is still recent. */
+  for (const ccy of Object.keys(PLAN)) {
+    const p = PREV && PREV.yields && PREV.yields[ccy];
+    if (yields[ccy] || !p || !p.as_of) continue;
+    if ((Date.now() - Date.parse(p.as_of)) / 864e5 > 9) continue;
+    yields[ccy] = p;
+    console.log(ccy + ' kept the last good reading (' + p.as_of + ')');
+  }
   const ok = Object.keys(yields);
-  console.log('rates-build: ' + ok.length + ' of ' + Object.keys(PLAN).length + ' currencies');
-  if (ok.length < MIN_OK) { console.error('rates-build: too few sources answered; keeping the existing file'); process.exit(1); }
+  console.log('rates-build: ' + fresh + ' of ' + Object.keys(PLAN).length + ' currencies fresh, ' + ok.length + ' in the file');
+  if (fresh < MIN_OK) { console.error('rates-build: too few sources answered; keeping the existing file'); process.exit(1); }
   const asOf = ok.map(k => yields[k].as_of).sort().pop();
   if (!Object.keys(monthly).length && PREV && PREV.monthly) Object.assign(monthly, PREV.monthly);   // keep the last good monthly reading
   if (PREV && JSON.stringify(PREV.yields) === JSON.stringify(yields) && JSON.stringify(PREV.monthly || {}) === JSON.stringify(monthly) && PREV.history) { console.log('rates-build: nothing new'); return; }
