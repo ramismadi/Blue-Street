@@ -5266,6 +5266,7 @@
       });
       if (!any) out.appendChild(el('p', 'meta gl-none', 'Nothing matches that.'));
     }
+    more.addEventListener('click', function () { learn.glossAll = !learn.glossAll; paint(); });
     search.addEventListener('input', paint);
     paint();
   }
