@@ -1466,13 +1466,8 @@
   function updateScroll() {
     sx.raf = 0;
     var vh = window.innerHeight;
-    // The pair picker docks to the bottom of the screen until scrolled to;
-    // mark it so it gets its own backdrop while docked (Rami, 2026-11-09).
-    var dock = $('#picker-dock');
-    if (dock && dock.offsetParent) {
-      var db = dock.getBoundingClientRect().bottom, lim = vh - (parseFloat(getComputedStyle(dock).bottom) || 0);
-      dock.classList.toggle('docked', db >= lim - 1);
-    }
+    // The pair picker is no longer docked to the bottom of the screen
+    // (Rami, 2026-12-08); it only shows when scrolled to.
         // Today's read blurs and lifts away as you scroll past it.
     var hero = $('#t-hero');
     if (hero && hero.offsetParent) {

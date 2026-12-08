@@ -1163,10 +1163,12 @@ a.metric:hover { border-color: var(--accent-2); }
    Currencies page, not just the picker. */
 .fx-picker { display: contents; }
 #fx-picks { margin-bottom: 22px; }
-/* Docked: the sentence and choices stay at the bottom of the screen until
-   you scroll to them, so the picker is always in reach (Rami, 2026-11-09). */
+/* Not docked (Rami, 2026-12-08): the picker sits in its place on the page
+   and only shows when you scroll to it. To bring the bottom dock back, put
+   `position: sticky; bottom: 0; z-index: 20;` here and restore the .docked
+   toggle in updateScroll() (app.js). */
 .picker-dock {
-  position: sticky; bottom: 0; z-index: 20;
+  position: static;
   margin: 18px -18px 0; padding: 10px 18px 12px;
   scroll-margin-top: calc(var(--mast-h, 100px) + 4px);
   background: var(--bg);
