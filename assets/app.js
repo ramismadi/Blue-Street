@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '154';
+  var ASSET_VERSION = '155';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -4791,7 +4791,7 @@
      lesson can end with a live example pulled from the site's own data, so it
      never goes stale. Which lessons a reader has opened is remembered in this
      browser only (localStorage `bluestreet-learned`). ---- */
-  var learn = { data: null, byId: {}, engine: null, glossAll: false };
+  var learn = { data: null, byId: {}, engine: null };
   try { localStorage.removeItem('bluestreet-learned'); } catch (e) { /* no progress is kept (Rami, 2026-12-08) */ }
   function learnPath(id) {
     return ((learn.data || {}).paths || []).filter(function (p) { return p.id === id; })[0] || null;
@@ -5203,10 +5203,10 @@
     if (nav.childNodes.length) root.appendChild(nav);
   }
 
-  /* The glossary (Rami, 2026-12-08): a search box and a tidy grid of terms,
-     the first few shown with "Show all" for the rest; a search shows every
-     match. Each term opens its own page. */
-  var GLOSS_FIRST = 8;
+  /* The glossary (Rami, 2026-12-08): filter chips by kind (Central banks,
+     Data releases, Policy words, Rates & bonds), a search box, and every term
+     listed A to Z under its kind. Each term opens its own page. */
+  var GLOSS_KINDS = ['Central banks', 'Data releases', 'Policy words', 'Rates & bonds'];
   function renderLearnLibrary(root, terms) {
     var sec = el('section', 'learn-topic');
     sec.id = 'lt-glossary';
@@ -5217,36 +5217,55 @@
     search.placeholder = 'Search ' + terms.length + ' terms';
     search.setAttribute('aria-label', 'Search terms');
     sec.appendChild(search);
-    var out = el('ul', 'gl-grid');
+    var kinds = GLOSS_KINDS.filter(function (k) { return terms.some(function (t) { return t.kind === k; }); });
+    terms.forEach(function (t) { var k = t.kind || 'Terms'; if (kinds.indexOf(k) < 0) kinds.push(k); });
+    var pick = '';
+    var chips = el('div', 'gl-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Filter by kind');
+    var cbtn = {};
+    ['All'].concat(kinds).forEach(function (k) {
+      var b = el('button', 'gl-chip', k);
+      b.type = 'button';
+      b.addEventListener('click', function () { pick = k === 'All' ? '' : k; paint(); });
+      cbtn[k] = b;
+      chips.appendChild(b);
+    });
+    sec.appendChild(chips);
+    var out = el('div', 'gl-groups');
     sec.appendChild(out);
-    var more = el('button', 'gl-all', '');
-    more.type = 'button';
-    sec.appendChild(more);
     root.appendChild(sec);
 
     function paint() {
       var q = search.value.trim().toLowerCase();
       out.textContent = '';
-      var hits = terms.filter(function (t) {
-        if (!q) return true;
-        return [t.term, t.definition].concat(t.aliases || []).join(' ').toLowerCase().indexOf(q) >= 0;
+      Object.keys(cbtn).forEach(function (k) { cbtn[k].setAttribute('aria-pressed', (k === 'All' ? !pick : k === pick) ? 'true' : 'false'); });
+      var any = false;
+      kinds.forEach(function (k) {
+        if (pick && k !== pick) return;
+        var hits = terms.filter(function (t) {
+          if ((t.kind || 'Terms') !== k) return false;
+          return !q || [t.term, t.definition].concat(t.aliases || []).join(' ').toLowerCase().indexOf(q) >= 0;
+        }).sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
+        if (!hits.length) return;
+        any = true;
+        var grp = el('div', 'gl-group');
+        grp.appendChild(el('h3', 'gl-group-h', k + ' · ' + hits.length));
+        var ul = el('ul', 'gl-list');
+        hits.forEach(function (t) {
+          var li = el('li');
+          var a = el('a', 'gl-row');
+          a.href = '#learn/' + encodeURIComponent(t.id);
+          a.appendChild(el('span', 'gl-term', t.term));
+          a.appendChild(el('span', 'gl-def', t.definition));
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        grp.appendChild(ul);
+        out.appendChild(grp);
       });
-      var show = q || learn.glossAll ? hits : hits.slice(0, GLOSS_FIRST);
-      if (!show.length) out.appendChild(el('li', 'meta gl-none', 'Nothing matches that.'));
-      show.forEach(function (t) {
-        var li = el('li');
-        var a = el('a', 'gl-tile card');
-        a.href = '#learn/' + encodeURIComponent(t.id);
-        a.appendChild(el('span', 'gl-term', t.term));
-        a.appendChild(el('span', 'gl-def', t.definition));
-        li.appendChild(a);
-        out.appendChild(li);
-      });
-      more.hidden = !!q || hits.length <= GLOSS_FIRST;
-      more.textContent = learn.glossAll ? 'Show fewer' : 'Show all ' + hits.length + ' terms';
-      more.setAttribute('aria-expanded', learn.glossAll ? 'true' : 'false');
+      if (!any) out.appendChild(el('p', 'meta gl-none', 'Nothing matches that.'));
     }
-    more.addEventListener('click', function () { learn.glossAll = !learn.glossAll; paint(); });
     search.addEventListener('input', paint);
     paint();
   }
