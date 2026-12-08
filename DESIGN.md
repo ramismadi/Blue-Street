@@ -157,7 +157,16 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   next and last matching release) and `see` links. `#learn/<lesson-id>` opens
   a lesson; the glossary sits under the paths and still feeds the dotted
   underlines. Lessons opened are remembered in localStorage
-  `bluestreet-learned`. Mechanics only, never direction; no figures that go
+  `bluestreet-learned`. **Driver hubs (2026-12-08):** a lesson with a
+  `driver` live spec opens as a hub laid out like a currency hub: header
+  (meaning + today's read), At a glance (weight in the score, helps most,
+  hurts most, tally across the eight, next big event), its news, By currency
+  (eight tiles into `#fx/<CCY>`), Examples, How it works (the lesson
+  sections), Coming up (calendar categories per driver), the other drivers,
+  Keep learning. Driver lessons add `examples` (`when`, `ccys`, `title`,
+  `text`, `lesson`: recent or major cases only, each a dated past event),
+  `related` (lesson ids) and `terms` (glossary terms).
+  Mechanics only, never direction; no figures that go
   stale.
 - **Shorter currency pages on phones (Rami, 2026-11-17):** under 760px the
   seven factor tiles swipe sideways as a row, and The full read opens clipped
@@ -330,7 +339,11 @@ writes it by hand.
 - `yields` (daily, read by the site and the AI connector): USD (Federal Reserve
   via FRED), EUR (ECB euro-area AAA curve), JPY (Ministry of Finance), CAD (Bank
   of Canada), AUD (Reserve Bank of Australia), GBP (Bank of England spot curve,
-  from its daily spreadsheets; added 2026-11-17).
+  from its daily spreadsheets; added 2026-11-17). If a source fails, the
+  last good reading is kept while it is at most 9 days old (2026-12-08: a
+  one-off ECB failure dropped EUR, which moved the median of the eight and
+  shifted most scores by 0.8). The "too few sources" guard counts fresh
+  readings only.
 - `monthly` (not read by the site): CHF from the Swiss National Bank (cube
   `rendeiduebd`). Daily figures, but published once a month, so they serve
   where the yield stands, never this month's direction.

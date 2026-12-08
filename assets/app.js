@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '148';
+  var ASSET_VERSION = '149';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1364,7 +1364,7 @@
           a.href = chapterHref(i + 1);
           qbox.appendChild(a);
         });
-        qbox.appendChild(el('span', 'quiet-note', 'No real change since the last edition.'));
+        qbox.appendChild(el('span', 'quiet-note', 'No new story since the last edition.'));
       }
     }
     updateStripNav();
@@ -1388,7 +1388,7 @@
       var lt = leanMark(code);
       if (lt) head.appendChild(lt);
       a.appendChild(head);
-      a.appendChild(el('span', 'mc-read', ch.quiet ? 'Quiet today: no real change since the last edition.'
+      a.appendChild(el('span', 'mc-read', ch.quiet ? 'Quiet today: no new story since the last edition.'
         : firstSentences(ch.teaser || ch.fx || '', 1, 40)));
       // Say it's tappable (Rami, 2026-11-09): same place the tile goes.
       a.appendChild(el('span', 'mc-more', 'See more →'));
@@ -1702,7 +1702,7 @@
       tag.appendChild(document.createTextNode(x.v > 0 ? 'Supports' : 'Weighs'));
       a.appendChild(tag);
       li.appendChild(a);
-      li.appendChild(el('p', 'pbc-note', x.d && x.d.note && plainNote(x.d.note) ? x.d.note
+      li.appendChild(el('p', 'pbc-note', driverNote(x.d) ? driverNote(x.d)
         : (x.v > 0 ? 'Working in the ' + inName(x.c.name) + '’s favour this edition.' : 'Working against the ' + inName(x.c.name) + ' this edition.')));
       ul.appendChild(li);
     });
@@ -2136,6 +2136,7 @@
     lines.forEach(function (l) { ul.appendChild(el('li', null, l)); });
     card.appendChild(ul);
     sec.appendChild(card);
+    if (location.hash === '#learn/driver-positioning') renderLearn();   // its hub shows this week's lines
   }
 
   function renderCot() {
@@ -2768,7 +2769,7 @@
     });
     var hist = (s.history || []).filter(function (h) { return h.points; })
       .map(function (h) { return { date: h.date, scores: h.points }; });
-    return { as_of: s.as_of, currencies: list, history: hist };
+    return { as_of: s.as_of, currencies: list, history: hist, weights: s.weights || {} };
   }
   function applyPolicy(banks, pol) {
     var r = pol && pol.rates;
@@ -2890,6 +2891,16 @@
      −1 weighs on it), in pillar order. Only Claude's plain one-liners are
      used: if the words are a day behind, Herc's raw shorthand would show
      through, so a note that reads like data (long, number-heavy) is skipped. */
+  /* A driver's plain line for a currency: the whole note if it reads plainly,
+     else its first sentence (Dec 8, 2026: the RBA's two-sentence note ran past
+     the length limit and the page showed a filler line instead). */
+  function driverNote(d) {
+    var n = d && d.note ? String(d.note) : '';
+    if (!n) return '';
+    if (plainNote(n)) return n;
+    var first = (n.match(/^.*?[.!?](?=\s|$)/) || [''])[0];
+    return first && plainNote(first) ? first : '';
+  }
   function plainNote(t) {
     t = String(t || '');
     return t.length <= 200 && (t.match(/\d/g) || []).length <= 8 && !/[;()+~→|]/.test(t);
@@ -2900,7 +2911,7 @@
     var d = (c && c.drivers) || {};
     for (var i = 0; i < PILLARS.length; i++) {
       var x = d[PILLARS[i][0]];
-      if (x && Math.sign(+x.score || 0) === sign && x.note && plainNote(x.note)) return x.note;
+      if (x && Math.sign(+x.score || 0) === sign && driverNote(x)) return driverNote(x);
     }
     return '';
   }
@@ -3601,7 +3612,8 @@
       tag.appendChild(document.createTextNode(d && d.counted === false ? 'Not counted' : s2 > 0 ? 'Supports' : s2 < 0 ? 'Weighs' : 'Neutral'));
       hd.appendChild(tag);
       li.appendChild(hd);
-      var note = d && d.note && plainNote(d.note) ? sentence(d.note.charAt(0).toUpperCase() + d.note.slice(1))
+      var dn2 = driverNote(d);
+      var note = dn2 ? sentence(dn2.charAt(0).toUpperCase() + dn2.slice(1))
         : s2 > 0 ? 'Working in the ' + inName(c.name) + '’s favour this edition.'
         : s2 < 0 ? 'Working against the ' + inName(c.name) + ' this edition.'
         : 'Not pushing the ' + inName(c.name) + ' either way right now.';
@@ -4862,7 +4874,275 @@
     }
     return null;
   }
+  /* ---- Driver hubs (Rami, 2026-12-08): each of the seven drivers gets a
+     page laid out like a currency hub: what it means and today's read, a row
+     of quick facts, its news, the eight currencies, worked examples (recent
+     or major cases, from learn.json), how it works, what's coming up on the
+     calendar, and where to go next. ---- */
+  var DRIVER_SCORE_KEY = { policy: 'rates' };   // engine id → score.json weights key
+  var DRIVER_CATS = {   // calendar categories that move each driver
+    policy: ['central-bank', 'speech'], growth: ['growth', 'jobs', 'sentiment'],
+    inflation: ['inflation'], tot: ['energy', 'trade'], risk: [], positioning: [], fiscal: []
+  };
+  function driverName(key) {
+    var p = PILLARS.filter(function (k) { return k[0] === key; })[0];
+    return p ? p[1] : key;
+  }
+  function driverEvents(key, days, n) {
+    var cats = DRIVER_CATS[key] || [];
+    if (!cats.length) return [];
+    var now = new Date(), lim = now.getTime() + days * 864e5, todayKey = dayKeyOf(now);
+    return ((cal.data && cal.data.events) || []).filter(function (e) {
+      if (e.impact !== 'high' || cats.indexOf(e.category) < 0 || !evUpcoming(e, now, todayKey)) return false;
+      var w = evWhen(e);
+      return w ? w.getTime() <= lim : true;
+    }).sort(function (a, b) { return evSort(a) - evSort(b); }).slice(0, n);
+  }
+  function driverCcys(key) {
+    return fxRanked().map(function (c) {
+      var d = (c.drivers || {})[key];
+      return { c: c, d: d, v: d ? +d.score || 0 : 0 };
+    }).sort(function (a, b) { return b.v - a.v; });
+  }
+  function renderDriverHub(root, l) {
+    markLearned(l.id);
+    var key = l.live.key;
+    var row = ((learn.engine || {}).rows || []).filter(function (r) { return r.id === key; })[0] || {};
+    var name = row.title || driverName(key);
+    var box = el('div', 'drv-hub');
+    root.appendChild(box);
+    var back = el('a', 'more hub-back', '← Learn');
+    back.href = '#learn';
+    box.appendChild(back);
+
+    // 1. Header: icon and name, what it means, today's read.
+    var head = el('header', 'hub-head card drv-head gl-scope');
+    var idb = el('div', 'hh-id');
+    var top = el('div', 'hh-name');
+    var ic = el('span', 'drv-badge drv-badge-lg');
+    ic.appendChild(driverIcon(key));
+    top.appendChild(ic);
+    top.appendChild(el('h1', 'display', name));
+    idb.appendChild(top);
+    idb.appendChild(el('p', 'drv-means', l.lead));
+    if (row.read) {
+      var today = el('p', 'hh-read');
+      today.appendChild(el('b', 'drv-today-lbl', 'Today: '));
+      today.appendChild(document.createTextNode(firstSentences(row.read, 2, 50)));
+      idb.appendChild(today);
+    }
+    head.appendChild(idb);
+    box.appendChild(head);
+
+    // 2. At a glance.
+    var list = fx.data ? driverCcys(key) : [];
+    var mrow = hubRow('drv-metrics', 'At a glance');
+    var mol = mrow.querySelector('ol');
+    mol.classList.add('metrics');
+    var w = ((fx.data || {}).weights || {})[DRIVER_SCORE_KEY[key] || key];
+    if (w != null) {
+      mol.appendChild(metricTile('In the score', +w ? w + '%' : 'Not counted',
+        +w ? 'Its share of each currency’s strength score' : 'Shown on each currency, but it adds no points', '#learn/blue-street-score'));
+    }
+    var best = list[0], worst = list[list.length - 1];
+    [['Helps most', best, best && best.v > 0], ['Hurts most', worst, worst && worst.v < 0]].forEach(function (x) {
+      if (!x[2]) return;
+      var t = metricTile(x[0], '', x[1].c.name, '#fx/' + x[1].c.ccy);
+      var v = t.querySelector('.mt-val');
+      v.classList.add(x[1].v > 0 ? 'up' : 'dn');
+      v.appendChild(flagEl(x[1].c.ccy));
+      v.appendChild(document.createTextNode(x[1].c.ccy + ' ' + signed(x[1].v)));
+      mol.appendChild(t);
+    });
+    if (list.length && !(w != null && !+w)) {   // a driver shown but not counted has no tally
+      var np = list.filter(function (x) { return x.v > 0; }).length, nn = list.filter(function (x) { return x.v < 0; }).length;
+      mol.appendChild(np + nn ? metricTile('Across the eight', np + ' helped · ' + nn + ' hurt',
+        (list.length - np - nn) ? (list.length - np - nn) + ' not moved by it right now' : 'Every currency feels it right now')
+        : metricTile('Across the eight', 'None moved', 'It is not pushing any currency right now'));
+    }
+    var evs = driverEvents(key, 21, 6);
+    if (evs.length) {
+      var ev = evs[0], ew = evWhen(ev);
+      var cd = el('span', 'mt-val mono', ew ? countdown(ew - Date.now()) : 'Date to come');
+      if (ew) cd.setAttribute('data-ts', ew.getTime());
+      var et = metricTile('Next big event', '', ev.title + (ev.ccy ? ' (' + ev.ccy + ')' : '') +
+        (ew ? ' · ' + ew.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''), '#calendar');
+      var tv = et.querySelector('.mt-val');
+      tv.parentNode.replaceChild(cd, tv);
+      mol.appendChild(et);
+    } else if (key === 'positioning') {
+      mol.appendChild(metricTile('Next report', 'Friday', 'The weekly positioning report, as of Tuesday', '#positioning'));
+    }
+    if (mol.children.length) box.appendChild(mrow);
+
+    // 3. In the news.
+    var items = driverNews(key, 10);
+    if (items.length) {
+      var nr = hubRow('drv-news', name + ' in the news', ['All news →', '#news']);
+      var nol = nr.querySelector('ol');
+      nol.classList.add('t-news');
+      items.forEach(function (it) { nol.appendChild(newsTile(it)); });
+      box.appendChild(nr);
+    }
+
+    // 4. By currency: all eight, strongest help first, each into its hub.
+    if (list.length) {
+      var bc = hubSection('By currency', 'drv-ccys');
+      var grid = el('ul', 'pillar-tiles');
+      list.forEach(function (x) {
+        var off = x.d && x.d.counted === false;
+        var cls = x.v > 0 ? 'bull' : x.v < 0 ? 'bear' : 'mixed';
+        var li = el('li', 'pt card drv-pt ' + (x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : 'zero'));
+        var a = el('a', 'drv-pt-link');
+        a.href = '#fx/' + x.c.ccy;
+        var hd = el('div', 'pt-head');
+        var nm = el('span', 'pt-name');
+        nm.appendChild(flagEl(x.c.ccy));
+        nm.appendChild(document.createTextNode(x.c.name));
+        hd.appendChild(nm);
+        var tag = el('span', 'pt-tag ' + cls);
+        tag.appendChild(trendIcon(cls));
+        tag.appendChild(document.createTextNode(off ? 'Not counted' : x.v > 0 ? 'Supports' : x.v < 0 ? 'Weighs' : 'Neutral'));
+        hd.appendChild(tag);
+        a.appendChild(hd);
+        var dn = driverNote(x.d);
+        a.appendChild(el('p', 'pt-note', dn ? sentence(dn.charAt(0).toUpperCase() + dn.slice(1))
+          : x.v > 0 ? 'Working in the ' + inName(x.c.name) + '’s favour right now.'
+          : x.v < 0 ? 'Working against the ' + inName(x.c.name) + ' right now.'
+          : 'Not pushing the ' + inName(x.c.name) + ' either way right now.'));
+        li.appendChild(a);
+        grid.appendChild(li);
+      });
+      bc.appendChild(grid);
+      bc.classList.add('gl-scope');
+      if (sourceList(row.sources || row.source, row.source_url).length) bc.appendChild(sourceChips(row.sources || row.source, row.source_url));
+      box.appendChild(bc);
+    }
+
+    // 4b. Positioning: this week's takeaways from the weekly report.
+    if (key === 'positioning') {
+      var ms = (cot.data && cot.data.markets) || [];
+      var lines = ms.length ? cotTakeaway(ms) : [];
+      if (lines.length) {
+        var ps = hubSection('This week', 'drv-cot');
+        var pc = el('div', 'card cot-take');
+        var pul = el('ul', 'cot-lines');
+        lines.forEach(function (t) { pul.appendChild(el('li', null, t)); });
+        pc.appendChild(pul);
+        var pa = el('a', 'more', 'Full positioning board →');
+        pa.href = '#positioning';
+        pc.appendChild(pa);
+        ps.appendChild(pc);
+        box.appendChild(ps);
+      }
+    }
+
+    // 5. Examples: recent or major cases of this driver moving a currency.
+    if ((l.examples || []).length) {
+      var ex = hubSection('Examples', 'drv-examples');
+      var eg = el('ul', 'ex-tiles');
+      l.examples.forEach(function (x) {
+        var li = el('li', 'ex card gl-scope');
+        var eh = el('div', 'ex-head');
+        (x.ccys || []).forEach(function (c) { eh.appendChild(flagEl(c)); });
+        eh.appendChild(el('span', 'ex-when', x.when));
+        li.appendChild(eh);
+        li.appendChild(el('h3', 'ex-title', x.title));
+        li.appendChild(el('p', 'ex-p', x.text));
+        if (x.lesson) li.appendChild(el('p', 'ex-lesson', x.lesson));
+        eg.appendChild(li);
+      });
+      ex.appendChild(eg);
+      box.appendChild(ex);
+    }
+
+    // 6. How it works: the lesson itself.
+    var how = hubSection('How it works', 'drv-how-sec');
+    var card = el('div', 'card learn-card gl-scope');
+    (l.sections || []).forEach(function (sx) {
+      var sec = el('section', 'learn-sec');
+      sec.appendChild(el('h3', 'section-label', sx.h));
+      sec.appendChild(el('p', 'learn-p', sx.p));
+      card.appendChild(sec);
+    });
+    how.appendChild(card);
+    box.appendChild(how);
+
+    // 7. Coming up on the calendar.
+    if (evs.length) {
+      var cu = hubSection('Coming up', 'drv-events');
+      var cul = el('ul', 'drv-evs card');
+      evs.forEach(function (e) {
+        var li = el('li');
+        var wn = evWhen(e);
+        li.appendChild(el('span', 'drv-ev-when mono', wn ? wn.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : (e.date || '')));
+        var t = el('span', 'drv-ev-t');
+        if (e.ccy && CCYS.indexOf(e.ccy) >= 0) t.appendChild(flagEl(e.ccy));
+        t.appendChild(document.createTextNode(String(e.title).replace(/\s+[myq]\/[myq]$/, '')));
+        li.appendChild(t);
+        cul.appendChild(li);
+      });
+      cu.appendChild(cul);
+      var ca = el('a', 'more', 'Open the calendar →');
+      ca.href = '#calendar';
+      cu.appendChild(ca);
+      box.appendChild(cu);
+    }
+
+    // 8. Keep learning: the other drivers, then related lessons and terms.
+    var others = (((learn.data || {}).paths || []).filter(function (p) { return p.id === 'drivers'; })[0] || {}).lessons || [];
+    var kr = hubRow('drv-more', 'The other drivers');
+    var kol = kr.querySelector('ol');
+    kol.classList.add('t-lessons');
+    others.forEach(function (id) {
+      var o = learn.byId[id];
+      if (!o || id === l.id || !o.live) return;
+      var li = el('li');
+      var a = el('a', 'lt-tile card drv-tile');
+      a.href = '#learn/' + encodeURIComponent(id);
+      var th = el('span', 'chc-head');
+      var b = el('span', 'drv-badge');
+      b.appendChild(driverIcon(o.live.key));
+      th.appendChild(b);
+      var orow = ((learn.engine || {}).rows || []).filter(function (r) { return r.id === o.live.key; })[0];
+      th.appendChild(el('span', 'lh-name', (orow && orow.title) || driverName(o.live.key)));
+      a.appendChild(th);
+      if (o.lead) a.appendChild(el('span', 'lt-lead', firstSentences(o.lead, 1, 30)));
+      li.appendChild(a);
+      kol.appendChild(li);
+    });
+    if (kol.children.length) box.appendChild(kr);
+    var nav = el('div', 'lesson-nav');
+    (l.related || []).forEach(function (id) {
+      var o = learn.byId[id];
+      if (!o) return;
+      var a = el('a', 'chip', o.title);
+      a.href = '#learn/' + encodeURIComponent(id);
+      nav.appendChild(a);
+    });
+    (l.terms || []).forEach(function (t) {
+      var g = gloss.map[String(t).toLowerCase()];
+      if (!g) return;
+      var term = gloss.list[g.i];
+      var a = el('a', 'chip', term.term);
+      a.href = '#learn/' + encodeURIComponent(term.id);
+      nav.appendChild(a);
+    });
+    (l.see || []).forEach(function (x) {
+      var a = el('a', 'chip', x.label);
+      a.href = x.href;
+      nav.appendChild(a);
+    });
+    if (nav.childNodes.length) {
+      var ks = hubSection('Keep learning', 'drv-keep');
+      ks.appendChild(nav);
+      box.appendChild(ks);
+    }
+    initStrips();
+    setTimeout(updateStripNav, 0);
+  }
   function renderLesson(root, l) {
+    if (l.live && l.live.type === 'driver') return renderDriverHub(root, l);
     markLearned(l.id);
     var path = ((learn.data || {}).paths || []).filter(function (p) { return (p.lessons || []).indexOf(l.id) >= 0; })[0];
     var back = el('a', 'more learn-back', '← Learn');

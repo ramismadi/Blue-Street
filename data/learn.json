@@ -1,6 +1,6 @@
 {
  "_about": "Learn hub lessons, written by Claude. Mechanics only: how things work, never which way a currency will go. No figures that go stale; live numbers come from the site's own data.",
- "updated": "2026-11-17",
+ "updated": "2026-12-08",
  "paths": [
   {
    "id": "start",
@@ -175,7 +175,51 @@
    "live": {
     "type": "driver",
     "key": "policy"
-   }
+   },
+   "related": [
+    "central-banks-basics",
+    "event-rate-decision",
+    "central-banks-the-eight",
+    "blue-street-score"
+   ],
+   "terms": [
+    "hawkish",
+    "dovish",
+    "basis points",
+    "forward guidance",
+    "OIS"
+   ],
+   "examples": [
+    {
+     "when": "December 2026",
+     "ccys": [
+      "AUD"
+     ],
+     "title": "A firm hold that did not lift the Aussie",
+     "text": "On Tuesday, December 8, Australia's central bank held its rate at 4.85% and said it is not sure that is high enough. The Aussie still slipped about 0.4%, close to its lowest in a year.",
+     "lesson": "A firm message helps only if markets did not already expect it, and weak growth can outweigh it."
+    },
+    {
+     "when": "2022",
+     "ccys": [
+      "USD",
+      "JPY"
+     ],
+     "title": "The Fed raced ahead, the Bank of Japan stood still",
+     "text": "The Fed lifted its rate from near zero to above 4% during 2022, while the Bank of Japan kept its rate below zero. The widening gap pushed the dollar past 150 yen in October, its highest since 1990, and Japan stepped in to buy yen.",
+     "lesson": "The gap between two banks' rates, and which way it is moving, drives the pair."
+    },
+    {
+     "when": "January 2015",
+     "ccys": [
+      "CHF",
+      "EUR"
+     ],
+     "title": "The Swiss franc's cap is dropped",
+     "text": "On January 15, 2015, the Swiss National Bank scrapped its cap of 1.20 francs per euro without warning. The franc jumped as much as 30% against the euro within minutes.",
+     "lesson": "A real surprise from a central bank can move a currency more in minutes than a year of data."
+    }
+   ]
   },
   {
    "id": "driver-growth",
@@ -203,7 +247,47 @@
    "live": {
     "type": "driver",
     "key": "growth"
-   }
+   },
+   "related": [
+    "event-growth-figures",
+    "event-jobs-report",
+    "event-business-surveys",
+    "blue-street-score"
+   ],
+   "terms": [
+    "GDP",
+    "PMI",
+    "NFP"
+   ],
+   "examples": [
+    {
+     "when": "December 2026",
+     "ccys": [
+      "JPY"
+     ],
+     "title": "Japan's economy shrank, the yen shrugged",
+     "text": "Revised figures on Tuesday, December 8 showed Japan's economy shrank at a 0.8% yearly pace in the summer, not the 0.1% first reported. The yen barely moved, because a Bank of Japan hike later in December still looked set.",
+     "lesson": "Growth news matters most when it changes what the central bank will do."
+    },
+    {
+     "when": "November 2026",
+     "ccys": [
+      "USD"
+     ],
+     "title": "A surprise drop in US jobs",
+     "text": "The US jobs report for November showed an unexpected fall in jobs. Markets cut their bets on Fed hikes next year, which took some support away from the dollar.",
+     "lesson": "Jobs are the growth figure markets watch most closely in the US."
+    },
+    {
+     "when": "2014–2015",
+     "ccys": [
+      "EUR"
+     ],
+     "title": "A stalling euro area",
+     "text": "Growth in the euro area stalled in 2014 while the US recovered. The European Central Bank cut its rate below zero and started buying bonds, and the euro fell from near $1.40 in May 2014 to about $1.05 by March 2015.",
+     "lesson": "Weak growth often works through policy: it pushes the central bank to ease."
+    }
+   ]
   },
   {
    "id": "driver-inflation",
@@ -231,7 +315,45 @@
    "live": {
     "type": "driver",
     "key": "inflation"
-   }
+   },
+   "related": [
+    "event-inflation-report",
+    "central-banks-basics",
+    "blue-street-score"
+   ],
+   "terms": [
+    "CPI",
+    "PCE"
+   ],
+   "examples": [
+    {
+     "when": "Late 2026",
+     "ccys": [
+      "USD"
+     ],
+     "title": "High inflation kept the Fed hiking",
+     "text": "With high oil keeping US inflation well above the Fed's 2% goal, markets bet on more hikes. The dollar rose six weeks in a row to its highest since March 2025.",
+     "lesson": "Inflation above goal lifts a currency when markets expect the central bank to answer it."
+    },
+    {
+     "when": "2022",
+     "ccys": [
+      "USD"
+     ],
+     "title": "US inflation at a 40-year high",
+     "text": "US inflation passed 9% in June 2022, its highest in about 40 years. The Fed answered with its fastest hikes since the 1980s, and the dollar index reached a 20-year high that September.",
+     "lesson": "The bigger the inflation problem, the harder the central bank leans against it."
+    },
+    {
+     "when": "March 2024",
+     "ccys": [
+      "JPY"
+     ],
+     "title": "Japan's first hike in 17 years",
+     "text": "After two years of inflation above its 2% goal, the Bank of Japan ended negative rates on March 19, 2024. The yen still weakened over the following months, because rates elsewhere stayed far higher.",
+     "lesson": "A hike is not enough on its own: the currency follows the gap with other countries."
+    }
+   ]
   },
   {
    "id": "driver-risk",
@@ -259,7 +381,46 @@
    "live": {
     "type": "driver",
     "key": "risk"
-   }
+   },
+   "related": [
+    "what-moves-a-currency",
+    "blue-street-score"
+   ],
+   "terms": [
+    "yield",
+    "intervention"
+   ],
+   "examples": [
+    {
+     "when": "December 2026",
+     "ccys": [
+      "JPY",
+      "CHF"
+     ],
+     "title": "A scary headline, a calm market",
+     "text": "A gas tanker was set on fire near the Strait of Hormuz on Monday, December 7, yet markets stayed calm overnight. The yen and franc, which usually gain when investors are nervous, barely moved.",
+     "lesson": "Not every alarming headline turns into a move. Watch whether the safe havens actually rise."
+    },
+    {
+     "when": "March 2020",
+     "ccys": [
+      "AUD",
+      "USD"
+     ],
+     "title": "The pandemic panic",
+     "text": "As the pandemic spread, investors rushed into US dollars. The Aussie fell to about 55 US cents on March 19, 2020, its lowest in 17 years, then recovered as calm returned.",
+     "lesson": "In a panic the dollar usually wins, and currencies tied to global growth lose."
+    },
+    {
+     "when": "August 2024",
+     "ccys": [
+      "JPY"
+     ],
+     "title": "The rush back into the yen",
+     "text": "A Bank of Japan hike and a weak US jobs report set off a rush out of trades funded in yen. On August 5, 2024, Japan's main stock index fell 12%, its worst day since 1987, and the yen jumped.",
+     "lesson": "When fear hits, money flows back to the currencies it was borrowed in."
+    }
+   ]
   },
   {
    "id": "driver-tot",
@@ -287,7 +448,41 @@
    "live": {
     "type": "driver",
     "key": "tot"
-   }
+   },
+   "related": [
+    "what-moves-a-currency",
+    "blue-street-score"
+   ],
+   "terms": [],
+   "examples": [
+    {
+     "when": "December 2026",
+     "ccys": [
+      "CAD"
+     ],
+     "title": "Cheaper oil, a softer loonie",
+     "text": "Brent oil fell for a fourth day to about $89.60 a barrel on Tuesday, December 8, and the Canadian dollar slipped with it.",
+     "lesson": "When a country's main export gets cheaper, its currency usually feels it."
+    },
+    {
+     "when": "2014–2016",
+     "ccys": [
+      "CAD"
+     ],
+     "title": "The oil collapse",
+     "text": "Oil fell from over $110 a barrel in mid-2014 to below $30 in early 2016. The Canadian dollar dropped from about 94 US cents to under 70 cents, its weakest since 2003.",
+     "lesson": "A long slide in export prices can reshape a currency for years."
+    },
+    {
+     "when": "2021",
+     "ccys": [
+      "AUD"
+     ],
+     "title": "The iron ore boom",
+     "text": "Iron ore, Australia's biggest export, soared in 2021 to a record above $200 a tonne. The Aussie climbed to about 80 US cents in February 2021, its highest in three years.",
+     "lesson": "Rising export prices bring more money into the country, and the currency with it."
+    }
+   ]
   },
   {
    "id": "driver-positioning",
@@ -321,6 +516,42 @@
      "label": "Open Positioning",
      "href": "#positioning"
     }
+   ],
+   "related": [
+    "blue-street-positioning",
+    "blue-street-score"
+   ],
+   "terms": [
+    "COT"
+   ],
+   "examples": [
+    {
+     "when": "December 2026",
+     "ccys": [
+      "AUD"
+     ],
+     "title": "Hedge funds cool on the Aussie",
+     "text": "In the weekly figures for Tuesday, December 1, hedge funds sharply cut their bets on the Aussie, even with Australia's rates among the highest of the eight.",
+     "lesson": "A big cut in bets shows conviction fading, even when the story still looks good."
+    },
+    {
+     "when": "July–August 2024",
+     "ccys": [
+      "JPY"
+     ],
+     "title": "One-sided bets against the yen unwind",
+     "text": "In early July 2024, hedge funds held their largest bets against the yen since 2007. When the yen began to rise they rushed to close them, and it gained more than 10% against the dollar in about a month.",
+     "lesson": "When almost everyone bets the same way, a small move against them can turn into a big one."
+    },
+    {
+     "when": "2018",
+     "ccys": [
+      "EUR"
+     ],
+     "title": "Record bets on the euro",
+     "text": "Hedge funds built record bets on the euro in early 2018. As euro-area growth slowed, the euro fell from about $1.25 in February to near $1.13 by August.",
+     "lesson": "Extreme bets leave few buyers left if the news turns."
+    }
    ]
   },
   {
@@ -349,7 +580,45 @@
    "live": {
     "type": "driver",
     "key": "fiscal"
-   }
+   },
+   "related": [
+    "blue-street-score"
+   ],
+   "terms": [
+    "spread",
+    "OAT",
+    "Bund",
+    "yield"
+   ],
+   "examples": [
+    {
+     "when": "November 2026",
+     "ccys": [
+      "EUR"
+     ],
+     "title": "France's debts weigh on the euro",
+     "text": "Worries about France's debts weighed on the euro, which fell below $1.10 on Tuesday, November 17.",
+     "lesson": "One large country's budget can weigh on a shared currency."
+    },
+    {
+     "when": "September 2022",
+     "ccys": [
+      "GBP"
+     ],
+     "title": "The UK's mini-budget",
+     "text": "The UK government announced large tax cuts with no plan to pay for them on September 23, 2022. Investors sold UK bonds and the pound, which hit a record low near $1.04 three days later, and the Bank of England stepped in to buy bonds.",
+     "lesson": "When investors doubt a government can pay its way, the currency can fall even as rates rise."
+    },
+    {
+     "when": "2009–2010",
+     "ccys": [
+      "EUR"
+     ],
+     "title": "The euro-area debt crisis begins",
+     "text": "Greece revealed its deficit was far larger than reported, setting off the euro-area debt crisis. The euro fell from about $1.51 in late 2009 to about $1.19 by June 2010.",
+     "lesson": "Debt fears spread: one country in trouble can weigh on everyone sharing the currency."
+    }
+   ]
   },
   {
    "id": "event-inflation-report",
