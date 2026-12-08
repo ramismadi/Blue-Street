@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Street — Global fundamentals for FX</title>
 <meta name="description" content="Blue Street: a premium FX macro desk — the daily story behind the moves, a six-pillar macro engine, central-bank scorecard, calendar and news.">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=151">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=151">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=152">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=152">
 <meta name="theme-color" content="#0a84ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,14 +19,14 @@
 <meta property="og:description" content="The daily story behind FX moves: macro drivers, central banks, calendar and every headline read for currencies.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramismadi.github.io/Blue-Street/">
-<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=151">
+<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=152">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=151">
+<link rel="stylesheet" href="assets/style.css?v=152">
 <script>
   /* Apply the saved theme before first paint (no flash). */
   try {
@@ -46,8 +46,8 @@
     if (localStorage.getItem('bluestreet-nav-collapsed') === '1') document.documentElement.setAttribute('data-nav-collapsed', '');
   } catch (e) {}
 </script>
-<script src="assets/cot.js?v=151" defer></script>
-<script src="assets/app.js?v=151" defer></script>
+<script src="assets/cot.js?v=152" defer></script>
+<script src="assets/app.js?v=152" defer></script>
 </head>
 <body>
 <!-- Loading splash: the full sign logo on brand blue (from tools/brand-build.py), removed by app.js once the edition renders -->
@@ -434,6 +434,7 @@
       <h1 class="display">Recent changes</h1>
       <h2>December 8, 2026</h2>
       <ul>
+        <li>Learn is easier to browse: a topic row at the top, small driver tiles, each topic in its own section, and a searchable glossary.</li>
         <li>Each of the seven drivers now has its own page, laid out like a currency page: what it means, today&rsquo;s read, how it touches each currency, its news, real examples, how it works and what&rsquo;s coming up.</li>
       </ul>
       <h2>November 17, 2026</h2>
@@ -502,25 +503,21 @@
     </article>
   </section>
 
-  <!-- ============ LEARN hub (Rami, 2026-11-17): the Drivers tab became Learn.
-       Laid out like a currency hub: the live drivers first, then positioning,
-       then rows of lessons and the glossary. Lessons open on their own page. -->
+  <!-- ============ LEARN hub (Rami, 2026-11-17; topics 2026-12-08): a plain
+       title like the other tabs, topic chips to jump around, then one section
+       per topic (the drivers first), then the glossary. No progress tracking. -->
   <section class="view" id="view-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
     <div id="learn-hub">
-      <header class="hub-head card learn-head">
-        <div class="hh-id">
-          <h1 class="display">Learn</h1>
-          <p class="hh-read">What moves currencies, live today, with short lessons on how each part works.</p>
-        </div>
-      </header>
-      <section class="t-row learn-drivers" aria-labelledby="learn-drivers-h">
-        <div class="t-row-head">
-          <h2 class="section-label" id="learn-drivers-h">The drivers</h2>
-          <span class="t-row-nav" data-strip="engine-rows"></span>
-        </div>
-        <ol class="t-strip t-drivers" id="engine-rows" aria-label="The seven drivers"></ol>
+      <div class="view-head learn-head">
+        <h1 class="view-title">Learn</h1>
+        <p class="learn-sub">How currencies move, one topic at a time.</p>
+        <nav class="learn-topics" id="learn-topics" aria-label="Topics"></nav>
+      </div>
+      <section class="learn-topic" id="lt-drivers" aria-labelledby="learn-drivers-h">
+        <h2 class="section-label" id="learn-drivers-h">The seven drivers</h2>
+        <p class="lt-blurb" id="learn-drivers-blurb"></p>
+        <ol class="lt-grid t-drivers" id="engine-rows" aria-label="The seven drivers"></ol>
       </section>
-      <section class="hub-sec learn-cot" id="learn-cot" aria-label="Positioning" hidden></section>
     </div>
     <div id="learn-body"></div>
   </section>

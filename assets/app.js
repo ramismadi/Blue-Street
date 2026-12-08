@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '151';
+  var ASSET_VERSION = '152';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1628,6 +1628,16 @@
     items.sort(function (a, b) { return (newsTime(b) - newsTime(a)) || (newsImpact(b) - newsImpact(a)); });
     return items.slice(0, n);
   }
+  /* Learn's driver tiles (Rami, 2026-12-08): small and calm. Icon and name,
+     what it means in a line, and how many currencies it moves right now; the
+     read, news and detail live on each driver's own page. */
+  function driverStatus(id) {
+    if (!fx.data) return '';
+    var w = (fx.data.weights || {})[DRIVER_SCORE_KEY[id] || id];
+    if (w != null && !+w) return 'Shown, not counted in the score';
+    var n = fxList().filter(function (c) { var d = (c.drivers || {})[id]; return d && +d.score; }).length;
+    return n ? 'Moving ' + n + ' of ' + fxList().length + ' currencies' : 'Not moving any currency right now';
+  }
   function renderEngine(d) {
     d = d || engineData;
     if (!d) return;
@@ -1636,49 +1646,26 @@
     if (!box) return;
     box.textContent = '';
     (d.rows || []).forEach(function (row) {
-      var href = driverHref(row.id);
+      var lesson = learn.byId['driver-' + row.id];
       var li = el('li');
-      var card = el('article', 'card drv-card gl-scope');
-      card.setAttribute('data-driver', row.id);
-      var head = el('header', 'chc-head');
+      var a = el('a', 'card drv-card');
+      a.href = driverHref(row.id);
+      a.setAttribute('data-driver', row.id);
+      var head = el('span', 'chc-head');
       var ic = el('span', 'drv-badge');
       ic.appendChild(driverIcon(row.id));
       head.appendChild(ic);
-      var h = el('h3', 'chc-title');
-      var ha = el('a', null, row.title);
-      ha.href = href;
-      h.appendChild(ha);
-      head.appendChild(h);
-      card.appendChild(head);
-      card.appendChild(el('p', 'chc-read', firstSentences(row.read || '', 2, 45)));
-      var items = driverNews(row.id, 2);
-      if (items.length) {
-        var nw = el('div', 'chc-news');
-        nw.appendChild(el('h4', 'section-label', 'In the news'));
-        var ul = el('ul');
-        items.forEach(function (it) {
-          var nli = el('li');
-          var a = el('a', 'chc-hl drv-hl');
-          a.href = newsHref(it);
-          a.appendChild(el('span', 'chc-hl-t', it.headline));
-          nli.appendChild(a);
-          var m = el('span', 'chc-src meta');
-          m.appendChild(document.createTextNode((it.source || '') + ' · '));
-          m.appendChild(newsWhenEl(it));
-          nli.appendChild(m);
-          ul.appendChild(nli);
-        });
-        nw.appendChild(ul);
-        card.appendChild(nw);
-      }
-      var more = el('a', 'chc-more', 'More on ' + row.title + ' →');
-      more.href = href;
-      card.appendChild(more);
-      li.appendChild(card);
+      head.appendChild(el('span', 'drv-name', row.title));
+      a.appendChild(head);
+      var means = lesson && lesson.lead ? firstSentences(lesson.lead, 1, 24) : firstSentences(row.read || '', 1, 24);
+      if (means) a.appendChild(el('span', 'drv-means-s', means));
+      var st = driverStatus(row.id);
+      if (st) a.appendChild(el('span', 'drv-status', st));
+      li.appendChild(a);
       box.appendChild(li);
     });
-    initStrips();
-    setTimeout(updateStripNav, 0);
+    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
+    if (bl && dp) bl.textContent = dp.blurb || '';
     if (/^#learn\/driver-/.test(location.hash)) renderLearn();   // its page picks up late data
   }
 
@@ -2120,6 +2107,7 @@
   /* Learn hub's positioning row (2026-11-17): this week's takeaway, with the
      full board one tap away on its own page. */
   function renderLearnCot() {
+    if (location.hash === '#learn/driver-positioning') renderLearn();   // its hub shows this week's lines
     var sec = $('#learn-cot');
     if (!sec) return;
     sec.textContent = '';
@@ -2139,7 +2127,6 @@
     lines.forEach(function (l) { ul.appendChild(el('li', null, l)); });
     card.appendChild(ul);
     sec.appendChild(card);
-    if (location.hash === '#learn/driver-positioning') renderLearn();   // its hub shows this week's lines
   }
 
   function renderCot() {
@@ -4792,48 +4779,57 @@
      lesson can end with a live example pulled from the site's own data, so it
      never goes stale. Which lessons a reader has opened is remembered in this
      browser only (localStorage `bluestreet-learned`). ---- */
-  var learn = { data: null, byId: {}, engine: null };
-  function learnedIds() {
-    try { return JSON.parse(localStorage.getItem('bluestreet-learned') || '[]') || []; } catch (e) { return []; }
+  var learn = { data: null, byId: {}, engine: null, glossAll: false };
+  try { localStorage.removeItem('bluestreet-learned'); } catch (e) { /* no progress is kept (Rami, 2026-12-08) */ }
+  function learnPath(id) {
+    return ((learn.data || {}).paths || []).filter(function (p) { return p.id === id; })[0] || null;
   }
-  function markLearned(id) {
-    var ids = learnedIds();
-    if (ids.indexOf(id) >= 0) return;
-    ids.push(id);
-    try { localStorage.setItem('bluestreet-learned', JSON.stringify(ids)); } catch (e) { /* private mode */ }
-  }
-  /* Rami, 2026-11-17: Learn reads like a currency hub, not a course. The
-     drivers and positioning sit above (static in index.html); below them, one
-     side-scrolling row of lesson tiles per path, in any order. The driver
-     lessons open from each driver's "How this works", so they get no row. */
+  /* Rami, 2026-12-08: Learn is browsed by topic, not walked as a course. The
+     drivers sit first (static in index.html); then one section per path with a
+     one-line intro and a grid of lesson tiles; then the glossary. Topic chips
+     under the title jump to each section. */
   function renderLearnHub(root) {
     if (!learn.data) return;
-    var done = learnedIds();
+    var topics = [['lt-drivers', 'The drivers']];
     (learn.data.paths || []).forEach(function (p) {
       if (p.id === 'drivers') return;
       var ls = (p.lessons || []).map(function (id) { return learn.byId[id]; }).filter(Boolean);
       if (!ls.length) return;
-      var row = hubRow('lh-' + p.id, p.title);
-      var n = ls.filter(function (l) { return done.indexOf(l.id) >= 0; }).length;
-      if (n) row.querySelector('.t-row-head').appendChild(el('span', 'lh-count', n + ' of ' + ls.length + ' read'));
-      var ol = row.querySelector('ol');
-      ol.classList.add('t-lessons');
+      var sec = el('section', 'learn-topic');
+      sec.id = 'lt-' + p.id;
+      sec.appendChild(el('h2', 'section-label', p.title));
+      if (p.blurb) sec.appendChild(el('p', 'lt-blurb', p.blurb));
+      var ol = el('ol', 'lt-grid t-lessons');
       ls.forEach(function (l) {
         var li = el('li');
-        var read = done.indexOf(l.id) >= 0;
-        var a = el('a', 'lt-tile card' + (read ? ' read' : ''));
+        var a = el('a', 'lt-tile card');
         a.href = '#learn/' + encodeURIComponent(l.id);
         a.appendChild(el('span', 'lh-name', l.title));
         if (l.lead) a.appendChild(el('span', 'lt-lead', firstSentences(l.lead, 1, 30)));
-        a.appendChild(el('span', 'lh-meta', (l.minutes || 3) + ' min' + (read ? ' · read' : '')));
+        a.appendChild(el('span', 'lh-meta', (l.minutes || 3) + ' min read'));
         li.appendChild(a);
         ol.appendChild(li);
       });
-      root.appendChild(row);
+      sec.appendChild(ol);
+      root.appendChild(sec);
+      topics.push([sec.id, p.short || p.title]);
     });
-    initStrips();
-    setTimeout(updateStripNav, 0);
-    root.appendChild(el('h2', 'section-label lh-gloss', 'Glossary'));
+    topics.push(['lt-glossary', 'Glossary']);
+    var nav = $('#learn-topics');
+    if (nav) {
+      nav.textContent = '';
+      topics.forEach(function (t) {
+        var b = el('button', 'chip lt-chip', t[1]);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          var to = document.getElementById(t[0]);
+          if (to) to.scrollIntoView({ behavior: sx.reduced ? 'auto' : 'smooth', block: 'start' });
+        });
+        nav.appendChild(b);
+      });
+    }
+    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
+    if (bl && dp) bl.textContent = dp.blurb || '';
   }
   function lessonLive(l) {
     var spec = l.live;
@@ -4915,7 +4911,6 @@
     }).sort(function (a, b) { return b.v - a.v; });
   }
   function renderDriverHub(root, l) {
-    markLearned(l.id);
     var key = l.live.key;
     var row = ((learn.engine || {}).rows || []).filter(function (r) { return r.id === key; })[0] || {};
     var name = row.title || driverName(key);
@@ -5153,7 +5148,6 @@
   }
   function renderLesson(root, l) {
     if (l.live && l.live.type === 'driver') return renderDriverHub(root, l);
-    markLearned(l.id);
     var path = ((learn.data || {}).paths || []).filter(function (p) { return (p.lessons || []).indexOf(l.id) >= 0; })[0];
     var back = el('a', 'more learn-back', '← Learn');
     back.href = '#learn';
@@ -5197,61 +5191,56 @@
     if (nav.childNodes.length) root.appendChild(nav);
   }
 
+  /* The glossary (Rami, 2026-12-08): a search box and a tidy grid of terms,
+     the first few shown with "Show all" for the rest; a search shows every
+     match. Each term opens its own page. */
+  var GLOSS_FIRST = 8;
   function renderLearnLibrary(root, terms) {
+    var sec = el('section', 'learn-topic');
+    sec.id = 'lt-glossary';
+    sec.appendChild(el('h2', 'section-label', 'Glossary'));
+    sec.appendChild(el('p', 'lt-blurb', 'The words you will meet on Blue Street, in plain English. Dotted words anywhere on the site open the same definitions.'));
     var search = el('input', 'learn-search');
     search.type = 'search';
-    search.placeholder = 'Search terms';
+    search.placeholder = 'Search ' + terms.length + ' terms';
     search.setAttribute('aria-label', 'Search terms');
-    root.appendChild(search);
-    var out = el('div', 'learn-groups');
-    root.appendChild(out);
+    sec.appendChild(search);
+    var out = el('ul', 'gl-grid');
+    sec.appendChild(out);
+    var more = el('button', 'gl-all', '');
+    more.type = 'button';
+    sec.appendChild(more);
+    root.appendChild(sec);
 
     function paint() {
       var q = search.value.trim().toLowerCase();
       out.textContent = '';
-      var groups = [], idx = {};
-      terms.forEach(function (t) {
-        if (q) {
-          var hay = [t.term, t.definition].concat(t.aliases || []).join(' ').toLowerCase();
-          if (hay.indexOf(q) < 0) return;
-        }
-        var k = t.kind || 'Terms';
-        if (idx[k] == null) { idx[k] = groups.length; groups.push({ name: k, items: [] }); }
-        groups[idx[k]].items.push(t);
+      var hits = terms.filter(function (t) {
+        if (!q) return true;
+        return [t.term, t.definition].concat(t.aliases || []).join(' ').toLowerCase().indexOf(q) >= 0;
       });
-      if (!groups.length) { out.appendChild(el('p', 'meta', 'Nothing matches that.')); return; }
-      groups.forEach(function (g) {
-        var sec = el('section', 'learn-group');
-        sec.appendChild(el('h2', 'section-label', g.name));
-        var ul = el('ul', 'learn-list');
-        g.items.forEach(function (t) {
-          var li = el('li', 'learn-row');
-          var name;
-          if (hasDetail(t)) {
-            name = el('a', 'learn-term', t.term);
-            name.href = '#learn/' + encodeURIComponent(t.id);
-          } else {
-            name = el('span', 'learn-term', t.term);
-          }
-          li.appendChild(name);
-          li.appendChild(el('p', 'learn-def', t.definition));
-          if (hasDetail(t)) {
-            var more = el('a', 'learn-tag', 'Full explainer →');
-            more.href = '#learn/' + encodeURIComponent(t.id);
-            li.appendChild(more);
-          }
-          ul.appendChild(li);
-        });
-        sec.appendChild(ul);
-        out.appendChild(sec);
+      var show = q || learn.glossAll ? hits : hits.slice(0, GLOSS_FIRST);
+      if (!show.length) out.appendChild(el('li', 'meta gl-none', 'Nothing matches that.'));
+      show.forEach(function (t) {
+        var li = el('li');
+        var a = el('a', 'gl-tile card');
+        a.href = '#learn/' + encodeURIComponent(t.id);
+        a.appendChild(el('span', 'gl-term', t.term));
+        a.appendChild(el('span', 'gl-def', t.definition));
+        li.appendChild(a);
+        out.appendChild(li);
       });
+      more.hidden = !!q || hits.length <= GLOSS_FIRST;
+      more.textContent = learn.glossAll ? 'Show fewer' : 'Show all ' + hits.length + ' terms';
+      more.setAttribute('aria-expanded', learn.glossAll ? 'true' : 'false');
     }
+    more.addEventListener('click', function () { learn.glossAll = !learn.glossAll; paint(); });
     search.addEventListener('input', paint);
     paint();
   }
 
   function renderLearnTerm(root, t) {
-    var back = el('a', 'more learn-back', '← All terms');
+    var back = el('a', 'more learn-back', '← Learn');
     back.href = '#learn';
     root.appendChild(back);
     var head = el('div', 'view-head');
