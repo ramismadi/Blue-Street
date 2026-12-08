@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '149';
+  var ASSET_VERSION = '150';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1026,7 +1026,10 @@
       tickRelTimes();
     }
     tick();
+    // Fire just after each minute turns over, so the clock is never behind.
+    (function next() { setTimeout(function () { tick(); next(); }, 60000 - (Date.now() % 60000) + 150); })();
     setInterval(tick, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
   }
 
   /* FX sessions, each judged on its own city's clock so daylight-saving
