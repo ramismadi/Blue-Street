@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-08T17:55:00Z",
+  "updated": "2026-12-08T19:48:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "mixed",
-      "ts": "2026-12-08T17:00:00Z",
-      "text": "The dollar is steady after easing from its highest in 21 months, as a Fed rate rise on Wednesday, December 9 is almost fully expected. Figures on Tuesday, December 8 showed a wider trade gap, weak small business mood and fast-rising worker output with falling labour costs, so the Fed's signals for 2027 and inflation figures on December 10 matter more than the rise itself."
+      "ts": "2026-12-08T19:48:00Z",
+      "text": "The dollar is steady near its highest in 21 months, as a Fed rate rise on Wednesday, December 9 is almost fully expected. Strong demand at a sale of 10-year US debt on Tuesday, December 8 nudged yields below 5%, and a possible government shutdown from December 12 is a small worry, so the Fed's signals for 2027 and inflation figures on December 10 matter more than the rise itself."
     },
     "EUR": {
       "lean": "mixed",
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-08T02:00:00Z",
-      "text": "The yen is near 160 per dollar, close to its weakest in more than a year. Revised figures on Tuesday, December 8 showed Japan's economy shrank more than first thought in the summer, but a Bank of Japan rate rise to 1.5% on December 18 still looks set, and Japan's leaders warn they are ready to act, while an expected Fed rate rise on December 9 keeps pressure on the yen."
+      "ts": "2026-12-08T19:48:00Z",
+      "text": "The yen is near 160.6 per dollar, close to its weakest in more than a year, after revised figures on Tuesday, December 8 showed Japan's economy shrank more than first thought in the summer. Japan may step in to buy yen, but a former Bank of Japan official says acting alone would do little, so a Bank of Japan rate rise to 1.5% on December 18 and its message on more rises matter most."
     },
     "CHF": {
       "lean": "bearish",
@@ -49,11 +49,71 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-08T17:00:00Z",
-      "text": "Brent crude is near $90 a barrel after four days of falls, with China buying more crude this year. Attacks on ships near the Strait of Hormuz go on and Iran mixes peace offers with sharper warnings, but the US says it does not want a wider war and supply worries have eased, which keeps a lid on prices."
+      "ts": "2026-12-08T19:48:00Z",
+      "text": "Brent crude is near $90 a barrel after four days of falls, with China buying more crude this year. Iran says another tanker hit a mine near the Strait of Hormuz on Tuesday, December 8 and the strait stays shut until its demands are met, but supply worries have eased elsewhere, which keeps a lid on prices."
     }
   },
   "items": [
+    {
+      "id": "rttnews-ten-year-auction-4977-20261208",
+      "ts": "2026-12-08T18:07:00Z",
+      "source": "RTTNews",
+      "url": "https://www.rttnews.com/3721477/ten-year-note-auction-attracts-above-average-demand.aspx",
+      "image": null,
+      "headline": "Strong demand for US 10-year debt as yields slip just below 5%",
+      "story": "us-bonds",
+      "story_title": "US government borrowing costs",
+      "pillar": "rates",
+      "summary": "The US Treasury sold $39 billion of 10-year notes on Tuesday, December 8 at a yield of 4.977%, and buyers asked for more than usual.",
+      "beats": {
+        "was": "US 10-year yields have hovered near 5%, the highest in years, as the Fed raises rates and the government borrows heavily. The November sale of these notes went at 5.02% with soft demand.",
+        "happened": "Buyers put in bids worth 2.64 times the amount on offer, above the 2.53 average of the last ten sales, and the yield came in lower than in November.",
+        "means": "Investors are still willing to lend to the US government near 5%, which eases a worry that heavy borrowing would force yields ever higher.",
+        "fx": "Calmer bond yields take a little support from the dollar the day before the Fed decision, but the gap between US and foreign rates stays wide."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Good demand keeps yields from climbing further, a small offset to the dollar's rate support."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Slightly lower US yields make gold, which pays no interest, a touch more appealing."
+        }
+      ],
+      "watch": "The Fed decision on Wednesday, December 9 and a $22 billion sale of 30-year US bonds on Thursday, December 10."
+    },
+    {
+      "id": "newscord-shutdown-deadline-dec11-20261208",
+      "ts": "2026-12-08T16:37:00Z",
+      "source": "Newscord",
+      "url": "https://newscord.org/article/congress-nears-another-shutdown-as-senate-postpones-hr-2913-funding-vote--Story_20261208_50b98053",
+      "image": "https://newscord.org/api/coverage-image/Story_20261208_50b98053?format=landscape",
+      "headline": "US government could shut down on December 12 as Congress splits over a funding bill",
+      "story": "us-shutdown",
+      "story_title": "The US funding deadline",
+      "pillar": "growth",
+      "summary": "US government funding runs out at the end of Friday, December 11, and the House and Senate are pushing different stopgap bills while Democrats seek limits on the Iran war.",
+      "beats": {
+        "was": "Congress last agreed a temporary funding bill on September 2. None of the 12 full-year spending bills for 2027 has become law.",
+        "happened": "The Senate put off a vote on Monday, December 7. House Republicans want a short bill running to March 19, 2027, while Senate Democrats want limits on offensive action against Iran without approval from Congress. Betting markets put the chance of a shutdown near 27%.",
+        "means": "A shutdown would furlough federal workers, could delay official US economic figures and adds to the strain from the war with Iran. President Trump has warned it would force him to pull troops from abroad and stop aid to Ukraine.",
+        "fx": "A shutdown would weigh a little on the dollar by hurting growth and clouding the data the Fed uses. Past shutdowns moved currencies only slightly unless they dragged on."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Shutdown risk is a small drag on US growth and trust, though past ones moved the dollar little."
+        }
+      ],
+      "watch": "Votes in the House and Senate before the deadline at the end of Friday, December 11."
+    },
     {
       "id": "brecorder-fed-opens-two-day-meeting-20261208",
       "ts": "2026-12-08T16:00:00Z",
@@ -167,6 +227,39 @@
         }
       ],
       "watch": "The Fed decision on Wednesday, December 9 and US inflation figures on Thursday, December 10."
+    },
+    {
+      "id": "xinhua-tanker-mine-fire-eastern-hormuz-20261208",
+      "ts": "2026-12-08T13:40:00Z",
+      "source": "Xinhua",
+      "url": "https://english.news.cn/20261208/7da0de4debeb41ef85ebdc1d6c8ae38c/c.html",
+      "image": null,
+      "headline": "Iran says another tanker hit a mine and caught fire in the Strait of Hormuz",
+      "story": "hormuz",
+      "story_title": "Shipping through the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's navy said an oil tanker caught fire after hitting a mine in the eastern Strait of Hormuz early on Tuesday, December 8, and repeated that the strait stays shut until Iran's demands are met.",
+      "beats": {
+        "was": "Iran has tightly controlled the Strait of Hormuz, the route for about a fifth of the world's oil, since US and Israeli strikes on Iran on February 28, and several tankers have been hit in recent days.",
+        "happened": "Iran's navy said the ship had switched off its tracking systems and entered a banned area. No ship name was given. Iran's army chief, Amir Hatami, also warned of strikes beyond the region if a new war starts.",
+        "means": "Attacks on ships keep coming, so the risk to Gulf supply has not gone away, even though oil prices have eased on signs of plenty of oil elsewhere.",
+        "fx": "Each attack adds a little support to oil and to oil-linked currencies like the Canadian dollar, while oil buyers such as Japan and the euro area feel more strain. The effect has been small lately because supply worries have faded."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Another attack keeps some risk in the oil price, but markets have grown used to them."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys most of its oil from the Gulf, so supply risk adds to its import bill."
+        }
+      ],
+      "watch": "Any attack that hits a large tanker or shuts the strait's southern passage completely, and oil prices after the Fed decision on December 9."
     },
     {
       "id": "cornerstone-brent-back-above-90-china-imports-20261208",
@@ -374,6 +467,33 @@
         }
       ],
       "watch": "The Fed's rate forecasts on Wednesday, December 9."
+    },
+    {
+      "id": "wkzo-reuters-shirai-solo-intervention-160-20261208",
+      "ts": "2026-12-08T06:38:00Z",
+      "source": "Reuters via WKZO",
+      "url": "https://wkzo.com/2026/12/08/japan-may-intervene-alone-if-yen-sinks-well-beyond-160-ex-bojs-shirai-says/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/08/2026-12-08T063837Z_1_LYNXMPEMB70DL_RTROPTP_3_JAPAN-YEN.JPG",
+      "headline": "Japan may step in alone to prop up the yen past 160, a former central banker says",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Sayuri Shirai, a former Bank of Japan board member, said Japan may buy yen if it falls well past 160 per dollar, but without US help the effect would be limited.",
+      "beats": {
+        "was": "The yen is around 160.5 per dollar, near where Japan last spent money to support it on July 31. Rate rises and warnings from officials have not stopped the slide.",
+        "happened": "Shirai, now a professor at Keio University, said the US is unlikely to join any action, so Japan would act alone. She said the Bank of Japan needs to signal more clearly that rates will keep rising, and she expects a rise to 1.5% in December and another early in 2027.",
+        "means": "Buying yen alone can slow the fall for a while, but only a firmer Bank of Japan message would change the trend, in her view.",
+        "fx": "The threat of action makes a sharp further drop in the yen less likely, but a lasting turn likely needs clearer signals from the Bank of Japan."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Action to support the yen is possible, but a former official doubts it would work on its own."
+        }
+      ],
+      "watch": "Japanese officials' comments as the yen trades near 160, and the Bank of Japan decision on Friday, December 18."
     },
     {
       "id": "brecorder-reuters-oil-fourth-fall-china-imports-20261208",
@@ -970,60 +1090,6 @@
       "watch": "The Fed decision and Chair Kevin Warsh's news conference on Wednesday, December 9."
     },
     {
-      "id": "finscans-eurozone-gdp-q3-confirmed-20261207",
-      "ts": "2026-12-07T10:18:04Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/07/eurozone-gdp-confirmed-at-13-annual-growth-in-third-quarter",
-      "image": null,
-      "headline": "Euro area growth confirmed at 0.4% for July to September, with jobs flat",
-      "story": "german-economy",
-      "story_title": "Germany's factories and the euro area economy",
-      "pillar": "growth",
-      "summary": "Final figures out on Monday, December 7 confirmed the euro area economy grew 0.4% from July to September, or 1.3% from a year earlier. The number of people in work did not grow over the quarter.",
-      "beats": {
-        "was": "An earlier estimate had already put euro area growth for July to September at 0.4%.",
-        "happened": "The EU statistics office Eurostat left growth unchanged at 0.4% on the quarter and 1.3% on the year. Employment was flat on the quarter and up 0.4% on the year.",
-        "means": "The economy is growing at a modest pace, enough for the European Central Bank to keep raising rates, but flat hiring shows little extra strength.",
-        "fx": "No surprise, so little effect on the euro. The euro was a little firmer on the day at about $1.086."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Steady growth but flat jobs, all as expected."
-        }
-      ],
-      "watch": "The ECB's new growth forecasts on Thursday, December 17."
-    },
-    {
-      "id": "tokenpost-treasury-yields-auctions-fed-20261207",
-      "ts": "2026-12-07T09:59:15Z",
-      "source": "TokenPost",
-      "url": "https://www.tokenpost.com/news/investing/70339",
-      "image": "https://mzwrodgsdjfdyvnraeya.supabase.co/storage/v1/object/public/article-media/articles/94e60c2c6ba38b4192bc1492703a665c3779551bb5b2d5132c3e08c7710dc9d8.webp",
-      "headline": "US bond yields hold near 5% before the Fed and $119 billion of government debt sales",
-      "story": "fed-hikes",
-      "story_title": "The Federal Reserve keeps raising rates",
-      "pillar": "rates",
-      "summary": "US 10-year bond yields held near 5.04% on Monday, December 7. The government sells about $119 billion of new debt from December 7 to December 10, and markets see a Fed rate rise on Wednesday, December 9 as almost certain.",
-      "beats": {
-        "was": "The Fed has raised rates through the autumn to fight inflation, even though the US lost 6,000 jobs in November.",
-        "happened": "The 2-year yield was steady near 4.81%. The Treasury sells $58 billion of 3-year notes on Monday, December 7, $39 billion of 10-year notes on Tuesday, December 8 and $22 billion of 30-year bonds on Thursday, December 10. Markets put about a 94% chance on a quarter-point Fed rise to a 4.00% to 4.25% range, with a small chance of a half point.",
-        "means": "The rate rise itself is priced. Weak demand at the debt sales would push yields higher, and what the Fed signals for 2027 matters more than the move.",
-        "fx": "High US yields keep supporting the dollar. Strong demand at the auctions, or a softer Fed outlook, would ease that support."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Yields stay high, but the Fed rise is already expected."
-        }
-      ],
-      "watch": "The Fed decision and its 2027 rate forecasts on Wednesday, December 9."
-    },
-    {
       "id": "whbl-reuters-german-orders-fall-31-20261207",
       "ts": "2026-12-07T07:12:00Z",
       "source": "WHBL (Reuters)",
@@ -1103,72 +1169,6 @@
         }
       ],
       "watch": "The Swiss National Bank decision on Thursday, December 10."
-    },
-    {
-      "id": "tribune-iran-drone-us-disables-tanker-20261207",
-      "ts": "2026-12-07T05:04:00Z",
-      "source": "The Express Tribune",
-      "url": "https://tribune.com.pk/story/2644332/iranian-army-says-it-downed-us-drone-near-strait-of-hormuz",
-      "image": "https://i.tribune.com.pk/media/images/image-861795894377-0/image-861795894377-0-640x480.webp",
-      "headline": "Iran's army says it downed a US drone near Hormuz, as US jets disable a tanker trying to break the blockade",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "Late on Sunday, December 6, Iran's army said it brought down a US drone near Qeshm Island, while the US military said one of its planes disabled a tanker that tried to slip through the US naval blockade of Iran.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28. A framework deal signed in June stalled, the Strait of Hormuz stays shut and the US keeps a naval blockade on Iranian shipping.",
-        "happened": "Iran's army said it downed a US MQM-170 drone south of Qeshm Island, though Iran's Revolutionary Guard had earlier said it captured the same kind of drone intact. US Central Command said a US aircraft disabled the Angola-flagged tanker Fogas in the Gulf of Oman after its crew ignored orders. The Guard's navy also said an unnamed tanker blew up on a mine east of the strait.",
-        "means": "Clashes around the strait keep happening almost daily, but none has yet turned into a wider fight or a new hit to oil supply.",
-        "fx": "Each clash adds a little support to oil and gold. Safe-haven buying of the franc or yen has been small so far."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More clashes near the strait keep a war risk under the price."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Ongoing fighting keeps some safe-haven demand for gold."
-        }
-      ],
-      "watch": "Any clash that damages oil facilities or a US reply to Iran's offer to reopen the strait."
-    },
-    {
-      "id": "arabnews-reuters-six-tanker-attacks-uae-20261207",
-      "ts": "2026-12-07T01:02:44Z",
-      "source": "Arab News (Reuters)",
-      "url": "https://www.arabnews.com/middle-east/india-supertanker-among-vessels-attacked-off-uae-over-the-weekend-3015501",
-      "image": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1796605313720-08a3f67148f2f0b7.jpg",
-      "headline": "Indian supertanker among up to six ships attacked off the UAE in two days",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "An Indian supertanker, the Desh Viraat, was hit by an unknown projectile at the Fujairah anchorage in the UAE on Saturday, December 5. A shipping security firm counted up to six tanker attacks off the UAE's east coast in about 48 hours.",
-      "beats": {
-        "was": "Iran's war with the US has disrupted the Strait of Hormuz, and Fujairah, just outside the strait, is where many tankers load or swap cargo to avoid it.",
-        "happened": "India's shipping minister Sarbananda Sonowal said all 33 crew on the Desh Viraat were safe. The firm Marisks said the attacks hit crude, fuel and gas tankers near Fujairah, Khor Fakkan and Dibba, calling it a serious worsening of safety along that coast.",
-        "means": "Attacks outside the strait threaten the routes Gulf exporters use to get around it, which have brought exports back to about 80% of pre-war levels.",
-        "fx": "Adds a small risk premium to oil, which helps the Canadian dollar and hurts oil importers such as Japan and the euro area. No oil facility was hit, so the effect is mild."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Attacks reach the anchorages used to bypass Hormuz."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan imports almost all its oil."
-        }
-      ],
-      "watch": "Whether ship insurers raise costs for calls at Fujairah."
     },
     {
       "id": "personneltoday-rec-kpmg-jobs-november-20261207",
