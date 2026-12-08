@@ -23,7 +23,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 |---|---|---|
 | Today | `/` (also `#today`) | story (headline), news, currencies |
 | Currencies | `#fx`, `#fx/AUD` = currency page, `#fx/OIL` / `#fx/XAU` = gold and oil (header + full read). Old `#story/N` links redirect to chapter N's page (Story view retired 2026-11-09) | `data/score.json` (+ banks, policy, calendar, story joins) |
-| Learn (hub) | `#learn` = the drivers (macro engine cards), this week's positioning, lesson rows, glossary; `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/engine.json`, `data/cot.json`, `data/learn.json`, `data/glossary.json` |
+| Learn (hub) | `#learn` = plain title + topic chips, then one section per topic: the seven drivers (small tiles), the basics, releases, central banks, reading Blue Street, glossary (search + grid). No progress tracking (Rami, 2026-12-08); `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/engine.json`, `data/cot.json`, `data/learn.json`, `data/glossary.json` |
 | Learn: Positioning board | `#positioning`, `#positioning/EUR` = open that market | `data/cot.json` (Claude's weekly job) |
 | Calendar | `#calendar` | `data/calendar.json` (+ banks.json join; the row of upcoming central bank decisions) |
 | News | `#news`, `#news/JPY` = filtered to a market, `#article/<id>` = one story's own page (old `#flash` / `#wire` links redirect here) | `data/news.json` (Claude's job; the News read gathers its own headlines). The Developing strip was removed 2026-10-18; `data/latest.json` now only feeds the editions' "What changed". |
@@ -139,25 +139,21 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   nine drawings: central banks, growth, prices, oil, gold, world, trade,
   government, markets) on a pale wash with the topic named small. On the
   story's own page there is no figure at all.
-- **Learn hub (Rami, 2026-11-16; tab and hub layout 2026-11-17):** `#learn`
-  is the education centre and the fourth tab. It reads like a currency hub,
-  top to bottom: a header card, **The drivers** (a side-scrolling row of
-  compact tiles shaped like the currency cards: icon and name (no currency flags:
-  the topic leads, the headlines tie it to currencies), today's read in 1–2 sentences, the top two headlines
-  tagged with that pillar, "More on … →"; each opens `#learn/driver-<id>`, the
-  driver's own page: today's full read, By currency, sources, then the
-  lesson), **Positioning**
-  (this week's takeaway, "Full board →" to `#positioning`), then one
-  side-scrolling row of lesson tiles per path (any order; the driver path gets
-  no row since each driver card links its lesson), then the glossary. Lessons live in `data/learn.json` (Claude's words): `paths` (Start
-  here, The seven drivers, The releases that matter, Central banks, Reading
-  Blue Street) list lesson ids; each lesson has `title`, `minutes`, `lead`,
-  `sections` (`h`, `p`), optional `live` (`{"type":"driver","key":"policy"}`
-  shows today's engine read; `{"type":"calendar","match":"CPI"}` shows the
-  next and last matching release) and `see` links. `#learn/<lesson-id>` opens
-  a lesson; the glossary sits under the paths and still feeds the dotted
-  underlines. Lessons opened are remembered in localStorage
-  `bluestreet-learned`. **Driver hubs (2026-12-08):** a lesson with a
+- **Learn** (`#learn`, Rami 2026-12-08): browsed by topic, never walked as a
+  course, and nothing tracks what a reader has opened. A plain title like the
+  other tabs, one grey line, topic chips that scroll to each section. Then:
+  **The seven drivers** (small tiles: icon, name, what it means in a line, and
+  "Moving N of 8 currencies"; each opens `#learn/driver-<id>`), then one
+  section per path with its `blurb` and a grid of lesson tiles, then the
+  **Glossary** (search box, first 8 terms in a grid, "Show all"). Lessons live
+  in `data/learn.json` (Claude's words): `paths` (The seven drivers, The
+  basics, The releases that matter, Central banks, Reading Blue Street; each
+  with `title`, optional `short` for its chip, `blurb`) list lesson ids; each
+  lesson has `title`, `minutes`, `lead`, `sections` (`h`, `p`), optional
+  `live` (`{"type":"driver","key":"policy"}` makes it a driver hub;
+  `{"type":"calendar","match":"CPI"}` shows the next and last matching
+  release) and `see` links. `#learn/<lesson-id>` opens a lesson; the glossary
+  still feeds the dotted underlines. **Driver hubs (2026-12-08):** a lesson with a
   `driver` live spec opens as a hub laid out like a currency hub: header
   (meaning + today's read), At a glance (weight in the score, helps most,
   hurts most, tally across the eight, next big event), its news, By currency
