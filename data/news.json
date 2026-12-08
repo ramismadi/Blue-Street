@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T17:00:00Z",
+  "updated": "2026-12-08T17:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,13 +34,13 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-08T11:47:00Z",
-      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year. The Reserve Bank of Australia held its rate at 4.85% on Tuesday, December 8, and Governor Michele Bullock said another rise is not ruled out, which gives some support, but a weakening economy and an expected US rate rise on December 9 still weigh on it."
+      "ts": "2026-12-08T17:55:00Z",
+      "text": "The Australian dollar is near 66 US cents, close to its lowest in a year. The Reserve Bank of Australia held its rate at 4.85% on Tuesday, December 8 without ruling out another rise, and China's leaders promised steady support for demand in 2027, but a weakening Australian economy and an expected US rate rise on December 9 still weigh on it."
     },
     "NZD": {
       "lean": "bearish",
-      "ts": "2026-12-08T14:55:00Z",
-      "text": "The New Zealand dollar is near 54 US cents, close to its lowest since 2009, because US rates are rising faster than New Zealand's. The Reserve Bank of New Zealand is expected to raise its rate to 3% on Wednesday, December 9, so its guidance on further rises will decide whether the currency gets any relief."
+      "ts": "2026-12-08T17:55:00Z",
+      "text": "The New Zealand dollar is near 54 US cents, close to its lowest since 2009, because US rates are rising faster than New Zealand's. The Reserve Bank of New Zealand is expected to raise its rate to 3% on Wednesday, December 9, and China's promise of steady support for demand in 2027 helps a little, but the bank's guidance on further rises matters most."
     },
     "XAU": {
       "lean": "mixed",
@@ -54,6 +54,39 @@
     }
   },
   "items": [
+    {
+      "id": "brecorder-fed-opens-two-day-meeting-20261208",
+      "ts": "2026-12-08T16:00:00Z",
+      "source": "Business Recorder",
+      "url": "https://www.brecorder.com/news/40452650/us-fed-opens-two-day-meeting-with-rate-hike-expected",
+      "image": "https://i.brecorder.com/large/2025/10/141957504261ad2.webp",
+      "headline": "The Fed starts its last meeting of 2026 with a rate rise almost fully expected",
+      "story": "fed-december",
+      "story_title": "The Fed's December decision",
+      "pillar": "policy",
+      "summary": "The US Federal Reserve began a two-day meeting on Tuesday, December 8, and markets see about a 95% chance it raises its main rate by a quarter point, from the 3.75%-4.00% range, when it decides at 2:00 PM New York time on Wednesday, December 9.",
+      "beats": {
+        "was": "The Fed, led by Chair Kevin Warsh, raised rates in September and held in October. Its preferred inflation measure reached 3.8% in October, the highest in three years, and core prices have risen 0.3% a month for three months running.",
+        "happened": "Policymakers met on Tuesday, December 8. Futures pricing shows a quarter-point rise is close to certain, and Fed Governor Christopher Waller said in November that a half-point rise could be on the table.",
+        "means": "The rise itself is no surprise. What matters is how many more rises officials signal for 2027 and whether any of them push for a bigger step, while President Donald Trump keeps calling for cuts.",
+        "fx": "A firm message about more rises would add to the dollar's lead over most currencies. A softer one, hinting this could be the last rise for a while, would ease some of that support."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A rise is almost fully priced, so only the signal for 2027 can move the dollar much."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Higher US rates make gold, which pays no interest, less appealing."
+        }
+      ],
+      "watch": "The Fed decision, its new rate forecasts and Chair Warsh's press conference on Wednesday, December 9, then US consumer prices on Thursday, December 10."
+    },
     {
       "id": "kelo-reuters-us-productivity-49-20261208",
       "ts": "2026-12-08T13:50:00Z",
@@ -434,6 +467,39 @@
         }
       ],
       "watch": "Governor Michele Bullock's press conference on Tuesday, December 8, and Australia's inflation figures on January 27, before the next meeting on February 9."
+    },
+    {
+      "id": "caixin-politburo-2027-fiscal-loose-20261208",
+      "ts": "2026-12-08T01:29:00Z",
+      "source": "Caixin Global",
+      "url": "https://www.caixinglobal.com/2026-12-08/chinas-politburo-calls-for-more-active-fiscal-policy-in-2027-102513020.html",
+      "image": "https://img.caixin.com/2021-11-19/163731750004080_560_373.jpg",
+      "headline": "China's top leaders promise more government spending and easy money for 2027",
+      "story": "china-trade",
+      "story_title": "China's trade and demand for raw materials",
+      "pillar": "growth",
+      "summary": "China's Politburo, the Communist Party's top decision body led by Xi Jinping, said in a readout published on Tuesday, December 8 that it wants more active government spending and moderately loose monetary policy in 2027, with home-grown demand and jobs at the top of the list.",
+      "beats": {
+        "was": "China's economy has leaned on exports while home buying and household spending stayed weak, and each December the Politburo sets the tone for the coming year's economic plan.",
+        "happened": "Leaders pledged more active and effective fiscal policy, moderately loose monetary policy, steadier investment, a stable property market and support for steady stock markets. The readout gave no new stimulus figure.",
+        "means": "Beijing is signalling steady support rather than a large new spending push. More detail on targets should come at the yearly Central Economic Work Conference later in December.",
+        "fx": "Steady support for China's demand is mildly helpful for the Australian and New Zealand dollars, which depend on Chinese buying of raw materials and food. Loose money in China keeps the yuan soft."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Support for Chinese demand helps Australia's biggest export market, but no big new stimulus."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "China is New Zealand's top buyer of dairy and other goods."
+        }
+      ],
+      "watch": "China's Central Economic Work Conference later in December, and Chinese retail and factory figures in mid-December."
     },
     {
       "id": "investinglive-nab-conditions-minus11-20261208",
@@ -1130,60 +1196,6 @@
         }
       ],
       "watch": "UK growth figures on Friday, December 11, and the Bank of England decision on Thursday, December 17."
-    },
-    {
-      "id": "almonitor-reuters-vance-no-major-combat-20261207",
-      "date": "2026-12-07",
-      "source": "Al-Monitor (Reuters)",
-      "url": "https://www.al-monitor.com/originals/2026/12/vance-us-not-major-combat-operations-iran-after-downed-jet-near-hormuz-strait",
-      "image": "https://www.al-monitor.com/sites/default/files/styles/social_media_share/public/2026-12/2026-12-07T192118Z_2_LYNXMPEMB61QE_RTROPTP_3_IRAN-CRISIS-USA-F-16.JPG?h=c9f93661&itok=It4XhFsZ",
-      "headline": "US Vice President Vance says the US is not in major combat with Iran",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "Vice President JD Vance said on Monday, December 7 that the US is not at a stage of major combat with Iran, after a US F-16 fighter jet was lost near the Strait of Hormuz.",
-      "beats": {
-        "was": "The US is blocking Iranian oil shipments near the Strait of Hormuz, and ships in the area keep being attacked. A US F-16 went down near the strait on Friday, December 4, and the US military says another US plane hit it by mistake.",
-        "happened": "Vance told reporters in Washington that the risk to US troops does not justify major combat, though President Trump could decide otherwise. He said US forces can keep energy flowing out of the Gulf.",
-        "means": "The White House is signalling it does not want a wider war with Iran. That lowers the risk of a sudden escalation that would cut Gulf oil supply.",
-        "fx": "Less risk of a wider war takes some support away from oil prices, which helps oil importers such as the yen and the euro at the margin."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The US signals it does not want a wider war, easing fears for Gulf supply."
-        }
-      ],
-      "watch": "Any further attacks on ships near Hormuz and whether Iran agrees to nuclear talks."
-    },
-    {
-      "id": "thestandard-pboc-gold-25th-month-20261207",
-      "date": "2026-12-07",
-      "source": "The Standard (Hong Kong)",
-      "url": "https://www.thestandard.com.hk/finance/article/350652/Chinas-central-bank-adds-to-gold-reserves-for-25th-consecutive-month",
-      "image": "https://image.hkstandard.com.hk/f/1200p0/0x0/100/none/4b90f616ddaa21af30cbbe499bba020c/2026-11/MDF62379.JPG",
-      "headline": "China's central bank buys gold for a 25th month in a row",
-      "story": "gold-fed",
-      "story_title": "Gold and US interest rates",
-      "pillar": "commodities",
-      "summary": "China's central bank added about 0.64 million ounces of gold in November, its 25th straight monthly purchase, bringing its holdings to about 78.9 million ounces, figures released on Monday, December 7 showed.",
-      "beats": {
-        "was": "Central banks, led by China's, have been steady buyers of gold for more than two years, one of the main supports behind its rise.",
-        "happened": "The People's Bank of China lifted its gold holdings from 78.3 million to 78.94 million ounces in November. The value of those holdings fell to about $288 billion from $306 billion, because the gold price dropped during the month.",
-        "means": "China kept buying even as prices fell, which suggests steady demand from central banks that can cushion falls in the gold price.",
-        "fx": "Steady central bank buying is a mild support for gold. It does not change the bigger driver for now, which is the Fed decision on Wednesday, December 9."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "China's central bank keeps adding gold every month."
-        }
-      ],
-      "watch": "Whether China keeps buying in December if gold prices stay lower."
     },
     {
       "id": "kelo-reuters-boj-tells-government-hike-15-20261206",
