@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '148';
+  var ASSET_VERSION = '149';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -2406,6 +2406,7 @@
     if (!cal.data) return;
     var now = new Date();
     var todayKey = dayKeyOf(now);
+    cal.dayKey = todayKey;
 
     Array.prototype.forEach.call(document.querySelectorAll('#cal-range [data-range]'), function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-range') === cal.prefs.range ? 'true' : 'false');
@@ -2455,7 +2456,7 @@
       shown.forEach(function (e) {
         if (k === todayKey && !nowDrawn && evUpcoming(e, now, todayKey) && evWhen(e)) {
           var nl = el('div', 'now-line');
-          nl.appendChild(el('span', null, 'Now · ' + fmtClock(now)));
+          nl.appendChild(el('span', 'now-clock', 'Now · ' + fmtClock(now)));
           group.appendChild(nl);
           nowDrawn = true;
         }
@@ -2463,7 +2464,7 @@
       });
       if (k === todayKey && !nowDrawn && shown.length) {
         var end = el('div', 'now-line');
-        end.appendChild(el('span', null, 'Now · ' + fmtClock(now)));
+        end.appendChild(el('span', 'now-clock', 'Now · ' + fmtClock(now)));
         group.appendChild(end);
       }
       if (small) {
@@ -2643,6 +2644,12 @@
       if (ms <= 0) crossed = true;
       n.textContent = countdown(ms);
     });
+    var nowD = new Date();
+    Array.prototype.forEach.call(document.querySelectorAll('.now-clock'), function (n) {
+      var t = 'Now · ' + fmtClock(nowD);
+      if (n.textContent !== t) n.textContent = t;
+    });
+    if (cal.dayKey && cal.dayKey !== dayKeyOf(nowD)) crossed = true;
     if (crossed) renderCalendar();
   }
 
