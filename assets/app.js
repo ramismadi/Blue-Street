@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '147';
+  var ASSET_VERSION = '148';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -2808,7 +2808,8 @@
   }
   function fxDelta(c) {
     var h = fxHistory(c);
-    return h.length > 1 ? h[h.length - 1].v - h[h.length - 2].v : null;
+    // Round to one decimal: raw subtraction leaves float noise (0.7999999999999998).
+    return h.length > 1 ? Math.round((h[h.length - 1].v - h[h.length - 2].v) * 10) / 10 : null;
   }
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
 
