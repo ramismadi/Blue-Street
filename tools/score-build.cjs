@@ -66,6 +66,77 @@ const r2 = v => Math.round(v * 100) / 100;
 const pts = v => { const a = Math.abs(v); return a >= 1 ? a.toFixed(1).replace(/\.0$/, '') : a.toFixed(2).replace(/0$/, ''); };
 const PLACE = { USD: 'the US', EUR: 'the euro area', GBP: 'the UK', JPY: 'Japan', CHF: 'Switzerland', CAD: 'Canada', AUD: 'Australia', NZD: 'New Zealand' };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+/* Plain explanations (Rami, 2026-12-08): each driver's line says what is
+   happening and why it matters for the currency, in words, not gaps like
+   "2.2 points above the middle of the eight". Kept short: the site shows a
+   line in full only up to 200 characters, else its first sentence, so the
+   first sentence must stand alone. */
+const ECON = { USD: 'The US economy', EUR: 'The euro-area economy', GBP: 'The UK economy', JPY: "Japan's economy", CHF: "Switzerland's economy", CAD: "Canada's economy", AUD: "Australia's economy", NZD: "New Zealand's economy" };
+const OF_PLACE = { USD: 'US', EUR: 'euro-area', GBP: 'UK', JPY: 'Japanese', CHF: 'Swiss', CAD: 'Canadian', AUD: 'Australian', NZD: 'New Zealand' };
+const fit = (first, more) => (more && (first + ' ' + more).length <= 200 ? first + ' ' + more : first);
+/* Where a value sits among the eight, from its rank (1 = highest). */
+function rankWords(rank, n) {
+  if (rank === 1) return 'the highest of the eight';
+  if (rank === n) return 'the lowest of the eight';
+  if (rank <= 3) return 'among the highest of the eight';
+  if (rank > n - 3) return 'among the lowest of the eight';
+  return 'in the middle of the eight';
+}
+function ratesWhy(c, rank, n, yCat, value, move) {
+  const where = rankWords(rank, n), polCat = /highest/.test(where) ? 1 : /lowest/.test(where) ? -1 : 0;
+  let first = cap(BANK[c]) + "'s interest rate is " + where;
+  if (yCat != null && yCat !== polCat) first += (yCat > polCat ? ', and ' : ', but ') + OF_PLACE[c] + ' bond yields ' + (yCat > 0 ? 'are higher than most' : yCat < 0 ? 'are lower than most' : 'sit nearer the middle');
+  first += value >= 1 ? ', so holding ' + NAME[c] + ' pays more than most.'
+    : value >= 0.3 ? ', so holding ' + NAME[c] + ' pays a bit more than average.'
+    : value <= -1 ? ', so holding ' + NAME[c] + ' pays less than most.'
+    : value <= -0.3 ? ', so holding ' + NAME[c] + ' pays a bit less than average.'
+    : ', so ' + NAME[c] + ' has no real edge on interest.';
+  const why = value >= 0.3 ? 'That draws money in.' : value <= -0.3 ? 'Money tends to go elsewhere.' : '';
+  const mv = move > 0 ? OF_PLACE[c] + ' yields have risen faster than the others this month.'
+    : move < 0 ? OF_PLACE[c] + ' yields have slipped behind the others this month.' : '';
+  return fit(fit(first, why), mv);
+}
+function inflationWhy(c, rate, rel) {
+  const d = rate - GOAL[c];
+  const vs = d > 1 ? 'well above' : d > 0.3 ? 'above' : d < -0.3 ? 'below' : 'close to';
+  const first = 'Prices in ' + PLACE[c] + ' are rising about ' + rate.toFixed(1) + '% a year, ' + (rel >= 0.3
+    ? 'faster than in most of the others, which keeps rates high and supports ' + NAME[c] + '.'
+    : rel <= -0.3 ? 'slower than in most of the others, so there is less need for high rates, which weighs on ' + NAME[c] + '.'
+    : 'about as fast as in most of the others, so this gives ' + NAME[c] + ' no edge.');
+  return fit(first, 'Inflation there is ' + vs + ' ' + BANK[c] + "'s " + GOAL[c] + '% goal.');
+}
+function growthWhy(c, b, m, n) {
+  if (b - m >= 2) return ECON[c] + ' has been doing better than expected: ' + (b === n ? 'all ' + n + ' of its last releases' : b + ' of its last ' + n + ' releases') + ' beat forecasts. That supports ' + NAME[c] + '.';
+  if (m - b >= 2) return ECON[c] + ' has been weaker than expected: ' + (m === n ? 'all ' + n + ' of its last releases' : m + ' of its last ' + n + ' releases') + ' missed forecasts. That weighs on ' + NAME[c] + '.';
+  return 'Recent ' + OF_PLACE[c] + ' data has been mixed, with ' + (b === 0 ? 'none' : b) + ' of the last ' + n + ' releases beating forecasts, so growth gives ' + NAME[c] + ' no clear push.';
+}
+function riskWhy(c, mood) {
+  const h = HAVEN[c];
+  if (Math.abs(mood) <= 0.33) return 'Market mood is close to normal, so it is not pushing ' + NAME[c] + ' either way.';
+  const nervous = mood > 0;
+  const lead = nervous ? 'Markets are more nervous than usual.' : 'Markets are calmer than usual.';
+  if (h === 0) return lead + ' ' + cap(NAME[c]) + ' is neither a safe place nor a bet on global growth, so it is barely affected.';
+  if (h > 0) return lead + ' ' + (nervous ? 'Investors tend to park money in ' + NAME[c] + ' as a safe place, which helps it at first.' : 'Investors need ' + NAME[c] + ' less as a safe place, which takes away some support.');
+  return lead + ' ' + (nervous ? 'Investors tend to pull money from ' + NAME[c] + ', which is tied to global growth, so it usually suffers at first.' : 'That helps currencies tied to global growth, like ' + NAME[c] + '.');
+}
+function oilWhy(c, oil) {
+  if (Math.abs(oil) < 0.2) return 'Oil has barely moved over the past month, so trade prices are not pushing ' + NAME[c] + '.';
+  const up = oil > 0, exporter = OIL[c] > 0;
+  const first = 'Oil has ' + (up ? 'risen' : 'fallen') + ' over the past month.';
+  const more = exporter
+    ? cap(PLACE[c]) + ' sells oil abroad, so ' + (up ? 'dearer oil brings more money in, which supports ' : 'cheaper oil brings less money in, which weighs on ') + NAME[c] + '.'
+    : cap(PLACE[c]) + ' buys most of its oil abroad, so ' + (up ? 'dearer oil sends more money out, which weighs on ' : 'cheaper oil saves it money, which helps ') + NAME[c] + '.';
+  return first + ' ' + more;
+}
+function ausWhy(aus) {
+  if (Math.abs(aus) < 0.2) return 'Prices for what Australia sells abroad, such as iron ore and coal, have barely moved over the past three months.';
+  return 'Prices for what Australia sells abroad, such as iron ore and coal, have ' + (aus > 0 ? 'risen' : 'fallen') + ' over the past three months, so ' + (aus > 0 ? 'more money flows in, which supports' : 'less money flows in, which weighs on') + ' the Australian dollar.';
+}
+function positioningWhy(c, p) {
+  if (p >= 90) return 'Hedge funds are betting on ' + NAME[c] + ' more heavily than at almost any time since 2015. With so many already in, few buyers are left, so bad news could bring a sharp drop.';
+  if (p <= 10) return 'Hedge funds are betting against ' + NAME[c] + ' more heavily than at almost any time since 2015. With so many already out, few sellers are left, so good news could bring a sharp rise.';
+  return "Hedge funds' bets on " + NAME[c] + ' are not unusually large either way, so there is no sign of a sharp reversal.';
+}
 
 async function fred(id) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
@@ -140,12 +211,11 @@ async function rbaCommodities() {
   const gapMed = Object.keys(gap).length >= 6 ? median(Object.values(gap)) : null;
 
   /* --- risk mood from the VIX: its latest level against its own past year. --- */
-  let mood = null, moodWhy = '';
+  let mood = null;
   if (vix && vix.length > 260) {
     const yr = vix.slice(-252).map(x => x[1]), last = vix[vix.length - 1][1], med = median(yr);
     const sd = Math.sqrt(yr.reduce((a, v) => a + (v - med) * (v - med), 0) / yr.length) || 1;
     mood = clamp((last - med) / sd, -1.5, 1.5) / 1.5;       // +1 = very nervous, -1 = very calm
-    moodWhy = mood > 0.33 ? 'Markets are more nervous than usual' : mood < -0.33 ? 'Markets are calmer than usual' : 'Market mood is close to normal';
   }
   /* --- oil: Brent's change over about a month. Australia: its export prices over three months. --- */
   let oil = null;
@@ -159,42 +229,44 @@ async function rbaCommodities() {
     // rates
     if (pol[c] != null) {
       const g = pol[c] - polMed, parts = [clamp(g / 1.5, -1, 1)];
-      let why = cap(BANK[c]) + "'s rate is " + (Math.abs(g) < 0.13 ? 'in the middle of the eight' : pts(g) + ' points ' + (g > 0 ? 'above' : 'below') + ' the middle of the eight');
+      let yCat = null, move = 0;
       if (y2Med != null && y2[c] != null) {
         const gy = y2[c] - y2Med; parts.push(clamp(gy / 1.5, -1, 1));
-        why += Math.abs(gy) < 0.13 ? ', and ' + PLACE[c] + "'s two-year bond yield is close to the middle too." : ', and ' + PLACE[c] + "'s two-year bond yield is " + pts(gy) + ' points ' + (gy > 0 ? 'above' : 'below') + ' the middle.';
-      } else why += '. No daily two-year yield covers ' + PLACE[c] + ' yet.';
+        yCat = gy >= 0.4 ? 1 : gy <= -0.4 ? -1 : 0;
+      }
       if (moveMed != null && y[c] && typeof y[c].chg_1m === 'number') {
         const rel = y[c].chg_1m - moveMed;
-        if (Math.abs(rel) >= 0.08) why += ' Over the past month that yield has ' + (rel > 0 ? 'risen faster than' : 'fallen behind') + ' the others.';
+        if (Math.abs(rel) >= 0.08) move = rel > 0 ? 1 : -1;
       }
-      P.rates = { value: r2(2 * parts.reduce((a, v) => a + v, 0) / parts.length), measured: true, why };
+      const ranked = CCYS.filter(k => pol[k] != null).sort((a, b) => pol[b] - pol[a]);
+      const rank = 1 + ranked.filter(k => pol[k] > pol[c]).length;
+      const value = r2(2 * parts.reduce((a, v) => a + v, 0) / parts.length);
+      const why = ratesWhy(c, rank, ranked.length, yCat, value, move);
+      P.rates = { value, measured: true, why };
     }
     // inflation
     if (gapMed != null && gap[c] != null) {
       const rel = gap[c] - gapMed, rate = cpi[c].rate;
       P.inflation = { value: r2(2 * clamp(rel / 1.5, -1, 1)), measured: true,
-        why: 'Prices in ' + PLACE[c] + ' are rising about ' + rate.toFixed(1) + '% a year against ' + BANK[c] + "'s goal of " + GOAL[c] + '%, ' + (Math.abs(rel) < 0.3 ? 'about as far from goal as most of the others.' : rel > 0 ? 'hotter than in most of the others, which keeps pressure on rates.' : 'cooler than in most of the others, which eases pressure on rates.') };
+        why: inflationWhy(c, rate, rel) };
     } else P.inflation = { value: 0, measured: false, why: 'No inflation reading this run, so this counts as neutral.' };
     // growth: beats against misses in the latest releases (not yet tested)
     const rec = (((mom || {}).currencies || {})[c] || {}).recent || [];
     if (rec.length >= 3) {
       const b = rec.filter(x => x.result === 'beat').length, m = rec.filter(x => x.result === 'miss').length;
-      P.growth = { value: r2(2 * (b - m) / rec.length), measured: true, why: 'Of ' + PLACE[c] + "'s last " + rec.length + ' data releases, ' + b + ' beat forecasts and ' + m + ' missed.' };
+      P.growth = { value: r2(2 * (b - m) / rec.length), measured: true, why: growthWhy(c, b, m, rec.length) };
     } else P.growth = { value: 0, measured: false, why: 'Too few recent data releases to judge, so this counts as neutral.' };
     // risk mood: context only, not counted
-    if (mood != null) P.risk = { value: r2(2 * mood * HAVEN[c]), measured: true, why: moodWhy + (HAVEN[c] === 0 || Math.abs(mood) <= 0.33 ? ', which does little for ' + NAME[c] + '.' : ', which usually ' + (mood * HAVEN[c] > 0 ? 'helps ' : 'hurts ') + NAME[c] + ' at first.') };
+    if (mood != null) P.risk = { value: r2(2 * mood * HAVEN[c]), measured: true, why: riskWhy(c, mood) };
     // terms of trade
-    if (oil != null && OIL[c]) P.tot = { value: r2(2 * oil * OIL[c]), measured: true, why: 'Oil has ' + (Math.abs(oil) < 0.2 ? 'barely moved' : oil > 0 ? 'risen' : 'fallen') + ' over the past month, and ' + NAME[c] + (OIL[c] > 0 ? ' belongs to an oil exporter.' : ' belongs to an oil importer.') };
-    else if (aus != null && c === 'AUD') P.tot = { value: r2(2 * aus), measured: true, why: 'The prices Australia gets for its exports have ' + (Math.abs(aus) < 0.2 ? 'barely moved' : aus > 0 ? 'risen' : 'fallen') + ' over the past three months.' };
+    if (oil != null && OIL[c]) P.tot = { value: r2(2 * oil * OIL[c]), measured: true, why: oilWhy(c, oil) };
+    else if (aus != null && c === 'AUD') P.tot = { value: r2(2 * aus), measured: true, why: ausWhy(aus) };
     else P.tot = { value: 2 * mark(c, 'tot'), measured: false, why: markWhy(c, 'tot', 'No price feed for what this country sells and buys, so this counts as neutral.') };
     // positioning: counts against the bet only at an extreme (not yet tested)
     const m = cot && (cot.markets || []).find(x => x.id === c);
     if (m && m.hf && isFinite(m.hf.pct)) {
       const p = m.hf.pct;
-      P.positioning = p >= 90 ? { value: -2, measured: true, why: 'Hedge funds are betting on ' + NAME[c] + ' more heavily than at almost any time since 2015, which leaves few buyers left.' }
-        : p <= 10 ? { value: 2, measured: true, why: 'Hedge funds are betting against ' + NAME[c] + ' more heavily than at almost any time since 2015, which leaves few sellers left.' }
-        : { value: r2((p - 50) / 50 * 0.5), measured: true, why: 'Hedge fund bets on ' + NAME[c] + ' are not at an extreme, so this counts for little.' };
+      P.positioning = { value: p >= 90 ? -2 : p <= 10 ? 2 : r2((p - 50) / 50 * 0.5), measured: true, why: positioningWhy(c, p) };
     } else P.positioning = { value: 0, measured: false, why: 'No positioning reading this week, so this counts as neutral.' };
     // fiscal: a judged mark (no single number captures it)
     P.fiscal = { value: 2 * mark(c, 'fiscal'), measured: false, why: markWhy(c, 'fiscal', 'Public finances are not a factor right now.') };

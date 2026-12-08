@@ -365,7 +365,7 @@ changes). **The site's score** since 2026-11-17 (Rami): `app.js` `boardFrom()`
 turns it into the board the pages use. Each counted driver's `points` is its
 share of a score from −10 to +10, and the parts add up to the total. The
 rates driver sits in the Interest rates (`policy`) slot. Market mood shows
-"Not counted". Driver lines are the script's `why`. The editions write only
+"Not counted". Driver lines are the script's `why`. Each `why` explains in words what is happening and what it means for the currency (Rami, 2026-12-08), never gaps like "2.2 points above the middle of the eight"; at most 200 characters, and the first sentence must stand alone (the site falls back to it). The editions write only
 each currency's `summary` in `words.json`.
 
 **Price-history test (2026-11-17, `tools/score-backtest.cjs`, workflow "Score
