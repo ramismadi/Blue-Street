@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T14:55:00Z",
+  "updated": "2026-12-08T15:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -28,9 +28,9 @@
       "text": "The franc is near 0.853 per dollar, its weakest since April 2025. Markets see only about a 15% chance of a Swiss National Bank rate rise on Thursday, December 10, with a first rise not fully expected until March, while the Fed is expected to raise again on December 9."
     },
     "CAD": {
-      "lean": "bullish",
-      "ts": "2026-12-07T14:55:00Z",
-      "text": "The Canadian dollar is near a three-week high around 1.42 per US dollar, after Canada added jobs in November while the US lost them. A Bank of Canada rate rise to 2.75% on Wednesday, December 9 is widely expected, the same day as the Fed, so the gap in rates is not moving against Canada."
+      "lean": "mixed",
+      "ts": "2026-12-08T15:55:00Z",
+      "text": "The Canadian dollar is near 1.426 per US dollar, a little off its three-week high, as oil prices slipped and figures on Tuesday, December 8 showed a smaller trade surplus. A Bank of Canada rate rise to 2.75% on Wednesday, December 9 is almost fully expected, the same day as the Fed, so its message on further rises matters most."
     },
     "AUD": {
       "lean": "bearish",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "bnn-reuters-canada-trade-surplus-455-20261208",
+      "ts": "2026-12-08T13:45:33Z",
+      "source": "Reuters via BNN Bloomberg",
+      "url": "https://www.bnnbloomberg.ca/tariffs/2026/12/08/canadas-trade-surplus-narrows-in-october-but-stays-strong-on-energy-prices/",
+      "image": "https://www.bnnbloomberg.ca/resizer/v2/RTTQSX2CU3JXZS26VT5CXSFGBE.jpg?smart=true&auth=233f824d5b3b878dfd23a1ce5412d25c21b35e80987ff9370165be1d29b66a1c&width=1200&height=630",
+      "headline": "Canada's trade surplus shrinks to C$4.55 billion in October as sales to the US drop",
+      "story": "canada-economy",
+      "story_title": "Canada's economy and trade",
+      "pillar": "growth",
+      "summary": "Canada sold less abroad in October, figures out on Tuesday, December 8 showed, and its trade surplus shrank to C$4.55 billion from C$5.72 billion, a little below the roughly C$4.95 billion expected.",
+      "beats": {
+        "was": "Canada has sold more abroad than it buys every month this year, helped by high oil and gold prices, even with US tariffs on many Canadian goods.",
+        "happened": "Statistics Canada said exports fell 1.6% in October, led by fewer aircraft and less gold. Sales to the US dropped 5.4%, while sales to other countries rose 7.3%. Imports slipped 0.2%, a third monthly fall.",
+        "means": "Canada is still earning more from trade than it spends, and it is slowly selling more outside the US. But weaker sales to its biggest customer are a soft spot as tariffs bite.",
+        "fx": "The miss was small, so it does little to shake the Bank of Canada rate rise expected on Wednesday, December 9. Markets put the chance of that rise at about 95%."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A smaller surplus and weaker sales to the US, though close to forecasts."
+        }
+      ],
+      "watch": "The Bank of Canada decision on Wednesday, December 9."
+    },
     {
       "id": "kelo-reuters-us-trade-deficit-1203-20261208",
       "ts": "2026-12-08T13:41:00Z",
@@ -784,6 +811,39 @@
       "watch": "UK growth figures for October on Friday, December 11."
     },
     {
+      "id": "fortune-trump-giant-cut-warsh-20261207",
+      "ts": "2026-12-07T11:59:00Z",
+      "source": "Fortune",
+      "url": "https://fortune.com/2026/12/07/trump-inflation-housing-market-fed-base-rate-kevin-warsh",
+      "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2277156886-e1796642217702.jpg?resize=1200,600",
+      "headline": "Trump calls for a 'giant' Fed rate cut days before an expected rise",
+      "story": "fed-december",
+      "story_title": "The Fed's December decision",
+      "pillar": "policy",
+      "summary": "President Trump said on Sunday, December 6 that the Federal Reserve should cut rates sharply, even as markets expect it to raise them on Wednesday, December 9.",
+      "beats": {
+        "was": "The Fed's main rate is 3.75% to 4%. Under Chair Kevin Warsh, whom Trump picked, it has only raised rates, because US inflation is near 3.7%.",
+        "happened": "In a social media post, Trump said there is no real inflation, blamed the Fed for a weak housing market and called for a very large cut soon. Markets still see about a 95% chance of a quarter-point rise on Wednesday, December 9.",
+        "means": "The president and the central bank are pulling in opposite directions. Pricing has not moved, but open pressure on the Fed can make investors less sure about how it will act in 2027.",
+        "fx": "Doubts over Fed independence can weigh on the dollar over time. For now, the expected rise and Warsh's message on Wednesday, December 9 matter more."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Pressure on the Fed to cut adds doubt, but has not changed rate pricing."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Doubts about Fed independence tend to help gold."
+        }
+      ],
+      "watch": "The Fed decision and Chair Kevin Warsh's news conference on Wednesday, December 9."
+    },
+    {
       "id": "finscans-usdcad-1421-boc-20261207",
       "ts": "2026-12-07T11:35:46Z",
       "source": "FinScans",
@@ -1130,72 +1190,6 @@
         }
       ],
       "watch": "Whether China keeps buying in December if gold prices stay lower."
-    },
-    {
-      "id": "investinglive-ecb-moulin-hike-probably-needed-20261206",
-      "ts": "2026-12-06T22:14:00Z",
-      "source": "investingLive",
-      "url": "https://investinglive.com/central-banks/ecb-hike-probably-necessary-in-december-with-inflation-at-3-7-says-moulin/",
-      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/ecb-december-rate-hike-moulin-featured-1796595124.jpg?width=960&format=webp",
-      "headline": "Bank of France chief Moulin says another ECB rate rise is probably needed in December",
-      "story": "ecb-december",
-      "story_title": "The ECB's December decision",
-      "pillar": "policy",
-      "summary": "Bank of France governor Emmanuel Moulin, who sits on the European Central Bank's rate-setting council, wrote on Sunday, December 6 that another rate rise will probably be needed at the meeting ending December 17.",
-      "beats": {
-        "was": "Euro area inflation eased to 3.7% in November from 4.0% in October, still far above the ECB's 2% goal. The ECB's deposit rate is 2.50%, and a rise to 2.75% is widely expected.",
-        "happened": "In a LinkedIn post, Moulin said the direction is clear and a further rise is likely, though the ECB is not committing in advance and will move carefully. He added that inflation could fall quickly if Middle East tensions ease and oil stays lower.",
-        "means": "Moulin is usually one of the softer voices, so his support makes a December rise look close to certain. His hint that inflation could drop fast suggests few rises after that.",
-        "fx": "It backs the euro a little, but markets already expect the move, and US rates still sit well above euro area rates."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Adds weight to a December ECB rise that is already expected."
-        }
-      ],
-      "watch": "The ECB's decision and new forecasts on Thursday, December 17."
-    },
-    {
-      "id": "yahoo-reuters-drone-hits-riyadh-faisaliah-tower-20261206",
-      "ts": "2026-12-06T15:33:00Z",
-      "source": "Yahoo News (Reuters)",
-      "url": "https://www.yahoo.com/news/articles/drone-strikes-riyadh-landmark-faisaliah-153330813.html",
-      "image": null,
-      "headline": "Drone hits Riyadh's Faisaliah Tower a day after a Houthi threat",
-      "story": "iran-war-hormuz",
-      "story_title": "The Iran war and the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "A drone struck the Faisaliah Tower, a landmark office and hotel skyscraper in central Riyadh, on Sunday, December 6, a Reuters reporter saw. Yemen's Houthi rebels had threatened the tower and Saudi Aramco's head office a day earlier.",
-      "beats": {
-        "was": "The Houthis, an Iran-backed group in Yemen, have fired at Saudi Arabia as part of the wider war with Iran that began on February 28. Saudi air defences shot down a Houthi missile aimed at the Riyadh area on Friday, December 4.",
-        "happened": "On Saturday, December 5 the Saudi-led coalition told people to leave a fuel depot in Sanaa, Yemen's capital, before strikes on it. The Houthis answered by naming the Faisaliah Tower and Aramco's Riyadh office as targets and calling Saudi airspace unsafe. On Sunday, December 6 a drone flew low over Riyadh and hit the tower, causing a fireball. Neither side had commented and no casualties were reported at first.",
-        "means": "This is the first reported hit on a building in the Saudi capital in this round of fighting, and the Houthis have now named the head office of the world's biggest oil company as a target. The war is reaching deeper into Saudi Arabia, not only the sea lanes.",
-        "fx": "It landed during the weekend, so markets first react when trading reopens on the evening of Sunday, December 6. A threat to Saudi Arabia adds to the war premium in oil, which helps the Canadian dollar and weighs on big oil buyers like Japan, and lifts demand for gold."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "A hit in Riyadh and a named threat to Aramco raise the risk to the world's largest oil exporter."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A wider Gulf war adds demand for gold as a safe holding."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys nearly all its oil abroad, so a higher oil price weighs on the yen."
-        }
-      ],
-      "watch": "Whether Saudi Arabia confirms damage or casualties, whether Aramco sites are hit, and where Brent crude opens on the evening of Sunday, December 6."
     },
     {
       "id": "kelo-reuters-boj-tells-government-hike-15-20261206",
