@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T23:55:00Z",
+  "updated": "2026-12-09T01:50:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -38,9 +38,9 @@
       "text": "The Australian dollar is near 66 US cents, close to its lowest in a year. The Reserve Bank of Australia held its rate at 4.85% on Tuesday, December 8 without ruling out another rise, and China's leaders promised steady support for demand in 2027, but a weakening Australian economy and an expected US rate rise on December 9 still weigh on it."
     },
     "NZD": {
-      "lean": "bearish",
-      "ts": "2026-12-08T17:55:00Z",
-      "text": "The New Zealand dollar is near 54 US cents, close to its lowest since 2009, because US rates are rising faster than New Zealand's. The Reserve Bank of New Zealand is expected to raise its rate to 3% on Wednesday, December 9, and China's promise of steady support for demand in 2027 helps a little, but the bank's guidance on further rises matters most."
+      "lean": "mixed",
+      "ts": "2026-12-09T01:45:00Z",
+      "text": "The New Zealand dollar rose to about 54.5 US cents, a one-week high, after the Reserve Bank of New Zealand raised its rate to 3% on Wednesday, December 9 and said more rises are likely. It is still close to its lowest since 2009 because US rates are higher, so the Fed's decision later the same day matters next."
     },
     "XAU": {
       "lean": "mixed",
@@ -49,11 +49,137 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-08T23:55:00Z",
-      "text": "Brent crude closed near $90.75 on Tuesday, December 8, its first rise in five days, as Yemen's Houthi rebels hit a Saudi gas plant and then central Riyadh, and the US added sanctions on Iranian oil. The US energy agency still expects global stocks to keep rising and prices to ease in 2027, which keeps a lid on rallies."
+      "ts": "2026-12-09T01:45:00Z",
+      "text": "Brent crude is near $90.50 after its first rise in five days on Tuesday, December 8. Houthi missile attacks on Riyadh and danger to Gulf shipping keep supply fears alive, but US fuel stocks are piling up and forecasters expect more oil than buyers need in 2027, which caps gains."
     }
   },
   "items": [
+    {
+      "id": "reuters-rbnz-hikes-3-more-likely-20261209",
+      "ts": "2026-12-09T01:24:00Z",
+      "source": "Reuters (via Investing.com)",
+      "url": "https://www.investing.com/news/economy-news/new-zealand-central-bank-raises-cash-rate-25-basis-points-to-30-flags-further-hikes-5075180",
+      "image": "https://content-media.investing.com/trkd-images/LYNXMPEMB802M_L.jpg",
+      "headline": "New Zealand raises its main rate to 3% and says more rises are likely",
+      "story": "rbnz-december",
+      "story_title": "The RBNZ's December decision",
+      "pillar": "policy",
+      "summary": "The Reserve Bank of New Zealand raised its main rate by a quarter point to 3% on Wednesday, December 9, New Zealand time, and said further rises will probably be needed.",
+      "beats": {
+        "was": "New Zealand's central bank had cut its rate deeply in 2024 and 2025, then started to worry about rising prices this year. Almost all economists expected this rise, and the New Zealand dollar was near its lowest since 2009 because US rates are higher.",
+        "happened": "All committee members voted for the rise. The bank now sees its rate averaging about 3.4% by late 2027, above its September path, with rises coming sooner. It expects price growth to peak at 4.3% this quarter before falling back into its 1% to 3% target range by mid-2027.",
+        "means": "The rise itself was expected, but the bank signalled more and earlier rises than before. That narrows the gap with US rates a little.",
+        "fx": "The New Zealand dollar rose to a one-week high just under 54.5 US cents after the decision, and gained against the Australian dollar."
+      },
+      "impact": [
+        {
+          "ccy": "NZD",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "The bank's outlook points to more and sooner rate rises than markets had assumed."
+        },
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "New Zealand rates now look set to rise faster than Australia's, which weighs on the Australian dollar against its neighbour."
+        }
+      ],
+      "watch": "The US Federal Reserve decision later on Wednesday, December 9, which decides whether the gap with US rates keeps widening."
+    },
+    {
+      "id": "globalbanking-oil-dips-api-builds-20261209",
+      "ts": "2026-12-09T01:31:59Z",
+      "source": "Reuters (via Global Banking & Finance Review)",
+      "url": "https://www.globalbankingandfinance.com/oil-edges-lower-us-crude-fuel-inventories-rise/",
+      "image": "https://www.globalbankingandfinance.com/i/cloud-57980b55-00f3-42fd-ac72-aafe0470867d/width=1200,height=630,quality=80,format=auto,fit=cover/",
+      "headline": "Oil slips as an industry count shows US fuel stocks rising fast",
+      "story": "oil-supply",
+      "story_title": "Oil supply and prices",
+      "pillar": "commodities",
+      "summary": "Brent crude eased to about $90.50 a barrel early on Wednesday, December 9, after an industry survey showed US stocks of crude, gasoline and diesel all rose more than expected.",
+      "beats": {
+        "was": "Brent had risen about 1% on Tuesday, December 8, its first gain in five days, after Houthi attacks in Saudi Arabia and new US sanctions on Iranian oil.",
+        "happened": "The American Petroleum Institute, an industry group, said US crude stocks rose about 2.2 million barrels in the week to December 4, against an expected 1.3 million. Gasoline and diesel stocks each rose about 5 million barrels.",
+        "means": "Fuel piling up in the US backs the view that the world will have more oil than it needs in 2027. That offsets some of the worry about attacks in the Gulf.",
+        "fx": "Slightly cheaper oil takes a little support from the Canadian dollar and eases costs for importers like Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Bigger than expected US stock builds point to ample supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower oil prices trim Canada's export income."
+        }
+      ],
+      "watch": "Official US government stock figures on Wednesday, December 9, which often confirm or correct the industry count."
+    },
+    {
+      "id": "nationpress-coalition-intercepts-riyadh-tower-damaged-20261209",
+      "ts": "2026-12-09T00:58:24Z",
+      "source": "Nation Press",
+      "url": "https://www.nationpress.com/international/houthi-missiles-over-riyadh-intercepted",
+      "image": "https://nation-press.s3.ap-south-1.amazonaws.com/saudi_led_coalition_intercepts_two_ballistic_missiles_targeting_riyadh_reports_tower_damaged_banner_8d2d4add_b3cc_43d5_a7fa_8a91266a2fcb_52e138d819.webp",
+      "headline": "Saudi-led coalition says it shot down two missiles aimed at Riyadh, but a tower was damaged",
+      "story": "houthi-saudi",
+      "story_title": "Houthi attacks on Saudi Arabia",
+      "pillar": "risk",
+      "summary": "The Saudi-led military coalition said on Wednesday, December 9 that it destroyed two Houthi missiles fired at Riyadh, while a tower in the city was damaged and no one was reported hurt.",
+      "beats": {
+        "was": "Yemen's Houthi rebels, who are backed by Iran, have been attacking Saudi Arabia again since the summer. On Tuesday, December 8 they hit a Saudi gas plant and told people to leave Riyadh's Kingdom Centre tower.",
+        "happened": "The coalition said its air defences stopped two ballistic missiles but did not say what damaged the tower or name it. Witnesses saw thick smoke near the Kingdom Centre after blasts early on Wednesday, December 9. Other reports said the building was hit low down.",
+        "means": "Saudi defences are stopping most attacks, but the Houthis keep landing blows on the capital. No oil or gas sites were reported hit this time.",
+        "fx": "The worry adds a little support to oil and gold rather than a fresh shock, since energy supply was not affected."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Repeated attacks on Saudi Arabia keep a small risk premium in prices."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Conflict in the Gulf adds to demand for safe places to hold money."
+        }
+      ],
+      "watch": "Any Saudi reply against the Houthis in Yemen and any new strikes on Saudi energy sites."
+    },
+    {
+      "id": "tmgm-fxstreet-china-cpi-06-20261209",
+      "ts": "2026-12-09T01:31:00Z",
+      "source": "FXStreet (via TMGM)",
+      "url": "https://www.tmgm.com/pt/analysis/market-news/article/chinas-cpi-inflation-eases-to-06-yoy-in-november-as-expected-202612090131",
+      "image": "https://editorial.fxsstatic.com/images/i/flag-china-01_Large.jpg",
+      "headline": "Price growth for Chinese shoppers slows to 0.6% in November",
+      "story": "china-trade",
+      "story_title": "China's trade and demand for raw materials",
+      "pillar": "growth",
+      "summary": "Consumer prices in China were 0.6% higher in November than a year earlier, figures out on Wednesday, December 9 showed, down from 0.7% in October and in line with forecasts.",
+      "beats": {
+        "was": "China's factory prices have been rising fast this year on costly oil, while prices in shops have barely moved because households are spending carefully.",
+        "happened": "Prices fell 0.2% from October, also as expected. The figures came a day after China's leaders promised steady support for spending in 2027.",
+        "means": "Demand from Chinese households is still weak, which is why Beijing keeps pledging support. Nothing here changes that picture.",
+        "fx": "Soft Chinese demand is a mild weight on currencies tied to sales to China, such as the Australian and New Zealand dollars."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Weak price growth shows Chinese demand, a key market for Australia, is still soft."
+        }
+      ],
+      "watch": "China's November lending and spending figures in the coming days for signs that support is reaching households."
+    },
     {
       "id": "circuitry-oil-settles-brent-9075-20261208",
       "ts": "2026-12-08T21:34:00Z",
@@ -1003,39 +1129,6 @@
       "watch": "Euro area inflation figures and whether other ECB members talk about rises beyond December."
     },
     {
-      "id": "finscans-td-three-fed-hikes-20261207",
-      "ts": "2026-12-07T13:29:37Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/07/td-securities-forecasts-three-consecutive-fed-rate-hikes",
-      "image": null,
-      "headline": "TD Securities expects the Fed to raise rates at three meetings in a row, starting December 9",
-      "story": "fed-hikes",
-      "story_title": "The Federal Reserve keeps raising rates",
-      "pillar": "rates",
-      "summary": "Economists at TD Securities, a Canadian bank's trading arm, said on Monday, December 7 they expect the Federal Reserve to raise rates by a quarter point at three meetings in a row, starting on Wednesday, December 9.",
-      "beats": {
-        "was": "The Fed is almost certain to raise rates on December 9, but US employers cut 6,000 jobs in November, raising doubts about how far it will go.",
-        "happened": "TD's economists said US inflation is above the Fed's 2% target and moving the wrong way, while unemployment at 4.0% and strong business surveys show the economy can take higher rates. They expect eight Fed officials to pencil in two more quarter-point rises in 2027.",
-        "means": "This is a forecast from one bank, not news from the Fed. It shows some economists expect the Fed to keep going after December, which matters for the officials' rate outlook published on December 9.",
-        "fx": "A Fed that keeps raising rates would support the dollar. This adds only mild pressure, since it is one bank's view."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Points to more Fed rate rises after December."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher US rates make gold, which pays no interest, less attractive."
-        }
-      ],
-      "watch": "How many Fed officials show more rises for 2027 in their outlook on December 9."
-    },
-    {
       "id": "finscans-eurgbp-0836-ecb-boe-20261207",
       "ts": "2026-12-07T12:00:27Z",
       "source": "FinScans",
@@ -1129,33 +1222,6 @@
       "watch": "German industrial output figures and the ECB's new growth forecasts on December 17."
     },
     {
-      "id": "wtbx-reuters-takaichi-us-coordinate-yen-20261207",
-      "ts": "2026-12-07T06:41:04Z",
-      "source": "Reuters via WTBX",
-      "url": "https://wtbx.com/2026/12/07/japan-us-will-coordinate-closely-on-recent-yen-falls-pm-takaichi-says/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/07/2026-12-07T064104Z_2_LYNXMPEMB60EZ_RTROPTP_3_JAPAN-YEN.JPG",
-      "headline": "Japan's prime minister says Japan and the US will work closely together on the falling yen",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "policy",
-      "summary": "Prime Minister Sanae Takaichi told Japan's parliament on Monday, December 7 that Japan and the US will coordinate closely, with urgency, on the yen's recent fall. She said a weak yen pushes up prices for Japanese households.",
-      "beats": {
-        "was": "Japan and the US bought yen together on July 31 to stop a sharp fall, a rare joint move, and said in August they were ready to do it again.",
-        "happened": "With the yen past 160 per dollar, Takaichi said the two governments will keep working closely on currency moves. She named the weak yen, the Iran war and price expectations as reasons for rising prices.",
-        "means": "Tokyo is reminding markets that a joint US-Japan move to buy yen is still possible, which makes betting on a much weaker yen riskier.",
-        "fx": "Mild support for the yen through the threat of action, but no action yet, and an expected Fed rate rise on December 9 still weighs on it."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Renewed warning of a possible joint US-Japan move to buy yen."
-        }
-      ],
-      "watch": "The yen around 161 per dollar, and the Bank of Japan on Friday, December 18."
-    },
-    {
       "id": "tmgm-fxstreet-franc-snb-hold-20261207",
       "ts": "2026-12-07T06:32:17Z",
       "source": "TMGM (FXStreet)",
@@ -1181,66 +1247,6 @@
         }
       ],
       "watch": "The Swiss National Bank decision on Thursday, December 10."
-    },
-    {
-      "id": "personneltoday-rec-kpmg-jobs-november-20261207",
-      "ts": "2026-12-07T00:01:22Z",
-      "source": "Personnel Today",
-      "url": "https://www.personneltoday.com/hr/november-recruitment-figures-shows-fall-in-permanent-placements/",
-      "image": "https://www.personneltoday.com/wp-content/uploads/sites/8/2026/12/shutterstock_339430673-3-1.jpg",
-      "headline": "UK hiring kept shrinking in November and pay offers grew at the slowest pace in months",
-      "story": "uk-economy",
-      "story_title": "The UK economy and the pound",
-      "pillar": "growth",
-      "summary": "A monthly survey of UK recruitment firms by the REC and KPMG, out on Monday, December 7, found employers hired fewer permanent staff again in November, job openings fell at the fastest pace since August and pay for new hires grew at its slowest since May.",
-      "beats": {
-        "was": "The Bank of England raised rates in November for the first time in over three years and says at least one more rise is likely, partly because of worries about wages.",
-        "happened": "The Recruitment and Employment Confederation and the accounting firm KPMG said permanent hiring fell again, temporary work fell at its fastest in over a year, and the number of people looking for work kept rising. Starting pay for permanent jobs grew at a six-month low.",
-        "means": "The UK jobs market is cooling, with firms blaming higher energy costs, interest rates and labour costs. Slower pay growth eases one of the Bank of England's main inflation worries.",
-        "fx": "Weaker hiring and pay make further UK rate rises after December 17 less certain, a mild weight on the pound."
-      },
-      "impact": [
-        {
-          "ccy": "GBP",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Cooler hiring and pay soften the case for more Bank of England rises."
-        }
-      ],
-      "watch": "UK growth figures on Friday, December 11, and the Bank of England decision on Thursday, December 17."
-    },
-    {
-      "id": "kelo-reuters-boj-tells-government-hike-15-20261206",
-      "date": "2026-12-06",
-      "source": "KELO (Reuters)",
-      "url": "https://kelo.com/2026/12/06/boj-has-told-japan-government-it-plans-to-raise-rate-to-1-5-next-week-kyodo-reports/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/06/2026-12-06T080334Z_1_LYNXMPEMB5042_RTROPTP_3_JAPAN-BOJ.JPG",
-      "headline": "Bank of Japan has told the government it plans to raise rates to 1.5%, Kyodo reports",
-      "story": "yen-boj",
-      "story_title": "The yen and the Bank of Japan",
-      "pillar": "policy",
-      "summary": "Japan's Kyodo news agency reported on Sunday, December 6 that the Bank of Japan has told the government it plans to raise its main interest rate to 1.5% from 1.25%. The bank meets on December 17 and 18.",
-      "beats": {
-        "was": "The yen has been near its weakest in more than a year, around 160 to 161 per dollar, because Japanese interest rates sit far below US rates. Governor Kazuo Ueda has been hinting at another rise.",
-        "happened": "Kyodo said the central bank has told the government of its plan, after Reuters reported on Friday, December 4 that a rise was all but certain. People familiar with the bank's thinking say it expects price pressure to build in 2027, from high business costs, food prices, the weak yen and heavy government spending.",
-        "means": "A rate rise in December now looks close to settled, and the bank expects more inflation ahead. Many in the market think rates could reach 1.75% or 2% by June 2027 before the bank pauses.",
-        "fx": "Higher Japanese rates make the yen more rewarding to hold and narrow the gap with the US. But a well-flagged move may do little on its own, since the Federal Reserve is also expected to raise rates on December 9, so what the bank says about further rises matters most."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "A near-certain Bank of Japan rate rise, with more expected in 2027, gives the yen some support."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher Japanese rates slightly narrow the US rate advantage over the yen."
-        }
-      ],
-      "watch": "Whether the Bank of Japan raises rates to 1.5% on December 18, and what Governor Kazuo Ueda says about rises in 2027."
     }
   ]
 }
