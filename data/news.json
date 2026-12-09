@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T14:55:00Z",
+  "updated": "2026-12-09T15:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -29,8 +29,8 @@
     },
     "CAD": {
       "lean": "mixed",
-      "ts": "2026-12-09T12:55:00Z",
-      "text": "The Canadian dollar is near 1.426 per US dollar. The Bank of Canada is expected to raise its rate to 2.75% on Wednesday, December 9, with inflation above 3% but hiring shaky, so its message on further rises, and the Fed decision the same day, matter most."
+      "ts": "2026-12-09T15:55:00Z",
+      "text": "The Canadian dollar is near 1.426 per US dollar. The Bank of Canada raised its rate to 2.75% on Wednesday, December 9 as expected but called that level neutral and promised nothing more, so the Fed decision the same day and Canadian inflation figures on December 14 matter most."
     },
     "AUD": {
       "lean": "bearish",
@@ -44,8 +44,8 @@
     },
     "XAU": {
       "lean": "mixed",
-      "ts": "2026-12-09T11:55:00Z",
-      "text": "Gold is near $3,800 an ounce on Wednesday, December 9, a little below its highest since November reached earlier in the week. An expected Fed rate rise later that day keeps a lid on it, while White House pressure on the Fed for lower rates and any gentler Fed outlook for 2027 would support it."
+      "ts": "2026-12-09T15:55:00Z",
+      "text": "Gold rose to about $3,777 an ounce on Wednesday, December 9 as the dollar's climb stalled, a little below its highest since November. An expected Fed rate rise later that day keeps a lid on it, while a gentler Fed outlook for 2027 or softer US inflation on December 10 would support it."
     },
     "OIL": {
       "lean": "mixed",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "lethbridgeherald-cp-boc-hikes-275-20261209",
+      "ts": "2026-12-09T14:59:00Z",
+      "source": "The Canadian Press (via Lethbridge Herald)",
+      "url": "https://lethbridgeherald.com/news/national-news/2026/12/09/bank-of-canada-raises-key-rate-to-2-75-as-governor-warns-of-higher-prices/",
+      "image": null,
+      "headline": "Bank of Canada raises its rate to 2.75% and says rates are now at neutral",
+      "story": "boc-december",
+      "story_title": "The Bank of Canada's December decision",
+      "pillar": "policy",
+      "summary": "The Bank of Canada raised its rate by a quarter point to 2.75% on Wednesday, December 9, its second rise in a row, but gave no clear sign of more to come.",
+      "beats": {
+        "was": "The Bank of Canada raised its rate to 2.5% on October 28 because Canadian inflation climbed to 3.1%, driven mostly by the jump in world oil prices. Markets expected this second rise and more in 2027.",
+        "happened": "Governor Tiff Macklem said inflation is too high and costs from the energy shock, US tariffs and a weaker Canadian dollar are building up. He described 2.75% as the middle of the range where rates neither help nor hold back growth, and said next steps depend on the data.",
+        "means": "The bank has taken away its support for the economy but did not promise to go further, and cheaper petrol should ease inflation soon. That leaves room for a pause in 2027, which is less than some traders had hoped for.",
+        "fx": "The rise was expected, so the Canadian dollar, near 1.426 per US dollar, gets little new support. Without a clear hint of more rises, the Fed decision later the same day matters more for it."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "An expected rise, but no promise of more, so little fresh support for the currency."
+        }
+      ],
+      "watch": "Canada's November inflation figures on Monday, December 14, and the next Bank of Canada decision on January 27, 2027."
+    },
     {
       "id": "rigzone-bloomberg-us-london-talks-mideast-flows-20261209",
       "ts": "2026-12-09T14:00:00Z",
@@ -119,6 +146,39 @@
         }
       ],
       "watch": "UK October growth figures on Friday, December 11, then the Bank of England decision on December 17."
+    },
+    {
+      "id": "marketscreener-reuters-gold-rises-dollar-pauses-20261209",
+      "ts": "2026-12-09T11:59:00Z",
+      "source": "Reuters (via MarketScreener)",
+      "url": "https://www.marketscreener.com/news/gold-rises-as-dollar-pauses-ahead-of-fed-rate-decision-ce7850dbd988f623",
+      "image": "https://cdn.zonebourse.com/static/resize/0/0//images/reuters/2026-12/2026-12-09T014709Z_1_LYNXMPEMB801B_RTROPTP_4_NORTHERN-STAR-M-A-GOLD-FIELDS.JPG",
+      "headline": "Gold climbs to about $3,777 as the dollar's rise stalls before the Fed",
+      "story": "gold-fed",
+      "story_title": "Gold and the Fed",
+      "pillar": "policy",
+      "summary": "Gold rose about 0.5% to near $3,777 an ounce on the morning of Wednesday, December 9, as the dollar paused near its highest in 21 months before the US Federal Reserve's decision.",
+      "beats": {
+        "was": "Gold pays no interest, so higher US rates tend to make it less attractive to hold. It slipped early on December 9 and funds that hold gold lost $1.6 billion in November.",
+        "happened": "Spot gold gained about 0.5% by late morning in London. Markets put about a 95% chance on a quarter-point Fed rise at 1:00 PM CT, with a small chance of a half point, and one analyst said the dollar's strength looks to be fading.",
+        "means": "Buyers came back as the dollar stopped climbing. The Fed's outlook for 2027 and US consumer prices on Thursday, December 10 decide whether that lasts, with a softer inflation reading seen helping gold most.",
+        "fx": "A firmer gold price fits a dollar that has stopped rising. A firmer Fed message would push gold back down."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A pause in the dollar's climb gave gold room to recover before the Fed."
+        },
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "The dollar stalled near a 21-month high as traders waited on the Fed's outlook."
+        }
+      ],
+      "watch": "The Fed decision on Wednesday, December 9 at 1:00 PM CT and US consumer prices on Thursday, December 10."
     },
     {
       "id": "insurancejournal-bloomberg-gulf-of-oman-attacks-20261209",
@@ -644,33 +704,6 @@
         }
       ],
       "watch": "The International Energy Agency's monthly oil report on Friday, December 11 and whether Gulf attacks spread to production sites."
-    },
-    {
-      "id": "moneysense-boc-preview-275-20261208",
-      "ts": "2026-12-08T20:36:28Z",
-      "source": "MoneySense",
-      "url": "https://www.moneysense.ca/news/bank-of-canada-interest-rate-forecast-december-2026/",
-      "image": "https://www.moneysense.ca/wp-content/uploads/2026/12/Bank-of-Canada-4.jpg",
-      "headline": "Bank of Canada widely expected to raise its rate to 2.75% on December 9",
-      "story": "boc-december",
-      "story_title": "The Bank of Canada's December decision",
-      "pillar": "policy",
-      "summary": "The Bank of Canada is expected to raise its rate by a quarter point to 2.75% at 9:45 AM Eastern on Wednesday, December 9, its second rise in a row, with inflation above 3% but the job market still shaky.",
-      "beats": {
-        "was": "The Bank of Canada raised its rate to 2.5% on October 28 after holding at 2.25% in September, because Canadian inflation climbed to 3.1% in October and the bank expects about 3.5% by year-end.",
-        "happened": "Markets gave roughly an 84% chance of a quarter-point rise as of November 30. Canada added 24,000 jobs in November and unemployment fell to 6.4% from 6.7%, though the country lost more than 100,000 jobs over the three months before that and mortgage arrears are rising.",
-        "means": "A rise is mostly expected, so the bank's message on whether more rises follow will matter more than the move. Weak hiring and home buyers under strain give it reasons to signal a pause.",
-        "fx": "A rise with a hint of more would support the Canadian dollar, while a hold or a clear pause signal would weigh on it. The Fed decision later the same day also moves the Canadian dollar against the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A rise is largely priced, so the bank's message on more rises decides the push."
-        }
-      ],
-      "watch": "The Bank of Canada's statement at 9:45 AM Eastern on December 9, then Canada's November inflation figures on Monday, December 14."
     },
     {
       "id": "rttnews-ten-year-auction-4977-20261208",
