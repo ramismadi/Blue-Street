@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-09T20:33:00Z",
+  "updated": "2026-12-09T23:48:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-09T20:33:00Z",
-      "text": "The Fed raised its rate to 4.00–4.25% on Wednesday, December 9, its officials expect two more rises in 2027, and Chair Kevin Warsh said beating inflation comes first, so the dollar held above its 21-month high. US inflation figures on December 10 and a possible government shutdown from December 12 come next."
+      "ts": "2026-12-09T23:48:00Z",
+      "text": "The Fed raised its rate to 4.00–4.25% on Wednesday, December 9 and its officials expect two more rises in 2027, so the dollar held near a 21-month high. US inflation figures on December 10 come next, and the House passed a bill to avoid a shutdown from December 12, though the Senate has yet to agree."
     },
     "EUR": {
       "lean": "bearish",
@@ -24,8 +24,8 @@
     },
     "CHF": {
       "lean": "bearish",
-      "ts": "2026-12-07T15:47:00Z",
-      "text": "The franc is near 0.853 per dollar, its weakest since April 2025. Markets see only about a 15% chance of a Swiss National Bank rate rise on Thursday, December 10, with a first rise not fully expected until March, while the Fed is expected to raise again on December 9."
+      "ts": "2026-12-09T23:48:00Z",
+      "text": "The franc is near its weakest against the dollar since April 2025 because the Swiss National Bank has kept its rate at zero while the Fed keeps raising. Most economists expect another hold on Thursday, December 10 but a tougher warning on inflation, and a rise in March 2027 is almost fully expected."
     },
     "CAD": {
       "lean": "bearish",
@@ -49,11 +49,71 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-09T16:55:00Z",
-      "text": "Brent crude is near $91. Iranian attacks on Gulf shipping and Houthi strikes on Saudi Arabia keep supply at risk, while the US is meeting oil traders, Gulf producers and shippers in London on December 9 and 10 to keep oil moving. A fifth straight weekly rise in US crude stocks and forecasts of too much oil in 2027 cap gains."
+      "ts": "2026-12-09T23:48:00Z",
+      "text": "Brent crude fell to $89.70 on Wednesday, December 9, its lowest close in over two weeks, as US fuel stocks rose more than expected and Gulf exports have largely recovered. Iranian mines and attacks near Hormuz and Houthi strikes on Saudi Arabia still keep a risk of lost supply."
     }
   },
   "items": [
+    {
+      "id": "mpr-ap-house-passes-stopgap-20261209",
+      "ts": "2026-12-09T22:36:00Z",
+      "source": "AP (via MPR News)",
+      "url": "https://www.mprnews.org/story/2026/12/09/us-house-passes-a-shortterm-government-funding-bill-to-avoid-shutdown",
+      "image": "https://img.apmcdn.org/f1a549982e2a73afb9a9001f6dcb3f4b59db7502/widescreen/7f39cc-20261203-u-s-capitol-building-at-dawn-2000.jpg",
+      "headline": "The House passes a short-term government funding bill to avoid a looming shutdown",
+      "story": "us-shutdown",
+      "story_title": "The US funding deadline",
+      "pillar": "fiscal",
+      "summary": "The US House passed a bill on Wednesday, December 9, by 344 to 74, to fund most of the government until March 19, 2027. The Senate is working on a bigger package, and money runs out at the end of Friday, December 11.",
+      "beats": {
+        "was": "US government funding ends at midnight on Friday, December 11. A long shutdown earlier in the year delayed official figures, including October's inflation data.",
+        "happened": "The House backed House Speaker Mike Johnson's short-term bill with strong support from both parties. Senate Majority Leader John Thune wants a wider deal that also covers defence policy, a farm bill and extra Pentagon money. Earlier on December 9, Senate Democrats blocked the first step on that plan until they see the final text. Any Senate bill needs 60 votes.",
+        "means": "A clean House bill gives Congress a ready way to avoid a shutdown, but the two chambers still need to agree before Friday night, so a short lapse remains possible.",
+        "fx": "A shutdown would pause US data releases and weigh a little on growth, which usually dents the dollar slightly. A deal would remove that small risk."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "The House vote lowers shutdown risk, but the Senate has not agreed yet."
+        }
+      ],
+      "watch": "Whether the Senate passes the House bill or its own package before funding runs out at the end of Friday, December 11."
+    },
+    {
+      "id": "circuitry-oil-settles-brent-8970-20261209",
+      "ts": "2026-12-09T21:47:00Z",
+      "source": "The Circuitry",
+      "url": "https://thecircuitry.to/article/oil-falls-as-wti-settles-at-8201-and-brent-at-8970-mxgnsm2j",
+      "image": "https://thecircuitry.to/api/og?title=Oil%20falls%20as%20WTI%20settles%20at%20%2482.01%20and%20Brent%20at%20%2489.70&category=Markets&priority=feature&verified=true&image=https%3A%2F%2Fiykdjrslzayhatqpelyr.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Farticle-images%2F3cac75515f4b87ec-a5233027fa8d5476.webp",
+      "headline": "Oil falls as WTI settles at $82.01 and Brent at $89.70",
+      "story": "oil-supply-december",
+      "story_title": "Oil: Gulf attacks vs rising US stocks",
+      "pillar": "tot",
+      "summary": "Brent crude fell about 1% to $89.70 a barrel on Wednesday, December 9, its lowest close in more than two weeks. Bigger than expected rises in US fuel stocks and a stronger dollar after the Fed's rate rise outweighed new Gulf attacks.",
+      "beats": {
+        "was": "Oil has stayed high in 2026 because Iran has kept the Strait of Hormuz, the main route for Gulf oil, closed for most of the year. Since early December, Iranian attacks on ships and Houthi strikes on Saudi Arabia have added fresh worries, while US crude stocks have kept rising.",
+        "happened": "US government figures showed crude stocks rose 2.4 million barrels in the week to December 4, almost twice what was expected, with even bigger rises in gasoline and diesel. Brent settled $1.05 lower at $89.70 and US crude slipped to $82.01. Goldman Sachs estimated Gulf exports in November were back to 88% of their 2025 level.",
+        "means": "Shippers have found ways around the Hormuz closure, so attacks now move prices less than plain signs of too much oil in the US. Morgan Stanley trimmed its Brent forecast for early 2027 to $95 from $100, though it still sees supply risks as underpriced.",
+        "fx": "Cheaper oil takes some support away from the Canadian dollar and Norway's krone, and eases pressure on oil buyers such as Japan and the euro area. A stronger dollar after the Fed's decision also made oil dearer for buyers paying in other currencies."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "US fuel stocks rose much more than expected and Gulf exports have largely recovered."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower oil prices cut the value of Canada's main export."
+        }
+      ],
+      "watch": "Whether attacks near Hormuz or on Saudi Arabia hit actual oil supply, and the next weekly US stock figures on Wednesday, December 16."
+    },
     {
       "id": "stockanalysis-fed-hikes-4-425-dots-20261209",
       "ts": "2026-12-09T19:04:43Z",
@@ -98,39 +158,6 @@
         }
       ],
       "watch": "US consumer price figures for November on Thursday, December 10, and whether the Fed raises again at its next meeting on Wednesday, January 27, 2027."
-    },
-    {
-      "id": "indexbox-gold-falls-fed-tightening-20261209",
-      "date": "2026-12-09",
-      "source": "IndexBox",
-      "url": "https://www.indexbox.io/blog/gold-falls-as-fed-raises-rates-and-signals-more-tightening-in-2027/",
-      "image": "https://www.indexbox.io/landing/img/blog/telegram-fallback/1e47b6ce3cf825fcacb998545d12b89f.webp",
-      "headline": "Gold Falls as Fed Raises Rates and Signals More Tightening in 2027",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "Gold dropped about 1% to near $3,720 an ounce on Wednesday, December 9, after the Fed raised rates and signalled more rises in 2027, wiping out the day's earlier gains.",
-      "beats": {
-        "was": "Gold had climbed back above $3,760 an ounce before the Fed decision, helped by a pause in the dollar's rise and weak US home sales.",
-        "happened": "After the Federal Reserve raised its rate to 4.00–4.25% and said inflation remains elevated, gold fell to close to its low for the day, around $3,720.",
-        "means": "Gold pays no interest, so a Fed that keeps raising rates makes holding it more costly compared with US bonds. A stronger dollar adds to the pressure.",
-        "fx": "Gold lost its morning gains and is back to being held down by US rates. Support from Gulf tensions remains, but the Fed's plans count for more for now."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A Fed planning more rises lifted the dollar and US yields against gold."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The same hawkish Fed signal that hit gold lifted the dollar."
-        }
-      ],
-      "watch": "US consumer price figures for November on Thursday, December 10. Softer inflation would ease the pressure on gold."
     },
     {
       "id": "poundsterlinglive-cad-slips-boc-data-20261209",
@@ -218,39 +245,6 @@
         }
       ],
       "watch": "New attacks on ships near the Strait of Hormuz, and whether US stocks keep rising in the next weekly report on Wednesday, December 16."
-    },
-    {
-      "id": "finscans-treasury-yields-slip-pre-fed-20261209",
-      "ts": "2026-12-09T15:04:00Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/09/treasury-yields-slip-3-4-bps-ahead-of-fed-decision-to-hike",
-      "image": null,
-      "headline": "US bond yields ease and the dollar softens in the hours before the Fed decision",
-      "story": "us-bonds",
-      "story_title": "US government borrowing costs",
-      "pillar": "rates",
-      "summary": "Yields on US government bonds fell by three to four hundredths of a percentage point across all maturities on Wednesday, December 9, and the dollar gave back a little ground before the Fed's announcement.",
-      "beats": {
-        "was": "The 10-year US yield has hovered around 5% for weeks because the Fed is raising rates to fight inflation near 3.8% on its preferred measure. A quarter-point rise to a 4% to 4.25% range is expected on Wednesday, December 9.",
-        "happened": "Investors bought US bonds in early New York trading, taking the 10-year yield just under 5%. US bonds did better than German ones, which barely moved. The dollar slipped against most major currencies, with only the yen doing worse.",
-        "means": "Markets already expect at least two more Fed rises by mid-2027. Lower yields before the decision suggest some investors think Fed Chair Kevin Warsh may sound less firm than that, while US inflation figures for November follow on Thursday, December 10.",
-        "fx": "Easing yields take a little support away from the dollar. If the Fed's new forecasts show fewer rises than markets expect, the dollar could fall further, and if they show more, it could jump back."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Yields slipped before the decision, but the dollar's next move depends on how many more rises the Fed signals."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Lower US yields make gold, which pays no interest, a little more attractive."
-        }
-      ],
-      "watch": "The Fed decision and new rate forecasts on Wednesday, December 9 at 1:00 PM CT, then US inflation figures for November on Thursday, December 10."
     },
     {
       "id": "lethbridgeherald-cp-boc-hikes-275-20261209",
@@ -625,66 +619,6 @@
       "watch": "The Fed decision and its new rate forecasts on Wednesday, December 9 at 1:00 PM CT, then US consumer prices on Thursday, December 10."
     },
     {
-      "id": "investinglive-jpm-bny-dot-plot-20261209",
-      "ts": "2026-12-09T03:06:22Z",
-      "source": "investingLive",
-      "url": "https://investinglive.com/central-banks/fed-set-to-hike-25bp-but-jpmorgan-bny-warn-the-dot-plot-may-disappoint-dollar-bulls/",
-      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/fed-december-2026-preview-dot-plot-dollar-1200x900-featured-1796785451.jpg?width=960&format=webp",
-      "headline": "JPMorgan and BNY say the Fed's 2027 rate outlook may fall short of what the dollar already assumes",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "Ahead of the Fed decision on Wednesday, December 9, banks JPMorgan and BNY warned that the Fed's new rate forecasts may show fewer rises than markets already expect, which could take some strength out of the dollar.",
-      "beats": {
-        "was": "The Federal Reserve, led by Chair Kevin Warsh, has been raising rates to fight inflation near 3.7%, and futures give about a 95% chance of a quarter-point rise to 4.00–4.25% at 2:00 PM Eastern on December 9. Each December the Fed also publishes its members' forecasts for rates in the years ahead.",
-        "happened": "Economists expect those forecasts to show just one more quarter-point rise in 2027. Markets already price a rate near 4.65% by the end of 2027, about half a point above the Fed's September forecasts. JPMorgan said the dollar has risen further than the Fed's outlook is likely to justify, and BNY said even firmer forecasts may not match market hopes.",
-        "means": "The rate rise itself is settled, so the dollar's next move depends on whether the Fed's 2027 path matches the extra rises markets have already built in.",
-        "fx": "If the Fed's forecasts point to fewer rises than priced, the dollar could slip from near its highest in 21 months, giving room to the yen, euro and gold. Forecasts that match market pricing would keep the dollar firm."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Banks warn the Fed's 2027 rate path may show fewer rises than markets already price."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A softer Fed outlook than expected would ease pressure on gold."
-        }
-      ],
-      "watch": "How many 2027 rate rises the Fed's forecasts show at 2:00 PM Eastern on December 9, and what Chair Warsh says about further rises at his press conference."
-    },
-    {
-      "id": "brecorder-reuters-gold-subdued-fed-20261209",
-      "ts": "2026-12-09T02:36:00Z",
-      "source": "Reuters (via Business Recorder)",
-      "url": "https://www.brecorder.com/news/40452763/gold-subdued-as-us-fed-rate-decision-looms",
-      "image": "https://i.brecorder.com/large/2026/12/09073406dab546b.jpg",
-      "headline": "Gold dips back to about $3,755 before the Fed decision",
-      "story": "gold-fed",
-      "story_title": "Gold and the Fed",
-      "pillar": "policy",
-      "summary": "Gold held near $3,755 an ounce early on Wednesday, December 9, down from about $3,770 the day before, as buyers waited for the US Federal Reserve's rate decision.",
-      "beats": {
-        "was": "Gold reached its highest since November earlier in the week. It pays no interest, so higher US rates tend to make it less attractive to hold.",
-        "happened": "Spot gold was little changed near $3,756 and silver fell about 1%. Funds that hold gold lost $1.6 billion of investors' money in November, the first outflow in five months, led by North America, the World Gold Council said.",
-        "means": "A quarter-point Fed rise is almost fully expected, so one analyst thinks gold could bounce briefly if that is all the Fed does. The bigger test is what the Fed signals for 2027 and how its members vote.",
-        "fx": "Gold drifted lower with the dollar near a 21-month high. A firmer Fed message would add pressure, a gentler one could give it room to recover."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher expected US rates and money leaving gold funds weigh on the price, though the Fed's rise is already expected."
-        }
-      ],
-      "watch": "The Fed decision on Wednesday, December 9 at 1:00 PM CT and US consumer prices on Thursday, December 10."
-    },
-    {
       "id": "investinglive-kihara-high-urgency-161-20261209",
       "ts": "2026-12-09T01:42:00Z",
       "source": "investingLive",
@@ -710,39 +644,6 @@
         }
       ],
       "watch": "Whether Japan's Finance Ministry starts saying 'decisive action' or 'all options', the Bank of Japan's Tankan business survey on Monday, December 14, and its decision on December 18."
-    },
-    {
-      "id": "globalbanking-oil-dips-api-builds-20261209",
-      "ts": "2026-12-09T01:31:59Z",
-      "source": "Reuters (via Global Banking & Finance Review)",
-      "url": "https://www.globalbankingandfinance.com/oil-edges-lower-us-crude-fuel-inventories-rise/",
-      "image": "https://www.globalbankingandfinance.com/i/cloud-57980b55-00f3-42fd-ac72-aafe0470867d/width=1200,height=630,quality=80,format=auto,fit=cover/",
-      "headline": "Oil slips as an industry count shows US fuel stocks rising fast",
-      "story": "oil-supply",
-      "story_title": "Oil supply and prices",
-      "pillar": "commodities",
-      "summary": "Brent crude eased to about $90.50 a barrel early on Wednesday, December 9, after an industry survey showed US stocks of crude, gasoline and diesel all rose more than expected.",
-      "beats": {
-        "was": "Brent had risen about 1% on Tuesday, December 8, its first gain in five days, after Houthi attacks in Saudi Arabia and new US sanctions on Iranian oil.",
-        "happened": "The American Petroleum Institute, an industry group, said US crude stocks rose about 2.2 million barrels in the week to December 4, against an expected 1.3 million. Gasoline and diesel stocks each rose about 5 million barrels.",
-        "means": "Fuel piling up in the US backs the view that the world will have more oil than it needs in 2027. That offsets some of the worry about attacks in the Gulf.",
-        "fx": "Slightly cheaper oil takes a little support from the Canadian dollar and eases costs for importers like Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Bigger than expected US stock builds point to ample supply."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Lower oil prices trim Canada's export income."
-        }
-      ],
-      "watch": "Official US government stock figures on Wednesday, December 9, which often confirm or correct the industry count."
     },
     {
       "id": "tmgm-fxstreet-china-cpi-06-20261209",
@@ -838,6 +739,39 @@
       "watch": "Any Saudi reply against the Houthis in Yemen and any new strikes on Saudi energy sites."
     },
     {
+      "id": "indexbox-gold-falls-fed-tightening-20261209",
+      "date": "2026-12-09",
+      "source": "IndexBox",
+      "url": "https://www.indexbox.io/blog/gold-falls-as-fed-raises-rates-and-signals-more-tightening-in-2027/",
+      "image": "https://www.indexbox.io/landing/img/blog/telegram-fallback/1e47b6ce3cf825fcacb998545d12b89f.webp",
+      "headline": "Gold Falls as Fed Raises Rates and Signals More Tightening in 2027",
+      "story": "fed-december",
+      "story_title": "The Fed's December decision",
+      "pillar": "policy",
+      "summary": "Gold dropped about 1% to near $3,720 an ounce on Wednesday, December 9, after the Fed raised rates and signalled more rises in 2027, wiping out the day's earlier gains.",
+      "beats": {
+        "was": "Gold had climbed back above $3,760 an ounce before the Fed decision, helped by a pause in the dollar's rise and weak US home sales.",
+        "happened": "After the Federal Reserve raised its rate to 4.00–4.25% and said inflation remains elevated, gold fell to close to its low for the day, around $3,720.",
+        "means": "Gold pays no interest, so a Fed that keeps raising rates makes holding it more costly compared with US bonds. A stronger dollar adds to the pressure.",
+        "fx": "Gold lost its morning gains and is back to being held down by US rates. Support from Gulf tensions remains, but the Fed's plans count for more for now."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "A Fed planning more rises lifted the dollar and US yields against gold."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The same hawkish Fed signal that hit gold lifted the dollar."
+        }
+      ],
+      "watch": "US consumer price figures for November on Thursday, December 10. Softer inflation would ease the pressure on gold."
+    },
+    {
       "id": "aljazeera-us-sanctions-iran-oil-network-20261209",
       "date": "2026-12-09",
       "source": "Al Jazeera",
@@ -865,97 +799,97 @@
       "watch": "Whether the US moves against buyers of Iranian oil in China, and any sign of talks to end the conflict."
     },
     {
-      "id": "circuitry-oil-settles-brent-9075-20261208",
-      "ts": "2026-12-08T21:34:00Z",
-      "source": "The Circuitry",
-      "url": "https://thecircuitry.to/article/oil-rises-as-wti-settles-at-8229-and-brent-at-9075-mxf7uxcc",
-      "image": "https://thecircuitry.to/topic-heroes/markets.png",
-      "headline": "Oil ends a four-day slide as Gulf attacks and new US sanctions lift prices",
-      "story": "oil-supply",
-      "story_title": "Oil supply and prices",
-      "pillar": "commodities",
-      "summary": "Brent crude rose about 1% to close at $90.75 a barrel on Tuesday, December 8, its first gain in five days, after new attacks in Saudi Arabia and fresh US sanctions on Iranian oil.",
+      "id": "anadolu-iran-second-tanker-mine-fire-20261209",
+      "date": "2026-12-09",
+      "source": "Anadolu Agency (via A News)",
+      "url": "https://www.anews.com.tr/middle-east/2026/12/09/iran-says-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz",
+      "image": "https://ia.tmgrup.com.tr/f16d13/806/378/0/41/864/446?u=https://i.tmgrup.com.tr/anews/v1/2026/12/09/iran-says-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz-1796832886087.jpeg",
+      "headline": "Iran says oil tanker caught fire after hitting mine in Strait of Hormuz",
+      "story": "hormuz",
+      "story_title": "Shipping through the Strait of Hormuz",
+      "pillar": "risk",
+      "summary": "Iran's navy said a second oil tanker in two days caught fire after hitting a sea mine in the eastern Strait of Hormuz on Wednesday, December 9. It warned the strait stays closed until Iran's demands are met.",
       "beats": {
-        "was": "Brent had fallen four days in a row to $89.89 on Monday, December 7, as Gulf output recovered and forecasters warned of more oil than buyers need in 2027.",
-        "happened": "Prices turned up after a Houthi drone hit a Saudi gas plant and the group threatened a Riyadh tower. The US Treasury also punished a shipping network it says carried Iranian oil on ships tied to Iran's Revolutionary Guard, and blocked two more tankers.",
-        "means": "Fears of fresh supply losses beat worries about weak demand for one day. The bigger picture of rising global stocks still keeps a lid on prices.",
-        "fx": "Firmer oil gives a little help to the Canadian dollar and adds a small cost for oil importers like Japan."
+        "was": "Iran has kept the Strait of Hormuz, the narrow sea route for much of the Gulf's oil and gas, closed for most of 2026, and the US Navy is blocking Iranian ports. On Tuesday, December 8, Iran's navy said another tanker caught fire after hitting a mine in the same area.",
+        "happened": "Iran's navy said an unnamed tanker hit a mine, caught fire and stopped, claiming the ship had entered a banned area with its tracking turned off and ignored warnings. No details on the crew or cargo were given.",
+        "means": "Two mine strikes in two days show the risk to any ship trying to slip through the strait is rising, not fading. So far exports have kept flowing by other routes, which is why oil prices have not jumped.",
+        "fx": "More danger to Gulf shipping can lift oil and gold and give some support to the dollar and franc as safer holdings. Oil buyers such as Japan and the euro area are most exposed if supply is actually lost."
       },
       "impact": [
         {
           "ccy": "OIL",
           "dir": "bullish",
           "strength": 1,
-          "why": "Gulf attacks and tighter limits on Iranian sales ended a four-day fall."
+          "why": "Mines in the strait raise the risk of lost Gulf supply, though exports have held up so far."
         },
         {
-          "ccy": "CAD",
+          "ccy": "XAU",
           "dir": "bullish",
           "strength": 1,
-          "why": "Higher oil prices help Canada's export income."
+          "why": "Rising danger in the Gulf adds to demand for safer assets."
         }
       ],
-      "watch": "US government oil stock figures on Wednesday, December 9 and any damage reports from Saudi Arabia."
+      "watch": "Whether more ships are hit or insurers pull cover for the Gulf of Oman, and the outcome of US talks with oil traders and Gulf producers in London on December 9 and 10."
     },
     {
-      "id": "rttnews-ten-year-auction-4977-20261208",
-      "ts": "2026-12-08T18:07:00Z",
-      "source": "RTTNews",
-      "url": "https://www.rttnews.com/3721477/ten-year-note-auction-attracts-above-average-demand.aspx",
-      "image": null,
-      "headline": "Strong demand for US 10-year debt as yields slip just below 5%",
-      "story": "us-bonds",
-      "story_title": "US government borrowing costs",
-      "pillar": "rates",
-      "summary": "The US Treasury sold $39 billion of 10-year notes on Tuesday, December 8 at a yield of 4.977%, and buyers asked for more than usual.",
+      "id": "financialjuice-us-cpi-prep-nov-20261209",
+      "date": "2026-12-09",
+      "source": "FinancialJuice",
+      "url": "https://features.financialjuice.com/2026/12/09/us-cpi-prep-december-10th/",
+      "image": "https://features.financialjuice.com/wp-content/uploads/2024/06/US-CPI-1.png",
+      "headline": "US CPI Prep (December 10th)",
+      "story": "us-inflation",
+      "story_title": "US inflation",
+      "pillar": "inflation",
+      "summary": "Economists expect US consumer prices for November, due Thursday, December 10, to slip 0.1% from October as petrol got cheaper, with prices outside food and energy up about 0.2%.",
       "beats": {
-        "was": "US 10-year yields have hovered near 5%, the highest in years, as the Fed raises rates and the government borrows heavily. The November sale of these notes went at 5.02% with soft demand.",
-        "happened": "Buyers put in bids worth 2.64 times the amount on offer, above the 2.53 average of the last ten sales, and the yield came in lower than in November.",
-        "means": "Investors are still willing to lend to the US government near 5%, which eases a worry that heavy borrowing would force yields ever higher.",
-        "fx": "Calmer bond yields take a little support from the dollar the day before the Fed decision, but the gap between US and foreign rates stays wide."
+        "was": "US inflation has run well above the Fed's 2% goal in 2026, mostly because of higher energy costs. Prices outside food and energy rose 0.3% a month in each of the last three reports, and the Fed raised its rate again on Wednesday, December 9.",
+        "happened": "Forecasts gathered by FinancialJuice point to a 0.1% fall in overall prices in November, led by a drop of more than 10% in petrol prices, and a 0.2% rise in prices outside food and energy. Big banks are split between 0.16% and 0.26% for that measure. Yearly figures are harder to read because the shutdown left gaps in last year's data.",
+        "means": "A soft reading outside food and energy would suggest the Fed's planned rises in 2027 may not all be needed. Another 0.3% would back the Fed's tough tone.",
+        "fx": "A hot reading would add to the dollar's gains and press the yen and gold further. A soft one could pull the dollar back from its 21-month high."
       },
       "impact": [
         {
           "ccy": "USD",
           "dir": "mixed",
           "strength": 1,
-          "why": "Good demand keeps yields from climbing further, a small offset to the dollar's rate support."
+          "why": "Forecasts point to cooler prices, but a firm core figure would back more Fed rises."
         },
         {
           "ccy": "XAU",
-          "dir": "bullish",
+          "dir": "mixed",
           "strength": 1,
-          "why": "Slightly lower US yields make gold, which pays no interest, a touch more appealing."
+          "why": "Gold has been swinging with expectations for US rates."
         }
       ],
-      "watch": "The Fed decision on Wednesday, December 9 and a $22 billion sale of 30-year US bonds on Thursday, December 10."
+      "watch": "The November consumer price report at 8:30 AM New York time on Thursday, December 10."
     },
     {
-      "id": "newscord-shutdown-deadline-dec11-20261208",
-      "ts": "2026-12-08T16:37:00Z",
-      "source": "Newscord",
-      "url": "https://newscord.org/article/congress-nears-another-shutdown-as-senate-postpones-hr-2913-funding-vote--Story_20261208_50b98053",
-      "image": "https://newscord.org/api/coverage-image/Story_20261208_50b98053?format=landscape",
-      "headline": "US government could shut down on December 12 as Congress splits over a funding bill",
-      "story": "us-shutdown",
-      "story_title": "The US funding deadline",
-      "pillar": "growth",
-      "summary": "US government funding runs out at the end of Friday, December 11, and the House and Senate are pushing different stopgap bills while Democrats seek limits on the Iran war.",
+      "id": "swissinfo-bloomberg-snb-hawkish-hold-20261209",
+      "date": "2026-12-09",
+      "source": "Bloomberg (via swissinfo.ch)",
+      "url": "https://www.swissinfo.ch/eng/swiss-national-bank-is-set-to-end-2026-on-more-hawkish-footing/92512652",
+      "image": null,
+      "headline": "Swiss National Bank Is Set to End 2026 on More Hawkish Footing",
+      "story": "snb-december",
+      "story_title": "The Swiss National Bank's December decision",
+      "pillar": "policy",
+      "summary": "Most economists expect the Swiss National Bank to keep its rate at zero on Thursday, December 10, but to sound more worried about inflation after the franc fell to a 20-month low against the dollar. A few Swiss forecasters expect a rise.",
       "beats": {
-        "was": "Congress last agreed a temporary funding bill on September 2. None of the 12 full-year spending bills for 2027 has become law.",
-        "happened": "The Senate put off a vote on Monday, December 7. House Republicans want a short bill running to March 19, 2027, while Senate Democrats want limits on offensive action against Iran without approval from Congress. Betting markets put the chance of a shutdown near 27%.",
-        "means": "A shutdown would furlough federal workers, could delay official US economic figures and adds to the strain from the war with Iran. President Trump has warned it would force him to pull troops from abroad and stop aid to Ukraine.",
-        "fx": "A shutdown would weigh a little on the dollar by hurting growth and clouding the data the Fed uses. Past shutdowns moved currencies only slightly unless they dragged on."
+        "was": "The Swiss National Bank has held its rate at 0% while the Fed and others raised theirs, which has weakened the franc. Swiss prices rose 1.4% in the year to November, above the bank's own forecast of 1.2%, and core inflation hit a 14-month high of 0.6%.",
+        "happened": "Bloomberg reported that most economists see no change on December 10, though business group Economiesuisse and BAK Economics expect a rise. Swiss National Bank Chairman Martin Schlegel and his deputy Antoine Martin have said they are watching prices closely.",
+        "means": "A hold with a warning would keep a rise in March 2027 likely, which markets already almost fully expect. A surprise rise now would be the first since 2022 and a clear sign the bank wants a firmer franc.",
+        "fx": "A firmer tone or a surprise rise would support the franc after its slide. A plain hold with no warning would leave it under pressure as other central banks keep raising."
       },
       "impact": [
         {
-          "ccy": "USD",
-          "dir": "bearish",
+          "ccy": "CHF",
+          "dir": "mixed",
           "strength": 1,
-          "why": "Shutdown risk is a small drag on US growth and trust, though past ones moved the dollar little."
+          "why": "A hold is expected, but the bank may signal a rise in 2027 or surprise now."
         }
       ],
-      "watch": "Votes in the House and Senate before the deadline at the end of Friday, December 11."
+      "watch": "The Swiss National Bank decision and press conference on Thursday, December 10, and whether it raises its inflation forecasts."
     },
     {
       "id": "xinhua-tanker-mine-fire-eastern-hormuz-20261208",
@@ -1082,39 +1016,6 @@
         }
       ],
       "watch": "The ECB decision on Thursday, December 17 and any sign officials soften their case for a rise."
-    },
-    {
-      "id": "wimz-reuters-china-exports-302-surplus-20261208",
-      "ts": "2026-12-08T03:44:00Z",
-      "source": "Reuters (via WIMZ)",
-      "url": "https://wimz.com/2026/12/07/chinas-november-exports-grow-30-2-y-y-trade-surplus-hits-1-16-trillion/",
-      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/08/2026-12-08T024420Z_1_LYNXMPEMB706N_RTROPTP_3_APEC-SUMMIT.JPG",
-      "headline": "China's exports rise 30% in November as its trade surplus hits a record",
-      "story": "china-trade",
-      "story_title": "China's trade and demand for raw materials",
-      "pillar": "growth",
-      "summary": "China's exports grew 30.2% from a year earlier in November, about as forecast, and imports rose 41.8%, a little faster than expected, figures out on Tuesday, December 8 showed. Its trade surplus for the year so far reached a record $1.16 trillion.",
-      "beats": {
-        "was": "China's trade has been growing very fast in 2026, with exports up 35.2% from a year earlier in October. Australia and New Zealand sell much of their iron ore, coal, dairy and food to China.",
-        "happened": "November exports rose 30.2%, close to the 30.5% economists expected. Imports rose 41.8%, above the 40% forecast. The surplus for the first 11 months of the year reached $1.16 trillion, the largest on record.",
-        "means": "Strong buying from abroad is helping China's economy, and solid imports point to steady demand for raw materials. But a surplus this large raises the risk of new trade fights with the US and Europe.",
-        "fx": "Firm Chinese imports are a small help for the Australian and New Zealand dollars, whose exports depend on China, though both sit near multi-year lows because US rates are rising."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Imports above forecast point to steady Chinese demand for Australian raw materials."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firm Chinese imports support demand for New Zealand food exports."
-        }
-      ],
-      "watch": "China's November inflation figures and any new US or European moves against Chinese goods."
     },
     {
       "id": "investinglive-rba-holds-485-unanimous-20261208",
@@ -1328,33 +1229,6 @@
         }
       ],
       "watch": "Any US response to Qatar's charge against Iran, and more attacks on ships near Hormuz."
-    },
-    {
-      "id": "tmgm-fxstreet-franc-snb-hold-20261207",
-      "ts": "2026-12-07T06:32:17Z",
-      "source": "TMGM (FXStreet)",
-      "url": "https://www.tmgm.com/en/analysis/market-news/article/swiss-franc-struggles-as-fed-and-snb-policy-paths-diverge-202612071432",
-      "image": "https://editorial.fxsstatic.com/images/i/usd-chf-001_Large.jpg",
-      "headline": "Swiss franc stays near its weakest since April 2025 before the SNB decision",
-      "story": "snb-december",
-      "story_title": "The Swiss National Bank's December decision",
-      "pillar": "policy",
-      "summary": "The Swiss franc held around 0.853 per dollar on Monday, December 7, near its weakest since April 2025. The Swiss National Bank is expected to keep its rate at 0% on Thursday, December 10.",
-      "beats": {
-        "was": "The Swiss National Bank's main rate is 0%, while the Fed keeps raising US rates, so the franc pays far less than the dollar.",
-        "happened": "Analysts at the bank Brown Brothers Harriman said markets see only about a 15% chance of a Swiss rate rise on December 10. A first rise is not fully expected until March, and a second by September. The franc lagged most major currencies even as the dollar cooled.",
-        "means": "With Swiss core inflation below 1%, the central bank has little reason to hurry, so the rate gap with the US stays wide for now.",
-        "fx": "Pressure on the franc stays while Swiss rates sit at zero. A surprise rise or a clear hint of one in March would help it."
-      },
-      "impact": [
-        {
-          "ccy": "CHF",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A hold at 0% is expected while US rates rise."
-        }
-      ],
-      "watch": "The Swiss National Bank decision on Thursday, December 10."
     }
   ]
 }
