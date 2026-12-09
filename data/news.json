@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-09T03:50:00Z",
+  "updated": "2026-12-09T11:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "mixed",
-      "ts": "2026-12-09T03:50:00Z",
-      "text": "The dollar is holding near its highest in 21 months as a Fed rate rise on Wednesday, December 9 is almost fully expected. What the Fed signals for 2027 matters more than the rise itself, then US inflation figures on December 10 and a possible government shutdown from December 12."
+      "ts": "2026-12-09T11:55:00Z",
+      "text": "The dollar is holding near its highest in 21 months before a Fed rate rise on Wednesday, December 9 that is almost fully expected, even as President Trump pressed Fed governors by email for lower rates. How many more rises the Fed signals for 2027 matters most, then US inflation figures on December 10 and a possible government shutdown from December 12."
     },
     "EUR": {
-      "lean": "mixed",
-      "ts": "2026-12-08T14:55:00Z",
-      "text": "The euro is near $1.087, close to its lowest since April 2025, because US rates sit well above euro area rates. German factory figures were weak on December 7 and 8, but ECB chief economist Philip Lane and other officials back a rate rise on December 17."
+      "lean": "bearish",
+      "ts": "2026-12-09T11:55:00Z",
+      "text": "The euro is near $1.087, close to its lowest since April 2025, because US rates sit well above euro area rates. German exports, factory orders and output all fell sharply in October, and while ECB President Christine Lagarde says steady rate rises have the bank well placed before its December 17 decision, weak growth limits how far it can go in 2027."
     },
     "GBP": {
       "lean": "bearish",
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-08T19:48:00Z",
-      "text": "The yen is near 160.6 per dollar, close to its weakest in more than a year, after revised figures on Tuesday, December 8 showed Japan's economy shrank more than first thought in the summer. Japan may step in to buy yen, but a former Bank of Japan official says acting alone would do little, so a Bank of Japan rate rise to 1.5% on December 18 and its message on more rises matter most."
+      "ts": "2026-12-09T11:55:00Z",
+      "text": "The yen is near 161 per dollar, close to its weakest in more than a year, because US rates are far above Japan's. Tokyo sharpened its warnings on Wednesday, December 9, but the slide is now driven by the Fed, so a Bank of Japan rate rise to 1.5% on December 18 and its message on more rises matter most."
     },
     "CHF": {
       "lean": "bearish",
@@ -44,16 +44,175 @@
     },
     "XAU": {
       "lean": "mixed",
-      "ts": "2026-12-09T03:50:00Z",
-      "text": "Gold slipped back to about $3,755 an ounce on Wednesday, December 9, after reaching its highest since November earlier in the week. Money left gold funds in November, and an expected Fed rate rise later that day keeps a lid on it unless the Fed sounds gentler about 2027."
+      "ts": "2026-12-09T11:55:00Z",
+      "text": "Gold is near $3,800 an ounce on Wednesday, December 9, a little below its highest since November reached earlier in the week. An expected Fed rate rise later that day keeps a lid on it, while White House pressure on the Fed for lower rates and any gentler Fed outlook for 2027 would support it."
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-09T01:45:00Z",
-      "text": "Brent crude is near $90.50 after its first rise in five days on Tuesday, December 8. Houthi missile attacks on Riyadh and danger to Gulf shipping keep supply fears alive, but US fuel stocks are piling up and forecasters expect more oil than buyers need in 2027, which caps gains."
+      "ts": "2026-12-09T11:55:00Z",
+      "text": "Brent crude is near $90.50. Iranian attacks have spread from Hormuz into the Gulf of Oman, where Gulf producers load oil after leaving the strait, and Houthi strikes on Saudi Arabia continue, but rising US fuel stocks and forecasts of more oil than buyers need in 2027 cap gains."
     }
   },
   "items": [
+    {
+      "id": "insurancejournal-bloomberg-gulf-of-oman-attacks-20261209",
+      "ts": "2026-12-09T11:10:00Z",
+      "source": "Bloomberg (via Insurance Journal)",
+      "url": "https://www.insurancejournal.com/news/international/2026/12/09/895103.htm",
+      "image": "https://www.insurancejournal.com/app/uploads/2026/12/satellite-view-of-strait-of-hormuz-shipping-traffic-bloomberg.jpg",
+      "headline": "Iran's ship attacks spread beyond Hormuz into the Gulf of Oman",
+      "story": "hormuz",
+      "story_title": "Shipping through the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iranian strikes on ships have moved past the Strait of Hormuz into the Gulf of Oman, where Gulf producers load much of their oil after it leaves the strait, a Bloomberg report said on Wednesday, December 9.",
+      "beats": {
+        "was": "Since the US-Iran war began, Gulf oil and gas exporters have kept cargoes moving by passing ships through Hormuz and then transferring oil between ships at anchor off Fujairah in the UAE. Brent has fallen from over $125 at the peak of the conflict to about $90.",
+        "happened": "Iran hit six vessels in the Gulf of Oman over the past two weeks, and the Joint Maritime Information Center, which tracks threats to shipping, raised its danger level there from moderate to substantial. At least two tankers turned back towards India, more than 40 ships left the Fujairah anchorage between December 3 and 6, and an attack set a Qatari gas carrier on fire.",
+        "means": "The safe waiting area outside the strait is now less safe, which makes Gulf exports harder and costlier to run. Qatar's gas shipments this month are about two-thirds of pre-war levels, and Gulf oil exports slipped in November, though both are well above the worst of the war.",
+        "fx": "Oil prices barely moved on the report, as US fuel stocks are rising. Lasting damage to Gulf exports would lift oil and gas prices, which helps Canada's dollar and hurts energy importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Attacks on the anchorage used to move Gulf oil raise the risk of lost supply."
+        },
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower Qatari gas shipments keep Europe's energy costs high."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys most of its energy from the Gulf, so higher costs widen its import bill."
+        }
+      ],
+      "watch": "Whether more tankers turn away from the Gulf of Oman, and whether Qatar's gas shipments fall further in December."
+    },
+    {
+      "id": "yahoo-bloomberg-lagarde-measured-response-20261209",
+      "ts": "2026-12-09T09:26:00Z",
+      "source": "Bloomberg (via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/economy/policy/articles/lagarde-says-measured-response-rates-092631577.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/48e9568abfea80e2c48821818992b9ea42ba345b17a1f63bbc9644b51ca4e53a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbloomberg_holding_pen_162%2F56386287aa291c36471a36dc88eaaa7a.jpg",
+      "headline": "Lagarde says the ECB's step-by-step rate rises have it well placed",
+      "story": "ecb-december",
+      "story_title": "The ECB's December decision",
+      "pillar": "policy",
+      "summary": "European Central Bank President Christine Lagarde said on Wednesday, December 9 that the bank's gradual rate rises leave it in a good position to bring inflation back to 2%, a week before its next decision.",
+      "beats": {
+        "was": "Euro area inflation was 3.7% in November, pushed up by the energy shock from the Iran war. The ECB has raised rates twice in 2026 and is widely expected to raise them a third time on Thursday, December 17.",
+        "happened": "Speaking at a Financial Times event, Lagarde said the ECB's measured response suits an energy shock that has lasted longer than many expected. She admitted inflation is not yet back at target.",
+        "means": "She gave no hint of a bigger or faster rise, so a quarter-point move next week remains the base case. The euro economy grew 0.4% in the third quarter, which leaves room for more tightening if energy costs spread to other prices.",
+        "fx": "The euro barely moved. Her calm tone does little to close the gap with US rates, which is what keeps the euro near $1.087."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Confirms a steady pace of rate rises without promising anything more than markets expect."
+        }
+      ],
+      "watch": "The ECB decision and new forecasts on Thursday, December 17, and whether the bank signals more rises in 2027."
+    },
+    {
+      "id": "krro-reuters-german-exports-21-20261209",
+      "ts": "2026-12-09T07:07:00Z",
+      "source": "Reuters (via KRRO)",
+      "url": "https://krro.com/2026/12/09/german-exports-fall-more-than-expected-in-october-2/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/09/2026-12-09T070727Z_1_LYNXMPEMB80IO_RTROPTP_3_TOTW-TRADE.JPG",
+      "headline": "German exports fall far more than expected in October",
+      "story": "german-economy",
+      "story_title": "Germany's factories and the euro area economy",
+      "pillar": "growth",
+      "summary": "German exports fell 2.1% in October from September, official figures showed on Wednesday, December 9, much worse than the small dip economists expected.",
+      "beats": {
+        "was": "Germany is the euro area's largest economy and depends heavily on selling goods abroad. Figures out on December 7 and 8 already showed factory orders and output dropping sharply in October.",
+        "happened": "Economists had expected exports to slip just 0.1%. Sales to other EU countries fell 2.5% and to China 3%, while sales to the US edged up 0.5%. Imports rose 0.4%, mostly from China. VP Bank's chief economist Thomas Gitzel called the October figures a bitter disappointment.",
+        "means": "This is the third weak German report in three days, which raises doubt that the economy picked up at the end of 2026. It does not change the ECB's plan to raise rates on December 17, because inflation is still well above target.",
+        "fx": "The euro held near $1.087. Weak growth makes it harder for the ECB to keep raising rates into 2027, which limits how far the euro can recover."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Another sharp drop in German activity weakens the case for more ECB rate rises after December."
+        }
+      ],
+      "watch": "The ECB's new growth forecasts with its decision on Thursday, December 17, and whether German output recovers in November."
+    },
+    {
+      "id": "wsau-reuters-yen-unraveling-tokyo-20261209",
+      "ts": "2026-12-09T06:08:00Z",
+      "source": "Reuters (via WSAU)",
+      "url": "https://wsau.com/2026/12/09/analysis-yens-quiet-unraveling-set-to-test-tokyos-nerve/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/09/2026-12-09T060832Z_1_LYNXMPEMB80DQ_RTROPTP_3_JAPAN-YEN.JPG",
+      "headline": "The yen's slow slide is now driven by the Fed, testing Tokyo",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "A Reuters analysis on Wednesday, December 9 says the yen's fall towards 161 per dollar is now mainly about rising US rates, which makes it harder for Japan to stop.",
+      "beats": {
+        "was": "Japan and the US bought yen together on July 31, when it fell past 163 per dollar on worries about Prime Minister Sanae Takaichi's spending plans. The Bank of Japan has raised its rate twice in 2026 to 1.25%, but the US Federal Reserve's rate is about 3.75% to 4%.",
+        "happened": "The yen is down 2.5% against the dollar this year despite those steps. Finance Minister Satsuki Katayama has warned of decisive action, but officials say there is no need to act right away, and a December 3 call between Japanese and US finance chiefs gave the yen no help.",
+        "means": "Because the push now comes from US rates, buying yen alone would do little for long. Reuters' poll sees the Bank of Japan raising to 1.5% on December 18 and 1.75% by March, but weak spending may stop it from sounding firm enough to turn the yen.",
+        "fx": "The yen stays under pressure while the Fed keeps raising rates. Clear signals from Bank of Japan Governor Kazuo Ueda about further rises, or actual yen buying, are what could reverse it."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The rate gap with the US keeps widening, and Japan's tools to fight it look limited."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Higher US rates are the main reason money keeps leaving the yen for the dollar."
+        }
+      ],
+      "watch": "The Bank of Japan decision on Friday, December 18, and any yen buying by Japan's Finance Ministry if the dollar moves well past 161."
+    },
+    {
+      "id": "clickondetroit-ap-trump-emails-fed-governors-20261209",
+      "ts": "2026-12-09T05:29:00Z",
+      "source": "AP (via ClickOnDetroit)",
+      "url": "https://www.clickondetroit.com/news/politics/2026/12/09/trump-reportedly-emails-federal-reserve-governors-directly-to-press-for-lower-interest-rates/",
+      "image": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/DTJF3FWB75FLPJUCPCB3EXI2PQ.jpg?api_key=clickondetroit_06f87fefb2123598",
+      "headline": "Trump reportedly emailed Fed governors to demand lower rates before the decision",
+      "story": "fed-december",
+      "story_title": "The Fed's December decision",
+      "pillar": "policy",
+      "summary": "President Donald Trump's aide Natalie Harp emailed Federal Reserve governors over the weekend of December 5 and 6 to press for lower interest rates, according to reports cited by AP, days before an expected rate rise.",
+      "beats": {
+        "was": "The Fed raised rates in September to fight inflation, which reached 3.3% on its core measure in October, and is expected to raise them again on Wednesday, December 9. Fed Chair Kevin Warsh was picked by Trump and took office on May 15.",
+        "happened": "CNBC and The New York Times reported the email, which argued that rates are too high. Trump also posted on Tuesday, December 8 that the US should pay the lowest interest rate in the world. The Fed declined to comment, and a White House official called the central bank political.",
+        "means": "Open pressure from the White House is unlikely to stop a rise that is almost fully expected. It could matter more for 2027, as it raises questions over how freely the Fed can keep tightening.",
+        "fx": "The dollar held near a 21-month high. Signs that political pressure is shaping Fed choices would weigh on the dollar and help gold."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Political pressure for cuts clashes with a Fed that is still raising rates, adding doubt about 2027."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Doubts over the Fed's independence tend to support gold."
+        }
+      ],
+      "watch": "Whether Chair Warsh is asked about the email at his press conference on Wednesday, December 9, and how many rises the Fed pencils in for 2027."
+    },
     {
       "id": "reuters-dollar-21m-high-fed-day-20261209",
       "ts": "2026-12-09T04:40:00Z",
@@ -113,6 +272,33 @@
         }
       ],
       "watch": "The Fed decision on Wednesday, December 9 at 1:00 PM CT and US consumer prices on Thursday, December 10."
+    },
+    {
+      "id": "investinglive-kihara-high-urgency-161-20261209",
+      "ts": "2026-12-09T01:42:00Z",
+      "source": "investingLive",
+      "url": "https://investinglive.com/central-banks/japan-steps-up-yen-warnings-with-usd-jpy-near-161-inside-the-2024-intervention-zone/",
+      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/japan-yen-verbal-intervention-kihara-1200x900-featured-1796780506.jpg?width=960&format=webp",
+      "headline": "Japan sharpens its yen warning as the dollar nears 161",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "Japan's top government spokesman, Chief Cabinet Secretary Minoru Kihara, said on Wednesday, December 9 that Tokyo is watching currency moves with a high sense of urgency, as the dollar neared 161 yen.",
+      "beats": {
+        "was": "Japan bought yen in 2024 when the dollar rose above 160, and again with the US in July 2026. The dollar has climbed back to about 161 yen because US rates are far above Japan's 1.25%.",
+        "happened": "Kihara's wording was firmer than the usual statement of concern, but he would not comment on specific levels and said the Bank of Japan does not set policy to target the yen. The yen kept slipping through Asian trading.",
+        "means": "Tokyo is raising the volume, but this is still a warning, not action. Higher energy prices from the Middle East conflict are making Japan's import bill bigger, which adds to the pressure on the yen.",
+        "fx": "Warnings like this can slow the yen's fall and make sudden sharp rebounds more likely, but they rarely turn it on their own."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Firmer warnings raise the chance of yen buying, but the rate gap still pushes the yen lower."
+        }
+      ],
+      "watch": "Whether Japan's Finance Ministry starts saying 'decisive action' or 'all options', the Bank of Japan's Tankan business survey on Monday, December 14, and its decision on December 18."
     },
     {
       "id": "globalbanking-oil-dips-api-builds-20261209",
@@ -694,33 +880,6 @@
       "watch": "The ECB decision on Thursday, December 17 and any sign officials soften their case for a rise."
     },
     {
-      "id": "brecorder-reuters-gold-steady-fed-20261208",
-      "ts": "2026-12-08T06:41:00Z",
-      "source": "Business Recorder (Reuters)",
-      "url": "https://www.brecorder.com/news/40452596/gold-holds-steady-as-markets-await-fed-decision",
-      "image": "https://i.brecorder.com/large/2026/12/07073834ba5c7ae.webp",
-      "headline": "Gold holds near $3,785 as markets wait for the Fed",
-      "story": "gold-fed",
-      "story_title": "Gold and US interest rates",
-      "pillar": "rates",
-      "summary": "Gold was little changed near $3,785 an ounce early on Tuesday, December 8, after touching its highest since November 18 on Monday, December 7.",
-      "beats": {
-        "was": "Gold rose 3.7% last week after US employers unexpectedly cut jobs in November. Higher US rates make gold, which pays no interest, less attractive to hold.",
-        "happened": "Gold reached about $3,823 on Monday, December 7, then settled lower. Markets see about a 94% chance of a quarter-point Fed rise on Wednesday, December 9.",
-        "means": "With the rise itself almost fully expected, gold is waiting for the Fed's signals about 2027. Signs of more rises next year could pull it back.",
-        "fx": "Gold is holding up despite a likely Fed rise, helped by tension around the Gulf and steady central bank buying."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Gold is steady as a priced-in Fed rise is balanced by safe-haven demand."
-        }
-      ],
-      "watch": "The Fed's rate forecasts on Wednesday, December 9."
-    },
-    {
       "id": "wkzo-reuters-shirai-solo-intervention-160-20261208",
       "ts": "2026-12-08T06:38:00Z",
       "source": "Reuters via WKZO",
@@ -1048,126 +1207,6 @@
       "watch": "Any US response to Qatar's charge against Iran, and more attacks on ships near Hormuz."
     },
     {
-      "id": "gcaptain-lng-carrier-fire-khasab-20261207",
-      "ts": "2026-12-07T22:27:00Z",
-      "source": "gCaptain",
-      "url": "https://gcaptain.com/lng-tanker-ablaze-after-projectile-strike-in-strait-of-hormuz/",
-      "image": "https://gcaptain.com/wp-content/uploads/2026/08/2026-07-31T061146Z_355163413_RC2ROMAOX291_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ-800x522.jpg",
-      "headline": "Gas tanker set on fire by a projectile as it leaves the Strait of Hormuz",
-      "story": "hormuz",
-      "story_title": "Hormuz: ship attacks and talks",
-      "pillar": "risk",
-      "summary": "A tanker carrying liquefied natural gas was hit by an unknown projectile about 9 nautical miles from Khasab, Oman, on Monday, December 7 while sailing out of the Strait of Hormuz, and a fire on board was not yet under control. It was the second ship hit in the strait that day.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and since then ships near the Strait of Hormuz, the narrow sea lane that carries about a fifth of the world's oil, have been attacked almost daily. Another gas tanker, the Glasgow, was hit there on Wednesday, December 2.",
-        "happened": "The UK's maritime security agency (UKMTO) said the gas tanker was struck in the late afternoon local time, its crew was safe and no pollution was reported. Earlier on Monday, December 7, another tanker was hit by a projectile in the strait without serious damage. No one has said who fired, and gCaptain counts seven tankers attacked since Friday, December 4.",
-        "means": "Ships are still being hit, but cargoes keep moving, so the attacks raise insurance and shipping costs more than they cut supply. Traders have largely stopped reacting to single strikes.",
-        "fx": "Oil barely moved on the news. A strike that actually stops traffic would lift oil and safe havens such as the US dollar and hurt big energy buyers like Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "More attacks on ships, but supply has not been cut."
-        }
-      ],
-      "watch": "Whether ship owners start avoiding the strait, or the US answers the attacks."
-    },
-    {
-      "id": "rigzone-bloomberg-oil-settles-8989-20261207",
-      "ts": "2026-12-07T20:52:00Z",
-      "source": "Rigzone (Bloomberg)",
-      "url": "https://www.rigzone.com/news/wire/oil_falls_as_supply_recovery_outweighs_attacks-07-dec-2026-185258-article/",
-      "image": "https://images.rigzone.com/images/news/articles/Oil-Falls-as-Supply-Recovery-Outweighs-Attacks-185258-1200x628.png",
-      "headline": "Brent closes below $90 for the first time in two weeks as Gulf supply comes back",
-      "story": "oil-supply",
-      "story_title": "Oil supply and prices",
-      "pillar": "commodities",
-      "summary": "Brent crude fell 1.9% to close at $89.89 a barrel on Monday, December 7, its third fall in a row and lowest close in about two weeks, as returning Gulf supply mattered more than the latest attacks on tankers.",
-      "beats": {
-        "was": "Brent fell more than 20% in November as Gulf shipments recovered from the war between the US and Iran. Early on Monday, December 7 it had bounced to about $93 on reports of new tanker attacks.",
-        "happened": "The bounce faded and Brent closed at $89.89, with US crude at $81.59. Oil exports loaded from ship to ship near Fujairah in the UAE are back close to pre-war levels, stocks of crude and diesel are rising, and Saudi Arabia is cutting its prices to Asia for a third month.",
-        "means": "Oil buyers now worry more about too much oil in 2027 than about the war. Lower oil eases the inflation worries that have pushed central banks to raise rates.",
-        "fx": "Cheaper oil weighs a little on the Canadian dollar and helps big oil buyers such as Japan and the euro area, whose import bills shrink."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A third straight fall to the lowest close in two weeks, as supply returns."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Canada exports oil, so a lower price takes a little away from its currency."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Japan buys almost all its oil abroad, so cheaper oil eases pressure on the yen."
-        }
-      ],
-      "watch": "Whether ship attacks start to cut Gulf exports, or US stock figures show oil piling up."
-    },
-    {
-      "id": "xinhua-irgc-three-tankers-mines-ghanam-20261208",
-      "ts": "2026-12-07T19:48:15Z",
-      "source": "Xinhua",
-      "url": "https://english.news.cn/20261208/c389a8bc98f8420c9a90480b7148fc4b/c.html",
-      "image": null,
-      "headline": "Iran says three tankers escorted by US jets hit mines in the Strait of Hormuz",
-      "story": "hormuz",
-      "story_title": "Hormuz: ship attacks and talks",
-      "pillar": "risk",
-      "summary": "Iran's Revolutionary Guard navy said three oil tankers hit sea mines and caught fire in the Strait of Hormuz on the evening of Monday, December 7, while US fighter jets were guarding them on a route Iran has not approved.",
-      "beats": {
-        "was": "The US and Israel went to war with Iran on February 28, and Iran has since limited shipping through the Strait of Hormuz, the narrow sea lane that carries about a fifth of the world's oil. The UK's maritime security agency confirmed two ships were hit there on Monday, December 7, including a gas tanker set on fire near Khasab, Oman.",
-        "happened": "The Revolutionary Guard said one tanker hit mines east of the strait and two others west of Oman's Al Ghanam Island, and that all three were left unable to move. It warned that US air cover will not keep ships safe on routes it has not allowed. It named no ships, and no one else has confirmed the claim.",
-        "means": "Iran is trying to show that US protection cannot reopen the strait on US terms. If the claim is true, the US effort to guide tankers through is failing, which raises shipping and insurance costs further.",
-        "fx": "An unconfirmed claim on its own moves little. Confirmed losses on escorted ships would lift oil and safe havens such as the US dollar and hurt big energy buyers like Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Unconfirmed claim of more ships hit, now under US guard."
-        }
-      ],
-      "watch": "Whether the US or ship owners confirm the mine strikes, and whether tankers stop using the US-guarded route."
-    },
-    {
-      "id": "thehill-araghchi-carlson-deal-20261207",
-      "ts": "2026-12-07T19:06:00Z",
-      "source": "The Hill (via Yahoo News)",
-      "url": "https://www.yahoo.com/news/politics/articles/carlson-speaks-iran-araghchi-war-190610202.html",
-      "image": "https://s.yimg.com/lo/mysterio/api/fa6f347f0ef07f1c9004e80877b0059715f66239c70dc13eaec9dc05eae99c14/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2F1e4b81507e7a89aafcea92066b4d6385.png_up.jpg",
-      "headline": "Iran's foreign minister says Tehran wants a lasting deal, but trust is the problem",
-      "story": "hormuz",
-      "story_title": "Hormuz: ship attacks and talks",
-      "pillar": "risk",
-      "summary": "Iran's Foreign Minister Abbas Araghchi said in an interview with US broadcaster Tucker Carlson, released on Monday, December 7, that Iran wants a deal that ends the war for good, but that a lack of trust between Tehran and Washington is the main obstacle.",
-      "beats": {
-        "was": "The US and Iran have been at war since October, with ships near the Strait of Hormuz attacked almost daily. Iran says it sent a ceasefire plan and has had no US reply.",
-        "happened": "Araghchi said Iran wants a settlement that stops the war from starting again, not a short pause, and pointed to the 2015 nuclear deal as proof Iran can be kept from a nuclear weapon. He also said on social media that a fair plan is on the table and Iran is ready to fight back hard if attacked.",
-        "means": "Iran is publicly pushing for talks, which keeps hopes of a deal alive, but there is still no sign the US is ready to accept its plan.",
-        "fx": "Talk of a deal eases war worries a little and could weigh on oil, but words alone have not moved markets. A real start to talks would lower oil and help oil buyers such as Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Talk of a deal could calm supply worries, but nothing is agreed."
-        }
-      ],
-      "watch": "Any US reply to Iran's plan, or new talks through mediators such as Qatar or Oman."
-    },
-    {
       "id": "leprivatebanker-de-cos-hearing-measured-hikes-20261207",
       "ts": "2026-12-07T16:06:50Z",
       "source": "The Private Banker",
@@ -1220,33 +1259,6 @@
         }
       ],
       "watch": "The Swiss National Bank decision on Thursday, December 10."
-    },
-    {
-      "id": "myfinancesguru-boc-preview-275-20261206",
-      "date": "2026-12-06",
-      "source": "MyFinancesGuru",
-      "url": "https://myfinancesguru.com/bank-of-canada-rate-decision-december-9-2026/",
-      "image": "https://myfinancesguru.com/wp-content/uploads/2026/12/thumb-bank-of-canada-rate-decision-december-9-2026.png",
-      "headline": "Bank of Canada expected to raise its rate to 2.75% on December 9",
-      "story": "boc-december",
-      "story_title": "The Bank of Canada's December decision",
-      "pillar": "policy",
-      "summary": "The Bank of Canada is widely expected to raise its main rate by a quarter point to 2.75% on Wednesday, December 9, at 8:45 AM CT, after a strong November jobs report.",
-      "beats": {
-        "was": "The Bank of Canada raised its rate to 2.50% on October 28, its first rise since 2023, because prices have been rising near 3% a year since April, at the top of its 1% to 3% target range.",
-        "happened": "Canada added about 24,000 jobs in November and unemployment fell to 6.4% from 6.7%. Markets put the chance of a rise at about 90%, and 24 of 30 economists in a Reuters poll expect one.",
-        "means": "A rise is largely priced in, so what the bank says about further rises matters more. Economists differ on whether it pauses from January or keeps going into 2027.",
-        "fx": "A clear hint of more rises would support the Canadian dollar, though the Fed decision later the same day may matter more for it against the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "The rise is expected, so the Canadian dollar hinges on whether the bank signals more."
-        }
-      ],
-      "watch": "The Bank of Canada statement on Wednesday, December 9 at 8:45 AM CT, then the Fed at 1:00 PM CT."
     }
   ]
 }
