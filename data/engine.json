@@ -1,38 +1,42 @@
 {
- "updated": "2026-12-09T07:57:00-06:00",
+ "updated": "2026-12-09T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "RBNZ hiked to 3.00%; BoC today ~85–90% to 2.75%; Fed today ~95% to 4.00–4.25%; ECB Dec 17 ~97%",
-   "read": "New Zealand hiked overnight and signalled more, and the Bank of Canada and the Fed are expected to hike today. European Central Bank President Christine Lagarde kept a December hike on course without promising more.",
+   "figure": "Fed 4.00–4.25% (+25bp, 12–0), 2027 median 4.6%, Jan hike ~76%; BoC 2.75% (+25bp); RBNZ 3.00% (+25bp); ECB Dec 17 ~97%; BoE Dec 17 ~85%; BoJ Dec 18 ~94%; SNB Dec 10 hold ~83%",
+   "read": "The Fed, the Bank of Canada and the Reserve Bank of New Zealand all raised rates. The Fed signalled two more hikes next year, while Canada hinted it may be done, which weighed on the loonie. Europe, the UK and Japan are expected to hike next week.",
    "sources": [
+    {
+     "label": "Federal Reserve — FOMC statement, Dec 9, 2026 (25bp hike to 4.00–4.25%, 12-0 vote)",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+     "label": "Reuters via Mix 106.9 — Fed raises rates by quarter percentage point, sees multiple hikes in 2027, Dec 9 (January hike odds 75.9% vs 67% before the decision)",
+     "url": "https://www.mix1069.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/"
+    },
+    {
+     "label": "Bank of Canada — policy rate raised by 25 basis points to 2¾%, Dec 9, 2026",
+     "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+    },
     {
      "label": "RBNZ — OCR increased by 25 basis points to 3%, Dec 9, 2026",
      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
-    },
-    {
-     "label": "Bloomberg via Yahoo Finance (Dec 9): Lagarde says ECB's measured response on rates leaves it well placed",
-     "url": "https://finance.yahoo.com/economy/policy/articles/lagarde-says-measured-response-rates-092631577.html"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 9): times, forecasts and this morning's outcomes",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "German exports Oct −2.1% m/m; US Q3 productivity +4.9%; ADP ~9K/week",
-   "read": "German exports fell in October after weak factory figures earlier in the week, a poor end to the year for Europe's largest economy. US hiring has slowed, while worker output rose strongly in the summer.",
+   "figure": "Fed GDP 2027 forecast 2.5%; German exports Oct −2.1% m/m; UK Oct GDP forecast +0.1% m/m (Fri Dec 11)",
+   "read": "Fed officials raised their forecast for US growth next year, a sign they see the economy strong enough to handle higher rates. Europe's largest economy, Germany, ended the autumn weak. UK growth figures on Friday show whether Britain is doing better.",
    "sources": [
     {
-     "label": "Reuters via KRRO (Dec 9): German exports fall more than expected in October",
-     "url": "https://krro.com/2026/12/09/german-exports-fall-more-than-expected-in-october-2/"
+     "label": "Federal Reserve — Summary of Economic Projections, Dec 9, 2026",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 9): times, forecasts and this morning's outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 9)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -40,15 +44,15 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "RBNZ sees CPI 4.3% this quarter; China CPI Nov +0.6% y/y; US CPI Nov forecast 3.7% (Thu Dec 10)",
-   "read": "New Zealand expects inflation to peak this quarter before easing next year. US inflation for November lands on Thursday, a day after the Fed decides.",
+   "figure": "Fed core PCE 2027 forecast 2.7% (was 2.5%); US CPI Nov forecast 3.7% y/y, core 2.9% (Thu Dec 10, 7:30 AM CT)",
+   "read": "Fed Chair Kevin Warsh said inflation is too high, and officials now expect it to stay above their goal through next year. That is why they plan more hikes. US November inflation on Thursday shows whether the pressure is easing.",
    "sources": [
     {
-     "label": "RBNZ — OCR increased by 25 basis points to 3%, Dec 9, 2026",
-     "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+     "label": "Reuters via Mix 106.9 — Fed raises rates by quarter percentage point, sees multiple hikes in 2027, Dec 9 (January hike odds 75.9% vs 67% before the decision)",
+     "url": "https://www.mix1069.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 9): times, forecasts and this morning's outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 9)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -56,40 +60,44 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Kingdom Tower hit, 13 injured; USD/JPY ~161.17, high ~161.33; US 10Y ~5.00%",
-   "read": "A Houthi missile damaged a landmark tower in Riyadh, and Iranian attacks on ships are spreading beyond the Strait of Hormuz. Markets stayed calm before the Fed, and the yen kept sliding toward levels where Japan has stepped in before.",
+   "figure": "US stocks ~−1% after the decision (Reuters); USD/JPY high ~161.45 vs July intervention ~161.48; US 10Y ~4.95%",
+   "read": "Stocks fell when the Fed signalled more hikes, then markets steadied as US yields eased. The yen stayed near levels where Japan has stepped in before, and attacks on Gulf shipping continued without shaking markets.",
    "sources": [
     {
-     "label": "Euronews (Dec 9): Houthi strike on Saudi Kingdom Tower causes damage and injures 13",
-     "url": "https://www.euronews.com/2026/12/09/houthi-strike-on-saudi-kingdom-tower-causes-damage-and-injures-13"
+     "label": "Reuters via Mix 106.9 — Fed raises rates by quarter percentage point, sees multiple hikes in 2027, Dec 9 (January hike odds 75.9% vs 67% before the decision)",
+     "url": "https://www.mix1069.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/"
     },
     {
-     "label": "Bloomberg via Insurance Journal (Dec 9): Iran's ship attacks spread beyond Hormuz into the Gulf of Oman",
-     "url": "https://www.insurancejournal.com/news/international/2026/12/09/895103.htm"
+     "label": "for-ex.news — Dollar extends gains after Fed rate hike, Dec 9 (USD/JPY 161.45 after the decision)",
+     "url": "https://for-ex.news/en/news/2621730/"
     },
     {
-     "label": "investingLive (Dec 9): Japan steps up yen warnings with USD/JPY near 161",
-     "url": "https://investinglive.com/central-banks/japan-steps-up-yen-warnings-with-usd-jpy-near-161-inside-the-2024-intervention-zone/"
+     "label": "Blue Street market levels (Hercules, Wednesday Dec 9, New York close about 3:00 PM CT; change against Tuesday Dec 8 close; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$90.89; WTI ~$82.27; gold ~$3,780 (+0.6%)",
-   "read": "Oil held near $91 as rising US stockpiles offset worries about Gulf shipping. Gold steadied before the Fed.",
+   "figure": "Brent ~$90.0 (−0.75%); WTI ~$82.3; US crude stocks +2.4M bbl; gold ~$3,790–3,845, post-Fed low ~$3,720",
+   "read": "Oil eased as US fuel stocks rose more than expected, a mild drag on the Canadian dollar. Gold dropped on the Fed decision, then recovered all of it as yields fell.",
    "sources": [
     {
-     "label": "Reuters via LSE — Oil prices ease on US crude, fuel inventory rise, Dec 9 (Brent $90.20 -0.6% at 1051 GMT)",
-     "url": "https://www.lse.co.uk/news/update-2-oil-prices-little-changed-amid-us-crude-stocks-rise-shipping-risks-e94d0ij9b5oej60.html"
+     "label": "Blue Street calendar (Hercules, Dec 9): times, forecasts and today's outcomes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Reuters via TradingView — Gold ticks up with Fed rate decision on tap, Dec 9 (spot $3,779.51 at 0408 GMT, +0.6%)",
-     "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47K03Q:0-gold-ticks-up-with-fed-rate-decision-on-tap/"
+     "label": "HDFC Sky (Dec 9): Brent falls 0.3%, WTI at $82 as US inventory build weighs",
+     "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-9-2026-brent-declines-0-3percent-to-90-5-wti-at-82-as-us-inventory-build-weighs-on-sentiment"
     },
     {
-     "label": "Blue Street market levels (Hercules, Wednesday Dec 9, about 7:33 AM CT; change against Tuesday Dec 8 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Corgano — Gold and silver edge up after Fed decision, Dec 9 (gold $3,787.60 at 3:40 PM ET, day range $3,719.43–$3,815.02)",
+     "url": "https://corgano.com/gold-and-silver-edge-up-after-fed-decision-bitcoin-slips-about-2/"
+    },
+    {
+     "label": "Kitco — Gold prices hit with wave of selling as Fed raises rates, signals two more hikes in 2027, Dec 9 (spot $3,720)",
+     "url": "https://www.kitco.com/news/article/2026-12-09/gold-prices-hit-wave-selling-fed-raises-rates-signals-two-more-hikes-2027"
     }
    ]
   },
