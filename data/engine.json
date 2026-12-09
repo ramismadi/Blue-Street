@@ -1,133 +1,145 @@
 {
- "updated": "2026-12-08T15:40:00-06:00",
- "rows": [
-  {
-   "id": "policy",
-   "title": "Monetary Policy",
-   "figure": "RBA held 4.85% (9–0); RBNZ tonight, hike to 3.00% ~92% priced; Fed Dec hike ~95%; BoC ~86% to 2.75%",
-   "read": "Australia held overnight but kept another hike open, and New Zealand is now widely expected to hike tonight. The Fed and the Bank of Canada are expected to hike on Wednesday, so their hints about next year will move currencies more than the decisions.",
-   "sources": [
+  "updated": "2026-12-09T01:40:00-06:00",
+  "rows": [
     {
-     "label": "RBA: Statement by the Monetary Policy Board, Monetary Policy Decision (Dec 8, 2026)",
-     "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+      "id": "policy",
+      "title": "Monetary Policy",
+      "figure": "RBNZ hiked 25bp to 3.00% (unanimous), peak ~3.5%; BoC 8:45 AM CT, ~86% priced to 2.75%; Fed 1:00 PM CT, ~95% priced; SNB Thu 2:30 AM CT, hold ~83%",
+      "read": "New Zealand raised rates overnight and said more hikes are likely, though slowly, which lifted the kiwi. Canada and the Fed are expected to hike on Wednesday, so their hints about next year will move currencies more than the decisions.",
+      "sources": [
+        {
+          "label": "RBNZ (Dec 9): OCR increased by 25 basis points to 3%",
+          "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+        },
+        {
+          "label": "Business Recorder (Dec 9): New Zealand central bank raises cash rate, flags steeper hiking path",
+          "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
+        },
+        {
+          "label": "Blue Street central banks and pricing (Hercules, Dec 9, 12:45 AM CT)",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+        },
+        {
+          "label": "Blue Street calendar (Hercules, Dec 9): times and forecasts",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+        }
+      ]
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 8, 3:12 PM CT)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+      "id": "growth",
+      "title": "Growth",
+      "figure": "US Q3 productivity +4.9% (revised); ADP ~9K/week; German IP Oct −2.8% m/m; Japan Q3 GDP −0.8% ann. (no new major releases overnight)",
+      "read": "US workers produced much more per hour in the summer than first thought, but hiring has slowed. German factories and Japan's economy shrank, which weighs on the euro and the yen.",
+      "sources": [
+        {
+          "label": "BLS — Productivity and Costs, Q3 2026 Revised, Dec 8 (productivity 4.9%, ULC -2.0%)",
+          "url": "https://www.bls.gov/news.release/prod2.htm"
+        },
+        {
+          "label": "ADP Media Center — NER Pulse, Dec 8, 2026 (9,000/week, four weeks ending Nov 21)",
+          "url": "https://mediacenter.adp.com/workforce-data-releases?l=18"
+        },
+        {
+          "label": "FinScans (Dec 8): German industrial production slumps 2.8% in October",
+          "url": "https://finscans.com/news/2026/12/08/german-industrial-production-slumps-28-in-october-missing"
+        },
+        {
+          "label": "investingLive (Dec 8): Japan Q3 GDP revised to -0.8% annualised as exports drag, BoJ hike stays on track",
+          "url": "https://investinglive.com/news/japan-q3-gdp-revised-to-0-8-annualised-as-exports-drag-but-boj-hike-stays-on-track/"
+        },
+        {
+          "label": "JBizNews (Dec 8): Small business optimism falls more than expected in November, NFIB survey",
+          "url": "https://jbiznews.com/small-business-optimism-falls-more-than-expected-in-november-nfib-survey-shows/"
+        }
+      ]
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 8): times, forecasts and outcomes",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+      "id": "inflation",
+      "title": "Inflation",
+      "figure": "RBNZ sees CPI peaking at 4.3% in Q4 (from 3.9%); US Q3 unit labor costs −2.0%; US CPI Nov forecast 3.7% y/y (Thu Dec 10, 7:30 AM CT)",
+      "read": "New Zealand's central bank now expects inflation to peak well above its target this quarter, which is why it hiked. US inflation figures for November land on Thursday, a day after the Fed decides.",
+      "sources": [
+        {
+          "label": "RBNZ (Dec 9): OCR increased by 25 basis points to 3%",
+          "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+        },
+        {
+          "label": "Business Recorder (Dec 9): New Zealand central bank raises cash rate, flags steeper hiking path",
+          "url": "https://www.brecorder.com/news/40452783/new-zealand-central-bank-raises-cash-rate-flags-steeper-hiking-path"
+        },
+        {
+          "label": "Blue Street calendar (Hercules, Dec 9): times and forecasts",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "Risk Sentiment",
+      "figure": "Houthi strike on Kingdom Tower, 13 injured (Dec 9); dollar index ~104.77 flat; US 10Y ~4.99%",
+      "read": "A Houthi missile damaged a landmark tower in Riyadh overnight, but markets stayed calm ahead of the Fed. The franc and the yen, once havens, are getting no lift from Gulf attacks.",
+      "sources": [
+        {
+          "label": "Euronews (Dec 9): Houthi strike on Saudi Kingdom Tower causes damage and injures 13",
+          "url": "https://www.euronews.com/2026/12/09/houthi-strike-on-saudi-kingdom-tower-causes-damage-and-injures-13"
+        },
+        {
+          "label": "Reuters via AOL (Dec 9): Dollar near 21-month high ahead of Fed decision, kiwi jumps after RBNZ hike",
+          "url": "https://www.aol.com/articles/dollar-near-21-month-high-014036000.html"
+        },
+        {
+          "label": "Blue Street market levels (Hercules, Asia session, Wednesday Dec 9, about 12:45 AM CT; change against Tuesday Dec 8 close; indicative)",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+        }
+      ]
+    },
+    {
+      "id": "tot",
+      "title": "Terms of Trade",
+      "figure": "Brent ~$90.95; WTI ~$82.40; API crude +2.2M bbl; gold ~$3,780 (+0.6%)",
+      "read": "Oil held just above $90 a barrel as a Gulf attack was offset by signs of rising US stockpiles, so the Canadian dollar got little help. Gold bounced overnight, but cheaper oil than a month ago still helps oil buyers like Japan and the euro area.",
+      "sources": [
+        {
+          "label": "Blue Street market levels (Hercules, Asia session, Wednesday Dec 9, about 12:45 AM CT; change against Tuesday Dec 8 close; indicative)",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+        },
+        {
+          "label": "Reuters (Dec 9): Oil edges lower as US crude and fuel inventories rise",
+          "url": "https://www.reuters.com/business/energy/oil-edges-lower-us-crude-fuel-inventories-rise-2026-12-09/"
+        },
+        {
+          "label": "Reuters via TradingView (Dec 9): Gold ticks up with Fed rate decision on tap",
+          "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47K03Q:0-gold-ticks-up-with-fed-rate-decision-on-tap/"
+        }
+      ]
+    },
+    {
+      "id": "positioning",
+      "title": "Positioning",
+      "figure": "Hedge funds (CFTC, Dec 1): USD index −1.5K, EUR −62.7K, GBP +20.7K, JPY −25.5K (−17.8K w/w), CHF −12.1K, CAD −64.4K, AUD +9.6K (−26.4K w/w), NZD −19.0K; asset managers EUR +188.2K, GBP −94.6K, AUD −137.6K",
+      "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro. New figures arrive on Friday, December 11.",
+      "sources": [
+        {
+          "label": "Blue Street positioning (CFTC report for Tuesday, Dec 1)",
+          "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
+        }
+      ]
+    },
+    {
+      "id": "fiscal",
+      "title": "Fiscal",
+      "figure": "US government funding runs out after Dec 11; House and Senate split on stopgap bills (Newscord, Dec 8); S&P France A+, outlook negative",
+      "read": "US lawmakers have until the end of Friday, December 11 to keep the government funded, and the House and Senate back different bills. France's debts still weigh on the euro.",
+      "sources": [
+        {
+          "label": "Newscord (Dec 8): Congress nears another shutdown as Senate postpones funding vote",
+          "url": "https://newscord.org/article/congress-nears-another-shutdown-as-senate-postpones-hr-2913-funding-vote--Story_20261208_50b98053"
+        },
+        {
+          "label": "Bloomberg via Yahoo Finance (Dec 2): Shutdown talks pick up as Democrats press for Iran war limits",
+          "url": "https://uk.finance.yahoo.com/news/shutdown-talks-pick-democrats-press-210749384.html"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "growth",
-   "title": "Growth",
-   "figure": "US Q3 productivity +4.9% (revised); ADP ~9K/week; NFIB Nov 95.2; German IP Oct −2.8% m/m; Japan Q3 GDP −0.8% ann.",
-   "read": "US workers produced much more per hour in the summer than first thought, but hiring slowed and small firms turned gloomier. Germany's factories and Japan's economy shrank, which weighs on the euro and the yen.",
-   "sources": [
-    {
-     "label": "BLS — Productivity and Costs, Q3 2026 Revised, Dec 8 (productivity 4.9%, ULC -2.0%)",
-     "url": "https://www.bls.gov/news.release/prod2.htm"
-    },
-    {
-     "label": "ADP Media Center — NER Pulse, Dec 8, 2026 (9,000/week, four weeks ending Nov 21)",
-     "url": "https://mediacenter.adp.com/workforce-data-releases?l=18"
-    },
-    {
-     "label": "FinScans (Dec 8): German industrial production slumps 2.8% in October",
-     "url": "https://finscans.com/news/2026/12/08/german-industrial-production-slumps-28-in-october-missing"
-    },
-    {
-     "label": "investingLive (Dec 8): Japan Q3 GDP revised to -0.8% annualised as exports drag, BoJ hike stays on track",
-     "url": "https://investinglive.com/news/japan-q3-gdp-revised-to-0-8-annualised-as-exports-drag-but-boj-hike-stays-on-track/"
-    },
-    {
-     "label": "JBizNews (Dec 8): Small business optimism falls more than expected in November, NFIB survey",
-     "url": "https://jbiznews.com/small-business-optimism-falls-more-than-expected-in-november-nfib-survey-shows/"
-    }
-   ]
-  },
-  {
-   "id": "inflation",
-   "title": "Inflation",
-   "figure": "US Q3 unit labor costs −2.0% (revised); US CPI Nov forecast 3.7% y/y (Thu Dec 10)",
-   "read": "US labor costs per unit of output fell in the summer, a sign that wages are not adding to inflation. US inflation figures for November land on Thursday, a day after the Fed decides.",
-   "sources": [
-    {
-     "label": "BLS — Productivity and Costs, Q3 2026 Revised, Dec 8 (productivity 4.9%, ULC -2.0%)",
-     "url": "https://www.bls.gov/news.release/prod2.htm"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 8): times, forecasts and this morning's outcomes",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    }
-   ]
-  },
-  {
-   "id": "risk",
-   "title": "Risk Sentiment",
-   "figure": "Qatar blames Iran for Umm Slal hit; Iran reports tanker mine hit near Hormuz; US 2Y ~4.83%, 10Y ~5.03%",
-   "read": "More Gulf attacks hit tankers and a Saudi gas site, but markets stayed calm ahead of the Fed. The franc and the yen, once havens, kept sliding, so worry is not lifting them.",
-   "sources": [
-    {
-     "label": "The National (Dec 8): Qatar accuses Iran of hitting LNG tanker in Gulf",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/08/qatar-accuses-iran-of-hitting-lng-tanker-in-gulf/"
-    },
-    {
-     "label": "Xinhua (Dec 8): Iran says tanker hit a mine and caught fire in the Strait of Hormuz",
-     "url": "https://english.news.cn/20261208/7da0de4debeb41ef85ebdc1d6c8ae38c/c.html"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, New York close, Tuesday Dec 8, about 3:00 PM CT; change against Monday Dec 7 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    }
-   ]
-  },
-  {
-   "id": "tot",
-   "title": "Terms of Trade",
-   "figure": "Brent ~$90.70 (+0.9%, intraday); WTI ~$82.24; gold ~$3,759 (−0.6%)",
-   "read": "Oil climbed back above $90 a barrel after three days of falls, but the Canadian dollar did not follow. Gold gave back its morning gain as the dollar firmed.",
-   "sources": [
-    {
-     "label": "Blue Street market levels (Hercules, New York close, Tuesday Dec 8, about 3:00 PM CT; change against Monday Dec 7 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Cornerstone Futures (Dec 8): Brent back above $90 after Asian dip as China's crude imports top prewar levels",
-     "url": "https://www.cornerstonefuturesllc.com/post/morning-highlights-brent-back-above-90-after-asian-dip-as-china-s-crude-imports-top-prewar-levels"
-    }
-   ]
-  },
-  {
-   "id": "positioning",
-   "title": "Positioning",
-   "figure": "Hedge funds (CFTC, Dec 1): USD index −1.5K, EUR −62.7K, GBP +20.7K, JPY −25.5K (−17.8K w/w), CHF −12.1K, CAD −64.4K, AUD +9.6K (−26.4K w/w), NZD −19.0K; asset managers EUR +188.2K, GBP −94.6K, AUD −137.6K",
-   "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro.",
-   "sources": [
-    {
-     "label": "Blue Street positioning (CFTC report for Tuesday, Dec 1)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
-    }
-   ]
-  },
-  {
-   "id": "fiscal",
-   "title": "Fiscal",
-   "figure": "US government funding runs out after Dec 11; House and Senate split on stopgap bills (Newscord, Dec 8); S&P France A+, outlook negative",
-   "read": "US lawmakers have until the end of Friday, December 11 to keep the government funded, and the House and Senate back different bills. France's debts still weigh on the euro.",
-   "sources": [
-    {
-     "label": "Newscord (Dec 8): Congress nears another shutdown as Senate postpones funding vote",
-     "url": "https://newscord.org/article/congress-nears-another-shutdown-as-senate-postpones-hr-2913-funding-vote--Story_20261208_50b98053"
-    },
-    {
-     "label": "Bloomberg via Yahoo Finance (Dec 2): Shutdown talks pick up as Democrats press for Iran war limits",
-     "url": "https://uk.finance.yahoo.com/news/shutdown-talks-pick-democrats-press-210749384.html"
-    }
-   ]
-  }
- ]
+  ]
 }
