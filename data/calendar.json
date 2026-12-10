@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T00:45:21-06:00",
+  "updated": "2026-12-10T07:32:10-06:00",
   "events": [
     {
       "id": "aud-capex-20261125",
@@ -1766,14 +1766,14 @@
       "category": "inflation",
       "title": "US CPI (Nov) y/y",
       "focus": true,
-      "actual": null,
+      "actual": "3.7% y/y (-0.1% m/m)",
       "forecast": "3.7% y/y (consensus; m/m -0.1%; core 2.9% y/y, +0.2% m/m)",
       "previous": "3.7% y/y (Sep; Oct y/y not published — Oct 2025 base missing after the shutdown; Oct m/m +0.4%)",
       "better": "higher",
       "why": "November CPI — the first inflation read after the Dec 9 FOMC, and a noisy one: no October y/y exists (shutdown base gap), so the print is a two-month lookback; core m/m is the cleanest signal. Lands a day after the hike and sets January pricing.",
       "if_beat": "Hotter: inflation sticky above 3.7% — USD bid, January hike pricing firms.",
       "if_miss": "Softer: disinflation resumes — USD offered, January hike repriced lower.",
-      "outcome": null,
+      "outcome": "In line — 3.7% y/y and -0.1% m/m, exactly as forecast; core 2.9% y/y, +0.2% m/m, also in line. Gasoline -8.6% m/m drove the monthly dip; shelter +0.4%.",
       "chapter": null,
       "bank": "fed",
       "sources": [
@@ -1788,6 +1788,10 @@
         {
           "label": "ForexFactory: Nov CPI consensus 3.7% y/y, m/m -0.1%; core 2.9% y/y",
           "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        },
+        {
+          "label": "BLS — Consumer Price Index, November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
         }
       ]
     },
@@ -1799,14 +1803,14 @@
       "category": "inflation",
       "title": "US core CPI (Nov) y/y",
       "focus": false,
-      "actual": null,
+      "actual": "2.9% y/y (+0.2% m/m)",
       "forecast": "2.9% y/y (consensus; +0.2% m/m)",
       "previous": "+0.3% m/m (Oct; Sep +0.3%)",
       "better": "higher",
       "why": "Core CPI — the Fed's preferred gauge inside the release; Oct core ran +0.3% m/m for a second month, and the two-month core pace (~0.24%/mo) is what the January pricing debate turns on.",
       "if_beat": "Hotter: core sticky — USD bid.",
       "if_miss": "Softer: core cooling — USD offered.",
-      "outcome": null,
+      "outcome": "In line — 2.9% y/y, +0.2% m/m, exactly as forecast; core m/m eased from +0.3% in each of the prior three months; shelter +0.4% kept the core sticky.",
       "chapter": null,
       "bank": "fed",
       "sources": [
@@ -1817,6 +1821,10 @@
         {
           "label": "StrateG Update, Week 49: Dec 10 consensus — core 2.9% y/y, +0.2% m/m",
           "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
+        },
+        {
+          "label": "BLS — Consumer Price Index, November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
         }
       ]
     },
@@ -1828,20 +1836,24 @@
       "category": "jobs",
       "title": "US initial jobless claims (w/e Dec 5)",
       "focus": false,
-      "actual": null,
+      "actual": "193K",
       "forecast": "192K (FF consensus)",
       "previous": "181K (w/e Nov 28)",
       "better": "lower",
       "why": "Weekly claims — first labor read after the Dec 9 FOMC; a check on whether the labor market is loosening as the Fed hikes into year-end.",
       "if_beat": "Beat (fewer claims): labor tight — USD supported.",
       "if_miss": "Miss (more claims): softening — January hike pricing eases.",
-      "outcome": null,
+      "outcome": "In line — 193K vs 192K forecast; 4-week average 191,750; continuing claims 1,661K, down 51K from the revised 1,712K.",
       "chapter": null,
       "bank": "fed",
       "sources": [
         {
           "label": "ForexFactory calendar",
           "url": "https://www.forexfactory.com/calendar?day=dec10.2026"
+        },
+        {
+          "label": "DOL — Unemployment Insurance Weekly Claims, Dec 10, 2026",
+          "url": "https://oui.doleta.gov/press/2026/121026.pdf"
         }
       ]
     },
