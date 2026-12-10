@@ -1,38 +1,42 @@
 {
- "updated": "2026-12-10T07:57:00-06:00",
+ "updated": "2026-12-10T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed 4.00–4.25%, two more hikes seen in 2027; SNB held 0.00%; BoJ Dec 18 hike expected by 70/70 economists (Reuters poll)",
-   "read": "The Fed raised rates on Wednesday and plans two more hikes next year, and in-line US inflation gives it no reason to change course. The Swiss National Bank held at zero, and every economist polled expects the Bank of Japan to hike next week.",
+   "figure": "Fed 4.00–4.25%, Jan hike ~76% priced; SNB held 0.00%; ECB Dec 17 hike ~97%, BoE ~85%, BoJ Dec 18 ~94%",
+   "read": "In-line US inflation left the Fed's plan for more hikes untouched, and the dollar jumped. Hikes in Europe, Britain and Japan next week are already expected, so they give those currencies little extra lift. The Swiss National Bank held at zero, leaving the franc with the lowest rate.",
    "sources": [
     {
-     "label": "Reuters via Mix 106.9 — Fed raises rates by quarter percentage point, sees multiple hikes next year, Dec 9 (Jan hike 75.9% vs 67% pre-decision; Warsh: 'Inflation is too high')",
-     "url": "https://www.mix1069.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/"
+     "label": "BLS — Consumer Price Index, November 2026 (headline -0.1% m/m, 3.7% y/y; core +0.2% m/m, 2.9% y/y)",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 10 New York close)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
      "label": "SNB — Monetary policy assessment of 10 December 2026",
      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210"
-    },
-    {
-     "label": "FXStreet (Dec 10): Japanese Yen gains as Reuters poll indicates December BoJ rate hike, further tightening",
-     "url": "https://www.fxstreet.com/news/japanese-yen-gains-as-reuters-poll-indicates-december-boj-rate-hike-further-tightening-202612100103"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US jobless claims 193K; German exports Oct −2.1% m/m",
-   "read": "US jobless claims stayed low, a sign the job market is still tight despite November's job losses. Germany's factories and exports weakened sharply in October.",
+   "figure": "US jobless claims 193K; US shares down ~2% midday; UK Oct GDP Fri (0.1% m/m fcst)",
+   "read": "US layoffs stay low, a sign the job market is still tight. US shares fell sharply on worries about more hikes and the money behind AI building. That hurt currencies tied to global growth, like the Aussie and the kiwi.",
    "sources": [
     {
-     "label": "DOL — Unemployment Insurance Weekly Claims, Dec 10, 2026 (initial claims 193K; 4-week average 191,750)",
+     "label": "DOL — Unemployment Insurance Weekly Claims, Dec 10, 2026 (initial claims 193K)",
      "url": "https://oui.doleta.gov/press/2026/121026.pdf"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 10): times, forecasts and this morning's outcomes",
+     "label": "The Motley Fool (Dec 10): Markets slide on inflation data, midday",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-midday-dec-10-markets-slide-on-inflation-data-and-caterpillar-falls-6/"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 10): times, forecasts and outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -40,60 +44,56 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US CPI Nov 3.7% y/y, core 2.9%; Japan PPI Nov 7.7% y/y; SNB 2027 forecast 0.9%",
-   "read": "US inflation held at 3.7% in November as cheaper gasoline offset rising housing costs. Japan's wholesale prices rose faster than expected, while Swiss inflation stays low.",
+   "figure": "US CPI Nov 3.7% y/y, core 2.9%, both as forecast; SNB 2027 forecast 0.9%",
+   "read": "US inflation matched forecasts, cheaper gasoline offsetting rising housing costs. That gave the Fed no reason to slow down, which lifted the dollar. Swiss inflation stays low, so the franc lacks the rate support others have.",
    "sources": [
     {
      "label": "BLS — Consumer Price Index, November 2026 (headline -0.1% m/m, 3.7% y/y; core +0.2% m/m, 2.9% y/y)",
      "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
     },
     {
-     "label": "investingLive (Dec 10): Japan wholesale prices jump 7.7%, matching the year's high",
-     "url": "https://investinglive.com/central-banks/japan-wholesale-prices-jump-7-7-matching-the-year-s-high-as-power-and-fuel-costs-surge/"
-    },
-    {
-     "label": "SNB — Monetary policy assessment of 10 December 2026",
-     "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210"
+     "label": "Reuters via Yahoo Finance (Dec 10): Soft inflation report does little to reduce inflation concerns",
+     "url": "https://finance.yahoo.com/economy/policy/articles/soft-inflation-report-does-little-140833907.html"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "US funding deadline Fri Dec 11; USD/JPY ~161.23; US 2Y ~4.82%",
-   "read": "US lawmakers have until Friday to avoid a government shutdown, and the Senate is moving to a short-term bill. Tankers are staying away from Gulf loading hubs after Iranian strikes, and the yen sits near levels where Japan stepped in before.",
+   "figure": "Dow −1,000+ pts early; DXY 105.76 (+1.14%); gold −3.55%; AUD, NZD ~−1.5%",
+   "read": "Investors turned cautious as US shares slid, and money ran to the dollar rather than to gold or the franc. Currencies tied to global growth fell hardest. A US government funding deadline on Friday adds to the unease.",
    "sources": [
     {
-     "label": "World Today Journal (Dec 10): House passes stopgap, Senate blocks broader bill as Friday deadline looms",
-     "url": "https://world-today-journal.com/house-passes-stopgap-senate-blocks-broader-bill-as-friday-deadline-looms/"
+     "label": "Blue Street market levels (Hercules, Thursday Dec 10, New York close about 3:00 PM CT; changes on the day; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Inshorts, Moneycontrol (Dec 10): Tankers avoid Hormuz zone as Iran attacks spike",
-     "url": "https://inshorts.com/en/news/tankers-avoid-hormuz-zone-as-iran-attacks-spike-1796898876903"
+     "label": "Tilt (Dec 10): Dollar hits 21-month high and Dow drops over 1,000 points on Fed hike bets (DXY 105.366; Hassett on CPI)",
+     "url": "https://tilt.now/news/story/2026-12-10-dollar-hits-21-month-high-and-dow-drops-over-1-000-points-on-0nl4v7w870nteelhr55ic27x9"
     },
     {
-     "label": "Reuters via AOL (Dec 10): Dollar firms after Fed's hawkish hike; weak yen spurs trader caution",
-     "url": "https://www.aol.com/articles/dollar-firms-feds-hawkish-hike-030124000.html"
+     "label": "The Hill via Yahoo News (Dec 10): Thune prepares vote on House-passed stopgap",
+     "url": "https://www.yahoo.com/news/politics/articles/thune-prepares-vote-house-passed-160914747.html"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$90.64 (+1.05%); WTI ~$82.89; gold ~$3,772 (−1.6%)",
-   "read": "Oil rose back above $90 as tankers avoided Gulf loading hubs, which helps the Canadian dollar a little. Gold gave back most of its Fed-day jump as US yields rose.",
+   "figure": "Brent settle ~$90.18 (+0.54%); WTI ~$81.91; gold ~$3,697 (−3.55%)",
+   "read": "Oil held near $90 as worry over Gulf tanker attacks offset rising supply, a mild help for the Canadian dollar. Gold fell sharply as the dollar surged.",
    "sources": [
     {
-     "label": "WSJ — Crude Oil Settles Lower Following EIA Report, Dec 9 (Brent $89.70, -1.2%; WTI $82.01)",
-     "url": "https://www.wsj.com/finance/commodities-futures/oil-flat-middle-east-flows-seem-resilient-6b2bddab"
-    },
-    {
-     "label": "Reuters — Gold falls from 3-week high as markets assess Fed decision, Dec 10 (spot -1.9% at $3,763.08 as of 01:55 GMT; US gold futures $3,786.00)",
-     "url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Thursday Dec 10, about 7:38 AM CT, minutes after US inflation; change against Wednesday close; indicative)",
+     "label": "Blue Street market levels (Hercules, Thursday Dec 10, New York close about 3:00 PM CT; changes on the day; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "IUX24 (Dec 10): Oil rises as Middle East tanker attack worries offset growing supply pressure",
+     "url": "https://www.iux24.com/news/oil-rises-as-middle-east-tanker-attack-worries-offset-growing-supply-pressure-20261210/"
+    },
+    {
+     "label": "The National (Dec 10): US officials brief shipping industry on security in Strait of Hormuz",
+     "url": "https://www.thenationalnews.com/news/uk/2026/12/10/us-officials-brief-shipping-industry-on-security-in-strait-of-hormuz/"
     }
    ]
   },
@@ -112,12 +112,12 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "House stopgap funds most of government to Mar 19; Senate megabill failed 45–50",
-   "read": "US lawmakers have until Friday, December 11 to keep the government funded, and the Senate is moving to a House bill that would fund most of it to March 19. Limits on Iran war spending are part of the dispute, and France's debts still weigh on the euro.",
+   "figure": "Senate vote Fri Dec 11 on House stopgap funding most of government to Mar 19",
+   "read": "US senators vote on Friday, December 11 on a House bill to keep most of the government funded to March 19, after the larger package failed again. Limits on Iran war spending are part of the dispute, and France's debts still weigh on the euro.",
    "sources": [
     {
-     "label": "World Today Journal (Dec 10): House passes stopgap, Senate blocks broader bill as Friday deadline looms",
-     "url": "https://world-today-journal.com/house-passes-stopgap-senate-blocks-broader-bill-as-friday-deadline-looms/"
+     "label": "The Hill via Yahoo News (Dec 10): Thune prepares vote on House-passed stopgap",
+     "url": "https://www.yahoo.com/news/politics/articles/thune-prepares-vote-house-passed-160914747.html"
     }
    ]
   }
