@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:32:10-06:00",
+  "updated": "2026-12-10T07:38:00-06:00",
   "events": [
     {
       "id": "aud-capex-20261125",
@@ -1753,10 +1753,15 @@
       "why": "Schlegel's language after the decision — the franc is the transmission channel at 0%; any hint of 2027 hike groundwork, or of intervention tolerance, moves USD/CHF more than the rate itself.",
       "if_beat": "Hawkish: hike groundwork for 2027 — CHF bid.",
       "if_miss": "Dovish: no urgency to move off zero — CHF offered.",
-      "outcome": null,
+      "outcome": "In line — Schlegel: rate 'currently expansive', ready to act if needed to ensure price stability; FX intervention still on the table; inflation forecasts lifted to 0.9% for 2027/2028; USD/CHF ~0.8572 (+0.5%) during the presser",
       "chapter": null,
       "bank": "snb",
-      "sources": []
+      "sources": [
+        {
+          "label": "FXStreet: SNB's Schlegel — ready to take policy action to ensure price stability",
+          "url": "https://www.fxstreet.com/news/swiss-national-banks-schlegel-ready-to-take-policy-action-to-ensure-price-stability-202612100909"
+        }
+      ]
     },
     {
       "id": "us-cpi-20261210",
@@ -1766,17 +1771,21 @@
       "category": "inflation",
       "title": "US CPI (Nov) y/y",
       "focus": true,
-      "actual": "3.7% y/y (-0.1% m/m)",
+      "actual": "3.7% y/y (-0.1% m/m; fcst 3.7% y/y, -0.1% m/m)",
       "forecast": "3.7% y/y (consensus; m/m -0.1%; core 2.9% y/y, +0.2% m/m)",
       "previous": "3.7% y/y (Sep; Oct y/y not published — Oct 2025 base missing after the shutdown; Oct m/m +0.4%)",
       "better": "higher",
       "why": "November CPI — the first inflation read after the Dec 9 FOMC, and a noisy one: no October y/y exists (shutdown base gap), so the print is a two-month lookback; core m/m is the cleanest signal. Lands a day after the hike and sets January pricing.",
       "if_beat": "Hotter: inflation sticky above 3.7% — USD bid, January hike pricing firms.",
       "if_miss": "Softer: disinflation resumes — USD offered, January hike repriced lower.",
-      "outcome": "In line — 3.7% y/y and -0.1% m/m, exactly as forecast; core 2.9% y/y, +0.2% m/m, also in line. Gasoline -8.6% m/m drove the monthly dip; shelter +0.4%.",
+      "outcome": "In line — headline 3.7% y/y, -0.1% m/m, exactly as forecast; gasoline -8.6% m/m drove the monthly fall, food +0.5%, shelter +0.4%. First inflation read after the Dec 9 hike; no change to the January pricing debate. First reaction: DXY 104.58 (+0.25% day), 2Y 4.816% (+3.5bp) — modest dollar firming on an in-line print.",
       "chapter": null,
       "bank": "fed",
       "sources": [
+        {
+          "label": "BLS: Consumer Price Index — November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+        },
         {
           "label": "BLS: Schedule of Selected Releases, December 2026",
           "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
@@ -1788,10 +1797,6 @@
         {
           "label": "ForexFactory: Nov CPI consensus 3.7% y/y, m/m -0.1%; core 2.9% y/y",
           "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
-        },
-        {
-          "label": "BLS — Consumer Price Index, November 2026",
-          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
         }
       ]
     },
@@ -1803,17 +1808,21 @@
       "category": "inflation",
       "title": "US core CPI (Nov) y/y",
       "focus": false,
-      "actual": "2.9% y/y (+0.2% m/m)",
+      "actual": "2.9% y/y (+0.2% m/m; fcst 2.9% y/y, +0.2% m/m)",
       "forecast": "2.9% y/y (consensus; +0.2% m/m)",
       "previous": "+0.3% m/m (Oct; Sep +0.3%)",
       "better": "higher",
       "why": "Core CPI — the Fed's preferred gauge inside the release; Oct core ran +0.3% m/m for a second month, and the two-month core pace (~0.24%/mo) is what the January pricing debate turns on.",
       "if_beat": "Hotter: core sticky — USD bid.",
       "if_miss": "Softer: core cooling — USD offered.",
-      "outcome": "In line — 2.9% y/y, +0.2% m/m, exactly as forecast; core m/m eased from +0.3% in each of the prior three months; shelter +0.4% kept the core sticky.",
+      "outcome": "In line — core 2.9% y/y, +0.2% m/m, exactly as forecast; shelter +0.4% m/m, lodging away from home +4.3%, used cars -1.6%; two-month core pace ~0.25%/mo, still above target but no upside surprise for January pricing.",
       "chapter": null,
       "bank": "fed",
       "sources": [
+        {
+          "label": "BLS: Consumer Price Index — November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+        },
         {
           "label": "BLS: Schedule of Selected Releases, December 2026",
           "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
@@ -1821,10 +1830,6 @@
         {
           "label": "StrateG Update, Week 49: Dec 10 consensus — core 2.9% y/y, +0.2% m/m",
           "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
-        },
-        {
-          "label": "BLS — Consumer Price Index, November 2026",
-          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
         }
       ]
     },
@@ -1836,24 +1841,24 @@
       "category": "jobs",
       "title": "US initial jobless claims (w/e Dec 5)",
       "focus": false,
-      "actual": "193K",
+      "actual": "193K (fcst 192K; prior 181K, unrevised)",
       "forecast": "192K (FF consensus)",
       "previous": "181K (w/e Nov 28)",
       "better": "lower",
       "why": "Weekly claims — first labor read after the Dec 9 FOMC; a check on whether the labor market is loosening as the Fed hikes into year-end.",
       "if_beat": "Beat (fewer claims): labor tight — USD supported.",
       "if_miss": "Miss (more claims): softening — January hike pricing eases.",
-      "outcome": "In line — 193K vs 192K forecast; 4-week average 191,750; continuing claims 1,661K, down 51K from the revised 1,712K.",
+      "outcome": "In line — 193K vs 192K fcst, +12K from the prior week's 181K (unrevised); 4-week average 191,750, down 2,250; continued claims 1,661K, down 51K; insured unemployment rate 1.1%, unchanged. Labor still tight; no challenge to the January hike case.",
       "chapter": null,
       "bank": "fed",
       "sources": [
         {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec10.2026"
+          "label": "DOL: Unemployment Insurance Weekly Claims — Dec 10, 2026",
+          "url": "https://www.dol.gov/newsroom/releases/eta/eta20261210"
         },
         {
-          "label": "DOL — Unemployment Insurance Weekly Claims, Dec 10, 2026",
-          "url": "https://oui.doleta.gov/press/2026/121026.pdf"
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec10.2026"
         }
       ]
     },
