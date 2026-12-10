@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T15:47:00Z",
+  "updated": "2026-12-10T16:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -43,14 +43,14 @@
       "text": "The New Zealand dollar rose to about 54.5 US cents, a one-week high, after the Reserve Bank of New Zealand raised its rate to 3% on Wednesday, December 9 and said more rises are likely. It is still close to its lowest since 2009 because US rates are higher, so the Fed's decision later the same day matters next."
     },
     "XAU": {
-      "lean": "mixed",
-      "ts": "2026-12-10T14:55:00Z",
-      "text": "Gold jumped to a three-week high near $3,835 an ounce after the Fed's rate rise on Wednesday, December 9, then fell back toward $3,780 as forecasts of more US rate rises in 2027 sank in. In-line US inflation figures on Thursday, December 10 left it steady near $3,800, so it is waiting for a clearer signal on US rates."
+      "lean": "bearish",
+      "ts": "2026-12-10T16:55:00Z",
+      "text": "Gold reached a three-week high near $3,853 an ounce after the Fed's rate rise on Wednesday, December 9, then fell about 2% to near $3,770 on Thursday, December 10 as US inflation figures backed more rate rises in 2027. A dollar near its highest in 21 months adds to the pressure, so gold is giving back part of its rebound from the recent low near $3,426."
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-10T15:47:00Z",
-      "text": "Brent crude is near $90, its lowest in over two weeks, as US fuel stocks keep rising and traders expect more supply than demand in 2027. Tankers holding back near Fujairah, Iranian claims of tanker blasts and Houthi strikes on Saudi Arabia keep a risk of lost supply, while Iraq's offer to mediate between the US and Iran has not changed Washington's tough line."
+      "ts": "2026-12-10T16:55:00Z",
+      "text": "Brent crude climbed back above $90 on Thursday, December 10, a day after its lowest close in two weeks, as worry over tanker attacks near Hormuz and Fujairah outweighed a fifth weekly rise in US crude stocks. Traders still expect more supply than demand in 2027, so prices swing with each attack rather than trending up, and Washington is keeping its tough line on Iran."
     }
   },
   "items": [
@@ -86,6 +86,72 @@
         }
       ],
       "watch": "UK growth figures on Friday, December 11, and the Bank of England's decision on Thursday, December 17."
+    },
+    {
+      "id": "talkmarkets-fxstreet-gold-under-pressure-cpi-20261210",
+      "ts": "2026-12-10T14:30:00Z",
+      "source": "FXStreet (via TalkMarkets)",
+      "url": "https://talkmarkets.com/article/gold-remains-under-pressure-as-us-cpi-data-backs-feds-hawkish-stance",
+      "image": "https://agcoltwfivlzpiwvpapy.supabase.co/storage/v1/object/public/article-images/09e2c4c2-c4a5-460d-a51a-ec8b304ce55e/articles/87cae91b-4810-4789-a713-74e1cb85c630/3d27d307-b86a-4c36-876d-2dea20fb0f42-preferred-thumbnail-crop-v2.png",
+      "headline": "Gold falls about 2% after US inflation figures back more Fed rate rises",
+      "story": "gold-fed",
+      "story_title": "Gold and the Fed",
+      "pillar": "policy",
+      "summary": "Gold fell about 2% to near $3,770 an ounce on Thursday, December 10, after November US inflation figures matched forecasts but showed yearly inflation outside food and energy rising to 2.9%.",
+      "beats": {
+        "was": "Gold reached a three-week high near $3,853 on Wednesday, December 9, after the Fed raised its rate to 4.00–4.25%. Most Fed officials expect two more quarter-point rises in 2027.",
+        "happened": "US prices dipped 0.1% in November, leaving yearly inflation at 3.7%, while prices outside food and energy rose 0.2% on the month. Gold gave back most of its Fed-day gain, and the dollar index sat near 105, close to its highest in 21 months.",
+        "means": "Figures that keep the Fed on course to raise rates make interest-paying assets more attractive than gold, which pays nothing. A firm dollar also makes gold dearer for buyers using other currencies.",
+        "fx": "Gold has fallen back toward its 21-day average near $3,711 and sits well below its 50-day average near $3,926, so its rebound from the recent low near $3,426 has lost speed."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "Fell about 2% as inflation figures backed more US rate rises."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Dollar index held near a 21-month high after the figures."
+        }
+      ],
+      "watch": "Comments from Fed officials after the December 9 rise, and the ECB and Bank of England decisions on Thursday, December 17."
+    },
+    {
+      "id": "iux24-oil-rises-tanker-attack-worries-20261210",
+      "ts": "2026-12-10T14:10:02Z",
+      "source": "IUX24",
+      "url": "https://www.iux24.com/news/oil-rises-as-middle-east-tanker-attack-worries-offset-growing-supply-pressure-20261210/",
+      "image": "https://cdn.iux24.com/news/public/images/2026/12/10/origin-a619230ed3035bab154d746c48f26fd3-1796911802455.jpg",
+      "headline": "Brent climbs back above $90 as tanker attacks outweigh rising US stocks",
+      "story": "oil-supply-december",
+      "story_title": "Oil: Gulf attacks vs rising US stocks",
+      "pillar": "commodities",
+      "summary": "Brent crude rose about 0.8% to near $90.40 a barrel in the afternoon of Thursday, December 10, a day after its lowest close in two weeks, as worry over tanker attacks in the Gulf outweighed bigger US stocks.",
+      "beats": {
+        "was": "Iran has been attacking and mining ships in and near the Strait of Hormuz, but Gulf exports have kept flowing and Brent had slid toward $89 as US crude stocks rose for a fifth week.",
+        "happened": "US crude stocks rose 2.4 million barrels to 424.6 million in the week to December 4, more than expected, and petrol stocks also climbed. Brent still gained on concern over more tanker attacks, while a stronger dollar held the rise back.",
+        "means": "Oil is caught between two forces: ample supply, with a surplus expected next year, and the risk that attacks cut Gulf flows. OPEC output in November was about 90% of its level before the conflict, so supply is not yet fully back.",
+        "fx": "Brent near $90 gives mild support to oil exporters such as Canada and Norway and adds to costs for big importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Tanker attack worries lifted Brent back above $90."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firmer oil gives Canada's exports a little support."
+        }
+      ],
+      "watch": "Further attacks near Hormuz and Fujairah, and the US-led London talks on keeping Mideast energy moving."
     },
     {
       "id": "yahoo-reuters-cpi-november-core-sticky-20261210",
@@ -1265,60 +1331,6 @@
         }
       ],
       "watch": "Whether Saudi Arabia confirms damage in Riyadh and whether its energy plants keep running."
-    },
-    {
-      "id": "finscans-german-industrial-output-28-20261208",
-      "ts": "2026-12-08T07:02:32Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/08/german-industrial-production-slumps-28-in-october-missing",
-      "image": null,
-      "headline": "German factory output falls 2.8% in October, far worse than expected",
-      "story": "german-economy",
-      "story_title": "Germany's factories and the euro area economy",
-      "pillar": "growth",
-      "summary": "Output at German factories fell 2.8% in October from September, figures out on Tuesday, December 8 showed, far worse than the 0.2% dip economists expected.",
-      "beats": {
-        "was": "Germany, the euro area's biggest economy, has struggled with weak industry. Figures on Monday, December 7 showed new factory orders fell 3.1% in October.",
-        "happened": "Germany's statistics office said industrial output dropped 2.8% in October, after a 0.7% rise in September. Economists had expected only a small fall of 0.2%.",
-        "means": "Two weak factory reports in two days point to a soft end to 2026 for German industry. That makes the European Central Bank's expected rate rise on December 17 a harder call, though officials still back it because of inflation.",
-        "fx": "The euro barely moved and stayed near $1.087, as traders are focused on the Fed decision on Wednesday, December 9. Weak growth is a slow drag on the euro over time."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A much bigger fall in German output than expected points to a weak economy."
-        }
-      ],
-      "watch": "The ECB decision on Thursday, December 17 and any sign officials soften their case for a rise."
-    },
-    {
-      "id": "investinglive-nab-conditions-minus11-20261208",
-      "ts": "2026-12-08T00:38:01Z",
-      "source": "investingLive",
-      "url": "https://investinglive.com/central-banks/australian-business-conditions-plunge-to-11-weakest-outside-pandemic-since-2009/",
-      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/australia-nab-business-conditions-november-shopfront-730x548-featured-1796690142.jpg?width=960&format=webp",
-      "headline": "Australian business conditions fall to their weakest since the pandemic",
-      "story": "rba-december",
-      "story_title": "The RBA's December decision",
-      "pillar": "growth",
-      "summary": "National Australia Bank's monthly survey, out on Tuesday, December 8, showed business conditions fell sharply in November to their weakest since the pandemic, hours before the Reserve Bank of Australia's rate decision.",
-      "beats": {
-        "was": "The Reserve Bank of Australia has raised its main rate five times this year to 4.85% to fight inflation, which was 4.9% in October. A hold is widely expected at 2:30 PM Sydney time on Tuesday, December 8.",
-        "happened": "The bank's measure of business conditions dropped 9 points to minus 11, its weakest outside the pandemic since 2009 and its sharpest one-month fall since 2000. Sales, hiring and profits all fell, and business confidence sank to its lowest since 2020, while firms said their own costs are rising faster.",
-        "means": "Higher rates are biting hard on Australian companies. National Australia Bank now thinks 4.85% is the peak and that the next move will be a cut, which makes another rise in February less likely.",
-        "fx": "The Australian dollar slipped about 0.2% to near 65.7 US cents, a fourth straight daily fall. How the central bank weighs weaker growth against high inflation in its statement will decide the next move."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A sharp drop in business conditions makes more rate rises less likely."
-        }
-      ],
-      "watch": "The Reserve Bank of Australia's statement and Governor Michele Bullock's press conference on Tuesday, December 8."
     }
   ]
 }
