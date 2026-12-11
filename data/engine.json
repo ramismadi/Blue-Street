@@ -1,19 +1,23 @@
 {
- "updated": "2026-12-11T01:40:00-06:00",
+ "updated": "2026-12-11T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed 4.00–4.25%, Jan hike ~76% priced; ECB Dec 17 hike ~97%, BoE ~85%, BoJ Dec 18 ~94%; Waller 1:00 PM CT Fri",
-   "read": "The Fed's plan for more hikes still drives the dollar, and markets see a January hike as likely. Japan's finance minister warned the yen's slide could bring action. Hikes in Europe, Britain and Japan next week are already expected, so they give those currencies little extra lift.",
+   "figure": "Fed 4.00–4.25%, Jan hike ~74–84% (CME/Investing); Waller expects Jan hike; ECB Dec 17 ~97%, BoE ~87–90%, BoJ Dec 18 ~94%",
+   "read": "Fed officials doubled down on more rate hikes, and markets now see a January rise as very likely. That keeps the dollar's interest-rate edge intact. Hikes in Europe, Britain and Japan next week are already expected, so they give those currencies little extra lift.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 11 London open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 11 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "investingLive (Dec 11): Asia-Pacific market news, Japan finance ministry on the yen",
-     "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/"
+     "label": "RatesQuant (Dec 11): Fed's Waller eyes a January hike",
+     "url": "https://ratesquant.com/news/fed-waller-january-hike-case-trump-email-read-and-deleted/"
+    },
+    {
+     "label": "FXStreet (Dec 11): Fed's Goolsbee says inflation at best stalled out",
+     "url": "https://www.fxstreet.com/news/feds-goolsbee-inflation-at-best-stalled-out-maybe-going-wrong-way-202612111459"
     },
     {
      "label": "Blue Street calendar (Hercules, Dec 11): times, forecasts and outcomes",
@@ -24,80 +28,84 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK GDP Oct 0.0% m/m (fcst +0.1%), 3 months +0.6%; MSCI Asia −3%+, Kospi −4.4%, Nikkei −3.1%, ASX 200 −2.3%",
-   "read": "The UK economy stalled in October, a small miss that keeps a slower pace in view. Asian shares fell hard on worries about the money behind AI building projects. That hurts currencies tied to global growth, like the Aussie and the kiwi.",
+   "figure": "UK GDP Oct 0.0% m/m (fcst +0.1%), 3 months +0.6%; Canada building permits Oct +9.0% (fcst +1.3%)",
+   "read": "The UK economy stalled in October, a small miss that did not shake bets on a Bank of England hike. US shares steadied after Thursday's AI-led sell-off, which eased pressure on currencies tied to global growth like the Aussie and the kiwi.",
    "sources": [
     {
      "label": "ONS — GDP monthly estimate, UK: October 2026 (0.0% m/m, 3 months +0.6%)",
      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026"
     },
     {
-     "label": "Bloomberg via swissinfo (Dec 11): AI selloff sends Asian stocks tumbling, bonds jump",
-     "url": "https://www.swissinfo.ch/eng/ai-selloff-sends-asian-stocks-tumbling,-bonds-jump:-markets-wrap/92524393"
+     "label": "The Independent via Yahoo Finance (Dec 11): US stock market steadies after the AI sell-off",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-steadies-massive-144837426.html"
     },
     {
-     "label": "investingLive (Dec 11): Asia-Pacific market news, Japan finance ministry on the yen",
-     "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/"
+     "label": "Blue Street market levels (Hercules, New York close Friday Dec 11, about 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US CPI Nov 3.7% y/y, core 2.9%; Brent ~$87 (−3% vs Thu settle); Japan Nov PPI 7.7% y/y",
-   "read": "US inflation runs near twice the Fed's goal, so the Fed keeps its plan for more hikes. Cheaper oil overnight eases some pressure on prices for big fuel buyers like Japan and the euro area. Japan's companies still face fast-rising costs, which backs a Bank of Japan hike.",
+   "figure": "US CPI Nov 3.7% y/y, core 2.9%; Brent $84.77 (−6%); US PPI Tue Dec 15 7:30 AM CT",
+   "read": "US inflation runs near twice the Fed's goal, and Fed officials warned it may be getting worse, not better. Oil's slide eases the price outlook for big fuel buyers like Japan and the euro area. US producer prices next week are the next check.",
    "sources": [
     {
-     "label": "BLS — Consumer Price Index, November 2026 (3.7% y/y; core 2.9% y/y)",
-     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+     "label": "FXStreet (Dec 11): Fed's Goolsbee says inflation at best stalled out",
+     "url": "https://www.fxstreet.com/news/feds-goolsbee-inflation-at-best-stalled-out-maybe-going-wrong-way-202612111459"
     },
     {
-     "label": "Reuters via Yahoo Finance (Dec 11): Oil falls after US House vote to curb Iran war, Netanyahu ouster",
-     "url": "https://finance.yahoo.com/energy/articles/oil-falls-us-house-vote-021031005.html"
+     "label": "Blue Street market levels (Hercules, New York close Friday Dec 11, about 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 11 London open)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+     "label": "Blue Street calendar (Hercules, Dec 11): times, forecasts and outcomes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "MSCI Asia −3%+; VIX 26.2 (Thu); US 10Y 4.89% (−2bp); DXY 105.63; Senate vote due Fri Dec 11",
-   "read": "Investors stayed nervous as Asian shares slid, and they bought bonds and dollars rather than gold. Currencies tied to global growth stayed weak. US government funding runs out at the end of Friday, though the Senate is expected to pass a stopgap.",
+   "figure": "Senate test vote 85–14 on funding to Mar 19; DXY 105.51 (−0.23%); US 10Y ~4.89%",
+   "read": "Markets calmed after a rough Thursday, as US shares held steady and the Senate moved to avoid a government shutdown. The dollar gave back a little, and currencies tied to global growth recovered some ground.",
    "sources": [
     {
-     "label": "Bloomberg via swissinfo (Dec 11): AI selloff sends Asian stocks tumbling, bonds jump",
-     "url": "https://www.swissinfo.ch/eng/ai-selloff-sends-asian-stocks-tumbling,-bonds-jump:-markets-wrap/92524393"
+     "label": "The Independent via Yahoo Finance (Dec 11): US stock market steadies after the AI sell-off",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-steadies-massive-144837426.html"
     },
     {
-     "label": "Blue Street market levels (Hercules, Asia session Friday Dec 11, about 12:45 AM CT; changes since the New York close; indicative)",
+     "label": "ABC News (Dec 11): Senate test vote on the funding bill",
+     "url": "https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close Friday Dec 11, about 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "CBS News via NewsLantern (Dec 10, updated 7:38 PM ET): Senate set to vote on House-passed spending bill",
-     "url": "https://newslantern.com/news/27529/2026-12-11/senate-set-to-vote-on-house-passed-spending-bill-to-avert-government"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$87.25 (−3.3% vs $90.18 Thu settle), WTI ~$79–80; gold ~$3,650–3,666",
-   "read": "Oil fell as a US House vote to curb the Iran war and a new Israeli leader eased fears for Gulf supply. That takes some support away from the Canadian dollar and helps fuel buyers like Japan and the euro area. Gold slipped further as the dollar held firm.",
+   "figure": "Brent $84.77 (−6.0%), WTI $77.20; IEA 2027 surplus 2.5 mb/d (from 3.8); gold $3,721 (+0.7%)",
+   "read": "Oil fell to its lowest since August as hopes grew that the Iran war is easing, even with new threats against Gulf shipping. That takes support away from the Canadian dollar and helps fuel buyers like Japan and the euro area. Gold bounced as the dollar and yields eased.",
    "sources": [
     {
-     "label": "Reuters via Yahoo Finance (Dec 11): Oil falls after US House vote to curb Iran war, Netanyahu ouster",
-     "url": "https://finance.yahoo.com/energy/articles/oil-falls-us-house-vote-021031005.html"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 11, to 1:02 AM CT)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Asia session Friday Dec 11, about 12:45 AM CT; changes since the New York close; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close Friday Dec 11, about 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "The Private Banker (Dec 11): Brent falls below $85 for the first time since August",
+     "url": "https://leprivatebanker.com/2026/12/11/brent-falls-below-85-for-the-first-time-since-august-as-iran-de-escalation-bets-and-a-tech-rout-hit-oil/"
+    },
+    {
+     "label": "IEA — Oil Market Report, December 2026",
+     "url": "https://www.iea.org/reports/oil-market-report-december-2026"
+    },
+    {
+     "label": "Al Jazeera (Dec 11): Iran's 24-month Hormuz ban on ships visiting Israeli ports",
+     "url": "https://aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know"
     }
    ]
   },
@@ -105,7 +113,7 @@
    "id": "positioning",
    "title": "Positioning",
    "figure": "Hedge funds (CFTC, Dec 1): USD index −1.5K, EUR −62.7K, GBP +20.7K, JPY −25.5K (−17.8K w/w), CHF −12.1K, CAD −64.4K, AUD +9.6K (−26.4K w/w), NZD −19.0K; asset managers EUR +188.2K, GBP −94.6K, AUD −137.6K",
-   "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro. New figures arrive on Friday, December 11.",
+   "read": "Hedge funds cut their bets on the Aussie sharply in the latest weekly figures and added to bets against the yen. They still bet most against the Canadian dollar and the euro, while big long-term investors hold the other side on the euro.",
    "sources": [
     {
      "label": "Blue Street positioning (CFTC report for Tuesday, Dec 1)",
@@ -116,16 +124,12 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "House passed stopgap 344–74; Senate needs 60 votes; funding lapses 12:00 AM ET Sat Dec 12 without it",
-   "read": "The Senate votes on Friday, December 11 on a House bill that keeps most of the government funded to March 19, and leaders expect it to pass before funding ends at midnight. A short shutdown is possible if the vote slips. France's debts still weigh on the euro.",
+   "figure": "Senate test vote 85–14 (60 needed); funding to Mar 19, 2027",
+   "read": "The Senate cleared a key vote on a bill that keeps the US government funded to March 19, so a shutdown now looks unlikely. That removes a small worry for the dollar into the holidays. France's debts still weigh on the euro.",
    "sources": [
     {
-     "label": "CBS News via NewsLantern (Dec 10, updated 7:38 PM ET): Senate set to vote on House-passed spending bill",
-     "url": "https://newslantern.com/news/27529/2026-12-11/senate-set-to-vote-on-house-passed-spending-bill-to-avert-government"
-    },
-    {
-     "label": "ABC News (Dec 10): Thune signals government shutdown all but averted",
-     "url": "https://abcnews.com/Politics/senate-majority-leader-john-thune-signals-government-shutdown/story?id=138817147"
+     "label": "ABC News (Dec 11): Senate test vote on the funding bill",
+     "url": "https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"
     }
    ]
   }
