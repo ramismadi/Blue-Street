@@ -61,8 +61,12 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   masthead with the pairs below (and settles once the masthead compacts). Today by currency is the full chapter
   cards (flag + title, lean mark, `teaser`, top 3 headlines, "More on … →"),
   unchanged in design, at full size in a side-scrolling row (`#fx-cards`,
-  `renderCcyCards`). Quiet chapters fold into the "Quiet today" line under
-  the row. Rami's favourite tile: don't shrink or trim it.
+  `renderCcyCards`). Rami's favourite tile: don't trim it. **Since
+  2026-12-11 (Rami):** on screens wider than 760px both rows are grids, so
+  every currency shows without sideways swiping: Today by currency five
+  across (four up to 1100px), same layout and contents in smaller type;
+  the strength board four across at normal size. Phones keep the
+  full-size swipe rows (`.t-strip.fx-fit`).
 - **Currency hub** (Rami, 2026-11-09, round 3; replaces the old two-column
   currency page). `#fx/<CCY>` is a dashboard for that currency, and the rest
   of the Currencies page steps aside while it's open (`#view-fx.hub-on`).

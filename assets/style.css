@@ -2521,48 +2521,32 @@ html, body { overflow-x: clip; max-width: 100%; }
 .t-strip.t-lessons > li { width: 250px; }
 @media (max-width: 760px) { .t-strip.t-lessons > li { width: 220px; } }
 
-/* Currencies, everything on one screen (Rami, 2026-12-11): the same tiles,
-   same order and same contents, just smaller, laid out in a grid so no row
-   swipes sideways. Today's cards five across, the board eight across on wide
-   screens; fewer across as the screen narrows. */
-.fx-fit { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.fx-fit > li { display: flex; min-width: 0; width: auto !important; max-width: none !important; }
-.fx-fit > li > * { width: 100%; min-width: 0; }
-.ch-cards.fx-fit { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 0; }
-.ch-cards.fx-fit .ch-card { gap: 6px; padding: 10px 11px; }
-.ch-cards.fx-fit .chc-head { gap: 6px; }
-.ch-cards.fx-fit .chc-head .flag { width: 16px; height: 12px; }
-.ch-cards.fx-fit .chc-title { font-size: 0.86rem; }
-.ch-cards.fx-fit .chc-lean { padding: 2px 5px; }
-.ch-cards.fx-fit .chc-lean .trend-ico { width: 15px; height: 9px; }
-.ch-cards.fx-fit .chc-read { font-size: 0.7rem; line-height: 1.36; }
-.ch-cards.fx-fit .chc-news { padding-top: 7px; }
-.ch-cards.fx-fit .chc-news .section-label { font-size: 0.6rem; margin-bottom: 4px; }
-.ch-cards.fx-fit .chc-news ul { gap: 4px; }
-.ch-cards.fx-fit .chc-hl { font-size: 0.64rem; gap: 4px; line-height: 1.28; }
-.ch-cards.fx-fit .chc-ic { margin-top: 1px; }
-.ch-cards.fx-fit .chc-src { margin-left: 19px; font-size: 0.56rem; }
-.ch-cards.fx-fit .chc-more { font-size: 0.66rem; padding-top: 2px; }
-.board.fx-fit { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-.board.fx-fit .board-tile { gap: 5px; padding: 10px 10px; }
-.board.fx-fit .bt-top { gap: 4px; flex-wrap: wrap; }
-.board.fx-fit .b-rank { font-size: 0.66rem; }
-.board.fx-fit .bt-id { gap: 4px; font-size: 0.8rem; }
-.board.fx-fit .bt-id .flag { width: 14px; height: 10.5px; }
-.board.fx-fit .bt-score { gap: 3px; }
-.board.fx-fit .board-tile .b-score { font-size: 0.92rem; }
-.board.fx-fit .b-delta { font-size: 0.6rem; }
-.board.fx-fit .bt-name { margin-top: -2px; font-size: 0.64rem; }
-.board.fx-fit .board-tile .dbar { height: 6px; }
-.board.fx-fit .board-tile .b-sum { font-size: 0.7rem; line-height: 1.38; -webkit-line-clamp: 4; }
-@media (max-width: 1100px) {
-  .ch-cards.fx-fit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Currencies, everything on one screen (Rami, 2026-12-11): on computers and
+   tablets the same tiles, same order and same contents, just smaller, in a
+   grid so no row swipes sideways: today's cards five across, the board four
+   across. Phones keep the full-size swipe rows. */
+@media (min-width: 761px) {
+  .t-strip.fx-fit { margin: 0; padding: 0; display: grid; gap: 10px; overflow: visible; scroll-snap-type: none; }
+  .fx-fit > li { display: flex; min-width: 0; width: auto !important; max-width: none !important; }
+  .fx-fit > li > * { width: 100%; min-width: 0; }
+  .ch-cards.fx-fit { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 0; }
+  .ch-cards.fx-fit .ch-card { gap: 6px; padding: 10px 11px; }
+  .ch-cards.fx-fit .chc-head { gap: 6px; }
+  .ch-cards.fx-fit .chc-head .flag { width: 16px; height: 12px; }
+  .ch-cards.fx-fit .chc-title { font-size: 0.86rem; }
+  .ch-cards.fx-fit .chc-lean { padding: 2px 5px; }
+  .ch-cards.fx-fit .chc-lean .trend-ico { width: 15px; height: 9px; }
+  .ch-cards.fx-fit .chc-read { font-size: 0.7rem; line-height: 1.36; }
+  .ch-cards.fx-fit .chc-news { padding-top: 7px; }
+  .ch-cards.fx-fit .chc-news .section-label { font-size: 0.6rem; margin-bottom: 4px; }
+  .ch-cards.fx-fit .chc-news ul { gap: 4px; }
+  .ch-cards.fx-fit .chc-hl { font-size: 0.64rem; gap: 4px; line-height: 1.28; }
+  .ch-cards.fx-fit .chc-ic { margin-top: 1px; }
+  .ch-cards.fx-fit .chc-src { margin-left: 19px; font-size: 0.56rem; }
+  .ch-cards.fx-fit .chc-more { font-size: 0.66rem; padding-top: 2px; }
   .board.fx-fit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fx-reads .t-row-nav, .fx-board .t-row-nav { display: none; }
 }
-@media (max-width: 760px) {
-  .ch-cards.fx-fit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .ch-cards.fx-fit .ch-card { padding: 10px 10px; }
-  .ch-cards.fx-fit .chc-read { font-size: 0.74rem; }
-  .ch-cards.fx-fit .chc-hl { font-size: 0.68rem; }
-  .board.fx-fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ch-cards.fx-fit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
