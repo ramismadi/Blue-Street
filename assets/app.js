@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '160';
+  var ASSET_VERSION = '161';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1641,20 +1641,47 @@
     (d.rows || []).forEach(function (row) {
       var lesson = learn.byId['driver-' + row.id];
       var li = el('li');
-      var a = el('a', 'card drv-card');
-      a.href = driverHref(row.id);
-      a.setAttribute('data-driver', row.id);
-      var head = el('span', 'chc-head');
+      var card = el('article', 'card ch-card drv-tile gl-scope');
+      var head = el('header', 'chc-head');
       var ic = el('span', 'drv-badge');
       ic.appendChild(driverIcon(row.id));
       head.appendChild(ic);
-      head.appendChild(el('span', 'drv-name', row.title));
-      a.appendChild(head);
-      var means = lesson && lesson.lead ? firstSentences(lesson.lead, 1, 24) : firstSentences(row.read || '', 1, 24);
-      if (means) a.appendChild(el('span', 'drv-means-s', means));
-      var st = driverStatus(row.id);
-      if (st) a.appendChild(el('span', 'drv-status', st));
-      li.appendChild(a);
+      var h = el('h2', 'chc-title');
+      var ha = el('a', null, row.title);
+      ha.href = driverHref(row.id);
+      h.appendChild(ha);
+      head.appendChild(h);
+      card.appendChild(head);
+      var readTxt = row.read ? firstSentences(row.read, 2, 45) : (lesson && lesson.lead ? firstSentences(lesson.lead, 2, 45) : '');
+      if (readTxt) {
+        var read = el('p', 'chc-read');
+        withFigures(read, readTxt);
+        card.appendChild(read);
+      }
+      var items = driverNews(row.id, 2);
+      if (items.length) {
+        var nw = el('div', 'chc-news');
+        nw.appendChild(el('h3', 'section-label', 'In the news'));
+        var ul = el('ul');
+        items.forEach(function (it) {
+          var nli = el('li');
+          var a2 = el('a', 'chc-hl');
+          a2.href = newsHref(it);
+          a2.appendChild(el('span', 'chc-hl-t', it.headline));
+          nli.appendChild(a2);
+          var m = el('span', 'chc-src meta');
+          m.appendChild(document.createTextNode((it.source || '') + ' \u00b7 '));
+          m.appendChild(newsWhenEl(it));
+          nli.appendChild(m);
+          ul.appendChild(nli);
+        });
+        nw.appendChild(ul);
+        card.appendChild(nw);
+      }
+      var more = el('a', 'chc-more', 'More on ' + row.title + ' \u2192');
+      more.href = driverHref(row.id);
+      card.appendChild(more);
+      li.appendChild(card);
       box.appendChild(li);
     });
     var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
@@ -4783,7 +4810,7 @@
     }
     if (id && learn.byId[id]) renderLesson(root, learn.byId[id]);
     else if (id && gloss.byId[id] != null) renderLearnTerm(root, gloss.list[gloss.byId[id]]);
-    else { renderLearnHub(root); renderLearnLibrary(root, terms); }
+    else renderLearnHub();
   }
 
   /* ---- Learn hub (Rami, 2026-11-16): the centre for fundamentals education.
@@ -4800,46 +4827,10 @@
      drivers sit first (static in index.html); then one section per path with a
      one-line intro and a grid of lesson tiles; then the glossary. Topic chips
      under the title jump to each section. */
-  function renderLearnHub(root) {
-    if (!learn.data) return;
-    var topics = [['lt-drivers', 'The drivers']];
-    (learn.data.paths || []).forEach(function (p) {
-      if (p.id === 'drivers') return;
-      var ls = (p.lessons || []).map(function (id) { return learn.byId[id]; }).filter(Boolean);
-      if (!ls.length) return;
-      var sec = el('section', 'learn-topic');
-      sec.id = 'lt-' + p.id;
-      sec.appendChild(el('h2', 'section-label', p.title));
-      if (p.blurb) sec.appendChild(el('p', 'lt-blurb', p.blurb));
-      var ol = el('ol', 'lt-grid t-lessons');
-      ls.forEach(function (l) {
-        var li = el('li');
-        var a = el('a', 'lt-tile card');
-        a.href = '#learn/' + encodeURIComponent(l.id);
-        a.appendChild(el('span', 'lh-name', l.title));
-        if (l.lead) a.appendChild(el('span', 'lt-lead', firstSentences(l.lead, 1, 30)));
-        a.appendChild(el('span', 'lh-meta', (l.minutes || 3) + ' min read'));
-        li.appendChild(a);
-        ol.appendChild(li);
-      });
-      sec.appendChild(ol);
-      root.appendChild(sec);
-      topics.push([sec.id, p.short || p.title]);
-    });
-    topics.push(['lt-glossary', 'Glossary']);
-    var nav = $('#learn-topics');
-    if (nav) {
-      nav.textContent = '';
-      topics.forEach(function (t) {
-        var b = el('button', 'chip lt-chip', t[1]);
-        b.type = 'button';
-        b.addEventListener('click', function () {
-          var to = document.getElementById(t[0]);
-          if (to) to.scrollIntoView({ behavior: sx.reduced ? 'auto' : 'smooth', block: 'start' });
-        });
-        nav.appendChild(b);
-      });
-    }
+  function renderLearnHub() {
+    /* Rami, 2026-12-11: the hub is just the driver tiles (like the currency
+       cards). No topic pills, no lesson grids, no glossary list on this page;
+       lessons and terms still open from their own links. */
     var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
     if (bl && dp) bl.textContent = dp.blurb || '';
   }

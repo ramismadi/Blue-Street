@@ -2520,3 +2520,10 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 .t-strip.t-lessons > li { width: 250px; }
 @media (max-width: 760px) { .t-strip.t-lessons > li { width: 220px; } }
+
+/* Learn drivers as currency-style tiles (Rami, 2026-12-11) */
+.drv-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.drv-grid > li > .ch-card { width: 100%; }
+@media (max-width: 640px) {
+  .lt-grid.drv-grid { grid-template-columns: minmax(0, 1fr); }
+}
