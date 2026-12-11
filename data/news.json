@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T01:55:00Z",
+  "updated": "2026-12-11T03:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -14,8 +14,8 @@
     },
     "GBP": {
       "lean": "bearish",
-      "ts": "2026-12-10T17:55:00Z",
-      "text": "The pound fell below $1.30 on Thursday, December 10 as the dollar jumped after US inflation figures. Markets and now Standard Chartered expect a Bank of England rise on December 17, though many economists do not, so UK growth figures on Friday, December 11 are an important test after the widest UK house price falls since 2023."
+      "ts": "2026-12-11T03:55:00Z",
+      "text": "The pound fell below $1.30 on Thursday, December 10 as the dollar jumped after US inflation figures. Markets and Standard Chartered expect a Bank of England rise on December 17, though many economists do not, so UK output figures for October, due early on Friday, December 11 and expected to show a small gain, are an important test after the widest UK house price falls since 2023."
     },
     "JPY": {
       "lean": "bearish",
@@ -48,12 +48,45 @@
       "text": "Gold reached a three-week high near $3,853 an ounce after the Fed's rate rise on Wednesday, December 9, then slid to near $3,665 by early Friday, December 11 as US inflation figures and new bank forecasts pointed to more rate rises in 2027. Even falling share prices have not drawn buyers, and a dollar near its highest in 21 months adds to the pressure, so gold has given back much of its rebound from the recent low near $3,426."
     },
     "OIL": {
-      "lean": "mixed",
-      "ts": "2026-12-10T23:55:00Z",
-      "text": "Brent crude ended Thursday, December 10 up about 0.5% at $90.18 a barrel, a day after its lowest close in two weeks, as worry over tanker attacks near Hormuz outweighed rising US crude stocks and expectations of plenty of supply in 2027. US talks in London with oil and shipping firms ended without extra naval protection, so prices still swing with each attack rather than trending up."
+      "lean": "bearish",
+      "ts": "2026-12-11T03:55:00Z",
+      "text": "Brent crude slipped back to about $89.40 a barrel on Friday, December 11, heading for a third weekly loss, because rising US crude stocks and forecasts of plenty of supply in 2027 outweigh tanker attacks near Hormuz that have not stopped Gulf exports. A fourth House vote on Thursday, December 10 to end the US–Iran war and a new Israeli prime minister, Gadi Eisenkot, hint the conflict could change course, but nothing has shifted yet."
     }
   },
   "items": [
+    {
+      "id": "angelone-brent-weekly-loss-supply-20261211",
+      "ts": "2026-12-11T02:47:00Z",
+      "source": "Angel One",
+      "url": "https://www.angelone.in/news/commodities/crude-oil-prices-fall-as-supply-concerns-outweigh-middle-east-tensions-december-11-2026",
+      "image": "https://w3assets.angelone.in/wp-content/uploads/1786112509947-Down-750x393.webp",
+      "headline": "Oil slips back under $90 and heads for a third weekly loss",
+      "story": "oil-supply-december",
+      "story_title": "Oil: Gulf attacks vs rising US stocks",
+      "pillar": "commodities",
+      "summary": "Brent crude fell about 1% to near $89.40 a barrel in Asian trade on Friday, December 11, on course for a weekly loss of about 2.5%, as signs of ample supply next year outweighed tanker attacks in the Gulf.",
+      "beats": {
+        "was": "Attacks on tankers near the Strait of Hormuz, the narrow sea lane that carries about a fifth of the world's oil, lifted Brent back above $90 on Thursday, December 10. At the same time US crude stocks have been rising and the International Energy Agency expects supply to run ahead of demand.",
+        "happened": "US crude stocks rose 2.4 million barrels in the week to December 4, more than expected, and Gulf oil exports have kept flowing despite the attacks near Fujairah and Hormuz. Worry that more Fed rate rises will slow growth and fuel demand added to the selling.",
+        "means": "For now the market sees the tanker attacks as a risk to shipping costs and routes rather than a real loss of supply, so prices drift lower between incidents.",
+        "fx": "Softer oil takes a little support away from the Canadian dollar and Norway's krone, and eases import costs for Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Plenty of supply and rising US stocks outweigh attacks that have not cut exports."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower oil prices trim Canada's export income."
+        }
+      ],
+      "watch": "Any attack that actually stops Gulf exports, and the next US crude stock figures on Wednesday, December 16."
+    },
     {
       "id": "investinglive-japan-us-agree-weak-yen-undesirable-20261211",
       "ts": "2026-12-11T01:20:55Z",
@@ -133,6 +166,39 @@
       "watch": "Whether US share futures steady before New York opens on Friday, December 11."
     },
     {
+      "id": "cbs-house-iran-war-powers-213-208-20261210",
+      "ts": "2026-12-10T22:47:00Z",
+      "source": "CBS News",
+      "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/",
+      "image": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/10/1874c6b5-61a0-47be-b958-0e7fa241fab4/thumbnail/1200x630/f7e5a5c563f6e96dcf43c24d00c2820b/gettyimages-2307703532.jpg",
+      "headline": "US House votes again to pull US forces out of the Iran war",
+      "story": "us-iran",
+      "story_title": "The US–Iran war",
+      "pillar": "risk",
+      "summary": "The US House of Representatives voted 213–208 on Thursday, December 10 to direct President Trump to remove US forces from fighting with Iran unless Congress approves it, its fourth such vote.",
+      "beats": {
+        "was": "The US has been fighting Iran for more than nine months, and the conflict is behind the tanker attacks near the Strait of Hormuz that keep oil prices on edge. The White House says Congress's war powers law does not bind it.",
+        "happened": "Four Republicans joined all Democrats to pass the measure. It is unclear whether the Senate will take it up before year-end; it rejected the last such House measure in November. Democrats, who take control of both chambers in January, say they will try to end the war, possibly by cutting funding.",
+        "means": "The vote has no practical effect yet, but it shows pressure in Washington to wind the war down is growing ahead of January.",
+        "fx": "A path to ending the war would, over time, lower the risk premium in oil and weaken demand for safe havens, but nothing changes until Congress controls funding."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Growing pressure to end the war points to less supply risk over time."
+        },
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Symbolic for now, the vote shows US war policy may change in 2027."
+        }
+      ],
+      "watch": "Whether the Senate votes on the measure, and Democrats' plans for war funding after they take control in January."
+    },
+    {
       "id": "investinglive-nz-pmi-541-20261210",
       "ts": "2026-12-10T21:37:00Z",
       "source": "investingLive",
@@ -197,6 +263,33 @@
         }
       ],
       "watch": "Whether shares steady on Friday, December 11, when the Senate votes on a short-term funding bill to avoid a government shutdown."
+    },
+    {
+      "id": "lbc-eisenkot-ousts-netanyahu-20261210",
+      "ts": "2026-12-10T20:21:00Z",
+      "source": "LBC",
+      "url": "https://www.lbc.co.uk/article/netanyahu-ousted-israel-prime-minister-eisenkot-new-government-5HjdpHg_2/",
+      "image": "https://images.globalplayer.com/images/861755?crop=16_9&width=1200&signature=0BrPtwdGJpHtu9DzMrmXdQxA6DY=",
+      "headline": "Netanyahu is voted out as Gadi Eisenkot becomes Israel's prime minister",
+      "story": "us-iran",
+      "story_title": "The US–Iran war",
+      "pillar": "risk",
+      "summary": "Israel's parliament voted 58–50 on Thursday, December 10 to back a new government led by former army chief Gadi Eisenkot, ending Benjamin Netanyahu's time as prime minister.",
+      "beats": {
+        "was": "Israel has been part of a conflict with Iran that has drawn in the US for more than nine months, and attacks on Gulf shipping keep oil prices jumpy. Netanyahu had led Israel for most of the time since 2009.",
+        "happened": "Eisenkot's coalition, a mix of right-wing, centrist, left-wing and religious parties, won the vote with 11 members abstaining. It lacks a firm majority, and he said Iran still poses a threat.",
+        "means": "A change of leader in Israel could, over time, change how the conflict with Iran is handled, but the new government is fragile and has set out no new Iran policy yet.",
+        "fx": "Little direct effect so far. Any sign the conflict is cooling would ease the risk premium in oil and help riskier currencies, while a wobbly government adds uncertainty."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A new Israeli leader may shift the Iran conflict, but no policy change is clear yet."
+        }
+      ],
+      "watch": "Whether Eisenkot's government holds together and what it says about Iran and Gulf shipping."
     },
     {
       "id": "fxstreet-stanchart-boe-december-hike-20261210",
@@ -1027,99 +1120,6 @@
       "watch": "The Bank of Japan decision on Friday, December 18, and whether Governor Kazuo Ueda signals more rises in 2027."
     },
     {
-      "id": "foxbusiness-trump-fed-kill-economy-20261209",
-      "ts": "2026-12-09T22:42:00Z",
-      "source": "Fox Business",
-      "url": "https://www.foxbusiness.com/politics/trump-accuses-fed-trying-kill-economy-after-rate-hike-demands-rate-cuts",
-      "image": "https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/0/0/trump-warsh-split.jpg?ve=1&tl=1",
-      "headline": "Trump accuses Fed of trying to 'kill' economy after rate hike, demands rate cuts",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "President Donald Trump said on Wednesday, December 9 that the Federal Reserve is trying to wreck the US economy, hours after it raised rates, and demanded cuts instead.",
-      "beats": {
-        "was": "The Fed, led by Chair Kevin Warsh, raised its rate by a quarter point to 4.00–4.25% on December 9 in a 12-0 vote and expects two more rises in 2027. Trump had pushed for a large cut before the meeting.",
-        "happened": "In a post on his Truth Social site, Trump said the Fed has lost its nerve over inflation and should cut rates to lower the cost of US debt. Warsh said at his news conference that the Fed sets policy on its own.",
-        "means": "The unanimous vote shows the Fed is not bending for now, but open attacks from the White House keep doubts about its independence alive.",
-        "fx": "A small drag on the dollar, since worries about political pressure on the Fed can make investors less willing to hold US assets. So far rate rises matter more."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "White House attacks raise doubts about the Fed's independence."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Doubts about the Fed tend to lift demand for gold."
-        }
-      ],
-      "watch": "Any White House step against Fed officials, and the Fed's next meeting on January 26–27, 2027."
-    },
-    {
-      "id": "mpr-ap-house-passes-stopgap-20261209",
-      "ts": "2026-12-09T22:36:00Z",
-      "source": "AP (via MPR News)",
-      "url": "https://www.mprnews.org/story/2026/12/09/us-house-passes-a-shortterm-government-funding-bill-to-avoid-shutdown",
-      "image": "https://img.apmcdn.org/f1a549982e2a73afb9a9001f6dcb3f4b59db7502/widescreen/7f39cc-20261203-u-s-capitol-building-at-dawn-2000.jpg",
-      "headline": "The House passes a short-term government funding bill to avoid a looming shutdown",
-      "story": "us-shutdown",
-      "story_title": "The US funding deadline",
-      "pillar": "fiscal",
-      "summary": "The US House passed a bill on Wednesday, December 9, by 344 to 74, to fund most of the government until March 19, 2027. The Senate is working on a bigger package, and money runs out at the end of Friday, December 11.",
-      "beats": {
-        "was": "US government funding ends at midnight on Friday, December 11. A long shutdown earlier in the year delayed official figures, including October's inflation data.",
-        "happened": "The House backed House Speaker Mike Johnson's short-term bill with strong support from both parties. Senate Majority Leader John Thune wants a wider deal that also covers defence policy, a farm bill and extra Pentagon money. Earlier on December 9, Senate Democrats blocked the first step on that plan until they see the final text. Any Senate bill needs 60 votes.",
-        "means": "A clean House bill gives Congress a ready way to avoid a shutdown, but the two chambers still need to agree before Friday night, so a short lapse remains possible.",
-        "fx": "A shutdown would pause US data releases and weigh a little on growth, which usually dents the dollar slightly. A deal would remove that small risk."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "The House vote lowers shutdown risk, but the Senate has not agreed yet."
-        }
-      ],
-      "watch": "Whether the Senate passes the House bill or its own package before funding runs out at the end of Friday, December 11."
-    },
-    {
-      "id": "circuitry-oil-settles-brent-8970-20261209",
-      "ts": "2026-12-09T21:47:00Z",
-      "source": "The Circuitry",
-      "url": "https://thecircuitry.to/article/oil-falls-as-wti-settles-at-8201-and-brent-at-8970-mxgnsm2j",
-      "image": "https://thecircuitry.to/api/og?title=Oil%20falls%20as%20WTI%20settles%20at%20%2482.01%20and%20Brent%20at%20%2489.70&category=Markets&priority=feature&verified=true&image=https%3A%2F%2Fiykdjrslzayhatqpelyr.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Farticle-images%2F3cac75515f4b87ec-a5233027fa8d5476.webp",
-      "headline": "Oil falls as WTI settles at $82.01 and Brent at $89.70",
-      "story": "oil-supply-december",
-      "story_title": "Oil: Gulf attacks vs rising US stocks",
-      "pillar": "tot",
-      "summary": "Brent crude fell about 1% to $89.70 a barrel on Wednesday, December 9, its lowest close in more than two weeks. Bigger than expected rises in US fuel stocks and a stronger dollar after the Fed's rate rise outweighed new Gulf attacks.",
-      "beats": {
-        "was": "Oil has stayed high in 2026 because Iran has kept the Strait of Hormuz, the main route for Gulf oil, closed for most of the year. Since early December, Iranian attacks on ships and Houthi strikes on Saudi Arabia have added fresh worries, while US crude stocks have kept rising.",
-        "happened": "US government figures showed crude stocks rose 2.4 million barrels in the week to December 4, almost twice what was expected, with even bigger rises in gasoline and diesel. Brent settled $1.05 lower at $89.70 and US crude slipped to $82.01. Goldman Sachs estimated Gulf exports in November were back to 88% of their 2025 level.",
-        "means": "Shippers have found ways around the Hormuz closure, so attacks now move prices less than plain signs of too much oil in the US. Morgan Stanley trimmed its Brent forecast for early 2027 to $95 from $100, though it still sees supply risks as underpriced.",
-        "fx": "Cheaper oil takes some support away from the Canadian dollar and Norway's krone, and eases pressure on oil buyers such as Japan and the euro area. A stronger dollar after the Fed's decision also made oil dearer for buyers paying in other currencies."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "US fuel stocks rose much more than expected and Gulf exports have largely recovered."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Lower oil prices cut the value of Canada's main export."
-        }
-      ],
-      "watch": "Whether attacks near Hormuz or on Saudi Arabia hit actual oil supply, and the next weekly US stock figures on Wednesday, December 16."
-    },
-    {
       "id": "stockanalysis-fed-hikes-4-425-dots-20261209",
       "ts": "2026-12-09T19:04:43Z",
       "source": "Stock Analysis",
@@ -1246,37 +1246,31 @@
       "watch": "The ECB decision and its new forecasts on Thursday, December 17, and any hint from the bank about March."
     },
     {
-      "id": "anadolu-iran-second-tanker-mine-fire-20261209",
-      "date": "2026-12-09",
-      "source": "Anadolu Agency (via A News)",
-      "url": "https://www.anews.com.tr/middle-east/2026/12/09/iran-says-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz",
-      "image": "https://ia.tmgrup.com.tr/f16d13/806/378/0/41/864/446?u=https://i.tmgrup.com.tr/anews/v1/2026/12/09/iran-says-oil-tanker-caught-fire-after-hitting-mine-in-strait-of-hormuz-1796832886087.jpeg",
-      "headline": "Iran says oil tanker caught fire after hitting mine in Strait of Hormuz",
-      "story": "hormuz",
-      "story_title": "Shipping through the Strait of Hormuz",
-      "pillar": "risk",
-      "summary": "Iran's navy said a second oil tanker in two days caught fire after hitting a sea mine in the eastern Strait of Hormuz on Wednesday, December 9. It warned the strait stays closed until Iran's demands are met.",
+      "id": "continuum-uk-gdp-october-preview-20261211",
+      "ts": "2026-12-09T12:18:36Z",
+      "source": "Continuum Economics",
+      "url": "https://continuumeconomics.com/a/090b9741/uk-gdp-preview-will-growth-momentum-continue-into-october",
+      "image": null,
+      "headline": "UK growth figures for October are expected to show only a small gain",
+      "story": "uk-economy",
+      "story_title": "The UK economy and the Bank of England",
+      "pillar": "growth",
+      "summary": "UK output figures for October, due at 7:00 AM London time on Friday, December 11, are expected to show growth of 0.1–0.2% on the month, a test of the economy ahead of the Bank of England's decision on December 17.",
       "beats": {
-        "was": "Iran has kept the Strait of Hormuz, the narrow sea route for much of the Gulf's oil and gas, closed for most of 2026, and the US Navy is blocking Iranian ports. On Tuesday, December 8, Iran's navy said another tanker caught fire after hitting a mine in the same area.",
-        "happened": "Iran's navy said an unnamed tanker hit a mine, caught fire and stopped, claiming the ship had entered a banned area with its tracking turned off and ignored warnings. No details on the crew or cargo were given.",
-        "means": "Two mine strikes in two days show the risk to any ship trying to slip through the strait is rising, not fading. So far exports have kept flowing by other routes, which is why oil prices have not jumped.",
-        "fx": "More danger to Gulf shipping can lift oil and gold and give some support to the dollar and franc as safer holdings. Oil buyers such as Japan and the euro area are most exposed if supply is actually lost."
+        "was": "The UK economy grew 0.7% in the three months to September. Markets expect the Bank of England to raise its rate on Thursday, December 17, but many economists doubt it as households feel the squeeze from higher prices and borrowing costs.",
+        "happened": "Continuum Economics expects a modest rise in October, helped by firmer shop visits, card spending and a nine-month high in services activity, while factories and builders struggle with high costs and borrowing rates.",
+        "means": "A figure in line would keep growth slowing gently, as the Bank of England forecast. A clear miss would make a December rate rise harder to justify.",
+        "fx": "A weak reading would add to pressure on the pound, already below $1.30, by weakening the case for a rate rise. A firm one would back the markets' view of a December rise."
       },
       "impact": [
         {
-          "ccy": "OIL",
-          "dir": "bullish",
+          "ccy": "GBP",
+          "dir": "mixed",
           "strength": 1,
-          "why": "Mines in the strait raise the risk of lost Gulf supply, though exports have held up so far."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Rising danger in the Gulf adds to demand for safer assets."
+          "why": "Only a preview, the figures could support or undercut a December rate rise."
         }
       ],
-      "watch": "Whether more ships are hit or insurers pull cover for the Gulf of Oman, and the outcome of US talks with oil traders and Gulf producers in London on December 9 and 10."
+      "watch": "The October output figures on Friday, December 11, and the Bank of England's decision on Thursday, December 17."
     },
     {
       "id": "marketscreener-reuters-ueda-keep-raising-20261209",
