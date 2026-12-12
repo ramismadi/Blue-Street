@@ -3362,6 +3362,8 @@
       a.appendChild(gaugeSvg(sc));
       a.appendChild(el('span', 'gt-score mono', sc === 0 ? '0' : signed(sc)));
       li.appendChild(a);
+      var gp = gaugePairs(c.ccy);
+      if (gp) { li.classList.add('has-pairs'); li.appendChild(gp); }
       box.appendChild(li);
     });
     updateStripNav();
@@ -3801,10 +3803,6 @@
     var line = plainNote(c.summary) ? firstSentences(c.summary, 2, 45) : (ch ? firstSentences(ch.teaser || '', 2, 45) : '');
     box.appendChild(hubHeader(c.ccy, c.name, { read: line, score: sc, breakdown: scoreParts(c) }));
 
-    // 1b. Its basket of pairs (demo, Rami 2026-12-12): each opens the pair's page.
-    var basket = basketRow(c);
-    if (basket) box.appendChild(basket);
-
     // 2. Quick metrics.
     var mrow = hubRow('hub-metrics', 'At a glance');
     var mol = mrow.querySelector('ol');
@@ -3848,6 +3846,10 @@
         'Over the last ' + hist.length + ' editions', null, sparkline(hist)));
     }
     box.appendChild(mrow);
+
+    // 2b. Its basket of pairs, under At a glance (demo, Rami 2026-12-12): each opens the pair's page.
+    var basket = basketRow(c);
+    if (basket) box.appendChild(basket);
 
     // 3. News for this currency, right under At a glance (Rami, 2026-11-09).
     hubNewsRow(box, c.ccy, c.name);
@@ -3989,14 +3991,47 @@
     }).filter(function (x) { return x && x.diff; })
       .sort(function (a, b) { return Math.abs(b.diff) - Math.abs(a.diff); });
   }
-  function basketRow(c) {
-    loadMarkets();
-    var list = PRIORITY.filter(function (x) { return x !== c.ccy && fxGet(x); }).map(function (x) {
-      var p = pairOf(c.ccy, x);
+  /* A currency's pairs against the other seven, biggest gap first. */
+  function basketList(ccy) {
+    var list = PRIORITY.filter(function (x) { return x !== ccy && fxGet(x); }).map(function (x) {
+      var p = pairOf(ccy, x);
       return { base: p[0], quote: p[1], gap: pairGap(p[0], p[1]) };
     });
-    if (!list.length) return null;
     list.sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); });
+    return list;
+  }
+  function gapClass(gap) { return Math.abs(gap) < 0.5 ? 'mixed' : gap > 0 ? 'bull' : 'bear'; }
+  /* Today: under each strength gauge, that currency's three biggest pairs (demo, Rami 2026-12-12). */
+  function gaugePairs(ccy) {
+    var list = basketList(ccy);
+    if (!list.length) return null;
+    var ul = el('ul', 'gt-pairs');
+    list.slice(0, 3).forEach(function (p) {
+      var li = el('li');
+      var a = el('a', 'gp-row');
+      a.href = '#fx/' + p.base + p.quote;
+      var cls = gapClass(p.gap);
+      a.setAttribute('aria-label', p.base + '/' + p.quote + ': ' + (cls === 'mixed' ? 'about even'
+        : (p.gap > 0 ? p.base : p.quote) + ' stronger by ' + Math.abs(p.gap).toFixed(1) + ' points'));
+      a.appendChild(el('span', 'gp-name', p.base + '/' + p.quote));
+      var g = el('span', 'gp-gap mono ' + cls);
+      g.appendChild(trendIcon(cls));
+      g.appendChild(document.createTextNode(Math.abs(p.gap).toFixed(1)));
+      a.appendChild(g);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    var li = el('li');
+    var more = el('a', 'gp-more', 'All ' + list.length + ' pairs →');
+    more.href = '#fx/' + ccy;
+    li.appendChild(more);
+    ul.appendChild(li);
+    return ul;
+  }
+  function basketRow(c) {
+    loadMarkets();
+    var list = basketList(c.ccy);
+    if (!list.length) return null;
     var row = hubRow('hub-basket', c.ccy + ' pairs');
     var ol = row.querySelector('ol');
     list.forEach(function (p) {

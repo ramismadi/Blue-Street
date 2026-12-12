@@ -585,6 +585,18 @@ a.chip:hover { border-color: var(--accent-2); background: var(--accent-wash); }
 .gt-score { font-size: 1.15rem; font-weight: 700; color: var(--ink-2); }
 .gauge-tile.pos .gt-score { color: var(--bull); }
 .gauge-tile.neg .gt-score { color: var(--bear); }
+/* Pairs under each gauge (demo, Rami 2026-12-12) */
+.t-gauges > li.has-pairs { width: 150px; flex-direction: column; gap: 8px; }
+.gt-pairs { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; }
+.gt-pairs > li + li { border-top: 1px solid var(--line); }
+.gp-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 2px; text-decoration: none; color: var(--ink); font-size: 0.82rem; font-weight: 600; }
+.gp-row:hover .gp-name { color: var(--accent); }
+.gp-gap { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 700; }
+.gp-gap .trend-ico { width: 14px; height: 9px; }
+.gp-gap.bull { color: var(--bull); }
+.gp-gap.bear { color: var(--bear); }
+.gp-gap.mixed { color: var(--ink-3); }
+.gp-more { display: block; padding: 6px 2px 0; font-size: 0.76rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 
 /* Phones: tighter, so the read and both rows fit above the bottom tab bar. */
 @media (max-width: 640px) {
@@ -601,6 +613,7 @@ a.chip:hover { border-color: var(--accent-2); background: var(--accent-wash); }
   .nt-body { padding: 10px 14px 12px; gap: 6px; }
   .nt-hl { font-size: 0.94rem; }
   .t-gauges > li { width: 100px; }
+  .t-gauges > li.has-pairs { width: 128px; }
   .gauge-tile { padding: 10px 8px 8px; }
   .gauge { max-width: 84px; }
   .gt-score { font-size: 1.02rem; }
