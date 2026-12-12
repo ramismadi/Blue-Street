@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Street — Global fundamentals for FX</title>
 <meta name="description" content="Blue Street: a premium FX macro desk — the daily story behind the moves, a six-pillar macro engine, central-bank scorecard, calendar and news.">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=161">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=161">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=162">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=162">
 <meta name="theme-color" content="#0a84ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,14 +19,14 @@
 <meta property="og:description" content="The daily story behind FX moves: macro drivers, central banks, calendar and every headline read for currencies.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramismadi.github.io/Blue-Street/">
-<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=161">
+<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=162">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=161">
+<link rel="stylesheet" href="assets/style.css?v=162">
 <script>
   /* Apply the saved theme before first paint (no flash). */
   try {
@@ -46,8 +46,8 @@
     if (localStorage.getItem('bluestreet-nav-collapsed') === '1') document.documentElement.setAttribute('data-nav-collapsed', '');
   } catch (e) {}
 </script>
-<script src="assets/cot.js?v=161" defer></script>
-<script src="assets/app.js?v=161" defer></script>
+<script src="assets/cot.js?v=162" defer></script>
+<script src="assets/app.js?v=162" defer></script>
 </head>
 <body>
 <!-- Loading splash: the full sign logo on brand blue (from tools/brand-build.py), removed by app.js once the edition renders -->
@@ -67,6 +67,9 @@
       <span class="edition">Edition <b id="edition-date">—</b><span id="edition-name"></span></span>
       <span class="clock mono" id="clock-utc" title="Your local time">--:--</span>
       <span id="sessions" class="sessions" aria-label="FX session status"></span>
+      <a class="mode-btn help-btn" id="help-btn" href="#about/guide" aria-label="Help: how to read Blue Street" title="Help">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.7.4c0 1.3-1.9 1.6-1.9 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.9" fill="currentColor"/></svg>
+      </a>
       <button type="button" class="mode-btn nav-btn" id="nav-btn" aria-pressed="false" aria-controls="sidenav" aria-label="Side menu" title="Show the sections as a side menu">
         <svg class="ico-menu" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
         <svg class="ico-gear" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -279,19 +282,29 @@
   </section>
 
   <!-- ============ ABOUT & HELP (#about, #about/<page>; Rami, 2026-11-09) ============
-       Reached from the footer on every page and, on phones, the settings menu. -->
+       Reached from the footer on every page, the help button in the masthead
+       (computers and tablets) and, on phones, the settings menu. Contact and
+       Feedback pages stay in the file but out of the menus until they exist. -->
   <section class="view info" id="view-about" role="region" aria-label="About and help" hidden>
-    <nav class="info-nav" id="info-nav" aria-label="About and help">
-      <a href="#about" data-page="about">About</a>
-      <a href="#about/method" data-page="method">How the scores work</a>
-      <a href="#about/faq" data-page="faq">FAQ</a>
-      <a href="#about/schedule" data-page="schedule">Update schedule</a>
-      <a href="#about/sources" data-page="sources">Sources</a>
-      <a href="#about/new" data-page="new">What&rsquo;s new</a>
-      <a href="#about/privacy" data-page="privacy">Privacy &amp; disclaimer</a>
-      <a href="#about/contact" data-page="contact">Contact</a>
-      <a href="#about/feedback" data-page="feedback">Feedback</a>
-    </nav>
+    <!-- Grouped like the help areas of big news sites: about the site, help
+         using it, the fine print (Rami, 2026-12-12). On phones the list folds
+         into a "page picker" button instead of a sideways strip. -->
+    <details class="info-picker" id="info-picker" open>
+      <summary class="info-picker-btn"><span class="ip-kicker">About &amp; help</span><span class="ip-current" id="info-current">About Blue Street</span></summary>
+      <nav class="info-nav" id="info-nav" aria-label="About and help">
+        <p class="info-group">About Blue Street</p>
+        <a href="#about" data-page="about">What Blue Street is</a>
+        <a href="#about/method" data-page="method">How the scores work</a>
+        <a href="#about/new" data-page="new">What&rsquo;s new</a>
+        <p class="info-group">Help</p>
+        <a href="#about/guide" data-page="guide">Guide to the site</a>
+        <a href="#about/faq" data-page="faq">Questions and answers</a>
+        <a href="#about/schedule" data-page="schedule">Update schedule</a>
+        <a href="#about/sources" data-page="sources">Sources</a>
+        <p class="info-group">Fine print</p>
+        <a href="#about/privacy" data-page="privacy">Privacy &amp; disclaimer</a>
+      </nav>
+    </details>
 
     <article class="info-page card gl-scope" data-page="about">
       <p class="kicker">About</p>
@@ -311,6 +324,12 @@
       <p>Traders who want a fundamental view behind their charts, and anyone who wants to understand why currencies move without wading through raw data.</p>
       <h2>How it&rsquo;s made</h2>
       <p>Blue Street is an independent project, written and updated around the clock by AI assistants working from public data, under a trader&rsquo;s direction. Every story links to its sources.</p>
+      <h2>New here? Start with these</h2>
+      <div class="info-links">
+        <a href="#about/guide"><b>Guide to the site</b><span>What each tab shows and how to read it.</span></a>
+        <a href="#about/method"><b>How the scores work</b><span>What the &minus;10 to +10 strength score adds up.</span></a>
+        <a href="#about/schedule"><b>Update schedule</b><span>When each edition lands, and which one is next.</span></a>
+      </div>
     </article>
 
     <article class="info-page card gl-scope" data-page="method" hidden>
@@ -338,10 +357,65 @@
       <p>The score is a summary of the evidence, not a forecast and not a trade signal. Prices can move against the fundamentals for weeks, especially around big news.</p>
     </article>
 
+    <article class="info-page card gl-scope" data-page="guide" hidden>
+      <p class="kicker">Guide to the site</p>
+      <h1 class="display">How to read Blue Street</h1>
+      <p class="lede">Five tabs, each answering one question. Read Today first; go deeper only where you need to.</p>
+
+      <ol class="guide-steps">
+        <li>
+          <a class="gs-head" href="./" data-home><span class="gs-n">1</span><b>Today</b><span class="gs-q">What changed, and does it matter?</span></a>
+          <p><b>Today&rsquo;s read</b> at the top is the edition in one or two sentences. Under it: the top headlines, one card per currency with what moved it, and a strength gauge for each currency. The line under Today&rsquo;s read says which edition you&rsquo;re reading, how old it is and when the next one lands.</p>
+        </li>
+        <li>
+          <a class="gs-head" href="#fx"><span class="gs-n">2</span><b>Currencies</b><span class="gs-q">Where does each currency stand?</span></a>
+          <p>The <b>strength board</b> ranks the eight currencies by their score, strongest first. Tap one for its own page: the score and how it&rsquo;s built, key numbers, its central bank, its news and the full story. The <b>pair picker</b> starts from your view (&ldquo;I&rsquo;m bullish on the yen&rdquo;) and shows which pairs fit it and why.</p>
+        </li>
+        <li>
+          <a class="gs-head" href="#news"><span class="gs-n">3</span><b>News</b><span class="gs-q">What&rsquo;s happening right now?</span></a>
+          <p>Headlines from major publishers, read about ten times a day. Each one says in plain words what happened and which currencies it pushes, and which way. Filter by currency at the top; tap a story for the whole read and a link to the publisher.</p>
+        </li>
+        <li>
+          <a class="gs-head" href="#learn"><span class="gs-n">4</span><b>Learn</b><span class="gs-q">Why do currencies move?</span></a>
+          <p>The seven drivers behind every score, each with today&rsquo;s read, plus short lessons on the releases that matter, central banks and how to read this site. Words with a dotted underline anywhere on the site open a short definition.</p>
+        </li>
+        <li>
+          <a class="gs-head" href="#calendar"><span class="gs-n">5</span><b>Calendar</b><span class="gs-q">What&rsquo;s coming up?</span></a>
+          <p>Every central bank&rsquo;s next decision, then the week&rsquo;s data releases with what&rsquo;s expected. Tap a release to see what it is, what came out last time and what it could do. Times show in your own time zone; you can switch it.</p>
+        </li>
+      </ol>
+
+      <h2>The marks you&rsquo;ll see</h2>
+      <dl class="guide-keys">
+        <div><dt><span class="gk gk-score">+4</span>Strength score</dt><dd>How much of the evidence favours a currency right now, from &minus;10 to +10, measured against the other seven. Not a forecast.</dd></div>
+        <div><dt><span class="gk gk-up">&uarr;</span><span class="gk gk-down">&darr;</span>Arrows on a headline</dt><dd>Which way that story pushes each currency it touches. It&rsquo;s the push from one story, not a call on the currency.</dd></div>
+        <div><dt><span class="gk gk-up">Supports</span><span class="gk gk-down">Weighs</span></dt><dd>On a currency page, whether a driver is a reason for the currency to be stronger (supports) or weaker (weighs).</dd></div>
+        <div><dt><span class="gk gk-neutral">Hawkish</span><span class="gk gk-neutral">Dovish</span></dt><dd>A central bank whose next likely move is a rate rise is hawkish; one leaning to a cut is dovish. Neither is neutral.</dd></div>
+      </dl>
+
+      <h2>Reading an edition</h2>
+      <p>Every currency&rsquo;s story follows the same four steps: <b>the story so far</b> (the background), <b>what changed</b>, <b>what it means</b>, and <b>what&rsquo;s next</b>, with the times of anything coming up. Each one ends with its sources.</p>
+
+      <h2>Still stuck?</h2>
+      <p>Try the <a href="#about/faq">questions and answers</a>, or see <a href="#about/schedule">when the next edition lands</a>.</p>
+    </article>
+
     <article class="info-page card gl-scope" data-page="faq" hidden>
       <p class="kicker">FAQ</p>
       <h1 class="display">Questions and answers</h1>
       <div class="faq">
+        <details>
+          <summary>Where do I start?</summary>
+          <p>Read Today first: the top line is the whole edition in a sentence or two. Then open the currency you trade. The <a href="#about/guide">guide to the site</a> walks through every tab.</p>
+        </details>
+        <details>
+          <summary>Which edition am I reading?</summary>
+          <p>The line under Today&rsquo;s read names it (London open, New York open, New York close or the weekend edition), how old it is and when the next one lands. On computers the top bar shows the edition and its date on every page.</p>
+        </details>
+        <details>
+          <summary>What time zone are the times in?</summary>
+          <p>The calendar and the clock at the top use your own time zone. The <a href="#about/schedule">update schedule</a> is set in US Central Time, the clock the editions run on, and shows your own time beside it.</p>
+        </details>
         <details>
           <summary>Is this trading advice?</summary>
           <p>No. Blue Street is market context only. It explains what&rsquo;s driving currencies; it never tells you what to trade.</p>
@@ -388,7 +462,7 @@
         </details>
         <details>
           <summary>How do I suggest something or report a mistake?</summary>
-          <p>A <a href="#about/feedback">feedback</a> form is coming soon.</p>
+          <p>There&rsquo;s no feedback form yet. It&rsquo;s on the list, and this answer will say where to find it once it&rsquo;s live.</p>
         </details>
       </div>
     </article>
@@ -396,9 +470,14 @@
     <article class="info-page card gl-scope" data-page="schedule" hidden>
       <p class="kicker">Update schedule</p>
       <h1 class="display">When Blue Street updates</h1>
-      <p class="lede">All times are US Central Time (CT). Each edition is ready by the time shown.</p>
+      <p class="lede">All times are US Central Time (CT), the clock the editions run on. Each edition is ready by the time shown.</p>
+      <div class="sched-live" id="sched-live" hidden>
+        <p class="sl-next" id="sl-next"></p>
+        <div class="sl-day" id="sl-day" aria-hidden="true"></div>
+        <p class="sl-note" id="sl-note"></p>
+      </div>
       <h2>Weekdays</h2>
-      <ul class="sched">
+      <ul class="sched" id="sched-weekdays">
         <li><b>2:00 AM</b><span><b>London open.</b> What happened overnight in Asia and what&rsquo;s ahead for the day.</span></li>
         <li><b>8:30 AM</b><span><b>New York open.</b> What the morning&rsquo;s news and the 7:30 AM US data did, before New York gets going.</span></li>
         <li><b>4:00 PM</b><span><b>New York close.</b> What the day did.</span></li>
@@ -432,6 +511,13 @@
     <article class="info-page card" data-page="new" hidden>
       <p class="kicker">What&rsquo;s new</p>
       <h1 class="display">Recent changes</h1>
+      <h2>December 12, 2026</h2>
+      <ul>
+        <li>About &amp; help is sorted into three groups (about the site, help, fine print), with a help button at the top of the page on computers.</li>
+        <li>A new guide to the site explains what each tab shows and what the marks mean.</li>
+        <li>The update schedule shows today&rsquo;s editions on a timeline, which one is next, and the times in your own time zone.</li>
+        <li>On phones, About &amp; help pages are picked from one tidy list instead of a sideways row.</li>
+      </ul>
       <h2>December 8, 2026</h2>
       <ul>
         <li>Learn is easier to browse: a topic row at the top, small driver tiles, each topic in its own section, and a searchable glossary.</li>
@@ -530,23 +616,22 @@
         <a class="foot-logo" href="./" data-home aria-label="Blue Street, back to Today">BLUE<span class="wm-st" aria-hidden="true">ST</span></a>
         <p>Global fundamentals for FX, in plain words.</p>
       </div>
-      <nav class="foot-col" aria-label="Blue Street">
-        <h2>Blue Street</h2>
-        <a href="#about">About</a>
+      <nav class="foot-col" aria-label="About Blue Street">
+        <h2>About</h2>
+        <a href="#about">What Blue Street is</a>
         <a href="#about/method">How the scores work</a>
         <a href="#learn">Learn: the drivers</a>
         <a href="#about/new">What&rsquo;s new</a>
       </nav>
       <nav class="foot-col" aria-label="Help">
         <h2>Help</h2>
-        <a href="#about/faq">FAQ</a>
+        <a href="#about/guide">Guide to the site</a>
+        <a href="#about/faq">Questions and answers</a>
         <a href="#about/schedule">Update schedule</a>
         <a href="#about/sources">Sources</a>
       </nav>
-      <nav class="foot-col" aria-label="Contact">
-        <h2>Contact</h2>
-        <a href="#about/contact">Contact <span class="soon-tag">Soon</span></a>
-        <a href="#about/feedback">Feedback <span class="soon-tag">Soon</span></a>
+      <nav class="foot-col" aria-label="Fine print">
+        <h2>Fine print</h2>
         <a href="#about/privacy">Privacy &amp; disclaimer</a>
       </nav>
     </div>
