@@ -585,6 +585,18 @@ a.chip:hover { border-color: var(--accent-2); background: var(--accent-wash); }
 .gt-score { font-size: 1.15rem; font-weight: 700; color: var(--ink-2); }
 .gauge-tile.pos .gt-score { color: var(--bull); }
 .gauge-tile.neg .gt-score { color: var(--bear); }
+/* Pairs under each gauge (demo, Rami 2026-12-12) */
+.t-gauges > li.has-pairs { width: 150px; flex-direction: column; gap: 8px; }
+.gt-pairs { list-style: none; margin: 0; padding: 0 2px; display: flex; flex-direction: column; }
+.gt-pairs > li + li { border-top: 1px solid var(--line); }
+.gp-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 2px; text-decoration: none; color: var(--ink); font-size: 0.82rem; font-weight: 600; }
+.gp-row:hover .gp-name { color: var(--accent); }
+.gp-gap { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 700; }
+.gp-gap .trend-ico { width: 14px; height: 9px; }
+.gp-gap.bull { color: var(--bull); }
+.gp-gap.bear { color: var(--bear); }
+.gp-gap.mixed { color: var(--ink-3); }
+.gp-more { display: block; padding: 6px 2px 0; font-size: 0.76rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 
 /* Phones: tighter, so the read and both rows fit above the bottom tab bar. */
 @media (max-width: 640px) {
@@ -601,6 +613,7 @@ a.chip:hover { border-color: var(--accent-2); background: var(--accent-wash); }
   .nt-body { padding: 10px 14px 12px; gap: 6px; }
   .nt-hl { font-size: 0.94rem; }
   .t-gauges > li { width: 100px; }
+  .t-gauges > li.has-pairs { width: 128px; }
   .gauge-tile { padding: 10px 8px 8px; }
   .gauge { max-width: 84px; }
   .gt-score { font-size: 1.02rem; }
@@ -768,6 +781,54 @@ a.metric:hover { border-color: var(--accent-2); }
 .pw-pair:hover { border-color: var(--accent-2); }
 .pw-pair:hover .pb-pair { color: var(--accent); }
 .hub-pairs > .meta { margin: 10px 0 0; }
+
+/* Currency pairs (demo, Rami 2026-12-12): a currency's basket, and a pair's own page */
+#hub-basket > li { width: 158px; }
+.pair-card { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+.pair-card:hover { border-color: var(--accent-2); }
+.pair-card:hover .pc-top b { color: var(--accent); }
+.pc-top { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+.pc-flags { display: inline-flex; align-items: center; flex: none; }
+.pc-flags .flag { width: 18px; height: 13.5px; border-radius: 2px; box-shadow: 0 0 0 1.5px var(--surface); }
+.pc-flags .flag + .flag { margin-left: -6px; }
+.pc-gap { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 1.25rem; font-weight: 600; }
+.pc-gap .trend-ico { width: 18px; height: 11px; }
+.pc-gap.bull { color: var(--bull); }
+.pc-gap.bear { color: var(--bear); }
+.pc-gap.mixed { color: var(--ink-3); }
+.pc-lean { font-size: 0.8rem; color: var(--ink-2); }
+.pc-px { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3); white-space: pre; }
+.pair-head .hh-name .pc-flags .flag { width: 36px; height: 27px; border-radius: 3px; }
+.pair-head .hh-name .pc-flags .flag + .flag { margin-left: -10px; }
+.ph-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 0; }
+.ph-px { font-size: 1.5rem; font-weight: 600; color: var(--ink); }
+.ph-chg { font-size: 0.85rem; color: var(--ink-3); }
+.ph-chg.up, .pf-score.up { color: var(--bull); }
+.ph-chg.dn, .pf-score.dn { color: var(--bear); }
+.pair-face { padding: 10px 24px 16px; }
+.pf-row { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr) 3.4em; align-items: center; gap: 16px; padding: 12px 0; text-decoration: none; color: var(--ink); }
+.pf-row + .pf-row { border-top: 1px solid var(--line); }
+.pf-row:hover .pf-name span { color: var(--accent); }
+.pf-name { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 0.95rem; }
+.pf-name .flag { width: 20px; height: 15px; border-radius: 2px; flex: none; }
+.pf-row .dbar { height: 12px; border-radius: 6px; }
+.pf-score { text-align: right; font-size: 1.05rem; }
+.pf-gap { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+.pair-drv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pair-drv a { display: flex; flex-direction: column; gap: 5px; padding: 14px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.pd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pd-name { font-weight: 700; font-size: 0.95rem; }
+.pair-drv .pt-tag .flag { width: 14px; height: 10.5px; border-radius: 1px; }
+.pd-note { font-family: var(--serif); font-size: 0.98rem; line-height: 1.45; }
+.pd-more { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.pair-drv a:hover .pd-name { color: var(--accent); }
+.pair-foot { margin: 4px 0 0; }
+@media (max-width: 760px) {
+  #hub-basket > li { width: 142px; }
+  .pair-face { padding: 6px 16px 14px; }
+  .pf-row { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 3em; gap: 10px; }
+  .pf-name { font-size: 0.88rem; }
+}
 
 @media (max-width: 640px) {
   #fx-detail { gap: 18px; }
