@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '163';
+  var ASSET_VERSION = '164';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -664,6 +664,7 @@
     if (tab === 'learn' && h[1] && learn.byId[h[1]]) return learn.byId[h[1]].title + ' — Blue Street';
     if (tab === 'about' && h[1] && INFO_TITLES[h[1]]) return INFO_TITLES[h[1]] + ' — Blue Street';
     var sub = (h[1] || '').toUpperCase();
+    if (tab === 'fx' && /^[A-Z]{6}$/.test(sub)) return sub.slice(0, 3) + '/' + sub.slice(3) + ' — Blue Street';
     if ((tab === 'fx' || tab === 'news' || tab === 'positioning') && /^[A-Z]{3}$/.test(sub)) {
       t = (sub === 'XAU' ? 'Gold' : sub === 'OIL' ? 'Oil' : sub) + (tab === 'fx' ? '' : ' · ' + t);
     }
@@ -3777,6 +3778,16 @@
 
   function renderFxDetail(ranked, max) {
     var box = $('#fx-detail'), view = $('#view-fx');
+    var pr = pairFromFocus(fx.focus);
+    if (pr) {   // a pair's own page, e.g. #fx/EURUSD (demo, Rami 2026-12-12)
+      if (view) view.classList.add('hub-on');
+      box.hidden = false;
+      box.textContent = '';
+      renderPairDetail(box, pr);
+      initStrips();
+      updateStripNav();
+      return;
+    }
     var c = fxGet(fx.focus);
     var on = c ? true : renderMarketDetail(box);
     if (view) view.classList.toggle('hub-on', !!on);
@@ -3789,6 +3800,10 @@
     // 1. Header: name, one plain line, the gauge (no board rank: Rami, 2026-11-09).
     var line = plainNote(c.summary) ? firstSentences(c.summary, 2, 45) : (ch ? firstSentences(ch.teaser || '', 2, 45) : '');
     box.appendChild(hubHeader(c.ccy, c.name, { read: line, score: sc, breakdown: scoreParts(c) }));
+
+    // 1b. Its basket of pairs (demo, Rami 2026-12-12): each opens the pair's page.
+    var basket = basketRow(c);
+    if (basket) box.appendChild(basket);
 
     // 2. Quick metrics.
     var mrow = hubRow('hub-metrics', 'At a glance');
@@ -3913,6 +3928,199 @@
 
     initStrips();
     updateStripNav();
+  }
+
+  /* ---------------- currency pairs (demo, Rami 2026-12-12) ----------------
+     Each currency page shows its basket: the seven pairs it trades in, as
+     cards saying which side the evidence favours and by how much. A card
+     opens the pair's own page (#fx/EURUSD): where the price is and one plain
+     line on why, the two scores facing each other, the two or three drivers
+     doing most of the work (each into its Learn page), and headlines from
+     both sides. Light and scannable; evidence, not a call. */
+  var mkt = { data: null, loading: false };
+  function loadMarkets() {
+    if (mkt.data || mkt.loading) return;
+    mkt.loading = true;
+    fetchJSON('data/markets.json').then(function (d) {
+      mkt.data = d || { levels: [] };
+      if (location.hash.indexOf('#fx/') === 0) renderFx();
+    }).catch(function () { mkt.data = { levels: [] }; });
+  }
+  function pairLevel(base, quote) {
+    var l = (mkt.data && mkt.data.levels) || [];
+    for (var i = 0; i < l.length; i++) if (l[i] && l[i].id === base + quote) return l[i];
+    return null;
+  }
+  function pairOf(a, b) {   // market quoting: the higher-priority currency is the base
+    return PRIORITY.indexOf(a) < PRIORITY.indexOf(b) ? [a, b] : [b, a];
+  }
+  function pairFromFocus(f) {
+    if (!/^[A-Z]{6}$/.test(f || '')) return null;
+    var a = f.slice(0, 3), b = f.slice(3);
+    if (a === b || !fxGet(a) || !fxGet(b)) return null;
+    var p = pairOf(a, b);
+    return { base: p[0], quote: p[1], code: p[0] + p[1], name: p[0] + '/' + p[1] };
+  }
+  function pairGap(base, quote) {
+    return Math.round((fxScore(fxGet(base)) - fxScore(fxGet(quote))) * 10) / 10;
+  }
+  function pairPrice(lv) {
+    if (!lv || lv.value == null || !isFinite(+lv.value)) return '';
+    var v = +lv.value;
+    return v >= 20 ? v.toFixed(2) : v.toFixed(4);
+  }
+  function pairChg(lv) {
+    if (!lv || lv.chg_pct == null || !isFinite(+lv.chg_pct)) return null;
+    return Math.round(+lv.chg_pct * 100) / 100;
+  }
+  function pairFlags(base, quote) {
+    var f = el('span', 'pc-flags');
+    f.appendChild(flagEl(base));
+    f.appendChild(flagEl(quote));
+    return f;
+  }
+  // Each driver's pull on the pair: the base's points minus the quote's.
+  function pairDrivers(B, Q) {
+    return PILLARS.map(function (k) {
+      var db = (B.drivers || {})[k[0]], dq = (Q.drivers || {})[k[0]];
+      if ((db && db.counted === false) || (dq && dq.counted === false)) return null;
+      var vb = db ? +db.score || 0 : 0, vq = dq ? +dq.score || 0 : 0;
+      return { id: k[0], name: k[1], db: db, dq: dq, vb: vb, vq: vq, diff: Math.round((vb - vq) * 10) / 10 };
+    }).filter(function (x) { return x && x.diff; })
+      .sort(function (a, b) { return Math.abs(b.diff) - Math.abs(a.diff); });
+  }
+  function basketRow(c) {
+    loadMarkets();
+    var list = PRIORITY.filter(function (x) { return x !== c.ccy && fxGet(x); }).map(function (x) {
+      var p = pairOf(c.ccy, x);
+      return { base: p[0], quote: p[1], gap: pairGap(p[0], p[1]) };
+    });
+    if (!list.length) return null;
+    list.sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); });
+    var row = hubRow('hub-basket', c.ccy + ' pairs');
+    var ol = row.querySelector('ol');
+    list.forEach(function (p) {
+      var li = el('li');
+      var a = el('a', 'pair-card card');
+      a.href = '#fx/' + p.base + p.quote;
+      var top = el('span', 'pc-top');
+      top.appendChild(pairFlags(p.base, p.quote));
+      top.appendChild(el('b', null, p.base + '/' + p.quote));
+      a.appendChild(top);
+      var cls = Math.abs(p.gap) < 0.5 ? 'mixed' : p.gap > 0 ? 'bull' : 'bear';
+      var g = el('span', 'pc-gap ' + cls);
+      g.appendChild(trendIcon(cls));
+      g.appendChild(document.createTextNode(Math.abs(p.gap).toFixed(1)));
+      a.appendChild(g);
+      a.appendChild(el('span', 'pc-lean', cls === 'mixed' ? 'About even' : (p.gap > 0 ? p.base : p.quote) + ' stronger'));
+      var lv = pairLevel(p.base, p.quote), px = pairPrice(lv), ch = pairChg(lv);
+      if (px) a.appendChild(el('span', 'pc-px', px + (ch != null ? '  ' + (ch > 0 ? '+' : ch < 0 ? '−' : '') + Math.abs(ch).toFixed(2) + '%' : '')));
+      a.setAttribute('aria-label', p.base + '/' + p.quote + ': ' + (cls === 'mixed' ? 'the evidence is about even'
+        : (p.gap > 0 ? p.base : p.quote) + ' stronger by ' + Math.abs(p.gap).toFixed(1) + ' points'));
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    return row;
+  }
+  function renderPairDetail(box, p) {
+    loadMarkets();
+    var B = fxGet(p.base), Q = fxGet(p.quote);
+    var sb = fxScore(B), sq = fxScore(Q), gap = pairGap(p.base, p.quote);
+    var even = Math.abs(gap) < 0.5, strong = gap > 0 ? B : Q, weak = gap > 0 ? Q : B;
+    var drv = pairDrivers(B, Q);
+    var back = el('a', 'more hub-back', '← ' + B.name);
+    back.href = '#fx/' + p.base;
+    box.appendChild(back);
+
+    // 1. Header: the pair, its price, and one plain line on why it's there.
+    var head = el('header', 'hub-head card pair-head');
+    var id = el('div', 'hh-id');
+    var top = el('div', 'hh-name');
+    top.appendChild(pairFlags(p.base, p.quote));
+    top.appendChild(el('h1', 'display', p.name));
+    id.appendChild(top);
+    var lv = pairLevel(p.base, p.quote), px = pairPrice(lv), ch = pairChg(lv);
+    if (px) {
+      var pr = el('p', 'ph-price');
+      pr.appendChild(el('span', 'ph-px mono', px));
+      if (ch != null) pr.appendChild(el('span', 'ph-chg mono ' + (ch > 0 ? 'up' : ch < 0 ? 'dn' : ''),
+        (ch > 0 ? '+' : ch < 0 ? '−' : '') + Math.abs(ch).toFixed(2) + '% on the day'));
+      id.appendChild(pr);
+    }
+    var lead = drv.filter(function (d) { return even ? true : (gap > 0 ? d.diff > 0 : d.diff < 0); })[0];
+    var why = even
+      ? 'The evidence is about even between the ' + inName(B.name) + ' and the ' + inName(Q.name) + ', so it gives ' + p.name + ' no clear lean.'
+      : 'The evidence favours the ' + inName(strong.name) + ' over the ' + inName(weak.name) + ' by ' + Math.abs(gap).toFixed(1) +
+        ' points' + (lead ? ', mostly on ' + lead.name.toLowerCase() : '') + ', which leans ' + p.name + (gap > 0 ? ' higher.' : ' lower.');
+    id.appendChild(el('p', 'hh-read', why));
+    head.appendChild(id);
+    box.appendChild(head);
+
+    // 2. The two scores facing each other, so the gap is plain to see.
+    var face = hubSection('The two sides', 'pair-face-sec');
+    var card = el('div', 'card pair-face');
+    var max = Math.max(4, Math.abs(sb), Math.abs(sq));
+    [[B, sb], [Q, sq]].forEach(function (x) {
+      var row = el('a', 'pf-row');
+      row.href = '#fx/' + x[0].ccy;
+      var nm = el('span', 'pf-name');
+      nm.appendChild(flagEl(x[0].ccy));
+      nm.appendChild(el('span', null, x[0].name));
+      row.appendChild(nm);
+      row.appendChild(diverging(x[1], max));
+      row.appendChild(el('b', 'pf-score mono ' + (x[1] > 0 ? 'up' : x[1] < 0 ? 'dn' : ''), x[1] === 0 ? '0' : signed(x[1])));
+      card.appendChild(row);
+    });
+    card.appendChild(el('p', 'pf-gap', even ? 'Gap: under half a point, about even.'
+      : 'Gap: ' + Math.abs(gap).toFixed(1) + ' points in the ' + inName(strong.name) + '’s favour.'));
+    face.appendChild(card);
+    box.appendChild(face);
+
+    // 3. What's driving it: the two or three drivers doing most of the work.
+    var top3 = drv.slice(0, 3);
+    if (top3.length) {
+      var ds = hubSection('What’s driving it', 'pair-drv-sec');
+      var ul = el('ul', 'pair-drv');
+      top3.forEach(function (d) {
+        var fav = d.diff > 0 ? B : Q, oth = d.diff > 0 ? Q : B;
+        var dFav = d.diff > 0 ? d.db : d.dq, dOth = d.diff > 0 ? d.dq : d.db;
+        var vFav = d.diff > 0 ? d.vb : d.vq;
+        var note = vFav > 0 && driverNote(dFav) ? driverNote(dFav) : driverNote(dOth) || driverNote(dFav);
+        var li = el('li');
+        var a = el('a');
+        a.href = driverHref(d.id);
+        var hd = el('span', 'pd-head');
+        hd.appendChild(el('span', 'pd-name', d.name));
+        var tag = el('span', 'pt-tag ' + (d.diff > 0 ? 'bull' : 'bear'));
+        tag.appendChild(flagEl(fav.ccy));
+        tag.appendChild(document.createTextNode('Favours ' + fav.ccy));
+        hd.appendChild(tag);
+        a.appendChild(hd);
+        if (note) a.appendChild(el('span', 'pd-note', sentence(note.charAt(0).toUpperCase() + note.slice(1))));
+        a.appendChild(el('span', 'pd-more', 'How ' + d.name.toLowerCase() + ' move currencies →'));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      ds.appendChild(ul);
+      box.appendChild(ds);
+    }
+
+    // 4. Headlines from both sides: stories touching both first.
+    var items = ((news.data && news.data.items) || []).filter(function (it) {
+      return it && it.headline && (it.ts || it.date) && (newsTouches(it, p.base) || newsTouches(it, p.quote));
+    });
+    items.sort(function (a, b) {
+      var ab = (newsTouches(a, p.base) && newsTouches(a, p.quote)) ? 1 : 0, bb = (newsTouches(b, p.base) && newsTouches(b, p.quote)) ? 1 : 0;
+      return (bb - ab) || (newsTime(b) - newsTime(a));
+    });
+    if (items.length) {
+      var nr = hubRow('pair-news', p.name + ' in the news', ['All news →', '#news']);
+      var nol = nr.querySelector('ol');
+      nol.classList.add('t-news');
+      items.slice(0, 8).forEach(function (it) { nol.appendChild(newsTile(it)); });
+      box.appendChild(nr);
+    }
+    box.appendChild(el('p', 'meta pair-foot', 'Evidence, not a call. Scores are from the latest edition' + (px ? '; the price is from its close.' : '.')));
   }
 
   /* Score trend over editions; needs at least two points to draw. */
