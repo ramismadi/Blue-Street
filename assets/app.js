@@ -1216,7 +1216,7 @@
       .formatToParts(d).forEach(function (x) { parts[x.type] = x.value; });
     return parts;
   }
-  function fmtClock(h, m) {
+  function schedClock(h, m) {
     return (h % 12 || 12) + ':' + pad2(m) + (h < 12 ? ' AM' : ' PM');
   }
   function fmtLeft(ms) {
@@ -1245,7 +1245,7 @@
     function local(h, m) {
       if (!shift) return '';
       var t = ((h * 60 + m + shift) % 1440 + 1440) % 1440;
-      return fmtClock(Math.floor(t / 60), t % 60) + ' your time';
+      return schedClock(Math.floor(t / 60), t % 60) + ' your time';
     }
     var nx = nextEdition(now, lastEditionIso);
     var nxMin = -1;
@@ -1278,12 +1278,12 @@
       var li = el('li', 'sl-card ' + state);
       li.appendChild(el('span', 'sl-state', state === 'next' ? 'Next' : state === 'done' ? 'Out' : 'Later today'));
       li.appendChild(el('b', null, sl[2]));
-      li.appendChild(el('span', 'sl-time', fmtClock(sl[0], sl[1]) + ' CT'));
+      li.appendChild(el('span', 'sl-time', schedClock(sl[0], sl[1]) + ' CT'));
       var lt = local(sl[0], sl[1]);
       if (lt) li.appendChild(el('span', 'sl-local', lt));
       cards.appendChild(li);
     });
-    var nowLbl = el('p', 'sl-nowlbl', 'Now: ' + fmtClock(parseInt(cp.hour, 10) % 24, +cp.minute) + ' CT, ' +
+    var nowLbl = el('p', 'sl-nowlbl', 'Now: ' + schedClock(parseInt(cp.hour, 10) % 24, +cp.minute) + ' CT, ' +
       (weekend ? 'the weekend (currency markets are closed)' : cp.weekday === 'Fri' && nowMin >= 960 ? 'Friday after the close' : 'a trading day'));
     line.appendChild(track);
     line.appendChild(cards);
@@ -1298,7 +1298,7 @@
       var np2 = chicagoParts(nx), today = np2.day === cp.day;
       var whenTxt = (today ? 'ready by ' : 'ready ' + np2.weekday.replace('Sat', 'Saturday').replace('Sun', 'Sunday').replace('Mon', 'Monday')
         .replace('Tue', 'Tuesday').replace('Wed', 'Wednesday').replace('Thu', 'Thursday').replace('Fri', 'Friday') + ' by ') +
-        fmtClock(parseInt(np2.hour, 10) % 24, +np2.minute) + ' CT';
+        schedClock(parseInt(np2.hour, 10) % 24, +np2.minute) + ' CT';
       var lt2 = local(parseInt(np2.hour, 10) % 24, +np2.minute);
       head.appendChild(el('span', 'sl-when', whenTxt + (lt2 ? ' (' + lt2 + ')' : '') + ', in ' + fmtLeft(nx - now) + '.'));
     }
