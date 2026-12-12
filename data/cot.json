@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T02:56:00.163Z",
- "report_date": "2026-12-01",
+ "updated": "2026-12-12T11:12:22.879Z",
+ "report_date": "2026-12-08",
  "method": "flip = (long − short) / open interest × 100; percentile = mid-rank vs all weekly history since Jan 2015; positive flip = net long (betting the market rises); split = hedge funds and real money on opposite sides; zones (for the engine signal): ≥90 very bullish, ≥60 bullish, ≤40 bearish, ≤10 very bearish, otherwise neutral; signal (hedge funds): very bullish −1, very bearish +1, else 0",
  "sources": [
   {
@@ -22,55 +22,49 @@
    "contract": "ICE US Dollar Index",
    "code": "098662",
    "long_means": "dollar up against a basket of majors",
-   "as_of": "2026-12-01",
-   "oi": 52686,
+   "as_of": "2026-12-08",
+   "oi": 53106,
    "hf": {
-    "net": -1546,
-    "long": 18752,
-    "short": 20298,
-    "flip": -2.93,
-    "pct": 43.8,
-    "zone": "neutral",
+    "net": -3780,
+    "long": 15798,
+    "short": 19578,
+    "flip": -7.12,
+    "pct": 39.2,
+    "zone": "bearish",
     "z": {
-     "all": -0.06,
-     "y10": -0.08,
-     "y1": 0.24
+     "all": -0.25,
+     "y10": -0.26,
+     "y1": -0.13
     },
-    "range12": 41,
-    "chg1": -981,
-    "chg4": -4857,
-    "weeks": 622,
+    "range12": 9,
+    "chg1": -2234,
+    "chg4": -6630,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": 19554,
-    "long": 21793,
-    "short": 2239,
-    "flip": 37.11,
-    "pct": 79.7,
+    "net": 21735,
+    "long": 23550,
+    "short": 1815,
+    "flip": 40.93,
+    "pct": 86.4,
     "zone": "bullish",
     "z": {
-     "all": 0.87,
-     "y10": 0.78,
-     "y1": 0.75
+     "all": 1.08,
+     "y10": 0.99,
+     "y1": 0.95
     },
     "range12": 100,
-    "chg1": 1173,
-    "chg4": 2734,
-    "weeks": 622,
+    "chg1": 2181,
+    "chg4": 5291,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -13656,
-     "oi": 50285,
-     "rm": 16601
-    },
     {
      "d": "2026-06-16",
      "hf": -1870,
@@ -220,6 +214,12 @@
      "hf": -1546,
      "oi": 52686,
      "rm": 19554
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -3780,
+     "oi": 53106,
+     "rm": 21735
     }
    ],
    "summary": "Hedge funds are leaning against the dollar. Over the past month they flipped from betting for the dollar to betting against it."
@@ -233,55 +233,49 @@
    "contract": "CME Euro FX",
    "code": "099741",
    "long_means": "euro up against the dollar",
-   "as_of": "2026-12-01",
-   "oi": 914133,
+   "as_of": "2026-12-08",
+   "oi": 911914,
    "hf": {
-    "net": -62701,
-    "long": 125459,
-    "short": 188160,
-    "flip": -6.86,
-    "pct": 38.8,
+    "net": -81580,
+    "long": 106604,
+    "short": 188184,
+    "flip": -8.95,
+    "pct": 34.8,
     "zone": "bearish",
     "z": {
-     "all": 0.06,
-     "y10": -0.31,
-     "y1": -1.12
+     "all": -0.13,
+     "y10": -0.56,
+     "y1": -1.49
     },
-    "range12": 31,
-    "chg1": -6478,
-    "chg4": 15858,
-    "weeks": 622,
+    "range12": 0,
+    "chg1": -18879,
+    "chg4": -9904,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": 188237,
-    "long": 482677,
-    "short": 294440,
-    "flip": 20.59,
-    "pct": 21.1,
+    "net": 241488,
+    "long": 491449,
+    "short": 249961,
+    "flip": 26.48,
+    "pct": 35.9,
     "zone": "bearish",
     "z": {
-     "all": -0.52,
-     "y10": -1.42,
-     "y1": -1.45
+     "all": -0.18,
+     "y10": -0.88,
+     "y1": -0.71
     },
-    "range12": 41,
-    "chg1": 37675,
-    "chg4": 43312,
-    "weeks": 622,
+    "range12": 100,
+    "chg1": 53251,
+    "chg4": 76011,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
-   "split": false,
+   "split": true,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -17388,
-     "oi": 871507,
-     "rm": 281556
-    },
     {
      "d": "2026-06-16",
      "hf": -8926,
@@ -431,9 +425,15 @@
      "hf": -62701,
      "oi": 914133,
      "rm": 188237
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -81580,
+     "oi": 911914,
+     "rm": 241488
     }
    ],
-   "summary": "Hedge funds are leaning against the euro. Over the past month they slightly cut their bet against the euro."
+   "summary": "Hedge funds are betting against the euro. Over the past month they slightly added to their bet against the euro. Real money disagrees: it is strongly betting for the euro."
   },
   {
    "id": "GBP",
@@ -444,55 +444,49 @@
    "contract": "CME British Pound",
    "code": "096742",
    "long_means": "pound up against the dollar",
-   "as_of": "2026-12-01",
-   "oi": 281929,
+   "as_of": "2026-12-08",
+   "oi": 321465,
    "hf": {
-    "net": 20693,
-    "long": 71057,
-    "short": 50364,
-    "flip": 7.34,
-    "pct": 54.6,
-    "zone": "neutral",
+    "net": 7144,
+    "long": 60287,
+    "short": 53143,
+    "flip": 2.22,
+    "pct": 39.7,
+    "zone": "bearish",
     "z": {
-     "all": 0.23,
-     "y10": 0.09,
-     "y1": -0.7
+     "all": -0.14,
+     "y10": -0.35,
+     "y1": -1.81
     },
-    "range12": 54,
-    "chg1": -6215,
-    "chg4": -5970,
-    "weeks": 622,
+    "range12": 8,
+    "chg1": -13549,
+    "chg4": -27351,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": -94585,
-    "long": 20673,
-    "short": 115258,
-    "flip": -33.55,
-    "pct": 16.5,
-    "zone": "bearish",
+    "net": -57908,
+    "long": 51626,
+    "short": 109534,
+    "flip": -18.01,
+    "pct": 64.1,
+    "zone": "bullish",
     "z": {
-     "all": -0.89,
-     "y10": -0.97,
-     "y1": 1
+     "all": 0.19,
+     "y10": 0.06,
+     "y1": 2.84
     },
-    "range12": 90,
-    "chg1": 4521,
-    "chg4": 26578,
-    "weeks": 622,
+    "range12": 100,
+    "chg1": 36677,
+    "chg4": 48052,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 22312,
-     "oi": 291371,
-     "rm": -109656
-    },
     {
      "d": "2026-06-16",
      "hf": 16836,
@@ -642,6 +636,12 @@
      "hf": 20693,
      "oi": 281929,
      "rm": -94585
+    },
+    {
+     "d": "2026-12-08",
+     "hf": 7144,
+     "oi": 321465,
+     "rm": -57908
     }
    ],
    "summary": "Hedge funds are leaning for the pound. Over the past month they cut their bet on the pound."
@@ -655,55 +655,49 @@
    "contract": "CME Japanese Yen",
    "code": "097741",
    "long_means": "yen up against the dollar",
-   "as_of": "2026-12-01",
-   "oi": 458509,
+   "as_of": "2026-12-08",
+   "oi": 459519,
    "hf": {
-    "net": -25512,
-    "long": 85180,
-    "short": 110692,
-    "flip": -5.56,
-    "pct": 68.2,
+    "net": -644,
+    "long": 93423,
+    "short": 94067,
+    "flip": -0.14,
+    "pct": 77.9,
     "zone": "bullish",
     "z": {
-     "all": 0.38,
-     "y10": 0.57,
-     "y1": 1.18
+     "all": 0.72,
+     "y10": 0.99,
+     "y1": 1.74
     },
-    "range12": 14,
-    "chg1": -17830,
-    "chg4": -10695,
-    "weeks": 622,
+    "range12": 80,
+    "chg1": 24868,
+    "chg4": 16211,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": 53047,
-    "long": 140333,
-    "short": 87286,
-    "flip": 11.57,
-    "pct": 80.3,
-    "zone": "bullish",
+    "net": -28857,
+    "long": 69185,
+    "short": 98042,
+    "flip": -6.28,
+    "pct": 50.6,
+    "zone": "neutral",
     "z": {
-     "all": 0.74,
-     "y10": 0.63,
-     "y1": 0.7
+     "all": -0.21,
+     "y10": -0.26,
+     "y1": -0.65
     },
-    "range12": 23,
-    "chg1": -37499,
-    "chg4": -26340,
-    "weeks": 622,
+    "range12": 0,
+    "chg1": -81904,
+    "chg4": -119201,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -99844,
-     "oi": 505075,
-     "rm": -78076
-    },
     {
      "d": "2026-06-16",
      "hf": -96772,
@@ -853,9 +847,15 @@
      "hf": -25512,
      "oi": 458509,
      "rm": 53047
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -644,
+     "oi": 459519,
+     "rm": -28857
     }
    ],
-   "summary": "Hedge funds are leaning against the yen. Over the past month they added to their bet against the yen."
+   "summary": "Hedge funds are evenly split on the yen. Over the past month they cut their bet against the yen."
   },
   {
    "id": "CHF",
@@ -866,55 +866,49 @@
    "contract": "CME Swiss Franc",
    "code": "092741",
    "long_means": "franc up against the dollar",
-   "as_of": "2026-12-01",
-   "oi": 138982,
+   "as_of": "2026-12-08",
+   "oi": 141451,
    "hf": {
-    "net": -12055,
-    "long": 9983,
-    "short": 22038,
-    "flip": -8.67,
-    "pct": 40.8,
+    "net": -11754,
+    "long": 8538,
+    "short": 20292,
+    "flip": -8.31,
+    "pct": 42,
     "zone": "neutral",
     "z": {
-     "all": -0.28,
-     "y10": -0.42,
-     "y1": -0.55
+     "all": -0.26,
+     "y10": -0.39,
+     "y1": -0.46
     },
-    "range12": 92,
-    "chg1": 4747,
-    "chg4": 4790,
-    "weeks": 622,
+    "range12": 95,
+    "chg1": 301,
+    "chg4": 4316,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": -14627,
-    "long": 21653,
-    "short": 36280,
-    "flip": -10.52,
-    "pct": 60.2,
-    "zone": "bullish",
+    "net": -26195,
+    "long": 5371,
+    "short": 31566,
+    "flip": -18.52,
+    "pct": 48.1,
+    "zone": "neutral",
     "z": {
-     "all": 0.41,
-     "y10": 0.61,
-     "y1": 1.87
+     "all": -0.07,
+     "y10": 0.12,
+     "y1": 1.26
     },
-    "range12": 82,
-    "chg1": -5073,
-    "chg4": 6226,
-    "weeks": 622,
+    "range12": 40,
+    "chg1": -11568,
+    "chg4": -13026,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -10785,
-     "oi": 115412,
-     "rm": -36553
-    },
     {
      "d": "2026-06-16",
      "hf": -12366,
@@ -1064,6 +1058,12 @@
      "hf": -12055,
      "oi": 138982,
      "rm": -14627
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -11754,
+     "oi": 141451,
+     "rm": -26195
     }
    ],
    "summary": "Hedge funds are betting against the franc. Over the past month they cut their bet against the franc."
@@ -1077,55 +1077,49 @@
    "contract": "CME Canadian Dollar",
    "code": "090741",
    "long_means": "Canadian dollar up against the US dollar",
-   "as_of": "2026-12-01",
-   "oi": 353774,
+   "as_of": "2026-12-08",
+   "oi": 360559,
    "hf": {
-    "net": -64356,
-    "long": 34581,
-    "short": 98937,
-    "flip": -18.19,
-    "pct": 43.3,
+    "net": -57469,
+    "long": 35925,
+    "short": 93394,
+    "flip": -15.94,
+    "pct": 49,
     "zone": "neutral",
     "z": {
-     "all": -0.39,
-     "y10": -0.46,
-     "y1": 0.62
+     "all": -0.24,
+     "y10": -0.3,
+     "y1": 1.03
     },
-    "range12": 56,
-    "chg1": 7441,
-    "chg4": 21946,
-    "weeks": 622,
+    "range12": 79,
+    "chg1": 6887,
+    "chg4": 10736,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": -28119,
-    "long": 77773,
-    "short": 105892,
-    "flip": -7.95,
-    "pct": 28.7,
+    "net": -78500,
+    "long": 36127,
+    "short": 114627,
+    "flip": -21.77,
+    "pct": 19.8,
     "zone": "bearish",
     "z": {
-     "all": -0.42,
-     "y10": -0.31,
-     "y1": -0.25
+     "all": -1.08,
+     "y10": -0.97,
+     "y1": -1.12
     },
-    "range12": 15,
-    "chg1": -37110,
-    "chg4": -44572,
-    "weeks": 622,
+    "range12": 0,
+    "chg1": -50381,
+    "chg4": -92980,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -58623,
-     "oi": 383773,
-     "rm": -73639
-    },
     {
      "d": "2026-06-16",
      "hf": -65053,
@@ -1275,6 +1269,12 @@
      "hf": -64356,
      "oi": 353774,
      "rm": -28119
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -57469,
+     "oi": 360559,
+     "rm": -78500
     }
    ],
    "summary": "Hedge funds are betting against the Canadian dollar. Over the past month they cut their bet against the Canadian dollar."
@@ -1288,55 +1288,49 @@
    "contract": "CME Australian Dollar",
    "code": "232741",
    "long_means": "Aussie up against the US dollar",
-   "as_of": "2026-12-01",
-   "oi": 492351,
+   "as_of": "2026-12-08",
+   "oi": 515829,
    "hf": {
-    "net": 9621,
-    "long": 61673,
-    "short": 52052,
-    "flip": 1.95,
-    "pct": 59.4,
+    "net": 8728,
+    "long": 53086,
+    "short": 44358,
+    "flip": 1.69,
+    "pct": 58.8,
     "zone": "neutral",
     "z": {
-     "all": 0.06,
-     "y10": 0,
-     "y1": -3.06
+     "all": 0.04,
+     "y10": -0.02,
+     "y1": -2.96
     },
     "range12": 0,
-    "chg1": -26359,
-    "chg4": -40485,
-    "weeks": 622,
+    "chg1": -893,
+    "chg4": -42091,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": -137560,
-    "long": 65637,
-    "short": 203197,
-    "flip": -27.94,
-    "pct": 23.2,
-    "zone": "bearish",
+    "net": -69971,
+    "long": 63682,
+    "short": 133653,
+    "flip": -13.56,
+    "pct": 57.4,
+    "zone": "neutral",
     "z": {
-     "all": -0.78,
-     "y10": -0.67,
-     "y1": -1
+     "all": 0.1,
+     "y10": 0.28,
+     "y1": -0.2
     },
-    "range12": 33,
-    "chg1": 39721,
-    "chg4": -6780,
-    "weeks": 622,
+    "range12": 89,
+    "chg1": 67589,
+    "chg4": 87236,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 42292,
-     "oi": 314177,
-     "rm": -12083
-    },
     {
      "d": "2026-06-16",
      "hf": 41538,
@@ -1486,6 +1480,12 @@
      "hf": 9621,
      "oi": 492351,
      "rm": -137560
+    },
+    {
+     "d": "2026-12-08",
+     "hf": 8728,
+     "oi": 515829,
+     "rm": -69971
     }
    ],
    "summary": "Hedge funds are evenly split on the Aussie. Over the past month they cut their bet on the Aussie."
@@ -1499,55 +1499,49 @@
    "contract": "CME NZ Dollar",
    "code": "112741",
    "long_means": "kiwi up against the US dollar",
-   "as_of": "2026-12-01",
-   "oi": 168951,
+   "as_of": "2026-12-08",
+   "oi": 199526,
    "hf": {
-    "net": -19007,
-    "long": 15638,
-    "short": 34645,
-    "flip": -11.25,
-    "pct": 32.4,
+    "net": -22214,
+    "long": 12677,
+    "short": 34891,
+    "flip": -11.13,
+    "pct": 32.7,
     "zone": "bearish",
     "z": {
-     "all": -0.5,
-     "y10": -0.47,
-     "y1": 0.76
+     "all": -0.49,
+     "y10": -0.46,
+     "y1": 0.79
     },
-    "range12": 24,
-    "chg1": 2065,
-    "chg4": 4147,
-    "weeks": 622,
+    "range12": 11,
+    "chg1": -3207,
+    "chg4": 2618,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Leveraged Money)",
    "rm": {
-    "net": -50356,
-    "long": 9631,
-    "short": 59987,
-    "flip": -29.81,
-    "pct": 37.5,
-    "zone": "bearish",
+    "net": -40129,
+    "long": 11994,
+    "short": 52123,
+    "flip": -20.11,
+    "pct": 53,
+    "zone": "neutral",
     "z": {
-     "all": -0.48,
-     "y10": -0.47,
-     "y1": 0.39
+     "all": -0.01,
+     "y10": -0.02,
+     "y1": 0.98
     },
-    "range12": 2,
-    "chg1": 1254,
-    "chg4": -3656,
-    "weeks": 622,
+    "range12": 29,
+    "chg1": 10227,
+    "chg4": 899,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "rm_label": "Real money (Asset Managers)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": -22254,
-     "oi": 149185,
-     "rm": -31785
-    },
     {
      "d": "2026-06-16",
      "hf": -22187,
@@ -1697,9 +1691,15 @@
      "hf": -19007,
      "oi": 168951,
      "rm": -50356
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -22214,
+     "oi": 199526,
+     "rm": -40129
     }
    ],
-   "summary": "Hedge funds are betting against the kiwi. Over the past month they cut their bet against the kiwi."
+   "summary": "Hedge funds are betting against the kiwi. Over the past month they slightly cut their bet against the kiwi."
   },
   {
    "id": "XAU",
@@ -1710,35 +1710,30 @@
    "contract": "COMEX Gold",
    "code": "088691",
    "long_means": "gold price up",
-   "as_of": "2026-12-01",
-   "oi": 349733,
+   "as_of": "2026-12-08",
+   "oi": 352525,
    "hf": {
-    "net": 92294,
-    "long": 120824,
-    "short": 28530,
-    "flip": 26.39,
-    "pct": 64.1,
+    "net": 98851,
+    "long": 124338,
+    "short": 25487,
+    "flip": 28.04,
+    "pct": 67.5,
     "zone": "bullish",
     "z": {
-     "all": 0.49,
-     "y10": 0.52,
-     "y1": -0.44
+     "all": 0.62,
+     "y10": 0.64,
+     "y1": 0
     },
-    "range12": 0,
-    "chg1": -9117,
-    "chg4": -11320,
-    "weeks": 622,
+    "range12": 19,
+    "chg1": 6557,
+    "chg4": -13490,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Managed Money)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 105863,
-     "oi": 332709
-    },
     {
      "d": "2026-06-16",
      "hf": 113721,
@@ -1863,6 +1858,11 @@
      "d": "2026-12-01",
      "hf": 92294,
      "oi": 349733
+    },
+    {
+     "d": "2026-12-08",
+     "hf": 98851,
+     "oi": 352525
     }
    ],
    "summary": "Hedge funds are strongly betting for gold. Over the past month they cut their bet on gold."
@@ -1876,35 +1876,30 @@
    "contract": "COMEX Silver",
    "code": "084691",
    "long_means": "silver price up",
-   "as_of": "2026-12-01",
-   "oi": 107794,
+   "as_of": "2026-12-08",
+   "oi": 114547,
    "hf": {
-    "net": -1137,
-    "long": 16514,
-    "short": 17651,
-    "flip": -1.05,
-    "pct": 13.6,
+    "net": -3400,
+    "long": 15667,
+    "short": 19067,
+    "flip": -2.97,
+    "pct": 12.6,
     "zone": "bearish",
     "z": {
-     "all": -1.15,
-     "y10": -1.1,
-     "y1": -2.47
+     "all": -1.29,
+     "y10": -1.25,
+     "y1": -2.74
     },
     "range12": 0,
-    "chg1": -222,
-    "chg4": -5172,
-    "weeks": 622,
+    "chg1": -2263,
+    "chg4": -7015,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Managed Money)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 10403,
-     "oi": 103440
-    },
     {
      "d": "2026-06-16",
      "hf": 12885,
@@ -2029,9 +2024,14 @@
      "d": "2026-12-01",
      "hf": -1137,
      "oi": 107794
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -3400,
+     "oi": 114547
     }
    ],
-   "summary": "Hedge funds are evenly split on silver. Over the past month they flipped from betting for silver to betting against it."
+   "summary": "Hedge funds are leaning against silver. Over the past month they flipped from betting for silver to betting against it."
   },
   {
    "id": "WTI",
@@ -2042,35 +2042,30 @@
    "contract": "NYMEX WTI",
    "code": "067651",
    "long_means": "oil price up",
-   "as_of": "2026-12-01",
-   "oi": 1850112,
+   "as_of": "2026-12-08",
+   "oi": 1859819,
    "hf": {
-    "net": 11962,
-    "long": 143915,
-    "short": 131953,
-    "flip": 0.65,
-    "pct": 2.2,
+    "net": -5920,
+    "long": 140388,
+    "short": 146308,
+    "flip": -0.32,
+    "pct": 1.4,
     "zone": "very bearish",
     "z": {
-     "all": -2.01,
-     "y10": -1.94,
-     "y1": -1.75
+     "all": -2.21,
+     "y10": -2.13,
+     "y1": -2.32
     },
     "range12": 0,
-    "chg1": 48,
-    "chg4": -9766,
-    "weeks": 622,
+    "chg1": -17882,
+    "chg4": -31634,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Managed Money)",
    "split": false,
    "signal": 1,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 94725,
-     "oi": 2006635
-    },
     {
      "d": "2026-06-16",
      "hf": 96228,
@@ -2195,9 +2190,14 @@
      "d": "2026-12-01",
      "hf": 11962,
      "oi": 1850112
+    },
+    {
+     "d": "2026-12-08",
+     "hf": -5920,
+     "oi": 1859819
     }
    ],
-   "summary": "Hedge funds are evenly split on oil. Their bet on oil rising is among the weakest since 2015. Over the past month they slightly cut their bet on oil."
+   "summary": "Hedge funds are evenly split on oil. Their bet on oil rising is among the weakest since 2015. Over the past month they flipped from betting for oil to betting against it."
   },
   {
    "id": "HG",
@@ -2208,35 +2208,30 @@
    "contract": "COMEX Copper",
    "code": "085692",
    "long_means": "copper price up",
-   "as_of": "2026-12-01",
-   "oi": 287487,
+   "as_of": "2026-12-08",
+   "oi": 288583,
    "hf": {
-    "net": 18341,
-    "long": 43281,
-    "short": 24940,
-    "flip": 6.38,
-    "pct": 44.5,
+    "net": 23426,
+    "long": 45895,
+    "short": 22469,
+    "flip": 8.12,
+    "pct": 47.8,
     "zone": "neutral",
     "z": {
-     "all": -0.1,
-     "y10": -0.22,
-     "y1": -2.73
+     "all": 0.01,
+     "y10": -0.1,
+     "y1": -2.26
     },
-    "range12": 0,
-    "chg1": -5240,
-    "chg4": -16549,
-    "weeks": 622,
+    "range12": 8,
+    "chg1": 5085,
+    "chg4": -11638,
+    "weeks": 623,
     "since": "2015-01-06"
    },
    "hf_label": "Hedge funds & CTAs (Managed Money)",
    "split": false,
    "signal": 0,
    "history": [
-    {
-     "d": "2026-06-09",
-     "hf": 69204,
-     "oi": 274331
-    },
     {
      "d": "2026-06-16",
      "hf": 69008,
@@ -2361,9 +2356,14 @@
      "d": "2026-12-01",
      "hf": 18341,
      "oi": 287487
+    },
+    {
+     "d": "2026-12-08",
+     "hf": 23426,
+     "oi": 288583
     }
    ],
-   "summary": "Hedge funds are leaning for copper. Over the past month they cut their bet on copper."
+   "summary": "Hedge funds are betting for copper. Over the past month they cut their bet on copper."
   }
  ]
 }
