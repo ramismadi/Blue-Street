@@ -4091,13 +4091,13 @@
         a.href = driverHref(d.id);
         var hd = el('span', 'pd-head');
         hd.appendChild(el('span', 'pd-name', d.name));
-        var tag = el('span', 'pt-tag ' + (d.diff > 0 ? 'bull' : 'bear'));
+        var tag = el('span', 'pt-tag mixed');
         tag.appendChild(flagEl(fav.ccy));
         tag.appendChild(document.createTextNode('Favours ' + fav.ccy));
         hd.appendChild(tag);
         a.appendChild(hd);
         if (note) a.appendChild(el('span', 'pd-note', sentence(note.charAt(0).toUpperCase() + note.slice(1))));
-        a.appendChild(el('span', 'pd-more', 'How ' + d.name.toLowerCase() + ' move currencies →'));
+        a.appendChild(el('span', 'pd-more', 'More on ' + d.name.toLowerCase() + ' →'));
         li.appendChild(a);
         ul.appendChild(li);
       });
