@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '162';
+  var ASSET_VERSION = '163';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -655,7 +655,7 @@
   var PAGE_TITLES = { fx: 'Currencies', positioning: 'Positioning',
     calendar: 'Calendar', news: 'News', learn: 'Learn', about: 'About' };
   /* Each About & help page names its own browser tab (2026-12-12). */
-  var INFO_TITLES = { about: 'About', method: 'How the scores work', guide: 'Guide to the site',
+  var INFO_TITLES = { about: 'About', method: 'How the scores work', guide: 'Help',
     faq: 'Questions and answers', schedule: 'Update schedule', sources: 'Sources', new: 'What’s new',
     privacy: 'Privacy & disclaimer', contact: 'Contact', feedback: 'Feedback' };
   function pageTitle(tab, h) {
@@ -1201,6 +1201,85 @@
     if (infoNarrow()) d.open = false;
     // On wide screens the list is the sidebar: it never folds away.
     d.addEventListener('toggle', function () { if (!infoNarrow() && !d.open) d.open = true; });
+  })();
+
+  /* Help search and FAQ filter (2026-12-12): short answers first, the
+     detail a tap away. Search reads the questions and answers already on
+     these pages, so there's nothing extra to keep in step. */
+  function helpNorm(t) {
+    return (t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ');
+  }
+  function helpHit(text, words) {
+    for (var i = 0; i < words.length; i++) if (text.indexOf(words[i]) < 0) return false;
+    return true;
+  }
+  var HELP_PAGES = [
+    ['What Blue Street is', '#about', 'about who made covers currencies gold oil believes'],
+    ['How the scores work', '#about/method', 'score strength points weights factors drivers rates inflation growth tested'],
+    ['Update schedule', '#about/schedule', 'schedule edition editions time times next london new york open close weekend saturday sunday'],
+    ['Sources', '#about/sources', 'sources data where from central banks reuters cftc fred'],
+    ['Privacy & disclaimer', '#about/privacy', 'privacy tracking disclaimer advice cookies fonts'],
+    ["What's new", '#about/new', 'new changes updates recent']
+  ];
+  (function () {
+    var input = $('#help-search'), out = $('#help-results');
+    if (!input || !out) return;
+    function run() {
+      var q = helpNorm(input.value).trim();
+      out.textContent = '';
+      if (q.length < 2) { out.hidden = true; return; }
+      var words = q.split(' '), n = 0;
+      var list = el('div', 'faq');
+      Array.prototype.forEach.call(document.querySelectorAll('.info-page[data-page="faq"] .faq details, .info-page[data-page="method"] .faq details'), function (d) {
+        if (n >= 6 || !helpHit(helpNorm(d.textContent), words)) return;
+        var c = d.cloneNode(true);
+        c.open = false;
+        list.appendChild(c);
+        n++;
+      });
+      var links = el('div', 'help-pages');
+      HELP_PAGES.forEach(function (pg) {
+        if (!helpHit(helpNorm(pg[0] + ' ' + pg[2]), words)) return;
+        var a = el('a', null, pg[0]);
+        a.href = pg[1];
+        links.appendChild(a);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.guide-steps .gs-head'), function (h) {
+        var li = h.parentNode;
+        if (!helpHit(helpNorm(li.textContent), words)) return;
+        var a = el('a', null, h.querySelector('b').textContent + ' tab');
+        a.href = h.getAttribute('href');
+        links.appendChild(a);
+      });
+      if (n) out.appendChild(list);
+      if (links.firstChild) {
+        out.appendChild(el('p', 'hr-label', n ? 'Pages' : 'Pages that match'));
+        out.appendChild(links);
+      }
+      if (!n && !links.firstChild) out.appendChild(el('p', 'hr-none', 'Nothing matches yet. Try another word, or browse the questions and answers.'));
+      out.hidden = false;
+    }
+    input.addEventListener('input', run);
+  })();
+  (function () {
+    var input = $('#faq-search'), none = $('#faq-none');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      var q = helpNorm(input.value).trim(), words = q ? q.split(' ') : [], shown = 0, hits = [];
+      Array.prototype.forEach.call(document.querySelectorAll('.info-page[data-page="faq"] .faq-group'), function (g) {
+        var any = 0;
+        Array.prototype.forEach.call(g.querySelectorAll('details'), function (d) {
+          var ok = !words.length || helpHit(helpNorm(d.textContent), words);
+          d.hidden = !ok;
+          if (ok) { any++; if (words.length) hits.push(d); }
+        });
+        g.hidden = !any;
+        shown += any;
+      });
+      // Open the answers when the filter leaves only a few.
+      hits.forEach(function (d) { d.open = hits.length <= 3; });
+      if (none) none.hidden = shown > 0;
+    });
   })();
 
   /* Update schedule: today's editions on a day line, in Chicago time (the
