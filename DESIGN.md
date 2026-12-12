@@ -27,7 +27,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 | Learn: Positioning board | `#positioning`, `#positioning/EUR` = open that market | `data/cot.json` (Claude's weekly job) |
 | Calendar | `#calendar` | `data/calendar.json` (+ banks.json join; the row of upcoming central bank decisions) |
 | News | `#news`, `#news/JPY` = filtered to a market, `#article/<id>` = one story's own page (old `#flash` / `#wire` links redirect here) | `data/news.json` (Claude's job; the News read gathers its own headlines). The Developing strip was removed 2026-10-18; `data/latest.json` now only feeds the editions' "What changed". |
-| About & help (not a tab) | `#about`, `#about/<page>`: about, method, faq, schedule, sources, new, privacy, contact, feedback | static pages in index.html (Claude's words); reached from the footer on every page and, on phones, the settings sheet (Rami, 2026-11-09). Contact and Feedback are "coming soon" placeholders. Keep `method` in step with how the score is computed, `schedule` with the editions, and add a line to `new` for notable site changes. |
+| About & help (not a tab) | `#about`, `#about/<page>`: about, method, guide, faq, schedule, sources, new, privacy (contact, feedback kept but not linked) | static pages in index.html (Claude's words); reached from the footer on every page, the ? help button in the masthead (computers and tablets, opens the guide) and, on phones, the settings sheet (Rami, 2026-11-09). **Grouped (Rami, 2026-12-12):** About Blue Street (what it is, how the scores work, what's new), Help (start here: the help page with search, task tiles, the five tabs and the marks; questions and answers in three groups with a filter; update schedule; sources), Fine print (privacy & disclaimer); the same three groups in the footer. On phones the list folds into a page picker (`#info-picker`) that closes after each pick. Contact and Feedback stay out of the menus until they work. Short first layer, full text behind a tap (see "Light and easy to scan"). `schedule` draws today's editions on a day line in CT with the reader's own time and the next edition (`drawSchedule`, uses `nextEdition`). Each page names its browser tab (`INFO_TITLES`). Keep `method` in step with how the score is computed, `schedule` and `guide` with the site, and add a line to `new` for notable site changes. |
 
 - **Today** (Rami, 2026-11-09, round 2). Top to bottom:
   1. **Today's read**, the big centred serif headline, whole (1–2
@@ -232,6 +232,19 @@ file's shape changes, update the connector and run the test in
 - Session chips (masthead): SYD 07–16, TYO 09–18, LDN 08–17, NYC 08–17, each
   in its own city's local time (DST-correct), Mon–Fri, and only while the FX
   week is open (Sun 17:00 → Fri 17:00 New York). Holidays not modelled.
+
+### Light and easy to scan (Rami, 2026-12-12)
+
+A guide for pages being reworked (About & help now; Learn and the Calendar
+next), not a rule to rewrite the rest. The site's look, fonts and existing
+explanations stay as they are; Rami likes them.
+
+- Glanceable first: a short line, number or tile says the point; the full
+  explanation sits one tap away (a details/"More" fold), in its existing words.
+- Design carries scanning as much as writing: clear headings, one even
+  spacing rhythm, a reading path that flows down the page with no hard stops
+  (no walls of boxes, no dead-end blocks, no jarring dividers).
+- When in doubt, keep the voice and move text behind a tap rather than cut it.
 
 ## Writing data for this design
 `fx` (story) and `read` (engine) are what people see first — short, punchy

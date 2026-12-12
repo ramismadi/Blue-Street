@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '161';
+  var ASSET_VERSION = '163';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -654,10 +654,15 @@
   /* The browser tab says where you are (2026-11-16). */
   var PAGE_TITLES = { fx: 'Currencies', positioning: 'Positioning',
     calendar: 'Calendar', news: 'News', learn: 'Learn', about: 'About' };
+  /* Each About & help page names its own browser tab (2026-12-12). */
+  var INFO_TITLES = { about: 'About', method: 'How the scores work', guide: 'Help',
+    faq: 'Questions and answers', schedule: 'Update schedule', sources: 'Sources', new: 'What’s new',
+    privacy: 'Privacy & disclaimer', contact: 'Contact', feedback: 'Feedback' };
   function pageTitle(tab, h) {
     var t = PAGE_TITLES[tab];
     if (!t) return SITE_TITLE;
     if (tab === 'learn' && h[1] && learn.byId[h[1]]) return learn.byId[h[1]].title + ' — Blue Street';
+    if (tab === 'about' && h[1] && INFO_TITLES[h[1]]) return INFO_TITLES[h[1]] + ' — Blue Street';
     var sub = (h[1] || '').toUpperCase();
     if ((tab === 'fx' || tab === 'news' || tab === 'positioning') && /^[A-Z]{3}$/.test(sub)) {
       t = (sub === 'XAU' ? 'Gold' : sub === 'OIL' ? 'Oil' : sub) + (tab === 'fx' ? '' : ' · ' + t);
@@ -702,10 +707,14 @@
       var pg = h[1] || 'about';
       if (!document.querySelector('.info-page[data-page="' + pg + '"]')) pg = 'about';
       Array.prototype.forEach.call(document.querySelectorAll('.info-page'), function (x) { x.hidden = x.getAttribute('data-page') !== pg; });
+      var cur = '';
       Array.prototype.forEach.call(document.querySelectorAll('#info-nav a'), function (a) {
-        if (a.getAttribute('data-page') === pg) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        if (a.getAttribute('data-page') === pg) { a.setAttribute('aria-current', 'page'); cur = a.textContent; } else a.removeAttribute('aria-current');
       });
-    }
+      setText('#info-current', cur || INFO_TITLES[pg] || 'About & help');
+      syncInfoPicker(true);
+      if (pg === 'schedule') renderSchedule(); else stopSchedule();
+    } else stopSchedule();
     if (tab === 'news') {
       var nm = (h[1] || '').toUpperCase();
       news.ccy = NEWS_MKTS.indexOf(nm) >= 0 ? nm : '';
@@ -1175,6 +1184,207 @@
     fig.setAttribute('aria-label', s.city + ' ' + pad2(h) + ':' + pad2(m) + ', session ' + status);
   }
 
+  /* ---------------- About & help (2026-12-12) ---------------- */
+  /* The grouped page list sits open beside the page on wide screens; on
+     phones it folds into a "page picker" that closes after each pick. */
+  function infoNarrow() { return window.matchMedia && window.matchMedia('(max-width: 760px)').matches; }
+  function syncInfoPicker(picked) {
+    var d = $('#info-picker');
+    if (!d) return;
+    if (!infoNarrow()) d.open = true;
+    else if (picked) d.open = false;
+  }
+  window.addEventListener('resize', function () { syncInfoPicker(false); });
+  (function () {
+    var d = $('#info-picker');
+    if (!d) return;
+    if (infoNarrow()) d.open = false;
+    // On wide screens the list is the sidebar: it never folds away.
+    d.addEventListener('toggle', function () { if (!infoNarrow() && !d.open) d.open = true; });
+  })();
+
+  /* Help search and FAQ filter (2026-12-12): short answers first, the
+     detail a tap away. Search reads the questions and answers already on
+     these pages, so there's nothing extra to keep in step. */
+  function helpNorm(t) {
+    return (t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ');
+  }
+  function helpHit(text, words) {
+    for (var i = 0; i < words.length; i++) if (text.indexOf(words[i]) < 0) return false;
+    return true;
+  }
+  var HELP_PAGES = [
+    ['What Blue Street is', '#about', 'about who made covers currencies gold oil believes'],
+    ['How the scores work', '#about/method', 'score strength points weights factors drivers rates inflation growth tested'],
+    ['Update schedule', '#about/schedule', 'schedule edition editions time times next london new york open close weekend saturday sunday'],
+    ['Sources', '#about/sources', 'sources data where from central banks reuters cftc fred'],
+    ['Privacy & disclaimer', '#about/privacy', 'privacy tracking disclaimer advice cookies fonts'],
+    ["What's new", '#about/new', 'new changes updates recent']
+  ];
+  (function () {
+    var input = $('#help-search'), out = $('#help-results');
+    if (!input || !out) return;
+    function run() {
+      var q = helpNorm(input.value).trim();
+      out.textContent = '';
+      if (q.length < 2) { out.hidden = true; return; }
+      var words = q.split(' '), n = 0;
+      var list = el('div', 'faq');
+      Array.prototype.forEach.call(document.querySelectorAll('.info-page[data-page="faq"] .faq details, .info-page[data-page="method"] .faq details'), function (d) {
+        if (n >= 6 || !helpHit(helpNorm(d.textContent), words)) return;
+        var c = d.cloneNode(true);
+        c.open = false;
+        list.appendChild(c);
+        n++;
+      });
+      var links = el('div', 'help-pages');
+      HELP_PAGES.forEach(function (pg) {
+        if (!helpHit(helpNorm(pg[0] + ' ' + pg[2]), words)) return;
+        var a = el('a', null, pg[0]);
+        a.href = pg[1];
+        links.appendChild(a);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.guide-steps .gs-head'), function (h) {
+        var li = h.parentNode;
+        if (!helpHit(helpNorm(li.textContent), words)) return;
+        var a = el('a', null, h.querySelector('b').textContent + ' tab');
+        a.href = h.getAttribute('href');
+        links.appendChild(a);
+      });
+      if (n) out.appendChild(list);
+      if (links.firstChild) {
+        out.appendChild(el('p', 'hr-label', n ? 'Pages' : 'Pages that match'));
+        out.appendChild(links);
+      }
+      if (!n && !links.firstChild) out.appendChild(el('p', 'hr-none', 'Nothing matches yet. Try another word, or browse the questions and answers.'));
+      out.hidden = false;
+    }
+    input.addEventListener('input', run);
+  })();
+  (function () {
+    var input = $('#faq-search'), none = $('#faq-none');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      var q = helpNorm(input.value).trim(), words = q ? q.split(' ') : [], shown = 0, hits = [];
+      Array.prototype.forEach.call(document.querySelectorAll('.info-page[data-page="faq"] .faq-group'), function (g) {
+        var any = 0;
+        Array.prototype.forEach.call(g.querySelectorAll('details'), function (d) {
+          var ok = !words.length || helpHit(helpNorm(d.textContent), words);
+          d.hidden = !ok;
+          if (ok) { any++; if (words.length) hits.push(d); }
+        });
+        g.hidden = !any;
+        shown += any;
+      });
+      // Open the answers when the filter leaves only a few.
+      hits.forEach(function (d) { d.open = hits.length <= 3; });
+      if (none) none.hidden = shown > 0;
+    });
+  })();
+
+  /* Update schedule: today's editions on a day line, in Chicago time (the
+     clock the editions run on), with the reader's own time beside it. */
+  var lastEditionIso = '';
+  var schedTimer = 0;
+  var SCHED_WEEKDAY = [[2, 0, 'London open'], [8, 30, 'New York open'], [16, 0, 'New York close']];
+  var SCHED_WEEKEND = [[8, 30, 'Weekend edition']];
+  function chicagoParts(d) {
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour12: false, year: 'numeric', month: 'numeric',
+      day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short' })
+      .formatToParts(d).forEach(function (x) { parts[x.type] = x.value; });
+    return parts;
+  }
+  function schedClock(h, m) {
+    return (h % 12 || 12) + ':' + pad2(m) + (h < 12 ? ' AM' : ' PM');
+  }
+  function fmtLeft(ms) {
+    var mins = Math.max(1, Math.round(ms / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    return h ? h + (h === 1 ? ' hour' : ' hours') + (m ? ' ' + m + ' min' : '') : m + ' min';
+  }
+  function stopSchedule() { if (schedTimer) { clearInterval(schedTimer); schedTimer = 0; } }
+  function renderSchedule() {
+    stopSchedule();
+    drawSchedule();
+    schedTimer = setInterval(drawSchedule, 60000);
+  }
+  function drawSchedule() {
+    var box = $('#sched-live'), line = $('#sl-day');
+    if (!box || !line) return;
+    var now = new Date(), cp;
+    try { cp = chicagoParts(now); } catch (e) { box.hidden = true; return; }
+    var weekend = cp.weekday === 'Sat' || cp.weekday === 'Sun';
+    var slots = weekend ? SCHED_WEEKEND : SCHED_WEEKDAY;
+    var nowMin = (parseInt(cp.hour, 10) % 24) * 60 + parseInt(cp.minute, 10);
+    // The reader's offset from Chicago, in minutes, to show their own time.
+    var wall = Date.UTC(+cp.year, +cp.month - 1, +cp.day, parseInt(cp.hour, 10) % 24, +cp.minute);
+    var chiOffset = Math.round((wall - Math.floor(now.getTime() / 60000) * 60000) / 60000);   // Chicago minus UTC
+    var localOffset = -now.getTimezoneOffset();
+    var shift = localOffset - chiOffset;
+    function local(h, m) {
+      if (!shift) return '';
+      var t = ((h * 60 + m + shift) % 1440 + 1440) % 1440;
+      return schedClock(Math.floor(t / 60), t % 60) + ' your time';
+    }
+    var nx = nextEdition(now, lastEditionIso);
+    var nxMin = -1;
+    if (nx) {
+      var np = chicagoParts(nx);
+      if (np.day === cp.day) nxMin = (parseInt(np.hour, 10) % 24) * 60 + parseInt(np.minute, 10);
+    }
+
+    line.textContent = '';
+    var track = el('div', 'sl-track');
+    [0, 6, 12, 18].forEach(function (h) {
+      var tk = el('span', 'sl-tick', h === 0 ? '12 AM' : h === 12 ? 'Noon' : (h % 12) + (h < 12 ? ' AM' : ' PM'));
+      tk.style.left = (h / 24 * 100) + '%';
+      track.appendChild(tk);
+    });
+    var fill = el('span', 'sl-fill');
+    fill.style.width = (nowMin / 1440 * 100) + '%';
+    track.appendChild(fill);
+    var nowDot = el('span', 'sl-now');
+    nowDot.style.left = (nowMin / 1440 * 100) + '%';
+    nowDot.title = 'Now';
+    track.appendChild(nowDot);
+    var cards = el('ol', 'sl-cards' + (slots.length === 1 ? ' one' : ''));
+    slots.forEach(function (sl) {
+      var at = sl[0] * 60 + sl[1];
+      var state = at === nxMin ? 'next' : at <= nowMin ? 'done' : 'later';
+      var dot = el('span', 'sl-dot ' + state);
+      dot.style.left = (at / 1440 * 100) + '%';
+      track.appendChild(dot);
+      var li = el('li', 'sl-card ' + state);
+      li.appendChild(el('span', 'sl-state', state === 'next' ? 'Next' : state === 'done' ? 'Out' : 'Later today'));
+      li.appendChild(el('b', null, sl[2]));
+      li.appendChild(el('span', 'sl-time', schedClock(sl[0], sl[1]) + ' CT'));
+      var lt = local(sl[0], sl[1]);
+      if (lt) li.appendChild(el('span', 'sl-local', lt));
+      cards.appendChild(li);
+    });
+    var nowLbl = el('p', 'sl-nowlbl', 'Now: ' + schedClock(parseInt(cp.hour, 10) % 24, +cp.minute) + ' CT, ' +
+      (weekend ? 'the weekend (currency markets are closed)' : cp.weekday === 'Fri' && nowMin >= 960 ? 'Friday after the close' : 'a trading day'));
+    line.appendChild(track);
+    line.appendChild(cards);
+
+    var head = $('#sl-next');
+    head.textContent = '';
+    if (nx) {
+      var name = editionName(new Date(nx.getTime() - 30 * 60000).toISOString()) || 'Next edition';
+      if (name !== 'Weekend edition') name += ' edition';
+      head.appendChild(el('span', 'sl-kicker', 'Next edition'));
+      head.appendChild(el('b', null, name));
+      var np2 = chicagoParts(nx), today = np2.day === cp.day;
+      var whenTxt = (today ? 'ready by ' : 'ready ' + np2.weekday.replace('Sat', 'Saturday').replace('Sun', 'Sunday').replace('Mon', 'Monday')
+        .replace('Tue', 'Tuesday').replace('Wed', 'Wednesday').replace('Thu', 'Thursday').replace('Fri', 'Friday') + ' by ') +
+        schedClock(parseInt(np2.hour, 10) % 24, +np2.minute) + ' CT';
+      var lt2 = local(parseInt(np2.hour, 10) % 24, +np2.minute);
+      head.appendChild(el('span', 'sl-when', whenTxt + (lt2 ? ' (' + lt2 + ')' : '') + ', in ' + fmtLeft(nx - now) + '.'));
+    }
+    setText('#sl-note', nowLbl.textContent + '.');
+    box.hidden = false;
+  }
+
   /* ---------------- edition / today ---------------- */
   /* Which edition is on screen and how old it is (2026-11-16). The edition's
      name comes from when its words were written, read in Chicago time, the
@@ -1221,6 +1431,7 @@
   }
 
   function stampEdition(iso) {
+    if (iso && (!lastEditionIso || Date.parse(iso) > Date.parse(lastEditionIso))) lastEditionIso = iso;
     var name = iso ? editionName(iso) : '';
     if (!name) return;
     setText('#edition-name', ' · ' + name);

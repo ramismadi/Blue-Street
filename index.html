@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Street — Global fundamentals for FX</title>
 <meta name="description" content="Blue Street: a premium FX macro desk — the daily story behind the moves, a six-pillar macro engine, central-bank scorecard, calendar and news.">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=161">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=161">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=163">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=163">
 <meta name="theme-color" content="#0a84ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,14 +19,14 @@
 <meta property="og:description" content="The daily story behind FX moves: macro drivers, central banks, calendar and every headline read for currencies.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramismadi.github.io/Blue-Street/">
-<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=161">
+<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=163">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=161">
+<link rel="stylesheet" href="assets/style.css?v=163">
 <script>
   /* Apply the saved theme before first paint (no flash). */
   try {
@@ -46,8 +46,8 @@
     if (localStorage.getItem('bluestreet-nav-collapsed') === '1') document.documentElement.setAttribute('data-nav-collapsed', '');
   } catch (e) {}
 </script>
-<script src="assets/cot.js?v=161" defer></script>
-<script src="assets/app.js?v=161" defer></script>
+<script src="assets/cot.js?v=163" defer></script>
+<script src="assets/app.js?v=163" defer></script>
 </head>
 <body>
 <!-- Loading splash: the full sign logo on brand blue (from tools/brand-build.py), removed by app.js once the edition renders -->
@@ -67,6 +67,9 @@
       <span class="edition">Edition <b id="edition-date">—</b><span id="edition-name"></span></span>
       <span class="clock mono" id="clock-utc" title="Your local time">--:--</span>
       <span id="sessions" class="sessions" aria-label="FX session status"></span>
+      <a class="mode-btn help-btn" id="help-btn" href="#about/guide" aria-label="Help: how to read Blue Street" title="Help">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.7.4c0 1.3-1.9 1.6-1.9 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.9" fill="currentColor"/></svg>
+      </a>
       <button type="button" class="mode-btn nav-btn" id="nav-btn" aria-pressed="false" aria-controls="sidenav" aria-label="Side menu" title="Show the sections as a side menu">
         <svg class="ico-menu" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
         <svg class="ico-gear" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -279,85 +282,208 @@
   </section>
 
   <!-- ============ ABOUT & HELP (#about, #about/<page>; Rami, 2026-11-09) ============
-       Reached from the footer on every page and, on phones, the settings menu. -->
+       Reached from the footer on every page, the help button in the masthead
+       (computers and tablets) and, on phones, the settings menu. Contact and
+       Feedback pages stay in the file but out of the menus until they exist. -->
   <section class="view info" id="view-about" role="region" aria-label="About and help" hidden>
-    <nav class="info-nav" id="info-nav" aria-label="About and help">
-      <a href="#about" data-page="about">About</a>
-      <a href="#about/method" data-page="method">How the scores work</a>
-      <a href="#about/faq" data-page="faq">FAQ</a>
-      <a href="#about/schedule" data-page="schedule">Update schedule</a>
-      <a href="#about/sources" data-page="sources">Sources</a>
-      <a href="#about/new" data-page="new">What&rsquo;s new</a>
-      <a href="#about/privacy" data-page="privacy">Privacy &amp; disclaimer</a>
-      <a href="#about/contact" data-page="contact">Contact</a>
-      <a href="#about/feedback" data-page="feedback">Feedback</a>
-    </nav>
+    <!-- Grouped like the help areas of big news sites: about the site, help
+         using it, the fine print (Rami, 2026-12-12). On phones the list folds
+         into a "page picker" button instead of a sideways strip. -->
+    <details class="info-picker" id="info-picker" open>
+      <summary class="info-picker-btn"><span class="ip-kicker">About &amp; help</span><span class="ip-current" id="info-current">About Blue Street</span></summary>
+      <nav class="info-nav" id="info-nav" aria-label="About and help">
+        <p class="info-group">About Blue Street</p>
+        <a href="#about" data-page="about">What Blue Street is</a>
+        <a href="#about/method" data-page="method">How the scores work</a>
+        <a href="#about/new" data-page="new">What&rsquo;s new</a>
+        <p class="info-group">Help</p>
+        <a href="#about/guide" data-page="guide">Start here</a>
+        <a href="#about/faq" data-page="faq">Questions and answers</a>
+        <a href="#about/schedule" data-page="schedule">Update schedule</a>
+        <a href="#about/sources" data-page="sources">Sources</a>
+        <p class="info-group">Fine print</p>
+        <a href="#about/privacy" data-page="privacy">Privacy &amp; disclaimer</a>
+      </nav>
+    </details>
 
     <article class="info-page card gl-scope" data-page="about">
       <p class="kicker">About</p>
       <h1 class="display">Blue Street</h1>
       <p class="lede">Blue Street turns the raw data behind the currency markets into plain reads, so you can form your own view of where the major currencies are heading and why.</p>
-      <h2>What it covers</h2>
-      <p>The eight major currencies (the US dollar, euro, British pound, Japanese yen, Swiss franc, Australian dollar, Canadian dollar and New Zealand dollar), plus gold and oil: what moved them, what is driving them underneath, and what could move them next.</p>
-      <h2>What it&rsquo;s for</h2>
-      <p>A five-minute read. Open it, see what changed, and know where each currency stands. The depth is there for whoever wants it, from each currency&rsquo;s own page to the full story behind every headline.</p>
-      <h2>What it believes</h2>
-      <ul>
-        <li><b>Meaning before numbers.</b> Every figure comes with what it was, what happened, what it means, and what it does to the currency, in short plain sentences.</li>
-        <li><b>Evidence, not a verdict.</b> Blue Street weighs the evidence and shows its work. It never tells you to buy or sell; the call is yours.</li>
-        <li><b>Readable cold.</b> Every page should make sense to someone who hasn&rsquo;t opened it in a week.</li>
+      <ul class="info-stats" aria-label="Blue Street at a glance">
+        <li><b>8</b><span>major currencies, plus gold and oil</span></li>
+        <li><b>3</b><span>editions every weekday</span></li>
+        <li><b>7</b><span>drivers behind every score</span></li>
+        <li><b>5</b><span>minutes to read an edition</span></li>
       </ul>
-      <h2>Who it&rsquo;s for</h2>
-      <p>Traders who want a fundamental view behind their charts, and anyone who wants to understand why currencies move without wading through raw data.</p>
-      <h2>How it&rsquo;s made</h2>
-      <p>Blue Street is an independent project, written and updated around the clock by AI assistants working from public data, under a trader&rsquo;s direction. Every story links to its sources.</p>
+      <h2>What it believes</h2>
+      <div class="info-tiles">
+        <div><b>Meaning before numbers</b><span>Every figure says what it does to the currency.</span></div>
+        <div><b>Evidence, not a verdict</b><span>It shows its work. The call is yours.</span></div>
+        <div><b>Readable cold</b><span>Makes sense after a week away.</span></div>
+      </div>
+      <details class="info-more">
+        <summary>More about Blue Street</summary>
+        <h2>What it covers</h2>
+        <p>The eight major currencies (the US dollar, euro, British pound, Japanese yen, Swiss franc, Australian dollar, Canadian dollar and New Zealand dollar), plus gold and oil: what moved them, what is driving them underneath, and what could move them next.</p>
+        <h2>What it&rsquo;s for</h2>
+        <p>A five-minute read. Open it, see what changed, and know where each currency stands. The depth is there for whoever wants it, from each currency&rsquo;s own page to the full story behind every headline.</p>
+        <h2>What it believes</h2>
+        <ul>
+          <li><b>Meaning before numbers.</b> Every figure comes with what it was, what happened, what it means, and what it does to the currency, in short plain sentences.</li>
+          <li><b>Evidence, not a verdict.</b> Blue Street weighs the evidence and shows its work. It never tells you to buy or sell; the call is yours.</li>
+          <li><b>Readable cold.</b> Every page should make sense to someone who hasn&rsquo;t opened it in a week.</li>
+        </ul>
+        <h2>Who it&rsquo;s for</h2>
+        <p>Traders who want a fundamental view behind their charts, and anyone who wants to understand why currencies move without wading through raw data.</p>
+        <h2>How it&rsquo;s made</h2>
+        <p>Blue Street is an independent project, written and updated around the clock by AI assistants working from public data, under a trader&rsquo;s direction. Every story links to its sources.</p>
+      </details>
+      <h2>New here?</h2>
+      <div class="info-links">
+        <a href="#about/guide"><b>Start here</b><span>The five tabs in a minute.</span></a>
+        <a href="#about/method"><b>How the scores work</b><span>What the &minus;10 to +10 score adds up.</span></a>
+        <a href="#about/schedule"><b>Update schedule</b><span>Which edition is next.</span></a>
+      </div>
     </article>
 
     <article class="info-page card gl-scope" data-page="method" hidden>
       <p class="kicker">How the scores work</p>
       <h1 class="display">The strength score</h1>
       <p class="lede">Each currency gets a score from &minus;10 to +10. It weighs seven factors that drive currencies over weeks and months, read from data wherever data exists.</p>
+      <div class="score-weights" role="img" aria-label="Rough weights: interest rates about a third, growth about a sixth, inflation, terms of trade, positioning and fiscal about a ninth each">
+        <span style="flex:6">Rates</span><span style="flex:3">Growth</span><span style="flex:2">Inflation</span><span style="flex:2">Trade</span><span style="flex:2">Positioning</span><span style="flex:2">Fiscal</span>
+      </div>
+      <p class="sw-note">Rough weight of each factor in the score. Tap a factor below for what it reads.</p>
       <h2>The seven factors</h2>
-      <ul>
-        <li><b>Interest rates:</b> where the central bank&rsquo;s rate and the two-year government bond yield sit against the other seven. Higher rates tend to draw money in. This counts most.</li>
-        <li><b>Inflation:</b> how far prices are running above or below the central bank&rsquo;s goal, against the others. Hotter inflation keeps pressure on rates.</li>
-        <li><b>Terms of trade:</b> the prices a country gets for what it sells abroad. Oil for Canada, Japan and the euro area; export prices for Australia.</li>
-        <li><b>Growth:</b> how the latest data releases came in against forecasts: more beats help, more misses hurt.</li>
-        <li><b>Positioning:</b> how heavily hedge funds are betting on the currency. Only an extreme bet counts, and it counts against the bet.</li>
-        <li><b>Fiscal &amp; sovereign:</b> government budgets, debt and politics, when they shake confidence in the currency. This one is a judgment call.</li>
-        <li><b>Market mood:</b> whether markets are calm or nervous. It is shown on each currency page but not counted (see below).</li>
-      </ul>
-      <h2>How it adds up</h2>
-      <p>Each factor is read against the other seven currencies, so the score says where a currency stands relative to the rest. Interest rates count for about a third of the score, growth for about a sixth, and inflation, terms of trade, positioning and fiscal for about a ninth each. Every currency page shows the points each factor adds under &ldquo;How it&rsquo;s scored&rdquo;, with one plain line on why.</p>
-      <h2>Tested on ten years of prices</h2>
-      <p>Before going live, each measured factor was rebuilt for every week from 2016 to 2026 and checked against how the eight currencies did over the following weeks. Interest rates, inflation and terms of trade showed a small but steady edge in every period. Market mood pointed the wrong way, because the safe currencies had usually already moved by the time markets looked nervous, so it no longer counts. Growth and positioning don&rsquo;t have enough history yet to test.</p>
-      <p>The edge is small. The highest-scored currencies beat the lowest a little more often than not, which is useful evidence, not a sure thing.</p>
-      <h2>Pairs</h2>
-      <p>A pair&rsquo;s score is one currency&rsquo;s score minus the other&rsquo;s, from the side of your view. The pair picker also shows whether holding the pair pays or costs interest, and the next big event for it.</p>
-      <h2>What it isn&rsquo;t</h2>
-      <p>The score is a summary of the evidence, not a forecast and not a trade signal. Prices can move against the fundamentals for weeks, especially around big news.</p>
+      <div class="faq drv">
+        <details><summary><b>Interest rates</b><span>Counts most</span></summary><p>Where the central bank&rsquo;s rate and the two-year government bond yield sit against the other seven. Higher rates tend to draw money in. This counts most.</p></details>
+        <details><summary><b>Inflation</b><span>Prices against the goal</span></summary><p>How far prices are running above or below the central bank&rsquo;s goal, against the others. Hotter inflation keeps pressure on rates.</p></details>
+        <details><summary><b>Terms of trade</b><span>What exports fetch</span></summary><p>The prices a country gets for what it sells abroad. Oil for Canada, Japan and the euro area; export prices for Australia.</p></details>
+        <details><summary><b>Growth</b><span>Data beats and misses</span></summary><p>How the latest data releases came in against forecasts: more beats help, more misses hurt.</p></details>
+        <details><summary><b>Positioning</b><span>Only extreme bets count</span></summary><p>How heavily hedge funds are betting on the currency. Only an extreme bet counts, and it counts against the bet.</p></details>
+        <details><summary><b>Fiscal &amp; sovereign</b><span>Budgets, debt, politics</span></summary><p>Government budgets, debt and politics, when they shake confidence in the currency. This one is a judgment call.</p></details>
+        <details><summary><b>Market mood</b><span>Shown, not counted</span></summary><p>Whether markets are calm or nervous. It is shown on each currency page but not counted (see below).</p></details>
+      </div>
+      <h2>In short</h2>
+      <dl class="guide-keys">
+        <div><dt>Relative</dt><dd>Each factor is read against the other seven currencies.</dd></div>
+        <div><dt>Pairs</dt><dd>A pair&rsquo;s score is one currency&rsquo;s score minus the other&rsquo;s.</dd></div>
+        <div><dt>Not a forecast</dt><dd>A summary of the evidence, not a trade signal.</dd></div>
+      </dl>
+      <div class="faq">
+        <details>
+          <summary>How it adds up</summary>
+          <p>Each factor is read against the other seven currencies, so the score says where a currency stands relative to the rest. Interest rates count for about a third of the score, growth for about a sixth, and inflation, terms of trade, positioning and fiscal for about a ninth each. Every currency page shows the points each factor adds under &ldquo;How it&rsquo;s scored&rdquo;, with one plain line on why.</p>
+        </details>
+        <details>
+          <summary>Tested on ten years of prices</summary>
+          <p>Before going live, each measured factor was rebuilt for every week from 2016 to 2026 and checked against how the eight currencies did over the following weeks. Interest rates, inflation and terms of trade showed a small but steady edge in every period. Market mood pointed the wrong way, because the safe currencies had usually already moved by the time markets looked nervous, so it no longer counts. Growth and positioning don&rsquo;t have enough history yet to test.</p>
+          <p>The edge is small. The highest-scored currencies beat the lowest a little more often than not, which is useful evidence, not a sure thing.</p>
+        </details>
+        <details>
+          <summary>Pairs</summary>
+          <p>A pair&rsquo;s score is one currency&rsquo;s score minus the other&rsquo;s, from the side of your view. The pair picker also shows whether holding the pair pays or costs interest, and the next big event for it.</p>
+        </details>
+        <details>
+          <summary>What it isn&rsquo;t</summary>
+          <p>The score is a summary of the evidence, not a forecast and not a trade signal. Prices can move against the fundamentals for weeks, especially around big news.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="info-page card gl-scope" data-page="guide" hidden>
+      <p class="kicker">Help</p>
+      <h1 class="display">How can we help?</h1>
+      <div class="help-search">
+        <input type="search" id="help-search" placeholder="Search help, like &ldquo;score&rdquo; or &ldquo;time zone&rdquo;" aria-label="Search help" autocomplete="off">
+        <div class="help-results" id="help-results" aria-live="polite" hidden></div>
+      </div>
+      <div class="info-links help-tasks">
+        <a href="#about/schedule"><b>When&rsquo;s the next edition?</b><span>Today&rsquo;s editions on a timeline.</span></a>
+        <a href="#about/method"><b>What does the score mean?</b><span>&minus;10 to +10, and what goes in it.</span></a>
+        <a href="#about/faq"><b>Is this trading advice?</b><span>No. Here&rsquo;s what it is instead.</span></a>
+      </div>
+
+      <h2>The five tabs</h2>
+      <ol class="guide-steps">
+        <li>
+          <a class="gs-head" href="./" data-home><span class="gs-n">1</span><b>Today</b><span class="gs-q">What changed, and does it matter?</span></a>
+          <p class="gs-line">The edition in a line, top headlines, a card per currency.</p>
+          <details class="gs-more"><summary>More</summary><p><b>Today&rsquo;s read</b> at the top is the edition in one or two sentences. Under it: the top headlines, one card per currency with what moved it, and a strength gauge for each currency. The line under Today&rsquo;s read says which edition you&rsquo;re reading, how old it is and when the next one lands.</p></details>
+        </li>
+        <li>
+          <a class="gs-head" href="#fx"><span class="gs-n">2</span><b>Currencies</b><span class="gs-q">Where does each currency stand?</span></a>
+          <p class="gs-line">The eight ranked by score. Tap one for its page.</p>
+          <details class="gs-more"><summary>More</summary><p>The <b>strength board</b> ranks the eight currencies by their score, strongest first. Tap one for its own page: the score and how it&rsquo;s built, key numbers, its central bank, its news and the full story. The <b>pair picker</b> starts from your view (&ldquo;I&rsquo;m bullish on the yen&rdquo;) and shows which pairs fit it and why.</p></details>
+        </li>
+        <li>
+          <a class="gs-head" href="#news"><span class="gs-n">3</span><b>News</b><span class="gs-q">What&rsquo;s happening right now?</span></a>
+          <p class="gs-line">Headlines in plain words, and which currencies they push.</p>
+          <details class="gs-more"><summary>More</summary><p>Headlines from major publishers, read about ten times a day. Each one says in plain words what happened and which currencies it pushes, and which way. Filter by currency at the top; tap a story for the whole read and a link to the publisher.</p></details>
+        </li>
+        <li>
+          <a class="gs-head" href="#learn"><span class="gs-n">4</span><b>Learn</b><span class="gs-q">Why do currencies move?</span></a>
+          <p class="gs-line">The seven drivers and short lessons.</p>
+          <details class="gs-more"><summary>More</summary><p>The seven drivers behind every score, each with today&rsquo;s read, plus short lessons on the releases that matter, central banks and how to read this site. Words with a dotted underline anywhere on the site open a short definition.</p></details>
+        </li>
+        <li>
+          <a class="gs-head" href="#calendar"><span class="gs-n">5</span><b>Calendar</b><span class="gs-q">What&rsquo;s coming up?</span></a>
+          <p class="gs-line">Central bank decisions and the week&rsquo;s releases.</p>
+          <details class="gs-more"><summary>More</summary><p>Every central bank&rsquo;s next decision, then the week&rsquo;s data releases with what&rsquo;s expected. Tap a release to see what it is, what came out last time and what it could do. Times show in your own time zone; you can switch it.</p></details>
+        </li>
+      </ol>
+
+      <h2>The marks you&rsquo;ll see</h2>
+      <dl class="guide-keys">
+        <div><dt><span class="gk gk-score">+4</span>Strength score</dt><dd>How much of the evidence favours a currency, from &minus;10 to +10. Not a forecast.</dd></div>
+        <div><dt><span class="gk gk-up">&uarr;</span><span class="gk gk-down">&darr;</span>Arrows on a headline</dt><dd>Which way that story pushes each currency it touches.</dd></div>
+        <div><dt><span class="gk gk-up">Supports</span><span class="gk gk-down">Weighs</span></dt><dd>A reason for the currency to be stronger, or weaker.</dd></div>
+        <div><dt><span class="gk gk-neutral">Hawkish</span><span class="gk gk-neutral">Dovish</span></dt><dd>A central bank leaning to a rate rise, or to a cut.</dd></div>
+      </dl>
+
+      <p class="help-more">Still stuck? See all <a href="#about/faq">questions and answers</a>.</p>
     </article>
 
     <article class="info-page card gl-scope" data-page="faq" hidden>
       <p class="kicker">FAQ</p>
       <h1 class="display">Questions and answers</h1>
-      <div class="faq">
+      <div class="help-search">
+        <input type="search" id="faq-search" placeholder="Filter questions" aria-label="Filter questions" autocomplete="off">
+      </div>
+      <p class="faq-none" id="faq-none" hidden>No question matches. Try another word.</p>
+      <section class="faq-group">
+        <h2>Getting started</h2>
+        <div class="faq">
         <details>
-          <summary>Is this trading advice?</summary>
-          <p>No. Blue Street is market context only. It explains what&rsquo;s driving currencies; it never tells you what to trade.</p>
+          <summary>Where do I start?</summary>
+          <p>Read Today first: the top line is the whole edition in a sentence or two. Then open the currency you trade. The <a href="#about/guide">guide to the site</a> walks through every tab.</p>
         </details>
         <details>
-          <summary>Why doesn&rsquo;t it say buy or sell?</summary>
-          <p>Because the call depends on your timeframe, your risk and your charts. Blue Street gives you the evidence for each side so you can make it.</p>
+          <summary>Which edition am I reading?</summary>
+          <p>The line under Today&rsquo;s read names it (London open, New York open, New York close or the weekend edition), how old it is and when the next one lands. On computers the top bar shows the edition and its date on every page.</p>
         </details>
         <details>
           <summary>When does it update?</summary>
           <p>Three editions every weekday, before the London open, the New York open and the New York close, one each weekend morning, and the news through the day. The <a href="#about/schedule">update schedule</a> has the times.</p>
         </details>
         <details>
-          <summary>Where does the data come from?</summary>
-          <p>Central banks, official statistics, market prices, the US futures regulator&rsquo;s positioning reports and major news publishers. See <a href="#about/sources">sources</a>.</p>
+          <summary>What time zone are the times in?</summary>
+          <p>The calendar and the clock at the top use your own time zone. The <a href="#about/schedule">update schedule</a> is set in US Central Time, the clock the editions run on, and shows your own time beside it.</p>
         </details>
+        <details>
+          <summary>Can I use it like an app?</summary>
+          <p>Yes. On iPhone, open the site in Safari, tap Share, then &ldquo;Add to Home Screen&rdquo;. On Android, use the browser menu&rsquo;s &ldquo;Add to Home screen&rdquo; or &ldquo;Install app&rdquo;.</p>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>No. Blue Street is free while it&rsquo;s being built.</p>
+        </details>
+        </div>
+      </section>
+      <section class="faq-group">
+        <h2>Reading the scores</h2>
+        <div class="faq">
         <details>
           <summary>What do &ldquo;Supports&rdquo; and &ldquo;Weighs&rdquo; mean?</summary>
           <p>Supports means that factor is currently a reason for the currency to be stronger; weighs means a reason for it to be weaker. <a href="#about/method">How the scores work</a> explains the rest.</p>
@@ -375,12 +501,25 @@
           <p>They show which way a story pushes each currency it touches: up, down, or mixed. It&rsquo;s the push from that story, not a call on the currency.</p>
         </details>
         <details>
-          <summary>Can I use it like an app?</summary>
-          <p>Yes. On iPhone, open the site in Safari, tap Share, then &ldquo;Add to Home Screen&rdquo;. On Android, use the browser menu&rsquo;s &ldquo;Add to Home screen&rdquo; or &ldquo;Install app&rdquo;.</p>
+          <summary>How is each currency&rsquo;s story laid out?</summary>
+          <p>Every currency&rsquo;s story follows the same four steps: <b>the story so far</b> (the background), <b>what changed</b>, <b>what it means</b>, and <b>what&rsquo;s next</b>, with the times of anything coming up. Each one ends with its sources.</p>
+        </details>
+        </div>
+      </section>
+      <section class="faq-group">
+        <h2>Trust and privacy</h2>
+        <div class="faq">
+        <details>
+          <summary>Is this trading advice?</summary>
+          <p>No. Blue Street is market context only. It explains what&rsquo;s driving currencies; it never tells you what to trade.</p>
         </details>
         <details>
-          <summary>Does it cost anything?</summary>
-          <p>No. Blue Street is free while it&rsquo;s being built.</p>
+          <summary>Why doesn&rsquo;t it say buy or sell?</summary>
+          <p>Because the call depends on your timeframe, your risk and your charts. Blue Street gives you the evidence for each side so you can make it.</p>
+        </details>
+        <details>
+          <summary>Where does the data come from?</summary>
+          <p>Central banks, official statistics, market prices, the US futures regulator&rsquo;s positioning reports and major news publishers. See <a href="#about/sources">sources</a>.</p>
         </details>
         <details>
           <summary>Does it track me?</summary>
@@ -388,90 +527,114 @@
         </details>
         <details>
           <summary>How do I suggest something or report a mistake?</summary>
-          <p>A <a href="#about/feedback">feedback</a> form is coming soon.</p>
+          <p>There&rsquo;s no feedback form yet. It&rsquo;s on the list, and this answer will say where to find it once it&rsquo;s live.</p>
         </details>
-      </div>
+        </div>
+      </section>
     </article>
 
     <article class="info-page card gl-scope" data-page="schedule" hidden>
       <p class="kicker">Update schedule</p>
       <h1 class="display">When Blue Street updates</h1>
-      <p class="lede">All times are US Central Time (CT). Each edition is ready by the time shown.</p>
-      <h2>Weekdays</h2>
-      <ul class="sched">
-        <li><b>2:00 AM</b><span><b>London open.</b> What happened overnight in Asia and what&rsquo;s ahead for the day.</span></li>
-        <li><b>8:30 AM</b><span><b>New York open.</b> What the morning&rsquo;s news and the 7:30 AM US data did, before New York gets going.</span></li>
-        <li><b>4:00 PM</b><span><b>New York close.</b> What the day did.</span></li>
+      <p class="lede">All times are US Central Time (CT), the clock the editions run on. Each edition is ready by the time shown.</p>
+      <div class="sched-live" id="sched-live" hidden>
+        <p class="sl-next" id="sl-next"></p>
+        <div class="sl-day" id="sl-day" aria-hidden="true"></div>
+        <p class="sl-note" id="sl-note"></p>
+      </div>
+      <h2>Every week</h2>
+      <ul class="sched sched-week">
+        <li><b>Weekdays</b><span>2:00 AM, 8:30 AM and 4:00 PM</span></li>
+        <li><b>Weekends</b><span>Saturday and Sunday mornings</span></li>
+        <li><b>News</b><span>About ten times a day, Sunday to Friday</span></li>
       </ul>
-      <h2>Weekends</h2>
-      <ul class="sched">
-        <li><b>Saturday morning</b><span>The week in review.</span></li>
-        <li><b>Sunday morning</b><span>The week ahead, with the key events by day. Markets reopen Sunday afternoon, and Monday&rsquo;s London edition covers the reopening.</span></li>
-      </ul>
-      <h2>Through the day</h2>
-      <ul class="sched">
-        <li><b>News</b><span>New headlines are read and added about ten times a day, Sunday to Friday.</span></li>
-        <li><b>Fed days</b><span>A preview in the 8:30 AM edition and the full story by 4:00 PM, with the decision itself added to News soon after it&rsquo;s announced.</span></li>
-        <li><b>Positioning</b><span>Weekly, after the US futures regulator publishes its report on Friday afternoon.</span></li>
-      </ul>
+      <div class="faq">
+        <details>
+          <summary>What each edition covers</summary>
+          <ul class="sched">
+            <li><b>2:00 AM</b><span><b>London open.</b> What happened overnight in Asia and what&rsquo;s ahead for the day.</span></li>
+            <li><b>8:30 AM</b><span><b>New York open.</b> What the morning&rsquo;s news and the 7:30 AM US data did, before New York gets going.</span></li>
+            <li><b>4:00 PM</b><span><b>New York close.</b> What the day did.</span></li>
+            <li><b>Saturday morning</b><span>The week in review.</span></li>
+            <li><b>Sunday morning</b><span>The week ahead, with the key events by day. Markets reopen Sunday afternoon, and Monday&rsquo;s London edition covers the reopening.</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Between editions</summary>
+          <ul class="sched">
+            <li><b>News</b><span>New headlines are read and added about ten times a day, Sunday to Friday.</span></li>
+            <li><b>Fed days</b><span>A preview in the 8:30 AM edition and the full story by 4:00 PM, with the decision itself added to News soon after it&rsquo;s announced.</span></li>
+            <li><b>Positioning</b><span>Weekly, after the US futures regulator publishes its report on Friday afternoon.</span></li>
+          </ul>
+        </details>
+      </div>
     </article>
 
     <article class="info-page card gl-scope" data-page="sources" hidden>
       <p class="kicker">Sources</p>
       <h1 class="display">Where the data comes from</h1>
       <p class="lede">Every story and every pillar read links to its own sources. These are the main places Blue Street draws on.</p>
-      <ul>
-        <li><b>Central banks:</b> each bank&rsquo;s own statements, minutes and rate decisions, with market pricing for upcoming meetings from CME FedWatch and major news reports.</li>
-        <li><b>Economic data:</b> national statistics agencies, with history from FRED (the Federal Reserve Bank of St. Louis) and the New York Fed.</li>
-        <li><b>Market levels:</b> indicative exchange rates, yields, oil and gold from major news services such as Reuters. These are for context, not prices you can trade at.</li>
-        <li><b>Positioning:</b> the weekly Commitments of Traders report from the CFTC, the US futures regulator.</li>
-        <li><b>News:</b> major publishers and wire services, credited and linked on every story. Summaries and currency reads are Blue Street&rsquo;s own.</li>
-      </ul>
+      <div class="faq">
+        <details><summary>Central banks</summary><p>Each bank&rsquo;s own statements, minutes and rate decisions, with market pricing for upcoming meetings from CME FedWatch and major news reports.</p></details>
+        <details><summary>Economic data</summary><p>National statistics agencies, with history from FRED (the Federal Reserve Bank of St. Louis) and the New York Fed.</p></details>
+        <details><summary>Market levels</summary><p>Indicative exchange rates, yields, oil and gold from major news services such as Reuters. These are for context, not prices you can trade at.</p></details>
+        <details><summary>Positioning</summary><p>The weekly Commitments of Traders report from the CFTC, the US futures regulator.</p></details>
+        <details><summary>News</summary><p>Major publishers and wire services, credited and linked on every story. Summaries and currency reads are Blue Street&rsquo;s own.</p></details>
+      </div>
     </article>
 
     <article class="info-page card" data-page="new" hidden>
       <p class="kicker">What&rsquo;s new</p>
       <h1 class="display">Recent changes</h1>
+      <h2>December 12, 2026</h2>
+      <ul>
+        <li>About &amp; help is lighter: a help page with search, short answers first and the details a tap away.</li>
+        <li>The update schedule shows today&rsquo;s editions on a timeline, which one is next, and the times in your own time zone.</li>
+        <li>A help button sits at the top of the page on computers; on phones, the pages are picked from one tidy list.</li>
+      </ul>
       <h2>December 8, 2026</h2>
       <ul>
         <li>Learn is easier to browse: a topic row at the top, small driver tiles, each topic in its own section, and a searchable glossary.</li>
         <li>Each of the seven drivers now has its own page, laid out like a currency page: what it means, today&rsquo;s read, how it touches each currency, its news, real examples, how it works and what&rsquo;s coming up.</li>
       </ul>
-      <h2>November 17, 2026</h2>
-      <ul>
-        <li>The Drivers tab is now Learn: the seven live drivers and positioning sit at the top, with the lessons and glossary below them.</li>
-      </ul>
-      <h2>November 16, 2026</h2>
-      <ul>
-        <li>The top of the page now says which edition you&rsquo;re reading, how old it is and when the next one is due.</li>
-        <li>The clock shows your own time, and each browser tab is named for its page.</li>
-        <li>The News source filter lists each publisher once.</li>
-        <li>Two-year yields now update on their own from official sources, so the pair picker can say whether the rate gap is moving your way.</li>
-        <li>You can connect your own AI to Blue Street. The connector lives in the site&rsquo;s code repository.</li>
-        <li>Every currency page now charts its score over time, with a plain sentence on how it has changed.</li>
-        <li>Stories without a photo now show a simple drawing of what the story is about.</li>
-        <li>Learn is now a set of short lessons: where to start, the seven drivers, the releases that matter, central banks and how to read this site. Each lesson ends with today&rsquo;s real example.</li>
-      </ul>
-      <h2>November 9, 2026</h2>
-      <ul>
-        <li>Today is now a dashboard: the day&rsquo;s read, top headlines with pictures, a row per currency and strength gauges.</li>
-        <li>Every currency has its own page: its gauge, key numbers, news, central bank, what&rsquo;s moving it, the full read and pairs to watch.</li>
-        <li>Every news story has its own page.</li>
-        <li>Central banks moved into each currency&rsquo;s page, and the Calendar now opens with every bank&rsquo;s next decision.</li>
-        <li>The pair picker is simpler to use and shows why each pair fits your view.</li>
-        <li>The Macro engine shows what each factor is doing to each currency, in plain words.</li>
-        <li>This About &amp; help section.</li>
-      </ul>
-      <h2>October 28, 2026</h2>
-      <ul>
-        <li>News groups its headlines into trending storylines and topics.</li>
-        <li>Pairs show a score breakdown and the interest gap.</li>
-      </ul>
-      <h2>October 27, 2026</h2>
-      <ul>
-        <li>A bottom tab bar on phones, and the site works as a home-screen app.</li>
-        <li>News on phones: a lead story, then compact rows.</li>
-      </ul>
+      <details class="info-more">
+        <summary>Earlier changes</summary>
+        <h2>November 17, 2026</h2>
+        <ul>
+          <li>The Drivers tab is now Learn: the seven live drivers and positioning sit at the top, with the lessons and glossary below them.</li>
+        </ul>
+        <h2>November 16, 2026</h2>
+        <ul>
+          <li>The top of the page now says which edition you&rsquo;re reading, how old it is and when the next one is due.</li>
+          <li>The clock shows your own time, and each browser tab is named for its page.</li>
+          <li>The News source filter lists each publisher once.</li>
+          <li>Two-year yields now update on their own from official sources, so the pair picker can say whether the rate gap is moving your way.</li>
+          <li>You can connect your own AI to Blue Street. The connector lives in the site&rsquo;s code repository.</li>
+          <li>Every currency page now charts its score over time, with a plain sentence on how it has changed.</li>
+          <li>Stories without a photo now show a simple drawing of what the story is about.</li>
+          <li>Learn is now a set of short lessons: where to start, the seven drivers, the releases that matter, central banks and how to read this site. Each lesson ends with today&rsquo;s real example.</li>
+        </ul>
+        <h2>November 9, 2026</h2>
+        <ul>
+          <li>Today is now a dashboard: the day&rsquo;s read, top headlines with pictures, a row per currency and strength gauges.</li>
+          <li>Every currency has its own page: its gauge, key numbers, news, central bank, what&rsquo;s moving it, the full read and pairs to watch.</li>
+          <li>Every news story has its own page.</li>
+          <li>Central banks moved into each currency&rsquo;s page, and the Calendar now opens with every bank&rsquo;s next decision.</li>
+          <li>The pair picker is simpler to use and shows why each pair fits your view.</li>
+          <li>The Macro engine shows what each factor is doing to each currency, in plain words.</li>
+          <li>This About &amp; help section.</li>
+        </ul>
+        <h2>October 28, 2026</h2>
+        <ul>
+          <li>News groups its headlines into trending storylines and topics.</li>
+          <li>Pairs show a score breakdown and the interest gap.</li>
+        </ul>
+        <h2>October 27, 2026</h2>
+        <ul>
+          <li>A bottom tab bar on phones, and the site works as a home-screen app.</li>
+          <li>News on phones: a lead story, then compact rows.</li>
+        </ul>
+      </details>
     </article>
 
     <article class="info-page card" data-page="privacy" hidden>
@@ -530,23 +693,22 @@
         <a class="foot-logo" href="./" data-home aria-label="Blue Street, back to Today">BLUE<span class="wm-st" aria-hidden="true">ST</span></a>
         <p>Global fundamentals for FX, in plain words.</p>
       </div>
-      <nav class="foot-col" aria-label="Blue Street">
-        <h2>Blue Street</h2>
-        <a href="#about">About</a>
+      <nav class="foot-col" aria-label="About Blue Street">
+        <h2>About</h2>
+        <a href="#about">What Blue Street is</a>
         <a href="#about/method">How the scores work</a>
         <a href="#learn">Learn: the drivers</a>
         <a href="#about/new">What&rsquo;s new</a>
       </nav>
       <nav class="foot-col" aria-label="Help">
         <h2>Help</h2>
-        <a href="#about/faq">FAQ</a>
+        <a href="#about/guide">Start here</a>
+        <a href="#about/faq">Questions and answers</a>
         <a href="#about/schedule">Update schedule</a>
         <a href="#about/sources">Sources</a>
       </nav>
-      <nav class="foot-col" aria-label="Contact">
-        <h2>Contact</h2>
-        <a href="#about/contact">Contact <span class="soon-tag">Soon</span></a>
-        <a href="#about/feedback">Feedback <span class="soon-tag">Soon</span></a>
+      <nav class="foot-col" aria-label="Fine print">
+        <h2>Fine print</h2>
         <a href="#about/privacy">Privacy &amp; disclaimer</a>
       </nav>
     </div>
