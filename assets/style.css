@@ -2755,7 +2755,9 @@ html, body { overflow-x: clip; max-width: 100%; }
 .lx-link { font-weight: 600; color: var(--accent); text-decoration: none; }
 .lx-link:hover { text-decoration: underline; }
 @media (max-width: 640px) {
-  .lx-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
-  .lx-node:nth-child(3)::before { content: "\2193"; left: auto; right: calc(100% + 8px); top: -22px; display: none; }
+  .lx-chain { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lx-node + .lx-node::before { content: "\2193"; left: 22px; top: -17px; font-size: 0.85rem; line-height: 1; }
+  .lx-node > a, .lx-node:first-child { flex-direction: row; align-items: baseline; gap: 10px; padding: 9px 12px; }
+  .lx-node .lx-step { flex: 0 0 104px; font-size: 0.98rem; }
   .lx-ways { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
