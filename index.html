@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Street — Global fundamentals for FX</title>
 <meta name="description" content="Blue Street: a premium FX macro desk — the daily story behind the moves, a six-pillar macro engine, central-bank scorecard, calendar and news.">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=164">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=164">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=165">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=165">
 <meta name="theme-color" content="#0a84ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,14 +19,14 @@
 <meta property="og:description" content="The daily story behind FX moves: macro drivers, central banks, calendar and every headline read for currencies.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramismadi.github.io/Blue-Street/">
-<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=164">
+<meta property="og:image" content="https://ramismadi.github.io/Blue-Street/assets/og.png?v=165">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=164">
+<link rel="stylesheet" href="assets/style.css?v=165">
 <script>
   /* Apply the saved theme before first paint (no flash). */
   try {
@@ -46,8 +46,8 @@
     if (localStorage.getItem('bluestreet-nav-collapsed') === '1') document.documentElement.setAttribute('data-nav-collapsed', '');
   } catch (e) {}
 </script>
-<script src="assets/cot.js?v=164" defer></script>
-<script src="assets/app.js?v=164" defer></script>
+<script src="assets/cot.js?v=165" defer></script>
+<script src="assets/app.js?v=165" defer></script>
 </head>
 <body>
 <!-- Loading splash: the full sign logo on brand blue (from tools/brand-build.py), removed by app.js once the edition renders -->
@@ -673,12 +673,27 @@
     <div id="learn-hub">
       <div class="view-head learn-head">
         <h1 class="view-title">Learn</h1>
-        <p class="learn-sub">How currencies move, one topic at a time.</p>
+        <p class="learn-sub">These seven forces move every currency.</p>
+      </div>
+      <!-- Learn opening (demo, Rami 2026-12-13): the big picture in one glance,
+           drivers → score → gap → price, with today's widest pair as the example. -->
+      <div class="lx-intro">
+        <ol class="lx-chain" aria-label="How the drivers reach the price">
+          <li class="lx-node"><span class="lx-step">Seven drivers</span><span class="lx-cap">Rates, growth, prices and four more</span></li>
+          <li class="lx-node"><a href="#learn/blue-street-score"><span class="lx-step">One score</span><span class="lx-cap">Each currency, from &minus;10 to +10</span></a></li>
+          <li class="lx-node"><a href="#learn/blue-street-pair-picker"><span class="lx-step">A gap</span><span class="lx-cap">One currency&rsquo;s score minus the other&rsquo;s</span></a></li>
+          <li class="lx-node"><a href="#fx" id="learn-chain-price"><span class="lx-step">The price</span><span class="lx-cap">The pair leans toward the stronger side</span></a></li>
+        </ol>
+        <p class="lx-eg" id="learn-eg" hidden></p>
       </div>
       <section class="learn-topic" id="lt-drivers" aria-labelledby="learn-drivers-h">
         <h2 class="section-label" id="learn-drivers-h">The seven drivers</h2>
-        <p class="lt-blurb" id="learn-drivers-blurb"></p>
         <ol class="lt-grid t-drivers drv-grid" id="engine-rows" aria-label="The seven drivers"></ol>
+      </section>
+      <section class="learn-topic" id="lt-start" aria-labelledby="learn-start-h">
+        <h2 class="section-label" id="learn-start-h">Where to start</h2>
+        <div class="lx-ways" id="learn-ways"></div>
+        <nav class="lx-more" id="learn-more" aria-label="More to read"></nav>
       </section>
     </div>
     <div id="learn-body"></div>

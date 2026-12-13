@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '164';
+  var ASSET_VERSION = '165';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -662,6 +662,7 @@
     var t = PAGE_TITLES[tab];
     if (!t) return SITE_TITLE;
     if (tab === 'learn' && h[1] && learn.byId[h[1]]) return learn.byId[h[1]].title + ' — Blue Street';
+    if (tab === 'learn' && h[1] === 'glossary') return 'Glossary — Blue Street';
     if (tab === 'about' && h[1] && INFO_TITLES[h[1]]) return INFO_TITLES[h[1]] + ' — Blue Street';
     var sub = (h[1] || '').toUpperCase();
     if (tab === 'fx' && /^[A-Z]{6}$/.test(sub)) return sub.slice(0, 3) + '/' + sub.slice(3) + ' — Blue Street';
@@ -1896,8 +1897,6 @@
       li.appendChild(card);
       box.appendChild(li);
     });
-    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
-    if (bl && dp) bl.textContent = dp.blurb || '';
     if (/^#learn\/driver-/.test(location.hash)) renderLearn();   // its page picks up late data
   }
 
@@ -3266,6 +3265,7 @@
     renderFxDetail(ranked, max);
     renderPicker();
     renderGauges(ranked);
+    renderLearnChain();
     renderEngine();
   }
 
@@ -5255,14 +5255,20 @@
     try { id = decodeURIComponent(h[1] || ''); } catch (e) { id = h[1] || ''; }
     root.textContent = '';
     var hub = $('#learn-hub');
-    var page = !!(id && (learn.byId[id] || gloss.byId[id] != null));
+    var page = !!(id && (id === 'glossary' || learn.byId[id] || gloss.byId[id] != null));
     if (hub) hub.hidden = page;
     var terms = gloss.list.filter(Boolean);
     if (!terms.length) {
       root.appendChild(el('p', 'meta', gloss.loaded ? 'No terms published yet.' : 'Loading…'));
       return;
     }
-    if (id && learn.byId[id]) renderLesson(root, learn.byId[id]);
+    if (id === 'glossary') {   // the glossary has its own page again (demo, Rami 2026-12-13)
+      var gb = el('a', 'more learn-back', '\u2190 Learn');
+      gb.href = '#learn';
+      root.appendChild(gb);
+      renderLearnLibrary(root, terms);
+    }
+    else if (id && learn.byId[id]) renderLesson(root, learn.byId[id]);
     else if (id && gloss.byId[id] != null) renderLearnTerm(root, gloss.list[gloss.byId[id]]);
     else renderLearnHub();
   }
@@ -5285,8 +5291,69 @@
     /* Rami, 2026-12-11: the hub is just the driver tiles (like the currency
        cards). No topic pills, no lesson grids, no glossary list on this page;
        lessons and terms still open from their own links. */
-    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
-    if (bl && dp) bl.textContent = dp.blurb || '';
+    renderLearnWays();
+    renderLearnChain();
+  }
+  /* Learn opening (demo, Rami 2026-12-13). Two ways in under the drivers: the
+     basics for someone new, the releases for someone who already trades; then
+     one quiet line to the other lessons and the glossary. Lesson pages carry
+     their own "Next lesson", so each way in opens its first lesson. */
+  function renderLearnWays() {
+    var box = $('#learn-ways'), more = $('#learn-more');
+    if (!box || !learn.data) return;
+    box.textContent = '';
+    [['start', 'New to FX', 'Start with'], ['events', 'Already trading', 'Start with']].forEach(function (w) {
+      var p = learnPath(w[0]);
+      var first = p && learn.byId[(p.lessons || [])[0]];
+      if (!first) return;
+      var a = el('a', 'card lx-way');
+      a.href = '#learn/' + encodeURIComponent(first.id);
+      a.appendChild(el('span', 'lx-kicker', w[1]));
+      a.appendChild(el('span', 'lx-way-t', p.title));
+      if (p.blurb) a.appendChild(el('span', 'lx-way-d', p.blurb));
+      var n = (p.lessons || []).length;
+      a.appendChild(el('span', 'lx-go', w[2] + ': ' + first.title + ' \u2192'));
+      a.appendChild(el('span', 'lx-count meta', n + ' short lesson' + (n === 1 ? '' : 's')));
+      box.appendChild(a);
+    });
+    if (!more) return;
+    more.textContent = '';
+    more.appendChild(el('span', 'lx-more-l', 'More to read'));
+    ['banks', 'blue-street'].forEach(function (id) {
+      var p = learnPath(id), first = p && learn.byId[(p.lessons || [])[0]];
+      if (!first) return;
+      var a = el('a', 'lx-link', p.title);
+      a.href = '#learn/' + encodeURIComponent(first.id);
+      more.appendChild(a);
+    });
+    var g = el('a', 'lx-link', 'Glossary' + (gloss.list.filter(Boolean).length ? ' \u00b7 ' + gloss.list.filter(Boolean).length + ' terms' : ''));
+    g.href = '#learn/glossary';
+    more.appendChild(g);
+  }
+  /* Today's example under the chain: the pair with the widest gap. */
+  function renderLearnChain() {
+    var eg = $('#learn-eg'), pa = $('#learn-chain-price');
+    if (!eg || !fx.data) return;
+    var best = null;
+    PRIORITY.forEach(function (a, i) {
+      PRIORITY.slice(i + 1).forEach(function (b) {
+        if (!fxGet(a) || !fxGet(b)) return;
+        var q = pairOf(a, b), g = pairGap(q[0], q[1]);
+        if (!best || Math.abs(g) > Math.abs(best.gap)) best = { base: q[0], quote: q[1], gap: g };
+      });
+    });
+    if (!best || !best.gap) { eg.hidden = true; return; }
+    var B = fxGet(best.base), Q = fxGet(best.quote), name = best.base + '/' + best.quote;
+    var sb = Math.round(fxScore(B) * 10) / 10, sq = Math.round(fxScore(Q) * 10) / 10;
+    eg.textContent = '';
+    eg.appendChild(el('span', 'lx-eg-l', 'Today'));
+    eg.appendChild(document.createTextNode(best.base + ' scores ' + signed(sb) + ' and ' + best.quote + ' ' + signed(sq) +
+      ', a ' + Math.abs(best.gap).toFixed(1) + '-point gap, so the evidence leans ' + name + (best.gap > 0 ? ' higher. ' : ' lower. ')));
+    var a = el('a', 'lx-eg-a', 'See ' + name + ' \u2192');
+    a.href = '#fx/' + best.base + best.quote;
+    eg.appendChild(a);
+    eg.hidden = false;
+    if (pa) pa.href = a.href;
   }
   function lessonLive(l) {
     var spec = l.live;

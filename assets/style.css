@@ -2724,3 +2724,38 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (max-width: 640px) {
   .lt-grid.drv-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Learn opening (demo, Rami 2026-12-13): one line on top, then the chain
+   drivers → score → gap → price, today's example, the drivers, two ways in. */
+.lx-intro { display: flex; flex-direction: column; gap: 10px; }
+.lx-chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.lx-node { position: relative; min-width: 0; }
+.lx-node + .lx-node::before { content: "\2192"; position: absolute; left: -17px; top: 12px; font-size: 0.95rem; color: var(--ink-3); }
+.lx-node > a, .lx-node > .lx-step:first-child { text-decoration: none; color: inherit; }
+.lx-node > a, .lx-node:first-child { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.lx-node > a:hover { border-color: var(--accent-2); }
+.lx-node > a:hover .lx-step { color: var(--accent); }
+.lx-step { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.lx-cap { font-size: 0.82rem; line-height: 1.4; color: var(--ink-2); }
+.lx-eg { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); }
+.lx-eg-l { margin-right: 8px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lx-eg-a { font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.lx-eg-a:hover { text-decoration: underline; }
+.lx-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lx-way { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; text-decoration: none; color: var(--ink); min-width: 0; }
+.lx-way:hover { border-color: var(--accent-2); }
+.lx-way:hover .lx-go { text-decoration: underline; }
+.lx-kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lx-way-t { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
+.lx-way-d { font-size: 0.88rem; line-height: 1.45; color: var(--ink-2); }
+.lx-go { margin-top: auto; padding-top: 4px; font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+.lx-count { font-size: 0.76rem; }
+.lx-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 14px; font-size: 0.88rem; }
+.lx-more-l { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lx-link { font-weight: 600; color: var(--accent); text-decoration: none; }
+.lx-link:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .lx-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+  .lx-node:nth-child(3)::before { content: "\2193"; left: auto; right: calc(100% + 8px); top: -22px; display: none; }
+  .lx-ways { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
