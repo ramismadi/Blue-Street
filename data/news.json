@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T19:58:00Z",
+  "updated": "2026-12-13T23:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-12-13T17:55:00Z",
-      "text": "The euro closed the week near $1.078, close to its lowest since March 2025 after a long run of weekly falls against the dollar. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but with euro area inflation easing and analysts split on whether more rises follow, that may not be enough to turn it around."
+      "ts": "2026-12-13T23:55:00Z",
+      "text": "The euro closed the week near $1.078, close to its lowest since March 2025 after a long run of weekly falls against the dollar. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but with inflation easing, analysts split on more rises, and Belgium's government falling over its budget on Saturday, December 12, that may not be enough to turn it around."
     },
     "GBP": {
       "lean": "mixed",
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-13T19:58:00Z",
-      "text": "The Australian dollar ended the week near 65 US cents, close to a one-year low, after a sharp drop in US shares on Thursday, December 10. China's finance ministry set out steady but not bigger spending plans for 2027 on Sunday, December 13, and while the US–China trade truce looks set to hold when President Trump and President Xi Jinping dine on Tuesday, December 15, a slowing Australian economy and a Fed that keeps raising rates still weigh on it."
+      "ts": "2026-12-13T23:55:00Z",
+      "text": "The Australian dollar ended the week near 65 US cents, close to a one-year low, after a sharp drop in US shares on Thursday, December 10. Trade news from the G20 in Miami looks calm, with a US deal with Vietnam due to be signed on Monday, December 14 and a Trump–Xi Jinping dinner on Tuesday, December 15, but a slowing Australian economy and a Fed that keeps raising rates still weigh on it."
     },
     "NZD": {
       "lean": "mixed",
@@ -49,11 +49,83 @@
     },
     "OIL": {
       "lean": "bearish",
-      "ts": "2026-12-13T19:58:00Z",
-      "text": "Brent crude ended the week near its lowest since August after a steep drop on Friday, December 11, as a US House vote to end the US part in the Iran war and Israel's new prime minister raised hopes the conflict could wind down. The supply risk has not gone away: Iran claimed five tankers hit mines near Hormuz on Sunday, December 13, though no one has confirmed it, and Saudi Arabia shot down another Houthi drone aimed at the Riyadh area the same day."
+      "ts": "2026-12-13T23:55:00Z",
+      "text": "Brent crude ended the week near its lowest since August after a steep drop on Friday, December 11, as a US House vote to end the US part in the Iran war and Israel's new prime minister raised hopes the conflict could wind down. Iran claimed five tankers hit mines near Hormuz on Sunday, December 13, but the US military called that false the same evening, so the supply scare stays small unless ship owners confirm damage."
     }
   },
   "items": [
+    {
+      "id": "investinglive-centcom-denies-five-tanker-mines-20261213",
+      "ts": "2026-12-13T22:51:00Z",
+      "source": "investingLive",
+      "url": "https://investinglive.com/commodities/iran-claims-five-tankers-hit-hormuz-mines-us-denies-it-two-stories-for-oil-traders/",
+      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/hormuz-mines-tankers-iran-us-claims-december-2026-featured-1797202109.jpg?width=960&format=webp",
+      "headline": "US military says Iran's claim of five tankers hit by mines in the Strait of Hormuz is false",
+      "story": "hormuz",
+      "story_title": "Hormuz: Iran's mine claims and ship attacks",
+      "pillar": "risk",
+      "summary": "US Central Command said on Sunday, December 13 that no ships hit mines in the main shipping lanes of the Strait of Hormuz, rejecting Iran's claim that five tankers were struck and set on fire. Neither account has been backed up by ship owners or independent trackers.",
+      "beats": {
+        "was": "The Strait of Hormuz, the sea lane that carried about a fifth of the world's oil before the war, has been mostly shut since the US and Israel struck Iran on February 28. Brent crude fell to about $85 a barrel on Friday, December 11, its lowest since August, as fears of a wider war eased.",
+        "happened": "After Iran's Revolutionary Guards said across Sunday, December 13 that five tankers using routes Iran does not allow had hit mines and caught fire, US Central Command said on X that the claim was false. It said no ship had struck a mine in the recognised lanes, which US forces cleared earlier in the year. Iran also said it shot down a US drone, which the US did not confirm.",
+        "means": "There are now two opposite stories, and the oil market has to judge which holds. The US denial covers only the official lanes, while Iran's claims concern side routes, so the gap may not close quickly. If no ship owner or tracker reports damage, the worry should fade.",
+        "fx": "Oil may open firmer on Monday, December 14 on the headlines alone, which would help Canada's currency and weigh on Japan's. The US denial limits how far that goes unless damage is confirmed."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Iran's claims lift supply worry, but the US denial takes much of it back."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys most of its oil from the Gulf, so any rise in oil hurts it."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A small lift to oil helps Canada's main export."
+        }
+      ],
+      "watch": "Whether ship owners, insurers or ship trackers report any damaged or turned-back tankers. Confirmed damage would make this a real supply story, while silence would favour the US account."
+    },
+    {
+      "id": "tribune-vietnam-zero-tariffs-us-goods-g20-20261213",
+      "ts": "2026-12-13T19:32:07Z",
+      "source": "The Tribune (ANI)",
+      "url": "https://tribuneindia.com/news/agricultural-tariffs-removed/vietnam-to-scrap-tariffs-on-us-industrial-goods-to-zero-says-ustr-as-trump-set-to-sign-trade-deal-with-hanoi-at-g20",
+      "image": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU2Mjc4NGMwLWY3MmItMTFmMS1iZjgyLTViMTFiMDUyNWMyNy5qcGc=",
+      "headline": "Vietnam will drop tariffs on US factory goods to zero in a deal to be signed at the G20, says US trade chief Jamieson Greer",
+      "story": "g20-miami",
+      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
+      "pillar": "growth",
+      "summary": "US Trade Representative Jamieson Greer said on Sunday, December 13 that Vietnam will cut its tariffs on American factory goods to zero and remove almost all farm duties. President Trump is due to sign the deal with Vietnam's President To Lam at the G20 in Miami on Monday, December 14.",
+      "beats": {
+        "was": "The US has used tariffs this year to push trading partners into deals, and Vietnam had been negotiating for more than a year. G20 leaders meet at President Trump's resort near Miami on December 14–15, with a Trump–Xi Jinping dinner planned for Tuesday, December 15.",
+        "happened": "Speaking on Fox News Sunday on December 13, Greer said Vietnam will open its market to US industrial goods with no tariffs and scrap nearly all duties on farm goods. The White House said on Saturday, December 12 that the signing would take place at the summit. Greer also mentioned planned meetings with China's President Xi, without detail.",
+        "means": "A signed deal with a big Asian exporter suggests the summit may bring trade agreements rather than new fights, which supports the mood in markets. It does not settle the bigger questions with China or Canada.",
+        "fx": "A small lift for currencies tied to Asian trade and global growth, such as the Australian dollar. Little direct effect on the US dollar."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Trade deals at the G20 ease worry about tariffs, helping a currency tied to Asian demand."
+        },
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Better trade news helps US exporters but can reduce demand for the dollar as a safe place to park money."
+        }
+      ],
+      "watch": "Whether the deal is signed as planned on Monday, December 14, and what comes out of the Trump–Xi dinner on Tuesday, December 15, which matters far more for markets."
+    },
     {
       "id": "yahoo-reuters-irgc-five-tankers-mines-20261213",
       "ts": "2026-12-13T15:40:00Z",
@@ -424,6 +496,33 @@
       "watch": "The March 19, 2027 deadline, when a divided Congress has to agree new funding. A standoff then could bring back shutdown worries."
     },
     {
+      "id": "aljazeera-belgium-government-collapses-20261212",
+      "date": "2026-12-12",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2025/10/AFP__20251002__77HB26M__v1__HighRes__DenmarkEuPoliticsDiplomacyEpc-1760063033.jpg?resize=1920%2C1440",
+      "headline": "Belgium's government falls as the king accepts Prime Minister Bart De Wever's resignation over the budget",
+      "story": "eu-budgets",
+      "story_title": "Euro area budget fights: Belgium and France",
+      "pillar": "risk",
+      "summary": "Belgium's King Philippe accepted Prime Minister Bart De Wever's resignation on Saturday, December 12 after his five-party coalition failed to agree a 2027 budget. The government stays on only for day-to-day business, with a deficit above 5% of the economy still unfixed.",
+      "beats": {
+        "was": "Belgium runs one of the largest budget gaps in Europe, above 5% of its economy, and must find about €10 billion in savings by 2029. De Wever first tried to step down on November 2, but the king refused and set December 31 as the deadline for a deal.",
+        "happened": "Talks on the 2027 budget broke down again over plans such as health spending cuts and a higher sales tax, which unions and the centre-left Vooruit party oppose. The king accepted the resignation on Saturday, December 12 and asked the outgoing team to run day-to-day business. No timetable for a new government was given.",
+        "means": "Belgium is a small part of the euro area, so this alone is unlikely to move the currency much. It adds to a wider worry about public finances in Europe, coming the same week France's government only just survived no-confidence votes over its own budget.",
+        "fx": "A mild weight on the euro through political worry, ahead of the European Central Bank's decision on Thursday, December 17, which matters far more."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Another euro area government falling over its budget adds a little to doubts about Europe's public finances."
+        }
+      ],
+      "watch": "Whether Belgium heads to an early election or a new coalition forms quickly, and whether ratings firms or bond buyers react. A spread of budget trouble to bigger countries would matter far more for the euro."
+    },
+    {
       "id": "fool-us-stocks-mixed-close-20261211",
       "ts": "2026-12-11T22:05:17Z",
       "source": "The Motley Fool",
@@ -775,150 +874,6 @@
       "watch": "UK inflation figures on Wednesday, December 16, which are expected to rise again, and the Bank of England's decision and vote split on Thursday, December 17."
     },
     {
-      "id": "gurutrade-reuters-gold-rebounds-3722-20261211",
-      "date": "2026-12-11",
-      "source": "Reuters via Guru Trade",
-      "url": "https://www.gurutrade.com/news/gold-rises-on-softer-oil-yields-faces-weekly-loss-on-fed-1796987999.html",
-      "image": "https://www.gurutrade.com/files/imagemanager/1/a/a/1aafe961df992991fd7d8b5ccbc50200_c2ba6dae2b21cba0e0ec50bfd11986e7.jpg",
-      "headline": "Gold climbs back above $3,700 as oil, bond yields and the dollar ease",
-      "story": "gold-fed",
-      "story_title": "Gold and the Fed",
-      "pillar": "policy",
-      "summary": "Gold rose about 1% to near $3,722 an ounce on Friday, December 11, after touching $3,641, its lowest since December 4, as falling oil prices and lower US bond yields eased pressure, though it is still on track for a weekly loss of nearly 2%.",
-      "beats": {
-        "was": "The Federal Reserve raised its rate to 4.00–4.25% on Wednesday, December 9 and signalled more rises in 2027. Higher rates make gold, which pays no interest, less attractive, and gold slid on Thursday, December 10 as the dollar hit its highest in 21 months.",
-        "happened": "Oil's sharp fall overnight, US 10-year bond yields dropping to a two-week low and a pullback in the dollar from its peak let gold recover much of Thursday's loss in early European trade.",
-        "means": "Lower yields and calmer inflation worries give gold some room, but the Fed's plan for more rises keeps a lid on it, so this looks like a rebound inside a weak week rather than a change of direction.",
-        "fx": "A softer dollar on Friday, December 11 helps gold. If US yields keep falling, the dollar's recent strength may fade with them."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Lower bond yields and a softer dollar lift gold off its weekly low."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The dollar eased back from a 21-month high as US yields fell."
-        }
-      ],
-      "watch": "US bond yields and whether gold can hold above $3,700 into the weekend."
-    },
-    {
-      "id": "gurutrade-reuters-dollar-seventh-weekly-gain-20261211",
-      "date": "2026-12-11",
-      "source": "Reuters via GuruTrade",
-      "url": "https://www.gurutrade.com/news/dollar-set-for-7th-straight-weekly-rise-as-ai-trade-sours-1796984495.html",
-      "image": "https://www.gurutrade.com/files/imagemanager/c/f/4/cf4214dff98bdbe318cbec4b7489ed36_e05edb2691ee3764099a6a3e2d886596.jpg",
-      "headline": "The dollar eases on Friday but is still on track for a seventh straight weekly gain",
-      "story": "dollar-run",
-      "story_title": "The dollar's long run of gains",
-      "pillar": "policy",
-      "summary": "The dollar slipped about 0.5% on Friday, December 11, just below its highest in 21 months, yet was still heading for its seventh weekly rise in a row as investors sought safety and bet on more Fed rate rises.",
-      "beats": {
-        "was": "The Fed raised its rate to 4.00–4.25% on Wednesday, December 9, and a sharp drop in US technology shares tied to the AI boom on Thursday, December 10 sent investors toward the dollar.",
-        "happened": "On Friday, December 11 the dollar dipped from its highest in 21 months, while the euro and the pound each won back a little ground. The yen stayed weak at around 161 per dollar, close to its lowest in four months.",
-        "means": "Friday's dip looks like a pause, not a turn: the two things lifting the dollar, higher US rates and nervous investors, are both still there. The yen is the exception to watch, because traders fear Japan may buy yen to support it and the Bank of Japan is expected to raise rates on December 18.",
-        "fx": "A seventh weekly gain keeps the euro, pound and Australian and New Zealand dollars near their lows of the year, while the yen's slide has raised the chance of official action from Tokyo."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Rate rises and demand for safety keep the dollar near 21-month highs despite Friday's dip."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The yen stays near 161 per dollar as the gap between US and Japanese rates widens."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "The euro bounced on Friday but remains close to its lowest since April 2025."
-        }
-      ],
-      "watch": "Japan's finance ministry for any yen buying, and the Bank of Japan decision on Friday, December 18."
-    },
-    {
-      "id": "mlq-week-ahead-three-rate-decisions-20261211",
-      "date": "2026-12-11",
-      "source": "MLQ.ai",
-      "url": "https://mlq.ai/news/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions/",
-      "image": "https://mlq.ai/media/news_images/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions.jpg",
-      "headline": "The week of December 14 brings US retail sales and rate decisions in Britain, the euro area and Japan",
-      "story": "central-banks-december",
-      "story_title": "December's last rate decisions",
-      "pillar": "policy",
-      "summary": "The week of December 14 brings US shop sales on December 16, then rate decisions from the Bank of England and the European Central Bank on December 17 and the Bank of Japan on December 18. All three are expected to raise rates.",
-      "beats": {
-        "was": "The Federal Reserve raised US rates on December 9, and the Bank of Canada and New Zealand's central bank also raised theirs that week, while Switzerland's held at 0%.",
-        "happened": "Previews from CMC Markets expect rises from the Bank of England, the European Central Bank and the Bank of Japan. US November retail sales, due on Wednesday, December 16, are expected to show no change from October.",
-        "means": "With rises largely expected, what moves currencies is what each bank says about the next step: whether this is the last rise or one of several.",
-        "fx": "The pound, euro and yen each face a big moment. A bank that hints it is done would likely weaken its currency, and one that signals more could help it recover against the dollar."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A Bank of Japan rise is expected; the signal on further rises decides the yen's reaction."
-        },
-        {
-          "ccy": "GBP",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A Bank of England rise is largely priced in; the hint on what comes next matters more."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A European Central Bank rise is expected but may not close the gap with US rates."
-        },
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Weak shop sales would test the case for another Fed rise in January."
-        }
-      ],
-      "watch": "The tone of each bank's statement, the Bank of England's vote split, and comments from Bank of Japan Governor Kazuo Ueda on December 18."
-    },
-    {
-      "id": "aa-iran-tanker-fire-mine-east-hormuz-20261211",
-      "date": "2026-12-11",
-      "source": "Anadolu Agency",
-      "url": "https://www.aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4155231",
-      "image": null,
-      "headline": "Iran's navy says an oil tanker caught fire after hitting a mine east of the Strait of Hormuz",
-      "story": "hormuz",
-      "story_title": "Shipping through the Strait of Hormuz",
-      "pillar": "commodities",
-      "summary": "Iran's navy said on Friday, December 11 that an unnamed oil tanker hit a mine and caught fire east of the Strait of Hormuz. No one else has confirmed it.",
-      "beats": {
-        "was": "The Strait of Hormuz, the narrow sea lane that carries about a fifth of the world's oil, has been disrupted by the war between Iran and the US and Israel. The US is blockading Iranian ports, and Iran earlier on December 11 claimed two other tankers had hit mines.",
-        "happened": "In a statement carried by Iran's semi-official Fars news agency, the navy said the ship had switched off its tracking signal and entered a banned area before the blast. It did not name the ship or say whether anyone was hurt.",
-        "means": "Iran is signalling it still controls who can pass through the strait, even as hopes grow that the war could wind down. Without outside confirmation, the claim adds worry rather than a proven loss of supply.",
-        "fx": "Small upward pressure on oil after its steep fall in the week of December 7. Confirmed damage to shipping would matter much more, for oil and for currencies of countries that import it, such as the yen."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "An unconfirmed claim of another tanker hit adds some supply worry."
-        }
-      ],
-      "watch": "Independent confirmation from shipping trackers or the UK's maritime agency, and whether tanker traffic through Hormuz keeps rising."
-    },
-    {
       "id": "finscans-mimura-yen-161-warning-20261211",
       "ts": "2026-12-11T11:39:49Z",
       "source": "FinScans",
@@ -1192,130 +1147,148 @@
       "watch": "Canada's consumer price figures for November on Monday, December 14 at 8:30 AM Eastern time."
     },
     {
-      "id": "cbs-house-iran-war-powers-213-208-20261210",
-      "ts": "2026-12-10T22:47:00Z",
-      "source": "CBS News",
-      "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/",
-      "image": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/10/1874c6b5-61a0-47be-b958-0e7fa241fab4/thumbnail/1200x630/f7e5a5c563f6e96dcf43c24d00c2820b/gettyimages-2307703532.jpg",
-      "headline": "US House votes again to pull US forces out of the Iran war",
-      "story": "us-iran",
-      "story_title": "The US–Iran war",
-      "pillar": "risk",
-      "summary": "The US House of Representatives voted 213–208 on Thursday, December 10 to direct President Trump to remove US forces from fighting with Iran unless Congress approves it, its fourth such vote.",
+      "id": "gurutrade-reuters-gold-rebounds-3722-20261211",
+      "date": "2026-12-11",
+      "source": "Reuters via Guru Trade",
+      "url": "https://www.gurutrade.com/news/gold-rises-on-softer-oil-yields-faces-weekly-loss-on-fed-1796987999.html",
+      "image": "https://www.gurutrade.com/files/imagemanager/1/a/a/1aafe961df992991fd7d8b5ccbc50200_c2ba6dae2b21cba0e0ec50bfd11986e7.jpg",
+      "headline": "Gold climbs back above $3,700 as oil, bond yields and the dollar ease",
+      "story": "gold-fed",
+      "story_title": "Gold and the Fed",
+      "pillar": "policy",
+      "summary": "Gold rose about 1% to near $3,722 an ounce on Friday, December 11, after touching $3,641, its lowest since December 4, as falling oil prices and lower US bond yields eased pressure, though it is still on track for a weekly loss of nearly 2%.",
       "beats": {
-        "was": "The US has been fighting Iran for more than nine months, and the conflict is behind the tanker attacks near the Strait of Hormuz that keep oil prices on edge. The White House says Congress's war powers law does not bind it.",
-        "happened": "Four Republicans joined all Democrats to pass the measure. It is unclear whether the Senate will take it up before year-end; it rejected the last such House measure in November. Democrats, who take control of both chambers in January, say they will try to end the war, possibly by cutting funding.",
-        "means": "The vote has no practical effect yet, but it shows pressure in Washington to wind the war down is growing ahead of January.",
-        "fx": "A path to ending the war would, over time, lower the risk premium in oil and weaken demand for safe havens, but nothing changes until Congress controls funding."
+        "was": "The Federal Reserve raised its rate to 4.00–4.25% on Wednesday, December 9 and signalled more rises in 2027. Higher rates make gold, which pays no interest, less attractive, and gold slid on Thursday, December 10 as the dollar hit its highest in 21 months.",
+        "happened": "Oil's sharp fall overnight, US 10-year bond yields dropping to a two-week low and a pullback in the dollar from its peak let gold recover much of Thursday's loss in early European trade.",
+        "means": "Lower yields and calmer inflation worries give gold some room, but the Fed's plan for more rises keeps a lid on it, so this looks like a rebound inside a weak week rather than a change of direction.",
+        "fx": "A softer dollar on Friday, December 11 helps gold. If US yields keep falling, the dollar's recent strength may fade with them."
       },
       "impact": [
         {
-          "ccy": "OIL",
-          "dir": "bearish",
+          "ccy": "XAU",
+          "dir": "bullish",
           "strength": 1,
-          "why": "Growing pressure to end the war points to less supply risk over time."
+          "why": "Lower bond yields and a softer dollar lift gold off its weekly low."
         },
         {
           "ccy": "USD",
-          "dir": "mixed",
+          "dir": "bearish",
           "strength": 1,
-          "why": "Symbolic for now, the vote shows US war policy may change in 2027."
+          "why": "The dollar eased back from a 21-month high as US yields fell."
         }
       ],
-      "watch": "Whether the Senate votes on the measure, and Democrats' plans for war funding after they take control in January."
+      "watch": "US bond yields and whether gold can hold above $3,700 into the weekend."
     },
     {
-      "id": "longbridge-bloomberg-boj-survey-dec-march-20261210",
-      "ts": "2026-12-10T22:31:07Z",
-      "source": "Bloomberg (via Longbridge)",
-      "url": "https://longbridge.com/en/news/308397893",
-      "image": null,
-      "headline": "Most Bank of Japan watchers expect a rate rise on December 18 and another by March",
-      "story": "yen-boj",
-      "story_title": "The weak yen and the Bank of Japan",
+      "id": "gurutrade-reuters-dollar-seventh-weekly-gain-20261211",
+      "date": "2026-12-11",
+      "source": "Reuters via GuruTrade",
+      "url": "https://www.gurutrade.com/news/dollar-set-for-7th-straight-weekly-rise-as-ai-trade-sours-1796984495.html",
+      "image": "https://www.gurutrade.com/files/imagemanager/c/f/4/cf4214dff98bdbe318cbec4b7489ed36_e05edb2691ee3764099a6a3e2d886596.jpg",
+      "headline": "The dollar eases on Friday but is still on track for a seventh straight weekly gain",
+      "story": "dollar-run",
+      "story_title": "The dollar's long run of gains",
       "pillar": "policy",
-      "summary": "In a Bloomberg survey reported on Thursday, December 10, 53 of 54 economists expect the Bank of Japan to raise its rate to 1.5% on Friday, December 18, and about three in four expect another rise in March 2027.",
+      "summary": "The dollar slipped about 0.5% on Friday, December 11, just below its highest in 21 months, yet was still heading for its seventh weekly rise in a row as investors sought safety and bet on more Fed rate rises.",
       "beats": {
-        "was": "The Bank of Japan last raised its rate in September 2026 and has moved slowly, while the US Fed raised rates again on December 9. That gap has pushed the yen to around 160 per dollar.",
-        "happened": "Nearly every economist surveyed expects a quarter-point rise on December 18. Most also expect a second rise in March, and the typical forecast for where rates stop is 2%. About 80% think at least one board member will vote against a rise. Economists pointed to the weak yen and higher import costs, including oil, as reasons to keep going.",
-        "means": "A December rise is close to fully expected, so it alone is unlikely to move the yen much. What matters more is whether Governor Kazuo Ueda signals more rises in 2027, which this survey says most economists already assume.",
-        "fx": "Firm expectations of further Japanese rises give the yen some support, but the much higher US rates still weigh on it."
+        "was": "The Fed raised its rate to 4.00–4.25% on Wednesday, December 9, and a sharp drop in US technology shares tied to the AI boom on Thursday, December 10 sent investors toward the dollar.",
+        "happened": "On Friday, December 11 the dollar dipped from its highest in 21 months, while the euro and the pound each won back a little ground. The yen stayed weak at around 161 per dollar, close to its lowest in four months.",
+        "means": "Friday's dip looks like a pause, not a turn: the two things lifting the dollar, higher US rates and nervous investors, are both still there. The yen is the exception to watch, because traders fear Japan may buy yen to support it and the Bank of Japan is expected to raise rates on December 18.",
+        "fx": "A seventh weekly gain keeps the euro, pound and Australian and New Zealand dollars near their lows of the year, while the yen's slide has raised the chance of official action from Tokyo."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rate rises and demand for safety keep the dollar near 21-month highs despite Friday's dip."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The yen stays near 161 per dollar as the gap between US and Japanese rates widens."
+        },
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "The euro bounced on Friday but remains close to its lowest since April 2025."
+        }
+      ],
+      "watch": "Japan's finance ministry for any yen buying, and the Bank of Japan decision on Friday, December 18."
+    },
+    {
+      "id": "mlq-week-ahead-three-rate-decisions-20261211",
+      "date": "2026-12-11",
+      "source": "MLQ.ai",
+      "url": "https://mlq.ai/news/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions/",
+      "image": "https://mlq.ai/media/news_images/week-ahead-oracle-micron-us-retail-sales-and-three-rate-decisions.jpg",
+      "headline": "The week of December 14 brings US retail sales and rate decisions in Britain, the euro area and Japan",
+      "story": "central-banks-december",
+      "story_title": "December's last rate decisions",
+      "pillar": "policy",
+      "summary": "The week of December 14 brings US shop sales on December 16, then rate decisions from the Bank of England and the European Central Bank on December 17 and the Bank of Japan on December 18. All three are expected to raise rates.",
+      "beats": {
+        "was": "The Federal Reserve raised US rates on December 9, and the Bank of Canada and New Zealand's central bank also raised theirs that week, while Switzerland's held at 0%.",
+        "happened": "Previews from CMC Markets expect rises from the Bank of England, the European Central Bank and the Bank of Japan. US November retail sales, due on Wednesday, December 16, are expected to show no change from October.",
+        "means": "With rises largely expected, what moves currencies is what each bank says about the next step: whether this is the last rise or one of several.",
+        "fx": "The pound, euro and yen each face a big moment. A bank that hints it is done would likely weaken its currency, and one that signals more could help it recover against the dollar."
       },
       "impact": [
         {
           "ccy": "JPY",
-          "dir": "bullish",
+          "dir": "mixed",
           "strength": 1,
-          "why": "Economists expect Japanese rates to keep rising into 2027, narrowing the gap with the US slightly."
-        }
-      ],
-      "watch": "The Bank of Japan's decision on Friday, December 18, and what Governor Kazuo Ueda says about the pace of rises after it."
-    },
-    {
-      "id": "marketscreener-reuters-wall-st-tumbles-ai-20261210",
-      "ts": "2026-12-10T21:01:00Z",
-      "source": "Reuters via MarketScreener",
-      "url": "https://www.marketscreener.com/news/wall-st-tumbles-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8da88ff23",
-      "image": "https://cdn.zonebourse.com/static/resize/0/0//images/reuters/2026-12/2026-12-09T182050Z_1_LYNXMPEMB81T8_RTROPTP_4_USA-STOCKS.JPG",
-      "headline": "US shares close nearly 3% lower on AI funding doubts and more expected Fed rises",
-      "story": "us-stocks-selloff",
-      "story_title": "The US share sell-off",
-      "pillar": "risk",
-      "summary": "US shares ended Thursday, December 10 sharply lower, the S&P 500 down about 2.9% to near 7,049 and the Dow down nearly 1,600 points, as doubts over how AI data centers get paid for met expectations of more Fed rate rises.",
-      "beats": {
-        "was": "US shares had climbed for much of 2026 on heavy spending on AI data centers. The Fed raised its rate to 4.00–4.25% on Wednesday, December 9, and its officials expect two more rises in 2027.",
-        "happened": "The drop that began in the morning deepened into the close: the S&P 500 fell about 2.9%, the Nasdaq about 3% and the Dow about 3.1%. The data center builder Nscale paused a West Virginia project while it looks for money, and the chipmaker Nvidia said its partners are struggling to find financing, land and power. Shares of firms that rent out AI computing fell too, and year-end selling of losing stocks added to the pressure.",
-        "means": "It was one of the year's worst days for US shares. When shares fall this hard, investors tend to pull money from riskier currencies and park it in the dollar.",
-        "fx": "The dollar index ended near its highest in 21 months. The Australian and New Zealand dollars each lost more than 1% against the dollar, while the yen gained little because the gap in rates still works against it."
-      },
-      "impact": [
+          "why": "A Bank of Japan rise is expected; the signal on further rises decides the yen's reaction."
+        },
+        {
+          "ccy": "GBP",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A Bank of England rise is largely priced in; the hint on what comes next matters more."
+        },
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A European Central Bank rise is expected but may not close the gap with US rates."
+        },
         {
           "ccy": "USD",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "A broad sell-off in shares sends investors toward the dollar."
-        },
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
+          "dir": "mixed",
           "strength": 1,
-          "why": "Falling shares weigh on currencies tied to global growth."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Falling shares weigh on currencies tied to global growth."
+          "why": "Weak shop sales would test the case for another Fed rise in January."
         }
       ],
-      "watch": "Whether shares steady on Friday, December 11, when the Senate votes on a short-term funding bill to avoid a government shutdown."
+      "watch": "The tone of each bank's statement, the Bank of England's vote split, and comments from Bank of Japan Governor Kazuo Ueda on December 18."
     },
     {
-      "id": "lbc-eisenkot-ousts-netanyahu-20261210",
-      "ts": "2026-12-10T20:21:00Z",
-      "source": "LBC",
-      "url": "https://www.lbc.co.uk/article/netanyahu-ousted-israel-prime-minister-eisenkot-new-government-5HjdpHg_2/",
-      "image": "https://images.globalplayer.com/images/861755?crop=16_9&width=1200&signature=0BrPtwdGJpHtu9DzMrmXdQxA6DY=",
-      "headline": "Netanyahu is voted out as Gadi Eisenkot becomes Israel's prime minister",
-      "story": "us-iran",
-      "story_title": "The US–Iran war",
-      "pillar": "risk",
-      "summary": "Israel's parliament voted 58–50 on Thursday, December 10 to back a new government led by former army chief Gadi Eisenkot, ending Benjamin Netanyahu's time as prime minister.",
+      "id": "aa-iran-tanker-fire-mine-east-hormuz-20261211",
+      "date": "2026-12-11",
+      "source": "Anadolu Agency",
+      "url": "https://www.aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4155231",
+      "image": null,
+      "headline": "Iran's navy says an oil tanker caught fire after hitting a mine east of the Strait of Hormuz",
+      "story": "hormuz",
+      "story_title": "Shipping through the Strait of Hormuz",
+      "pillar": "commodities",
+      "summary": "Iran's navy said on Friday, December 11 that an unnamed oil tanker hit a mine and caught fire east of the Strait of Hormuz. No one else has confirmed it.",
       "beats": {
-        "was": "Israel has been part of a conflict with Iran that has drawn in the US for more than nine months, and attacks on Gulf shipping keep oil prices jumpy. Netanyahu had led Israel for most of the time since 2009.",
-        "happened": "Eisenkot's coalition, a mix of right-wing, centrist, left-wing and religious parties, won the vote with 11 members abstaining. It lacks a firm majority, and he said Iran still poses a threat.",
-        "means": "A change of leader in Israel could, over time, change how the conflict with Iran is handled, but the new government is fragile and has set out no new Iran policy yet.",
-        "fx": "Little direct effect so far. Any sign the conflict is cooling would ease the risk premium in oil and help riskier currencies, while a wobbly government adds uncertainty."
+        "was": "The Strait of Hormuz, the narrow sea lane that carries about a fifth of the world's oil, has been disrupted by the war between Iran and the US and Israel. The US is blockading Iranian ports, and Iran earlier on December 11 claimed two other tankers had hit mines.",
+        "happened": "In a statement carried by Iran's semi-official Fars news agency, the navy said the ship had switched off its tracking signal and entered a banned area before the blast. It did not name the ship or say whether anyone was hurt.",
+        "means": "Iran is signalling it still controls who can pass through the strait, even as hopes grow that the war could wind down. Without outside confirmation, the claim adds worry rather than a proven loss of supply.",
+        "fx": "Small upward pressure on oil after its steep fall in the week of December 7. Confirmed damage to shipping would matter much more, for oil and for currencies of countries that import it, such as the yen."
       },
       "impact": [
         {
           "ccy": "OIL",
-          "dir": "mixed",
+          "dir": "bullish",
           "strength": 1,
-          "why": "A new Israeli leader may shift the Iran conflict, but no policy change is clear yet."
+          "why": "An unconfirmed claim of another tanker hit adds some supply worry."
         }
       ],
-      "watch": "Whether Eisenkot's government holds together and what it says about Iran and Gulf shipping."
+      "watch": "Independent confirmation from shipping trackers or the UK's maritime agency, and whether tanker traffic through Hormuz keeps rising."
     }
   ]
 }
