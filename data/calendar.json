@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T00:46:10-06:00",
+  "updated": "2026-12-13T00:42:07-06:00",
   "events": [
     {
       "id": "opec-20261129",
@@ -1646,7 +1646,7 @@
       "category": "speech",
       "title": "FOMC member Barkin speaks",
       "focus": false,
-      "actual": null,
+      "actual": "Warned broad cost pressures could lift inflation in early 2027; gradual hikes may be needed.",
       "forecast": null,
       "previous": null,
       "better": null,
@@ -1671,7 +1671,7 @@
       "category": "speech",
       "title": "FOMC member Goolsbee speaks",
       "focus": false,
-      "actual": null,
+      "actual": "Inflation 'getting worse', services inflation very high; 'danger we are falling behind', more aggressiveness may be warranted.",
       "forecast": null,
       "previous": null,
       "better": null,
@@ -1696,7 +1696,7 @@
       "category": "speech",
       "title": "FOMC member Waller speaks",
       "focus": false,
-      "actual": null,
+      "actual": "Expects a January hike ('25 in Dec, 25 in Jan, it's the same as 50 in Dec'); dots' 2-3 more 2027 hikes 'a very hawkish signal'.",
       "forecast": null,
       "previous": null,
       "better": null,
@@ -1721,7 +1721,7 @@
       "category": "speech",
       "title": "FOMC member Cook speaks",
       "focus": false,
-      "actual": null,
+      "actual": "Financial-stability speech (NYABE); 'financial system remains resilient'; no comment on the monetary-policy outlook (Reuters).",
       "forecast": null,
       "previous": null,
       "better": null,
@@ -1739,6 +1739,56 @@
       ]
     },
     {
+      "id": "jp-tankan-mfg-20261213",
+      "ts": "2026-12-13T23:50:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "growth",
+      "title": "Japan Tankan large manufacturing index (Q4)",
+      "focus": false,
+      "actual": null,
+      "forecast": "26 (prev 24)",
+      "previous": "24",
+      "better": "higher",
+      "why": "Q4 Tankan — the BoJ's own business survey, landing the night before the Dec 17-18 meeting; manufacturers' sentiment expected to firm to 26 from 24.",
+      "if_beat": "Stronger: hike case firms — JPY bid.",
+      "if_miss": "Weaker: small dent to the hike case — JPY offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec13.2026"
+        }
+      ]
+    },
+    {
+      "id": "jp-tankan-nonmfg-20261213",
+      "ts": "2026-12-13T23:50:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "growth",
+      "title": "Japan Tankan large non-manufacturing index (Q4)",
+      "focus": false,
+      "actual": null,
+      "forecast": "35 (prev 35)",
+      "previous": "35",
+      "better": "higher",
+      "why": "Q4 Tankan non-manufacturing — services sentiment expected flat at 35; the domestic-demand read into the BoJ meeting.",
+      "if_beat": "Stronger: hike case firms marginally.",
+      "if_miss": "Weaker: small dent to the hike case.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec13.2026"
+        }
+      ]
+    },
+    {
       "id": "cad-cpi-20261214",
       "ts": "2026-12-14T13:30:00Z",
       "ccy": "CAD",
@@ -1747,7 +1797,7 @@
       "title": "Canada CPI (Nov) y/y",
       "focus": false,
       "actual": null,
-      "forecast": "2.7% y/y (-0.3% m/m)",
+      "forecast": "2.7% y/y (-0.4% m/m; median 2.1%, trimmed 1.9%)",
       "previous": "3.1% y/y (Oct)",
       "better": "higher",
       "why": "November CPI — the first Canadian print after the BoC's Dec 9 hike to 2.75%; a gasoline dip is expected to pull headline down from 3.1%, while the BoC's core rates are seen a touch firmer.",
@@ -1768,6 +1818,56 @@
       ]
     },
     {
+      "id": "us-musalem-20261214",
+      "ts": "2026-12-14T13:30:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "speech",
+      "title": "FOMC Member Musalem speaks",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "First Fed voice of the week after the Dec 9 hike — markets parse whether January is live.",
+      "if_beat": "Hawkish: January hike pricing firms — USD bid.",
+      "if_miss": "Dovish: January repriced lower — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec14.2026"
+        }
+      ]
+    },
+    {
+      "id": "cny-data-20261215",
+      "ts": "2026-12-15T02:00:00Z",
+      "ccy": "CNY",
+      "impact": "low",
+      "category": "growth",
+      "title": "China Nov data — industrial production, retail sales, fixed-asset investment",
+      "focus": false,
+      "actual": null,
+      "forecast": "IP 4.9% y/y; retail 0.8% y/y",
+      "previous": "IP 4.8% y/y; retail 0.4% y/y",
+      "better": "higher",
+      "why": "China's November activity dump — retail sales barely growing (0.4% in Oct) and fixed-asset investment deep in contraction; the AUD/NZD read on Chinese demand.",
+      "if_beat": "Stronger: AUD/NZD bid — China demand stabilising.",
+      "if_miss": "Weaker: AUD/NZD offered — slowdown deepens.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec15.2026"
+        }
+      ]
+    },
+    {
       "id": "gb-jobs-20261215",
       "ts": "2026-12-15T07:00:00Z",
       "ccy": "GBP",
@@ -1776,7 +1876,7 @@
       "title": "UK unemployment rate (Oct)",
       "focus": false,
       "actual": null,
-      "forecast": "4.6%",
+      "forecast": "4.6% (avg earnings 3.4% 3m/y; prev 3.6%)",
       "previous": "4.6%",
       "better": "lower",
       "why": "UK jobs — the last labour read before the Dec 17 BoE decision; unemployment expected to hold at 4.6%.",
@@ -1789,6 +1889,31 @@
         {
           "label": "InvestingLive: week ahead — UK jobs Tue Dec 15, unemployment expected to hold at 4.6%",
           "url": "https://investinglive.com/news/what-s-on-tap-next-week-us-retail-sales-and-three-big-central-bank-decisions/"
+        }
+      ]
+    },
+    {
+      "id": "us-bowman-20261215",
+      "ts": "2026-12-15T12:00:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "speech",
+      "title": "FOMC Member Bowman speaks",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Bowman speaks twice Monday — the hawkish vice chair for supervision; markets parse whether January is live.",
+      "if_beat": "Hawkish: January hike pricing firms — USD bid.",
+      "if_miss": "Dovish: January repriced lower — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec15.2026"
         }
       ]
     },
@@ -1822,6 +1947,106 @@
       ]
     },
     {
+      "id": "nzd-gdt-20261215",
+      "ts": "2026-12-15T15:50:00Z",
+      "ccy": "NZD",
+      "impact": "low",
+      "category": "trade",
+      "title": "Global Dairy Trade price index",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "-3.6%",
+      "better": null,
+      "why": "Fortnightly dairy auction — the terms-of-trade read for NZD; last auction -3.6%.",
+      "if_beat": "Firmer: NZD supported.",
+      "if_miss": "Softer: NZD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec15.2026"
+        }
+      ]
+    },
+    {
+      "id": "us-williams-20261215",
+      "ts": "2026-12-15T18:15:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "speech",
+      "title": "FOMC Member Williams speaks",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "NY Fed's Williams — the permanent voter's read on the path after the Dec 9 hike and the in-line CPI.",
+      "if_beat": "Hawkish: January hike pricing firms — USD bid.",
+      "if_miss": "Dovish: January repriced lower — USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec15.2026"
+        }
+      ]
+    },
+    {
+      "id": "cad-macklem-20261215",
+      "ts": "2026-12-15T19:20:00Z",
+      "ccy": "CAD",
+      "impact": "medium",
+      "category": "speech",
+      "title": "BoC Governor Macklem speaks",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Macklem's first remarks since the Dec 9 hike to 2.75% — any steer on January, with Canada CPI landing Monday.",
+      "if_beat": "Hawkish: January hike talk — CAD bid.",
+      "if_miss": "Dovish: hold case firms — CAD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boc",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec15.2026"
+        }
+      ]
+    },
+    {
+      "id": "jp-flash-pmi-20261216",
+      "ts": "2026-12-16T00:30:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "growth",
+      "title": "Japan flash manufacturing PMI (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": "53.5 (prev 53.7)",
+      "previous": "53.7",
+      "better": "higher",
+      "why": "Flash PMI into the BoJ meeting week — manufacturing holding above 53.",
+      "if_beat": "Stronger: hike case firms marginally.",
+      "if_miss": "Weaker: small dent to the hike case.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec16.2026"
+        }
+      ]
+    },
+    {
       "id": "gb-cpi-20261216",
       "ts": "2026-12-16T07:00:00Z",
       "ccy": "GBP",
@@ -1830,7 +2055,7 @@
       "title": "UK CPI (Nov) y/y",
       "focus": false,
       "actual": null,
-      "forecast": "3.7% y/y",
+      "forecast": "3.7% y/y (core 2.9%; prev 3.6%)",
       "previous": "3.6% y/y (Oct)",
       "better": "higher",
       "why": "UK CPI — lands the day before the Dec 17 BoE decision; expected to tick up to 3.7% from 3.6%, a surprise either way moves GBP and shifts hike pricing.",
@@ -1855,7 +2080,7 @@
       "title": "US retail sales (Nov) m/m",
       "focus": false,
       "actual": null,
-      "forecast": "+0.0% m/m (ex-autos +0.1% m/m)",
+      "forecast": "+0.0% m/m (ex-autos -0.1% m/m; prev +0.2%)",
       "previous": "+0.2% m/m (Oct)",
       "better": "higher",
       "why": "November retail sales — the spending read for the month the Fed hiked; a strong consumer keeps January hike pricing alive, a soft one questions it.",
@@ -1872,6 +2097,81 @@
       ]
     },
     {
+      "id": "us-eia-20261216",
+      "ts": "2026-12-16T15:30:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "energy",
+      "title": "EIA crude inventories",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "2.4M",
+      "better": null,
+      "why": "Weekly EIA stocks — the physical read as Brent sits at its lowest since August ($84.77) after the war premium unwound.",
+      "if_beat": "Draw: Brent supported.",
+      "if_miss": "Build: Brent offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec16.2026"
+        }
+      ]
+    },
+    {
+      "id": "nzd-gdp-20261216",
+      "ts": "2026-12-16T21:45:00Z",
+      "ccy": "NZD",
+      "impact": "high",
+      "category": "growth",
+      "title": "New Zealand GDP q/q (Q3)",
+      "focus": false,
+      "actual": null,
+      "forecast": "0.5% (prev 0.2%)",
+      "previous": "0.2%",
+      "better": "higher",
+      "why": "Q3 GDP — the growth read after the RBNZ's Dec 9 hike to 3.00% and its lifted OCR track; a firm print backs the 'further increases likely' steer.",
+      "if_beat": "Stronger: RBNZ path firms — NZD bid.",
+      "if_miss": "Weaker: hike path questioned — NZD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "rbnz",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec16.2026"
+        }
+      ]
+    },
+    {
+      "id": "aud-jobs-20261217",
+      "ts": "2026-12-17T00:30:00Z",
+      "ccy": "AUD",
+      "impact": "high",
+      "category": "jobs",
+      "title": "Australia employment change (Nov)",
+      "focus": false,
+      "actual": null,
+      "forecast": "+20.5K (prev -43.5K; unemp 4.9%)",
+      "previous": "-43.5K",
+      "better": "higher",
+      "why": "November jobs — the rebound read after October's -43.5K drop; unemployment expected to hold at 4.9% with the RBA's Feb hike on the table.",
+      "if_beat": "Stronger: Feb hike case firms — AUD bid.",
+      "if_miss": "Weaker: hike pricing softens — AUD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "rba",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec17.2026"
+        }
+      ]
+    },
+    {
       "id": "boe-20261217",
       "ts": "2026-12-17T12:00:00Z",
       "ccy": "GBP",
@@ -1880,7 +2180,7 @@
       "title": "BoE decision",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "4.25% (prev 4.00%; MPC votes 6-0-3 fcst)",
       "previous": null,
       "better": "higher",
       "why": "BoE Dec 17 — back-to-back hike ~82-90% priced (Polymarket 82%; LSEG ~90% per Reuters; JAFX 87%) after Greene's hawkish steer (disinflation stalled); Reuters poll split 30 hold / 26 hike; FSR Nov 26 carried no policy signal.",
@@ -1900,7 +2200,7 @@
       "title": "ECB decision",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "2.90% refi (prev 2.65%)",
       "previous": null,
       "better": "higher",
       "why": "ECB Dec 17 — hike ~95-97% priced after the Oct hold; German ifo at a 3-year high (90.6, 7th straight rise) vs French fiscal strain (S&P affirmed A+ Nov 27, outlook cut to negative — all three agencies now negative).",
@@ -1937,6 +2237,56 @@
       ]
     },
     {
+      "id": "us-philly-20261217",
+      "ts": "2026-12-17T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "Philly Fed manufacturing index (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": "11.8 (prev 6.3)",
+      "previous": "6.3",
+      "better": "higher",
+      "why": "Philly Fed — the regional factory read on BoE/ECB decision day; expected to firm to 11.8.",
+      "if_beat": "Stronger: USD supported.",
+      "if_miss": "Weaker: USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec17.2026"
+        }
+      ]
+    },
+    {
+      "id": "ecb-presser-20261217",
+      "ts": "2026-12-17T13:45:00Z",
+      "ccy": "EUR",
+      "impact": "high",
+      "category": "central-bank",
+      "title": "ECB press conference",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Lagarde's presser after the expected 25bp hike to a 2.90% refi rate — the 2027 path is the trade, not the hike.",
+      "if_beat": "Hawkish: EUR bid — more tightening signalled.",
+      "if_miss": "Dovish: EUR offered — one-and-done read.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec17.2026"
+        }
+      ]
+    },
+    {
       "id": "jpy-cpi-202611",
       "ts": "2026-12-17T23:30:00Z",
       "ccy": "JPY",
@@ -1945,7 +2295,7 @@
       "title": "Japan national CPI y/y (Nov)",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "2.6% y/y (core; prev 2.2%)",
       "previous": "2.3% (Oct)",
       "better": "higher",
       "why": "National Nov CPI lands on day two of the BoJ meeting — the last inflation read before the Dec 18 decision; Tokyo Nov core already printed 2.9%, a 16-month high.",
@@ -1970,7 +2320,7 @@
       "title": "BoJ decision",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "<1.50% (prev <1.25%)",
       "previous": null,
       "better": "higher",
       "why": "BoJ Dec 17-18 — hike ~96% priced (Totan ICAP; Polymarket 100% for 25bp; all 70 economists in the Reuters poll expect the move, to 1.50%); SPPI beat 4.2% bolsters the case; Tokyo core CPI printed +2.9% (vs 3.0% fcst) and didn't dent pricing. Announcement time TBD (typically late Tokyo morning) — 03:00 UTC is a placeholder.",
@@ -1980,6 +2330,81 @@
       "chapter": null,
       "bank": "boj",
       "sources": []
+    },
+    {
+      "id": "boj-presser-20261218",
+      "ts": "2026-12-18T06:30:00Z",
+      "ccy": "JPY",
+      "impact": "high",
+      "category": "central-bank",
+      "title": "BoJ press conference",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Ueda's presser after the expected hike to 1.50% — guidance on the pace ahead decides the yen, with USD/JPY at 161.40.",
+      "if_beat": "Hawkish: JPY bid — faster path signalled.",
+      "if_miss": "Dovish: JPY offered — slow path.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec18.2026"
+        }
+      ]
+    },
+    {
+      "id": "gb-retail-20261218",
+      "ts": "2026-12-18T07:00:00Z",
+      "ccy": "GBP",
+      "impact": "medium",
+      "category": "growth",
+      "title": "UK retail sales (Nov) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": "-0.2% (prev +0.7%)",
+      "previous": "+0.7%",
+      "better": "higher",
+      "why": "November retail sales on BoJ decision day — the consumer read after the BoE's expected back-to-back hike.",
+      "if_beat": "Stronger: GBP supported.",
+      "if_miss": "Weaker: GBP offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boe",
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec18.2026"
+        }
+      ]
+    },
+    {
+      "id": "us-uom-20261218",
+      "ts": "2026-12-18T15:00:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "sentiment",
+      "title": "University of Michigan consumer sentiment (Dec, revised)",
+      "focus": false,
+      "actual": null,
+      "forecast": "55.8 (prev 55.7)",
+      "previous": "55.7",
+      "better": "higher",
+      "why": "Revised UoM sentiment — the consumer-mood check into year-end; inflation expectations inside it are the Fed-relevant read.",
+      "if_beat": "Firmer: USD supported.",
+      "if_miss": "Softer: USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec18.2026"
+        }
+      ]
     }
   ]
 }
