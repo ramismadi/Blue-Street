@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T14:55:00Z",
+  "updated": "2026-12-14T15:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-12-13T23:55:00Z",
-      "text": "The euro closed the week near $1.078, close to its lowest since March 2025 after a long run of weekly falls against the dollar. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but with inflation easing, analysts split on more rises, and Belgium's government falling over its budget on Saturday, December 12, that may not be enough to turn it around."
+      "ts": "2026-12-14T15:55:00Z",
+      "text": "The euro slipped to about $1.075 on Monday, December 14, near its lowest since March 2025, as the dollar reached a 21-month high and some banks cut their euro forecasts. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but with inflation easing and Belgium's government falling over its budget, a cautious message could keep the euro under pressure."
     },
     "GBP": {
       "lean": "bearish",
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-14T01:55:00Z",
-      "text": "The yen is near 161 per dollar, close to its weakest since late July, because the Fed is raising rates while Japan's stay low. The Tankan survey on Monday, December 14 showed big firms the most upbeat since 1991, which makes a Bank of Japan rise on Friday, December 18 look settled, but only a clear signal of more rises or real yen buying is likely to turn the currency."
+      "ts": "2026-12-14T15:55:00Z",
+      "text": "The yen is near 161.7 per dollar, its weakest in about four and a half months, because the Fed is raising rates while Japan's stay low. The Tankan survey on Monday, December 14 showed big firms the most upbeat since 1991 and a Bank of Japan rise on Friday, December 18 looks settled, but only a clear signal of more rises or Japan buying yen, which analysts see as more likely near 162–164, is likely to turn it."
     },
     "CHF": {
       "lean": "bearish",
@@ -49,11 +49,44 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-14T14:55:00Z",
-      "text": "Brent crude is near $85.50 a barrel, just above its lowest since August after a steep drop on Friday, December 11 on hopes the Iran war is winding down. It bounced about 1% on Monday, December 14 as Yemen's Houthis claimed strikes on Saudi oil sites and Iran said it hit a Kuwait air base, but most of these claims are unconfirmed, which keeps the rise small."
+      "ts": "2026-12-14T15:55:00Z",
+      "text": "Brent crude is near $85.50 a barrel, just above its lowest since August after a steep drop on Friday, December 11 on hopes the Iran war is winding down. It bounced about 1% on Monday, December 14 on Houthi and Iranian attack claims, most of them unconfirmed, and figures showing Saudi output fell about 12% in November, while OPEC cut its demand forecast again."
     }
   },
   "items": [
+    {
+      "id": "finscans-eurusd-1-0748-rabobank-20261214",
+      "ts": "2026-12-14T15:09:55Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/14/eurusd-slips-to-10748-as-us-dollar-hits-21-month-high-on",
+      "image": "https://finscans.com/assets/img/og-default.png",
+      "headline": "Euro slips to about $1.075 as the dollar reaches a 21-month high",
+      "story": "dollar-run",
+      "story_title": "The dollar's long run of gains",
+      "pillar": "policy",
+      "summary": "The euro fell to about $1.075 on Monday, December 14, near its lowest since March 2025, as the dollar index reached its highest in 21 months. Dutch bank Rabobank lowered its one-month euro forecast to $1.08 from $1.09.",
+      "beats": {
+        "was": "The dollar has risen for seven weeks in a row since the Fed began raising rates again, and the Fed lifted its rate to 4.00–4.25% on Wednesday, December 9. The European Central Bank is expected to raise its own rate to 2.75% on Thursday, December 17.",
+        "happened": "The dollar index, which measures the dollar against six major currencies, rose to about 105.9. Futures pricing showed about an 85% chance of another Fed rise in January, and Rabobank cut its near-term forecast for the euro.",
+        "means": "Even with a European rise expected on December 17, the Fed looks set to keep raising for longer, so the rate gap still favours the dollar. A cautious message from the European Central Bank about further rises could add to the euro's slide.",
+        "fx": "Pressure on the euro against the dollar, with the European Central Bank's guidance on December 17 the main thing that could change it."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A bank cutting its forecast and a firmer dollar add to a slide that was already under way."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Bets on another Fed rise in January keep the dollar near its highest in 21 months."
+        }
+      ],
+      "watch": "Whether the European Central Bank signals more rises after its expected move on Thursday, December 17."
+    },
     {
       "id": "qz-musalem-few-more-hikes-spring-20261214",
       "ts": "2026-12-14T14:34:00Z",
@@ -119,6 +152,33 @@
         }
       ],
       "watch": "Whether Bank of Canada officials say the pause will last, and Canada's jobs figures in early January."
+    },
+    {
+      "id": "reuters-russia-christmas-ceasefire-20261214",
+      "ts": "2026-12-14T13:20:00Z",
+      "source": "Reuters via Yahoo",
+      "url": "https://www.yahoo.com/news/world/articles/russia-says-observe-ukraine-ceasefire-132039567.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/123853a565c1b8217fb29c486a60843f560586837175584244f0fc644b7ff843/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F33f29f3a9fd0431561a0d3ed6ef5e5e0.jpg_up.jpg",
+      "headline": "Russia says it will pause fighting in Ukraine over Western Christmas",
+      "story": "russia-ukraine",
+      "story_title": "The Russia–Ukraine war and peace talks",
+      "pillar": "risk",
+      "summary": "Russia's Defence Ministry said on Monday, December 14 it will hold a ceasefire in Ukraine from December 24 to December 26 for Western Christmas. It adds to short truces already announced for New Year and Orthodox Christmas.",
+      "beats": {
+        "was": "The war in Ukraine continues despite nearly two years of US-led talks, and the Kremlin has said no new peace talks are planned before 2027.",
+        "happened": "The ministry said the pause runs from 00:01 Moscow time on December 24 to 00:01 on December 26, alongside pauses from December 31 to January 2 and from January 6 to 8.",
+        "means": "Short holiday pauses are a small gesture, not a step toward a peace deal, so they change little for Europe's economy or its energy costs.",
+        "fx": "Very little effect; any lasting calm would help the euro a bit by easing Europe's energy and security worries, but nothing here points to that yet."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A brief holiday truce hints at calm but does not change the course of the war."
+        }
+      ],
+      "watch": "Whether Ukraine agrees to the pause, and any date for new Russia–US–Ukraine talks."
     },
     {
       "id": "aljazeera-irgc-kuwait-airbase-tanker-fires-20261214",
@@ -232,6 +292,39 @@
       "watch": "Whether the Senate's limits on Iran operations stay in the defence bill, Trump's meeting with Israel's Prime Minister Gadi Eisenkot, and any new US strikes."
     },
     {
+      "id": "invezz-opec-demand-cut-saudi-output-20261214",
+      "date": "2026-12-14",
+      "source": "Invezz",
+      "url": "https://invezz.com/news/2026/12/14/oil-price-today-opec-cuts-2026-demand-growth-saudi-output-falls/",
+      "image": "https://invezz-wp-media.lon1.digitaloceanspaces.com/2026/12/2026-12-14-oil-price-today-opec-headquarters-vienna-featured.jpg",
+      "headline": "OPEC trims its 2026 oil demand forecast again as Saudi output drops sharply",
+      "story": "opec-supply",
+      "story_title": "OPEC: oil demand and Saudi output",
+      "pillar": "commodities",
+      "summary": "OPEC, the group of oil-exporting countries, cut its forecast for growth in world oil use this year for the seventh time in its monthly report on Monday, December 14. It also showed Saudi Arabia pumped about 12% less crude in November than in October.",
+      "beats": {
+        "was": "Brent crude fell about 6% on Friday, December 11 to near $84.80 a barrel, a four-month low, on hopes the US–Iran war is winding down. OPEC began the year expecting world oil use to grow by 1.38 million barrels a day.",
+        "happened": "OPEC now expects growth of just 0.12 million barrels a day this year, down from 0.18 million in its November report, though it kept its forecast for 2027 unchanged at 2.55 million. Saudi Arabia reported November output of 9.30 million barrels a day, down from 10.56 million in October. Brent rose about 0.8% to near $85.50.",
+        "means": "Weaker demand points to lower prices, while a big fall in Saudi supply points the other way, so the two pull against each other. The demand cut matters less because it is almost over for the year.",
+        "fx": "Little net push for oil-linked currencies such as the Canadian dollar; for oil itself, tighter Saudi supply gives some support after Friday's drop."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Lower demand forecasts pull prices down, but a sharp fall in Saudi output pulls them up."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Canada exports oil, so the mixed signal for prices leaves little clear effect on its dollar."
+        }
+      ],
+      "watch": "Whether Saudi output recovers in December, and the International Energy Agency's monthly oil report."
+    },
+    {
       "id": "finscans-usdcad-canada-cpi-preview-20261214",
       "ts": "2026-12-14T09:30:00Z",
       "source": "FinScans",
@@ -257,6 +350,39 @@
         }
       ],
       "watch": "The core measures (trim and median) in the release at 13:30 GMT on Monday, December 14, and any comment from Bank of Canada officials after it."
+    },
+    {
+      "id": "finscans-usdjpy-161-74-intervention-zone-20261214",
+      "ts": "2026-12-14T08:39:00Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/14/usdjpy-climbs-past-16170-as-yen-ignores-strong-tankan",
+      "image": "https://finscans.com/assets/img/og-default.png",
+      "headline": "Yen weakens past 161.7 per dollar despite upbeat Japanese business survey",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "policy",
+      "summary": "The yen weakened to about 161.74 per dollar on Monday, December 14, its weakest in about four and a half months, even though the Bank of Japan's Tankan survey showed big manufacturers more upbeat than expected. Analysts see the 162–164 range as where Japan might step in to buy yen.",
+      "beats": {
+        "was": "Japan's interest rates are far below US rates, and the Fed raised again on Wednesday, December 9, which has pushed the yen down for weeks. Finance Minister Satsuki Katayama said on December 11 that Japan will act decisively when needed.",
+        "happened": "The Tankan index for large manufacturers rose to 27 from 24, above the 26 expected. Dutch bank ING expects the Bank of Japan to raise its rate to 1.50% on Friday, December 18. The yen still slipped, as markets look for two or three more Fed rises next year.",
+        "means": "Good news at home is not enough to lift the yen while US rates keep rising faster. The risk of Japan buying yen, possibly together with the US, grows as the currency nears 162–164 per dollar.",
+        "fx": "Pressure on the yen for now, with a sharp rebound possible if Japan steps into the market or the Bank of Japan signals more rises."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The yen keeps sliding even on strong home data because the US rate gap still dominates."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Expectations of more Fed rises keep the dollar firm against the yen."
+        }
+      ],
+      "watch": "Comments from Japan's finance ministry if the yen nears 162–164 per dollar, and the Bank of Japan's decision on Friday, December 18."
     },
     {
       "id": "boereport-reuters-oil-rebounds-houthi-20261214",
@@ -1121,72 +1247,6 @@
         }
       ],
       "watch": "The Senate's final vote and President Trump's signature, then the next deadline on March 19, 2027. Democrats take control of the Senate on January 3, 2027."
-    },
-    {
-      "id": "fxstreet-euro-seventh-weekly-loss-20261211",
-      "ts": "2026-12-11T15:07:00Z",
-      "source": "FXStreet",
-      "url": "https://fxstreet.com/news/euro-eyes-seventh-consecutive-weekly-loss-amid-hawkish-fed-outlook-202612111507",
-      "image": "https://editorial.fxsstatic.com/images/i/eur-usd-005.jpg",
-      "headline": "The euro bounces a little but heads for a seventh weekly loss against the dollar",
-      "story": "dollar-run",
-      "story_title": "The dollar's long run of gains",
-      "pillar": "policy",
-      "summary": "The euro rose to about $1.079 on Friday, December 11 but is still on course for its seventh weekly fall in a row, as the Fed's rate rises keep the dollar strong.",
-      "beats": {
-        "was": "On Thursday, December 10 the euro fell to its lowest against the dollar since April 2025, after US inflation figures backed more Fed rate rises. The Fed had raised its rate on December 9 and expects two more rises in 2027.",
-        "happened": "The euro gained about 0.3% on Friday, December 11 as the dollar eased from a 21-month high. Markets widely expect the European Central Bank to raise its deposit rate by a quarter point to 2.75% on December 17, and some look for one more rise in March.",
-        "means": "An ECB rise is mostly expected, so it may not be enough to turn the euro around on its own. Euro area inflation eased to 3.7% in November from 4.0%, which gives the ECB less reason to signal many more rises.",
-        "fx": "The euro stays under pressure while the Fed looks set to keep raising faster than the ECB."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The Fed's outlook for more rises keeps the rate gap in the dollar's favour."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The dollar is near its highest in 21 months on expectations of more Fed rises."
-        }
-      ],
-      "watch": "The ECB's decision and its hints about March on Thursday, December 17."
-    },
-    {
-      "id": "fxstreet-goolsbee-inflation-stalled-20261211",
-      "ts": "2026-12-11T14:59:01Z",
-      "source": "FXStreet",
-      "url": "https://www.fxstreet.com/news/feds-goolsbee-inflation-at-best-stalled-out-maybe-going-wrong-way-202612111459",
-      "image": "https://editorial.fxsstatic.com/images/i/Federal-Reserve-Building_3.png",
-      "headline": "Chicago Fed's Goolsbee backs the rate rise and says inflation may be heading the wrong way",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "Austan Goolsbee, head of the Chicago Fed, said on Friday, December 11 that he supported the Fed's rate rise two days earlier, because inflation has at best stopped falling and may be climbing again.",
-      "beats": {
-        "was": "The Fed raised its rate by a quarter point to 4.00–4.25% on Wednesday, December 9, and its officials expect two more rises in 2027. Goolsbee has usually been one of the officials least keen on higher rates.",
-        "happened": "Goolsbee said growth is solid and the job market steady, so inflation is the main problem. He called earlier mild inflation readings a blip and said price rises in services now look driven by strong demand, including from AI data centers and medical care, not by passing supply shocks. He also said the Fed needs to rebuild trust that it will bring inflation down.",
-        "means": "When an official who usually leans toward lower rates backs a rise this firmly, it supports the view that the Fed is not done. Markets already lean toward another rise in early 2027.",
-        "fx": "The dollar index ticked up on his words but stayed about 0.2% lower on the day near 105.45. Talk of more Fed rises keeps pressure on gold, which pays no interest."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A usually cautious Fed official backs more tightening, supporting the rate gap in the dollar's favour."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher US rates for longer make gold, which pays no interest, less attractive."
-        }
-      ],
-      "watch": "Fed Governors Christopher Waller and Lisa Cook, who were due to speak on the afternoon of Friday, December 11, and the Fed's next decision on January 27, 2027."
     }
   ]
 }
