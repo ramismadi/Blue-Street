@@ -1,58 +1,62 @@
 {
- "updated": "2026-12-14T07:57:00-06:00",
+ "updated": "2026-12-14T15:25:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan hike ~83–85% (LSEG, CME); BoE Dec 17 ~75–84%; ECB Dec 17 near-fully priced (deposit 2.75%); BoJ Dec 18 ~93–99% to 1.50%; BoC 2.75%, pause",
-   "read": "Fed officials keep pointing to more rate hikes, and Alberto Musalem, head of the Fed bank in St Louis, said a few more are needed through the spring. Hikes in Britain, Europe and Japan later this week are expected, so their hints about next year will move currencies more. Canada's softer inflation backs its central bank's pause.",
+   "figure": "Fed Jan hike ~83%, March fully priced (LSEG, CME); BoE Dec 17 ~80%; ECB Dec 17 ~99% to 2.75%; BoJ Dec 18 ~96% to 1.50%; BoC Jan hike pricing roughly halved after CPI (Scotiabank)",
+   "read": "Fed officials keep making the case for more rate hikes, and the dollar's rate edge stays wide. Hikes in Britain, Europe and Japan later this week are mostly expected, so their hints about next year matter more. In Canada and Australia, markets are looking toward pauses or cuts, which weighs on those currencies.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 14 New York open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 14 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "SquawkNews (Dec 14): Fed's Musalem on CNBC, economy is strong and labor market balanced",
-     "url": "https://squawknews.com/news/1056494-fed-s-musalem-economy-is-strong-and-labor-market-balanced-cnbc"
+     "label": "FXStreet/Reuters (Dec 14): Fed's Musalem, economy strong enough to support rate hikes",
+     "url": "https://www.fxstreet.com/news/feds-musalem-economy-strong-enough-to-support-rate-hikes-202612141351"
     },
     {
-     "label": "SquawkNews (Dec 14): Fed's Musalem, likely scenario is a continued strong economy",
-     "url": "https://squawknews.com/news/1056534-fed-s-musalem-likely-scenario-is-continued-strong-economy-growing-at-or-above-potentia"
+     "label": "Reuters (Dec 14): Canada's inflation rate falls sharply to 2.4% in November",
+     "url": "https://www.reuters.com/world/americas/canadas-annual-inflation-rate-falls-sharply-24-november-2026-12-14/"
     },
     {
-     "label": "BNN Bloomberg, The Canadian Press (Dec 14): Inflation falls sharply to 2.4% in November thanks to lower gas prices",
-     "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/"
+     "label": "FXStreet (Dec 14): Australian dollar slides to 13-month low as Fed and RBA outlooks diverge",
+     "url": "https://www.fxstreet.com/news/australian-dollar-slides-to-13-month-low-as-fed-and-rba-outlooks-diverge-202612141749"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Japan Tankan large manufacturers +27 (fcst 26, prev 24); China Nov IP fcst 4.9% y/y, retail 0.8%; AU jobs Nov fcst +20.5K; NZ Q3 GDP fcst +0.5% q/q; US retail Nov fcst 0.0% m/m",
-   "read": "Japan's big manufacturers are the most upbeat since 1991, which backs a Bank of Japan hike. Chinese figures this evening, Australian jobs, New Zealand growth and US retail sales later in the week show whether other economies are holding up under higher rates.",
+   "figure": "Japan Tankan large manufacturers +27 (fcst 26); China Nov IP fcst 4.9% y/y, retail 0.8%; AU jobs Nov fcst ~+20K; NZ Q3 GDP fcst +0.5% q/q; US retail sales Wed",
+   "read": "Japan's big manufacturers are the most upbeat in decades, which backs a Bank of Japan hike. Chinese figures this evening, Australian jobs, New Zealand growth and US retail sales later in the week will show whether other economies are holding up under higher rates.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 13): Tankan large manufacturers 27 vs 26 (FXStreet)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street calendar (Hercules, Dec 14): this week's times, forecasts and actuals",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 13): this week's times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 14): Musalem, Canada inflation, Saudi output, the Aussie, trade deals",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Canada CPI Nov 2.4% y/y (fcst 2.6%, Oct 3.1%); US PPI Nov fcst 5.8% y/y Tue; UK CPI Nov fcst 3.7% Wed; Japan CPI Nov Thu 5:30 PM CT",
-   "read": "Canadian inflation fell more than expected as gasoline got cheaper, which supports the Bank of Canada's pause. US, UK and Japanese price figures follow this week, several just before central bank decisions.",
+   "figure": "Canada CPI Nov 2.4% y/y (fcst 2.6%, Oct 3.1%), −0.6% m/m; median 2.0%, trim 1.7%; US PPI Nov fcst 5.8% y/y Tue; UK CPI Nov fcst 3.7% Wed",
+   "read": "Canadian inflation fell more than expected as gasoline got cheaper, and its core measures are back at or below target. That backs a Bank of Canada pause while US officials still call their own inflation too high. US producer prices on Tuesday and UK inflation on Wednesday come next.",
    "sources": [
     {
-     "label": "BNN Bloomberg, The Canadian Press (Dec 14): Inflation falls sharply to 2.4% in November thanks to lower gas prices",
-     "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/"
+     "label": "Reuters (Dec 14): Canada's inflation rate falls sharply to 2.4% in November",
+     "url": "https://www.reuters.com/world/americas/canadas-annual-inflation-rate-falls-sharply-24-november-2026-12-14/"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 13)",
+     "label": "FXStreet/Reuters (Dec 14): Fed's Musalem, economy strong enough to support rate hikes",
+     "url": "https://www.fxstreet.com/news/feds-musalem-economy-strong-enough-to-support-rate-hikes-202612141351"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 14): this week's times, forecasts and actuals",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -60,32 +64,36 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "1 tanker strike confirmed (UKMTO); Iran claims 4 tankers ablaze and a strike in Kuwait, unconfirmed; CENTCOM denied the 5-tanker claim; DXY 105.78",
-   "read": "A tanker was hit leaving the Strait of Hormuz, and Iran made more claims of attacks that no one has confirmed. President Trump said the US may go on the offensive against Iran. Markets stayed calm, and the dollar's rise came from rates, not fear.",
+   "figure": "DXY 105.91 (+0.38%); USD/CHF 0.8667, USD/JPY 161.82; AUD −1.04%, weakest major; US–Vietnam and US–India deals signed at G20, terms not given",
+   "read": "Markets stayed calm despite more tanker attacks near the Strait of Hormuz. The dollar's gains came from interest rates, not fear, which is why the safe-haven franc and yen fell too. President Trump said he is signing trade deals with Vietnam and India, though the tariff rates are not yet known.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 13–14): tanker claims, Kuwait strike claim, Trump on Iran, sterling",
+     "label": "Blue Street market levels (Hercules, New York close read, Mon Dec 14, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 14): Musalem, Canada inflation, Saudi output, the Aussie, trade deals",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Mon Dec 14, about 7:45 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Reuters (Dec 14): Trump says he will sign trade deal with India at G20",
+     "url": "https://www.reuters.com/world/india/trump-says-he-will-sign-trade-deal-with-india-g20-2026-12-14/"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $85.80 (+1.2%), WTI $77.91 (+0.9%); gold $3,712 (−0.5%)",
-   "read": "Oil edged up after last week's steep fall, as only one of the weekend's tanker attacks was confirmed. A small rebound helps the Canadian dollar a little, while gold fell as US yields rose.",
+   "figure": "Brent $84.78 (+0.01%, high $86.19), WTI $77.52 (+0.41%); Saudi Nov output 9.30m bpd (−12% m/m); OPEC 2026 demand growth ~0.12m bpd; gold ~$3,668 (−1.7%)",
+   "read": "Oil ended flat after an early rise, as a sharp drop in Saudi output was offset by weaker demand forecasts. That gives the Canadian dollar little help. Gold fell as the dollar and Fed hike talk weighed on it.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Mon Dec 14, about 7:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close read, Mon Dec 14, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 13–14): tanker claims, Kuwait strike claim, Trump on Iran, sterling",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters (Dec 14): Saudi Arabia cuts oil production sharply in November",
+     "url": "https://www.reuters.com/world/middle-east/saudi-arabia-cuts-oil-production-sharply-november-2026-12-14/"
     }
    ]
   },
