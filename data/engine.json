@@ -1,23 +1,27 @@
 {
- "updated": "2026-12-14T01:40:00-06:00",
+ "updated": "2026-12-14T07:57:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoE Dec 17 ~82–90% to 4.25%; ECB Dec 17 ~97% (deposit to 2.75%); BoJ Dec 18 ~96% to 1.50%; Fed Jan hike ~80%",
-   "read": "Three central banks are expected to raise rates this week: the Bank of England and the European Central Bank on Thursday, and the Bank of Japan on Friday. The hikes are priced, so their hints about next year will move currencies more. Fed officials still lean toward another hike in January, which keeps the dollar firm.",
+   "figure": "Fed Jan hike ~83–85% (LSEG, CME); BoE Dec 17 ~75–84%; ECB Dec 17 near-fully priced (deposit 2.75%); BoJ Dec 18 ~93–99% to 1.50%; BoC 2.75%, pause",
+   "read": "Fed officials keep pointing to more rate hikes, and Alberto Musalem, head of the Fed bank in St Louis, said a few more are needed through the spring. Hikes in Britain, Europe and Japan later this week are expected, so their hints about next year will move currencies more. Canada's softer inflation backs its central bank's pause.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 13)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 14 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 13): the week ahead, with times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "SquawkNews (Dec 14): Fed's Musalem on CNBC, economy is strong and labor market balanced",
+     "url": "https://squawknews.com/news/1056494-fed-s-musalem-economy-is-strong-and-labor-market-balanced-cnbc"
     },
     {
-     "label": "Marc Chandler via TalkMarkets (Dec 12): Week ahead, ECB, BOE and BOJ to hike, G20 in Florida",
-     "url": "https://talkmarkets.com/article/week-ahead-ecb-boe-and-boj-to-hike-while-g20-may-give-trump-and-xi-opportunity-t"
+     "label": "SquawkNews (Dec 14): Fed's Musalem, likely scenario is a continued strong economy",
+     "url": "https://squawknews.com/news/1056534-fed-s-musalem-likely-scenario-is-continued-strong-economy-growing-at-or-above-potentia"
+    },
+    {
+     "label": "BNN Bloomberg, The Canadian Press (Dec 14): Inflation falls sharply to 2.4% in November thanks to lower gas prices",
+     "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/"
     }
    ]
   },
@@ -40,11 +44,15 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Canada CPI Nov fcst 2.7% (prev 3.1%), core median 2.1%, trimmed 1.9%, Mon 7:30 AM CT; US PPI Nov fcst 5.8% y/y, Tue; UK CPI Nov fcst 3.7%, Wed; Japan CPI Nov, Thu 5:30 PM CT",
-   "read": "Price figures from Canada, the US, the UK and Japan land this week, several just before central bank decisions. Cheaper oil should pull headline inflation down, so the core measures matter more, starting with Canada on Monday morning.",
+   "figure": "Canada CPI Nov 2.4% y/y (fcst 2.6%, Oct 3.1%); US PPI Nov fcst 5.8% y/y Tue; UK CPI Nov fcst 3.7% Wed; Japan CPI Nov Thu 5:30 PM CT",
+   "read": "Canadian inflation fell more than expected as gasoline got cheaper, which supports the Bank of Canada's pause. US, UK and Japanese price figures follow this week, several just before central bank decisions.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 13): the week ahead, with times and forecasts",
+     "label": "BNN Bloomberg, The Canadian Press (Dec 14): Inflation falls sharply to 2.4% in November thanks to lower gas prices",
+     "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 13)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -52,40 +60,32 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "UKMTO: tanker hit off Limah, Oman, 6:05 PM CT Sun, fire, no injuries; CENTCOM denied Iran's five-tanker mine claim; Nikkei +2.0%, S&P futures +0.5% early Mon",
-   "read": "A tanker was hit by a projectile leaving the Strait of Hormuz overnight, and President Trump said the US may go back on the attack against Iran. Markets stayed calm, with Asian shares up and little demand for safe havens. A real new round of fighting would help the dollar and the franc and hurt the yen through oil.",
+   "figure": "1 tanker strike confirmed (UKMTO); Iran claims 4 tankers ablaze and a strike in Kuwait, unconfirmed; CENTCOM denied the 5-tanker claim; DXY 105.78",
+   "read": "A tanker was hit leaving the Strait of Hormuz, and Iran made more claims of attacks that no one has confirmed. President Trump said the US may go on the offensive against Iran. Markets stayed calm, and the dollar's rise came from rates, not fear.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 13–14): CENTCOM denial, UKMTO tanker strike, Asia open",
+     "label": "Blue Street breaking watch (Hercules, Dec 13–14): tanker claims, Kuwait strike claim, Trump on Iran, sterling",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street News (Dec 14): tanker hit leaving Hormuz, Trump says the US may go back on the attack",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "Saxo (Dec 14): Asia market quick take",
-     "url": "https://www.home.saxo/en-hk/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
+     "label": "Blue Street market levels (Hercules, New York open read, Mon Dec 14, about 7:45 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$85.5 (+0.8%), WTI ~$77.7 (+0.7%) in Asia Mon (HDFC Sky); Brent −7.5% last week; gold ~$3,743 (+0.4%)",
-   "read": "Oil fell to its lowest since August last week as hopes grew that the Iran war is easing, which hurt the Canadian dollar and helped fuel buyers like Japan and the euro area. The overnight tanker strike added only about 1% back, so that picture holds unless supply is actually lost.",
+   "figure": "Brent $85.80 (+1.2%), WTI $77.91 (+0.9%); gold $3,712 (−0.5%)",
+   "read": "Oil edged up after last week's steep fall, as only one of the weekend's tanker attacks was confirmed. A small rebound helps the Canadian dollar a little, while gold fell as US yields rose.",
    "sources": [
     {
-     "label": "HDFC Sky (Dec 14): Brent rises 0.8% to $85.5 after a four-month low",
-     "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-14-2026-brent-rises-0-8percent-to-85-5-after-four-month-low-houthi-attacks-stoke-supply-concerns"
-    },
-    {
-     "label": "Saxo (Dec 14): Asia market quick take",
-     "url": "https://www.home.saxo/en-hk/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Friday Dec 11 closes)",
+     "label": "Blue Street market levels (Hercules, New York open read, Mon Dec 14, about 7:45 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 13–14): tanker claims, Kuwait strike claim, Trump on Iran, sterling",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
