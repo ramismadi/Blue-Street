@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T03:47:00Z",
+  "updated": "2026-12-15T12:00:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,13 +9,13 @@
     },
     "EUR": {
       "lean": "bearish",
-      "ts": "2026-12-14T19:50:00Z",
-      "text": "The euro slipped below $1.075 on Monday, December 14, to about $1.074, near its lowest since March 2025, as the dollar reached a 21-month high and some banks cut their euro forecasts. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but with inflation easing and Belgium's government falling over its budget, a cautious message could keep the euro under pressure."
+      "ts": "2026-12-15T12:00:00Z",
+      "text": "The euro is near $1.074, close to its lowest since March 2025, as the dollar sits at a 21-month high and German investor mood fell more than expected in December. The European Central Bank is widely expected to raise its rate to 2.75% on Thursday, December 17, but weak German confidence and easing inflation could make it careful about promising more."
     },
     "GBP": {
       "lean": "bearish",
-      "ts": "2026-12-15T02:25:00Z",
-      "text": "The pound fell below $1.29 on Monday, December 14, to its lowest in 20 months, as markets expect the Fed to keep raising into spring. Markets price a Bank of England rise to 4.25% on Thursday, December 17, but many economists expect a hold after the UK economy did not grow in October, so UK jobs figures on December 15 and inflation on December 16 matter a lot."
+      "ts": "2026-12-15T12:00:00Z",
+      "text": "The pound fell to about $1.282 on Tuesday, December 15, its lowest in 20 months, after UK unemployment rose to 4.7% and pay growth no longer beat inflation. Markets still expect the Bank of England to raise its rate to 4.25% on Thursday, December 17, but a cooling job market makes more rises next year less likely, so November inflation figures on Wednesday, December 16 matter a lot."
     },
     "JPY": {
       "lean": "bearish",
@@ -43,17 +43,137 @@
       "text": "The New Zealand dollar is near its weakest against the US dollar since 2009, as the Fed keeps raising rates and China, its top export market, keeps spending little. At home the picture is firmer: the Reserve Bank of New Zealand raised its rate to 3% on December 9 and said more rises are likely, though third-quarter growth figures on Thursday, December 17 could delay that if they disappoint."
     },
     "XAU": {
-      "lean": "bearish",
-      "ts": "2026-12-15T02:25:00Z",
-      "text": "Gold fell nearly 2% to about $3,660 an ounce on Monday, December 14, its lowest since early December, as the dollar climbed and markets leaned toward another Fed rate rise in January. Steady buying by central banks gives some support, but higher US rates weigh on a metal that pays no interest."
+      "lean": "mixed",
+      "ts": "2026-12-15T12:00:00Z",
+      "text": "Gold bounced to about $3,696 an ounce on Tuesday, December 15, after falling about 2% on Monday, December 14 as markets leaned toward another Fed rate rise in January. Steady central bank buying and Gulf war risk give support, but higher US rates still weigh on a metal that pays no interest."
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-15T03:47:00Z",
-      "text": "Brent crude slipped to about $84.30 a barrel early on Tuesday, December 15, near its lowest since August. Iran claims many tankers hit near Hormuz and two attacks are confirmed, but no oil supply has been lost yet, and with the International Energy Agency still expecting a surplus in 2027 and Chinese demand weak, the market is paying little extra for war risk."
+      "ts": "2026-12-15T12:00:00Z",
+      "text": "Brent crude is near $84.40 a barrel, close to its lowest since August, as the International Energy Agency still expects a surplus in 2027 and Chinese demand is weak. A Qatari gas carrier confirmed hit in the Strait of Hormuz on Monday, December 14 adds to shipping risk, but with no supply lost yet the market is paying little extra for it."
     }
   },
   "items": [
+    {
+      "id": "aljazeera-qatar-lng-carrier-hit-hormuz-20261215",
+      "date": "2026-12-15",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2025/10/000_33L72ZJ-1760804658.jpg?resize=1200%2C675",
+      "headline": "Qatari gas carrier hit by an unknown object in the Strait of Hormuz",
+      "story": "hormuz",
+      "story_title": "Hormuz: Iran's mine claims and ship attacks",
+      "pillar": "risk",
+      "summary": "A Qatari ship carrying liquefied natural gas, the Al Kharsaah, was struck by an unknown object while passing through the Strait of Hormuz on Monday, December 14, its owner Nakilat said on Tuesday, December 15. No crew were hurt.",
+      "beats": {
+        "was": "The Strait of Hormuz, between Iran and Oman, carries about a fifth of the world's oil and much of Qatar's gas exports. Since the US–Iran war began, Iran has claimed many ships hit by mines there, while the US says the route is safe.",
+        "happened": "Nakilat, Qatar's state gas-shipping company, said the carrier was hit in transit and it is checking for damage and pollution. It is the third Qatari gas ship caught up in an incident in the Gulf in recent weeks.",
+        "means": "This is a confirmed hit on a ship from a neutral Gulf country, not just an Iranian claim. Shipping and insurance costs through the strait are likely to keep rising, even though no gas or oil supply has been lost yet.",
+        "fx": "Gives oil and gas prices some support against the surplus worries, and is a small risk for energy importers such as Japan and the euro area."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A confirmed attack in the strait adds to shipping risk, though no supply has been lost."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys most of its energy from the Gulf, so higher shipping risk weighs on its import bill."
+        }
+      ],
+      "watch": "Whether insurers or shippers start avoiding the strait, and Qatar's reply."
+    },
+    {
+      "id": "tmgm-german-zew-24-december-20261215",
+      "ts": "2026-12-15T10:02:00Z",
+      "source": "TMGM / FXStreet",
+      "url": "https://www.tmgm.com/en-in/analysis/market-news/article/germany-zew-survey-economic-sentiment-deteriorates-to-240-in-december-202612151002",
+      "image": "https://editorial.fxsstatic.com/images/i/german-bank-02_Large.jpg",
+      "headline": "German investor mood falls more than expected in December",
+      "story": "euro-growth",
+      "story_title": "Germany and the euro area economy",
+      "pillar": "growth",
+      "summary": "The ZEW survey of German investors' hopes for the next six months fell to 24.0 in December from 35.6, well below the 31.0 expected, on Tuesday, December 15. Their view of current conditions also got worse.",
+      "beats": {
+        "was": "The ZEW survey asks financial analysts how they see Germany's economy, Europe's largest. Hopes had been held up by the government's big spending plans, but those reforms have been slow to arrive.",
+        "happened": "The ZEW institute said the outlook reading dropped to 24.0, the biggest miss in months. Its gauge of current conditions fell to -38.1 from -33.2, also worse than the -35.5 expected.",
+        "means": "Investors see Germany's recovery taking longer, two days before the European Central Bank's decision on Thursday, December 17. That could make the bank more careful about signalling further rises after its December 17 meeting.",
+        "fx": "Mild pressure on the euro, which was already near $1.074, its lowest since March 2025."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Weaker German investor mood argues for a cautious European Central Bank after December."
+        }
+      ],
+      "watch": "The European Central Bank's decision and new forecasts on Thursday, December 17."
+    },
+    {
+      "id": "wisevoter-gold-rebounds-3696-ppi-20261215",
+      "ts": "2026-12-15T09:04:00Z",
+      "source": "WiseVoter",
+      "url": "https://wisevoter.com/world/2026/12/15/gold-rises-to-3695-95-an-ounce",
+      "image": "https://images.highwise.com/stories/572656-1797325827983.jpg",
+      "headline": "Gold wins back some of Monday's drop ahead of US producer prices",
+      "story": "gold-rates",
+      "story_title": "Gold and higher US rates",
+      "pillar": "policy",
+      "summary": "Spot gold rose 0.9% to about $3,696 an ounce on the morning of Tuesday, December 15, after falling about 2% on Monday, December 14. Investors were waiting for the US producer price figures due that day.",
+      "beats": {
+        "was": "Gold pays no interest, so it tends to lose favour when US rates rise. The Fed raised its rate on December 9 and markets lean toward another rise in January, which pushed gold to its lowest since early December on Monday, December 14.",
+        "happened": "Gold bounced back toward $3,700 as bargain hunters stepped in, and silver, platinum and palladium rose too. US gold futures were up 0.8% to about $3,717.",
+        "means": "The bounce is modest and follows a sharp fall, so the bigger push still comes from US rates. A soft US producer price reading could ease talk of a January Fed rise and help gold further.",
+        "fx": "Mild support for gold. Little sign yet of a change in the dollar's strength."
+      },
+      "impact": [
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A partial rebound after a 2% fall, before US price data."
+        }
+      ],
+      "watch": "US producer prices for November, out on Tuesday, December 15, and the Fed's next steps."
+    },
+    {
+      "id": "pollar-uk-jobless-47-pay-stalls-20261215",
+      "ts": "2026-12-15T07:59:00Z",
+      "source": "Pollar",
+      "url": "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls",
+      "image": "https://pollar.news/en/og/event/uk-jobs-data-real-pay-stalls?v=60fb3d8bb9",
+      "headline": "UK unemployment rises to 4.7% and pay growth after inflation stalls",
+      "story": "boe-december",
+      "story_title": "The Bank of England's December decision",
+      "pillar": "growth",
+      "summary": "UK unemployment rose to 4.7% in the three months to October, above the 4.6% forecasters expected, figures out on Tuesday, December 15 showed. Pay growth slowed and no longer beats inflation, two days before the Bank of England's rate decision.",
+      "beats": {
+        "was": "The Bank of England, which sets UK interest rates, raised its rate to 4% in November and markets expect another rise to 4.25% on Thursday, December 17, because UK inflation is still around 3.6%. Some economists expected a pause after the economy did not grow in October.",
+        "happened": "The Office for National Statistics said the jobless rate rose to 4.7% from 4.6%, and job gains were smaller than forecast. Total pay growth slowed to 3.3% a year from 3.6%, so pay is now only keeping pace with prices. The statistics office also said a payroll data problem may have understated pay growth slightly this year.",
+        "means": "A cooling job market gives the Bank of England reason to go slower after Thursday, December 17. Markets still put the chance of a rise on Thursday, December 17 at about 80%, but expect fewer rises next year.",
+        "fx": "The pound slipped to about $1.282, its lowest in 20 months, and lost ground to the euro. November inflation figures on Wednesday, December 16 are the last big UK release before the decision."
+      },
+      "impact": [
+        {
+          "ccy": "GBP",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "Higher unemployment and slower pay make further Bank of England rises after December less likely."
+        },
+        {
+          "ccy": "EUR",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "The euro gained against the pound after the weak UK jobs figures."
+        }
+      ],
+      "watch": "UK inflation for November on Wednesday, December 16, and the Bank of England's vote split on Thursday, December 17."
+    },
     {
       "id": "yahoo-reuters-oil-near-4-month-low-iea-surplus-20261215",
       "ts": "2026-12-15T02:01:00Z",
@@ -1135,39 +1255,6 @@
       "watch": "Whether ship owners, insurers or ship trackers report any damaged or turned-back tankers. Confirmed damage would make this a real supply story, while silence would favour the US account."
     },
     {
-      "id": "tribune-vietnam-zero-tariffs-us-goods-g20-20261213",
-      "ts": "2026-12-13T19:32:07Z",
-      "source": "The Tribune (ANI)",
-      "url": "https://tribuneindia.com/news/agricultural-tariffs-removed/vietnam-to-scrap-tariffs-on-us-industrial-goods-to-zero-says-ustr-as-trump-set-to-sign-trade-deal-with-hanoi-at-g20",
-      "image": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU2Mjc4NGMwLWY3MmItMTFmMS1iZjgyLTViMTFiMDUyNWMyNy5qcGc=",
-      "headline": "Vietnam will drop tariffs on US factory goods to zero in a deal to be signed at the G20, says US trade chief Jamieson Greer",
-      "story": "g20-miami",
-      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
-      "pillar": "growth",
-      "summary": "US Trade Representative Jamieson Greer said on Sunday, December 13 that Vietnam will cut its tariffs on American factory goods to zero and remove almost all farm duties. President Trump is due to sign the deal with Vietnam's President To Lam at the G20 in Miami on Monday, December 14.",
-      "beats": {
-        "was": "The US has used tariffs this year to push trading partners into deals, and Vietnam had been negotiating for more than a year. G20 leaders meet at President Trump's resort near Miami on December 14–15, with a Trump–Xi Jinping dinner planned for Tuesday, December 15.",
-        "happened": "Speaking on Fox News Sunday on December 13, Greer said Vietnam will open its market to US industrial goods with no tariffs and scrap nearly all duties on farm goods. The White House said on Saturday, December 12 that the signing would take place at the summit. Greer also mentioned planned meetings with China's President Xi, without detail.",
-        "means": "A signed deal with a big Asian exporter suggests the summit may bring trade agreements rather than new fights, which supports the mood in markets. It does not settle the bigger questions with China or Canada.",
-        "fx": "A small lift for currencies tied to Asian trade and global growth, such as the Australian dollar. Little direct effect on the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Trade deals at the G20 ease worry about tariffs, helping a currency tied to Asian demand."
-        },
-        {
-          "ccy": "USD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Better trade news helps US exporters but can reduce demand for the dollar as a safe place to park money."
-        }
-      ],
-      "watch": "Whether the deal is signed as planned on Monday, December 14, and what comes out of the Trump–Xi dinner on Tuesday, December 15, which matters far more for markets."
-    },
-    {
       "id": "yahoo-reuters-irgc-five-tankers-mines-20261213",
       "ts": "2026-12-13T15:40:00Z",
       "source": "Reuters via Yahoo",
@@ -1285,66 +1372,6 @@
       "watch": "Whether the Houthis manage to hit a Saudi oil site or Red Sea port, and whether Saudi Arabia strikes back harder in Yemen."
     },
     {
-      "id": "vinetur-globalnews-canada-us-no-deal-g20-20261213",
-      "ts": "2026-12-13T13:24:57Z",
-      "source": "Vinetur, citing Global News",
-      "url": "https://www.vinetur.com/en/20261213113140/officials-say-a-us-canada-trade-deal-is-unlikely-at-the-g20-summit-in-miami.html",
-      "image": null,
-      "headline": "Canada and the US are not expected to sign a trade deal at the G20 in Miami",
-      "story": "canada-trade",
-      "story_title": "Canada's hunt for trade beyond the US",
-      "pillar": "trade",
-      "summary": "Senior Canadian officials say no US trade deal is expected at the G20 leaders' meeting in Miami on December 14–15, so President Trump's threat to raise tariffs on Canadian cars from January 1, 2027 still stands.",
-      "beats": {
-        "was": "The US charges 50% on Canadian steel and 25% on Canadian cars and parts, and talks to cut them broke down in August. President Trump has threatened to raise the car tariff to 50% on January 1, 2027 if there is no deal, and Canada had hoped to use the G20 meeting to get one.",
-        "happened": "Three senior Canadian government sources told Global News on Sunday, December 13 that no agreement is expected in Miami, and a senior US official also played down the chances. US Secretary of State Marco Rubio said on December 9 he did not expect a deal before early 2027, and Prime Minister Mark Carney said on December 10 that talks had made no progress.",
-        "means": "The most likely path is that the January 1 deadline arrives with no deal, which would make Canadian cars much dearer in their biggest market. A late surprise deal is still possible, since leaders often strike bargains on the sidelines of these meetings.",
-        "fx": "Weighs on the Canadian dollar, because higher US car tariffs would cut Canada's exports and growth. A surprise deal in Miami would be a clear lift."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Fading hopes of a deal before higher US car tariffs are due on January 1, though this is largely expected already."
-        }
-      ],
-      "watch": "Whether Carney and Trump meet in Miami on December 14–15, and whether the US formally raises car tariffs from January 1."
-    },
-    {
-      "id": "aljazeera-g20-miami-back-to-basics-20261213",
-      "ts": "2026-12-13T10:23:45Z",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/economy/2026/12/13/trump-sets-a-back-to-basics-approach-for-g20-summit",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b17cd0c-1796721932.jpg?resize=1920%2C1440",
-      "headline": "Trump hosts a slimmed-down G20 in Miami, with a Xi meeting the main event",
-      "story": "us-china-trade",
-      "story_title": "The US-China trade truce",
-      "pillar": "trade",
-      "summary": "President Trump hosts the G20 leaders at his Doral golf resort near Miami on December 14–15 with a narrow agenda of trade, energy supply and technology. A shared statement from all leaders looks unlikely, so side meetings, above all with China's President Xi Jinping, matter most.",
-      "beats": {
-        "was": "The G20 is a yearly meeting of the leaders of the 20 largest economies, and the host country sets the agenda. The US and China agreed a truce on tariffs earlier this year, and President Trump said on December 10 that he wants to extend it.",
-        "happened": "The US has dropped climate and development from the agenda and is focusing on growth through deregulation and trade, secure energy supply, and AI. Xi is attending, which would be his fourth meeting with Trump this year. Russia is sending its foreign minister, Sergey Lavrov, and Ukraine's President Volodymyr Zelenskyy was not invited. Analysts quoted by Al Jazeera expect no full joint statement.",
-        "means": "Any market-moving news will come from one-to-one meetings rather than the summit itself. The biggest is Trump and Xi: a firm extension of the trade truce would ease worries about world trade, while new friction over US chip sales to China would add to them.",
-        "fx": "Matters most for currencies tied to China's demand, such as the Australian and New Zealand dollars. A smooth Trump–Xi meeting would help them a little, a clash would hurt them."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Australia sells heavily to China, so the tone of the Trump–Xi meeting matters, but no deal is expected yet."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Also tied to Chinese demand, so it moves with the trade truce."
-        }
-      ],
-      "watch": "What Trump and Xi say after they meet in Miami, and any trade or tariff announcements from other side meetings on December 14–15."
-    },
-    {
       "id": "democrata-ecb-hike-275-consensus-20261213",
       "ts": "2026-12-13T09:58:00Z",
       "source": "Demócrata",
@@ -1370,39 +1397,6 @@
         }
       ],
       "watch": "The ECB decision and Christine Lagarde's press conference on Thursday, December 17."
-    },
-    {
-      "id": "bs-bloomberg-china-fiscal-priorities-20261213",
-      "ts": "2026-12-13T08:36:14Z",
-      "source": "Bloomberg via Business Standard",
-      "url": "https://www.business-standard.com/amp/world-news/china-sets-out-fiscal-priorities-eyes-local-bonds-to-clear-overdue-bills-126121300383_1.html",
-      "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2024-09/19/thumb/fitandfill/1200X628/1726735106-5658.jpg",
-      "headline": "China's finance ministry sets out 2027 spending plans and points local bond money at unpaid bills",
-      "story": "china-economy",
-      "story_title": "China's economy and government spending",
-      "pillar": "fiscal",
-      "summary": "China's finance ministry said on Sunday, December 13 that its 2027 budget will be more active and that local governments may use special bonds to pay companies they owe. It gave no deficit figure, and leaders only said borrowing will stay at a suitable level.",
-      "beats": {
-        "was": "China's top leaders met in Beijing the week of December 7 for their yearly economic planning meeting, the Central Economic Work Conference, and pledged to support jobs and spending at home. Local governments owe companies an estimated 4.5 trillion yuan in overdue payments, and that drag has weighed on business.",
-        "happened": "The ministry, after a meeting led by Finance Minister Lan Fo'an on December 11, said spending will go mainly to living standards, consumption and future industries. For the first time it named clearing government debts to companies as a use for local special bonds.",
-        "means": "Paying overdue bills would put cash back into firms, but the message on the deficit sounds much like this year's, when the budget did little to lift growth. It points to steady support for China's economy, not a big new push.",
-        "fx": "China is the biggest buyer of Australian and New Zealand exports, so a measured plan gives their currencies little fresh help. A larger stimulus would have lifted demand for iron ore and other raw materials."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Help for Chinese firms is welcome, but no sign of a bigger budget to lift demand for Australian raw materials."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "China is New Zealand's top export market, and the plan points to steady rather than stronger demand."
-        }
-      ],
-      "watch": "China's November figures for factory output, shop sales and investment on Tuesday, December 15, and whether March's parliament session sets a higher deficit target."
     }
   ]
 }
