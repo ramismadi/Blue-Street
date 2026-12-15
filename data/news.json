@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-15T12:48:03Z",
+  "updated": "2026-12-15T14:47:33Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-15T02:25:00Z",
-      "text": "The dollar index ended Monday, December 14 near 105.9, close to its highest since March 2025, as markets lean toward another Fed rise in January after the Fed raised its rate to 4.00–4.25% on December 9. Expected rate rises from the European Central Bank, the Bank of England and the Bank of Japan on December 17–18 are the main test of that run, since talk of more rises there would narrow the US lead."
+      "ts": "2026-12-15T14:47:33Z",
+      "text": "The dollar index is near 106, close to its highest since March 2025, after the Fed raised its rate to 4.00–4.25% on December 9 and markets see about an 85% chance of another rise in January. Firm core producer prices and a strong New York factory survey on Tuesday, December 15 back that view, while expected rate rises from the European Central Bank, the Bank of England and the Bank of Japan on December 17–18 are the main test of the run."
     },
     "EUR": {
       "lean": "bearish",
@@ -55,31 +55,118 @@
   },
   "items": [
     {
-      "id": "finscans-eurozone-industry-up-02-october-20261215",
-      "ts": "2026-12-15T10:07:24Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/15/eurozone-industrial-production-rises-02-in-october-beating",
-      "image": null,
-      "headline": "Euro area factory output edges up in October, beating forecasts",
-      "story": "euro-growth",
-      "story_title": "Germany and the euro area economy",
-      "pillar": "growth",
-      "summary": "Factory output across the euro area rose 0.2% in October from September, when a small fall was expected, Eurostat said on Tuesday, December 15. The yearly drop was also much smaller than forecast.",
+      "id": "qz-us-ppi-core-04-november-20261215",
+      "ts": "2026-12-15T14:05:02Z",
+      "source": "Quartz",
+      "url": "https://qz.com/wholesale-prices-november-core-inflation-ppi-121526",
+      "image": "https://qz.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/https://assets.qz.com/media/GettyImages-2266342483-1200x630.jpg",
+      "headline": "US wholesale prices dip in November, but the core measure runs hot",
+      "story": "fed-december",
+      "story_title": "The Fed's December decision",
+      "pillar": "inflation",
+      "summary": "US producer prices fell 0.1% in November as petrol costs dropped, the Labor Department said on Tuesday, December 15. Prices outside food and energy rose 0.4%, double the forecast.",
       "beats": {
-        "was": "Euro area industry has struggled for most of the year, and a weak German investor survey earlier on December 15 had added to worries about growth.",
-        "happened": "Eurostat's figures showed output up 0.2% on the month against a forecast 0.1% fall, and down only 0.2% on the year against a forecast 1.2% drop. September was also revised a little higher.",
-        "means": "Industry held up better than feared going into the European Central Bank's decision on Thursday, December 17, which slightly softens the gloomy German survey.",
-        "fx": "Little effect on the euro, which stayed near $1.074, its lowest since March 2025."
+        "was": "The Federal Reserve raised its main rate to 4.00–4.25% on December 9, and markets were already leaning toward one more rise in January.",
+        "happened": "Producer prices slipped 0.1% on the month, with petrol down about 15%, and yearly growth eased to 5.7%. But prices outside food and energy rose 0.4% against a forecast 0.2%, led by services.",
+        "means": "Price pressure beneath the surface is still firm, which backs the case for another Fed rise in January, though it did not change how likely markets think that is.",
+        "fx": "The dollar barely moved and stayed near its highest since March 2025, while two-year US Treasury yields edged up to about 4.74%."
       },
       "impact": [
         {
-          "ccy": "EUR",
+          "ccy": "USD",
           "dir": "bullish",
+          "strength": 2,
+          "why": "Firm core prices support another Fed rise early next year."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bearish",
           "strength": 1,
-          "why": "Firmer factory output gives a small offset to weak German investor mood."
+          "why": "Higher US rates for longer make non-yielding gold less attractive."
         }
       ],
-      "watch": "The European Central Bank's decision and new forecasts on Thursday, December 17."
+      "watch": "US retail sales and the Fed's preferred inflation gauge later in December, and the next producer price figures on January 14, 2027."
+    },
+    {
+      "id": "stockanalysis-empire-state-159-december-20261215",
+      "ts": "2026-12-15T13:38:59Z",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/empire-state-manufacturing-index-december-2026/",
+      "image": "https://api.stockanalysis.com/api/assets/photo/social/fdb0fed9-1a2e-451a-9177-06c1da8b250c.jpg",
+      "headline": "New York factory survey jumps in December, with hiring at a record",
+      "story": "dollar-run",
+      "story_title": "The dollar's long run of gains",
+      "pillar": "growth",
+      "summary": "The New York Fed's survey of factories in New York State rose to 15.9 in December from 7.8, well above forecasts, on Tuesday, December 15. Hiring and the prices factories charge both climbed.",
+      "beats": {
+        "was": "US growth has held up through the year, one reason the Fed has kept raising rates while other central banks were slower.",
+        "happened": "The New York Fed's Empire State index rose to 15.9, about six points above forecasts. Its hiring reading hit a record high, and the prices factories charge rose to the highest since June 2022.",
+        "means": "It is one regional survey, but it shows US factories busy and passing on higher costs, which fits a Fed that keeps leaning toward more rises.",
+        "fx": "Adds a little support to the dollar alongside firm producer prices out the same morning."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Strong factory activity and rising selling prices back firm US rates."
+        }
+      ],
+      "watch": "Philadelphia Fed's factory survey and the S&P Global US business surveys later in December."
+    },
+    {
+      "id": "newswire-cmhc-housing-starts-november-20261215",
+      "ts": "2026-12-15T13:15:00Z",
+      "source": "CMHC via Newswire",
+      "url": "https://www.newswire.ca/news-releases/housing-starts-and-construction-data-for-november-2026-845429635.html",
+      "image": "https://mmx.prnewswire.com/media/MS927077/Canada-Mortgage-and-Housing-Corporation-CMHC-Housing-starts-an.jpg?id=OA3130779&p=facebook",
+      "headline": "Canadian home building picks up in November",
+      "story": "canada-rates",
+      "story_title": "Canada's rates and inflation",
+      "pillar": "growth",
+      "summary": "Canada started homes at a yearly pace of about 258,000 in November, up 6% from October, the national housing agency CMHC said on Tuesday, December 15. The six-month trend was roughly flat.",
+      "beats": {
+        "was": "Canadian inflation fell to 2.4% in November, so the Bank of Canada is expected to hold its rate at 2.75% for some time.",
+        "happened": "Canada Mortgage and Housing Corporation said starts rose to a pace of 258,438 homes a year from 243,442 in October, while the six-month trend barely moved.",
+        "means": "House building is steady rather than booming, which does not change the view that the Bank of Canada stays on hold.",
+        "fx": "Small help at most for the Canadian dollar, which is near its weakest against the US dollar in about 20 months."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firmer home building, though the trend is flat."
+        }
+      ],
+      "watch": "The Bank of Canada's next decision on January 27, 2027."
+    },
+    {
+      "id": "gulfnews-saudi-intercepts-houthi-missile-riyadh-20261215",
+      "date": "2026-12-15",
+      "source": "Gulf News",
+      "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-trump-pushes-israel-ties-1.500784004",
+      "image": null,
+      "headline": "Saudi Arabia shoots down a Houthi missile aimed at Riyadh",
+      "story": "us-iran",
+      "story_title": "The US–Iran war",
+      "pillar": "risk",
+      "summary": "Saudi air defences stopped a ballistic missile fired by Yemen's Houthi group toward Riyadh early on Tuesday, December 15, with no damage reported. A drone attack on the city was foiled a day earlier.",
+      "beats": {
+        "was": "The US–Iran war has spread across the Gulf, with Iran-backed groups and Iran itself targeting Saudi Arabia, Kuwait and ships near the Strait of Hormuz.",
+        "happened": "The Saudi-led coalition said it intercepted the missile over Riyadh, and warnings for the capital and the oil-rich Eastern Province were lifted soon after.",
+        "means": "Attacks on the world's top oil exporter keep a risk premium in oil, though nothing hit energy sites this time.",
+        "fx": "Oil barely reacted, as worries about too much supply next year keep prices near four-month lows."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Attacks on Saudi Arabia keep supply worries alive, though no damage was done."
+        }
+      ],
+      "watch": "Whether attacks reach Saudi or Kuwaiti oil sites, and any US–Iran talks."
     },
     {
       "id": "invezz-brent-lowest-since-august-funds-short-20261215",
@@ -115,66 +202,6 @@
       "watch": "US weekly oil stock figures on Wednesday, December 16 and any new attacks on ships in the Gulf."
     },
     {
-      "id": "latintimes-trump-xi-dinner-truce-20261215",
-      "ts": "2026-12-15T00:00:19Z",
-      "source": "Latin Times",
-      "url": "https://www.latintimes.com/trump-us-china-tariff-truce-extension-g20-602533",
-      "image": "https://d.latintimes.com/en/full/596157/g20-leaders-summit-florida.jpg",
-      "headline": "Trump and Xi meet for dinner with the US–China tariff truce close to running out",
-      "story": "g20-miami",
-      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
-      "pillar": "trade",
-      "summary": "President Trump hosts China's President Xi Jinping for dinner at the G20 in Doral, Florida, on the evening of Tuesday, December 15. Their tariff truce ends on January 10, 2027, and Trump says he will extend it, but nothing is signed yet.",
-      "beats": {
-        "was": "The US and China agreed a pause in their tariff fight in Busan in 2025, later extended to January 10, 2027. US tariffs on Chinese goods are 20% and could rise to about 40% if the truce lapses.",
-        "happened": "The dinner, their fourth meeting this year, is meant as the first step to a formal extension. On the table are Chinese purchases of US farm goods, possible US oil sales to China, and limits on US AI chips.",
-        "means": "A written extension would remove the risk of a jump in tariffs in January, which matters for China's already weak economy. A failure to agree would bring that risk back.",
-        "fx": "A deal would help currencies tied to China, such as the Australian and New Zealand dollars. No deal would weigh on them."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "The outcome of the talks swings China's growth outlook, Australia's biggest customer."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "China is New Zealand's top export market."
-        }
-      ],
-      "watch": "Whether the White House or Beijing publish written terms for a truce extension after the December 15 dinner."
-    },
-    {
-      "id": "fxstreet-nzd-2009-low-after-hike-20261214",
-      "ts": "2026-12-14T23:00:00Z",
-      "source": "FXStreet",
-      "url": "https://www.fxstreet.com/news/new-zealand-dollar-falls-to-a-2009-low-five-days-after-a-rate-hike-202612142300",
-      "image": "https://editorial.fxsstatic.com/images/i/nzd-usd-002.jpg",
-      "headline": "New Zealand dollar falls to its lowest since 2009 despite a rate rise",
-      "story": "aud-nzd",
-      "story_title": "Australia and New Zealand: rates heading opposite ways",
-      "pillar": "policy",
-      "summary": "The New Zealand dollar fell below 53.5 US cents on Monday, December 14, its weakest since March 2009, only five days after the Reserve Bank of New Zealand raised its rate.",
-      "beats": {
-        "was": "The Reserve Bank of New Zealand raised its rate to 3% on Wednesday, December 9 and said more rises are likely. The Fed raised on the same day, to 4.00–4.25%, keeping US rates at least a full point higher.",
-        "happened": "The kiwi briefly rose after the New Zealand rise, then gave it all back the next day and has kept falling. It has made a new low in each of the last seven weeks.",
-        "means": "The rate gap with the US and weak demand from China, New Zealand's top buyer, are outweighing the central bank's tougher tone at home.",
-        "fx": "The New Zealand dollar keeps losing ground against the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The US rate lead and weak China outweigh New Zealand's own rate rise."
-        }
-      ],
-      "watch": "New Zealand's third-quarter growth figures, due early on Thursday, December 17 New Zealand time."
-    },
-    {
       "id": "aljazeera-qatar-lng-carrier-hit-hormuz-20261215",
       "date": "2026-12-15",
       "source": "Al Jazeera",
@@ -206,6 +233,33 @@
         }
       ],
       "watch": "Whether insurers or shippers start avoiding the strait, and Qatar's reply."
+    },
+    {
+      "id": "finscans-eurozone-industry-up-02-october-20261215",
+      "ts": "2026-12-15T10:07:24Z",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/15/eurozone-industrial-production-rises-02-in-october-beating",
+      "image": null,
+      "headline": "Euro area factory output edges up in October, beating forecasts",
+      "story": "euro-growth",
+      "story_title": "Germany and the euro area economy",
+      "pillar": "growth",
+      "summary": "Factory output across the euro area rose 0.2% in October from September, when a small fall was expected, Eurostat said on Tuesday, December 15. The yearly drop was also much smaller than forecast.",
+      "beats": {
+        "was": "Euro area industry has struggled for most of the year, and a weak German investor survey earlier on December 15 had added to worries about growth.",
+        "happened": "Eurostat's figures showed output up 0.2% on the month against a forecast 0.1% fall, and down only 0.2% on the year against a forecast 1.2% drop. September was also revised a little higher.",
+        "means": "Industry held up better than feared going into the European Central Bank's decision on Thursday, December 17, which slightly softens the gloomy German survey.",
+        "fx": "Little effect on the euro, which stayed near $1.074, its lowest since March 2025."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firmer factory output gives a small offset to weak German investor mood."
+        }
+      ],
+      "watch": "The European Central Bank's decision and new forecasts on Thursday, December 17."
     },
     {
       "id": "tmgm-german-zew-24-december-20261215",
@@ -406,6 +460,39 @@
       "watch": "Whether any ship is disabled or named, whether insurers raise costs for the route, and whether the US answers Rezaei's threat."
     },
     {
+      "id": "latintimes-trump-xi-dinner-truce-20261215",
+      "ts": "2026-12-15T00:00:19Z",
+      "source": "Latin Times",
+      "url": "https://www.latintimes.com/trump-us-china-tariff-truce-extension-g20-602533",
+      "image": "https://d.latintimes.com/en/full/596157/g20-leaders-summit-florida.jpg",
+      "headline": "Trump and Xi meet for dinner with the US–China tariff truce close to running out",
+      "story": "g20-miami",
+      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
+      "pillar": "trade",
+      "summary": "President Trump hosts China's President Xi Jinping for dinner at the G20 in Doral, Florida, on the evening of Tuesday, December 15. Their tariff truce ends on January 10, 2027, and Trump says he will extend it, but nothing is signed yet.",
+      "beats": {
+        "was": "The US and China agreed a pause in their tariff fight in Busan in 2025, later extended to January 10, 2027. US tariffs on Chinese goods are 20% and could rise to about 40% if the truce lapses.",
+        "happened": "The dinner, their fourth meeting this year, is meant as the first step to a formal extension. On the table are Chinese purchases of US farm goods, possible US oil sales to China, and limits on US AI chips.",
+        "means": "A written extension would remove the risk of a jump in tariffs in January, which matters for China's already weak economy. A failure to agree would bring that risk back.",
+        "fx": "A deal would help currencies tied to China, such as the Australian and New Zealand dollars. No deal would weigh on them."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "The outcome of the talks swings China's growth outlook, Australia's biggest customer."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "China is New Zealand's top export market."
+        }
+      ],
+      "watch": "Whether the White House or Beijing publish written terms for a truce extension after the December 15 dinner."
+    },
+    {
       "id": "investing-reuters-westpac-sentiment-rebounds-20261215",
       "ts": "2026-12-14T23:39:00Z",
       "source": "Reuters (via Investing.com)",
@@ -431,6 +518,33 @@
         }
       ],
       "watch": "Australia's November jobs figures on Thursday, December 17."
+    },
+    {
+      "id": "fxstreet-nzd-2009-low-after-hike-20261214",
+      "ts": "2026-12-14T23:00:00Z",
+      "source": "FXStreet",
+      "url": "https://www.fxstreet.com/news/new-zealand-dollar-falls-to-a-2009-low-five-days-after-a-rate-hike-202612142300",
+      "image": "https://editorial.fxsstatic.com/images/i/nzd-usd-002.jpg",
+      "headline": "New Zealand dollar falls to its lowest since 2009 despite a rate rise",
+      "story": "aud-nzd",
+      "story_title": "Australia and New Zealand: rates heading opposite ways",
+      "pillar": "policy",
+      "summary": "The New Zealand dollar fell below 53.5 US cents on Monday, December 14, its weakest since March 2009, only five days after the Reserve Bank of New Zealand raised its rate.",
+      "beats": {
+        "was": "The Reserve Bank of New Zealand raised its rate to 3% on Wednesday, December 9 and said more rises are likely. The Fed raised on the same day, to 4.00–4.25%, keeping US rates at least a full point higher.",
+        "happened": "The kiwi briefly rose after the New Zealand rise, then gave it all back the next day and has kept falling. It has made a new low in each of the last seven weeks.",
+        "means": "The rate gap with the US and weak demand from China, New Zealand's top buyer, are outweighing the central bank's tougher tone at home.",
+        "fx": "The New Zealand dollar keeps losing ground against the US dollar."
+      },
+      "impact": [
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The US rate lead and weak China outweigh New Zealand's own rate rise."
+        }
+      ],
+      "watch": "New Zealand's third-quarter growth figures, due early on Thursday, December 17 New Zealand time."
     },
     {
       "id": "fxstreet-yen-five-month-low-tokyo-noticed-20261214",
@@ -1229,150 +1343,6 @@
         }
       ],
       "watch": "UK jobs and inflation figures on December 15 and 16, which could settle the Bank of England's choice, and each bank's guidance on 2027."
-    },
-    {
-      "id": "investinglive-ukmto-tanker-projectile-limah-20261214",
-      "ts": "2026-12-14T02:13:45Z",
-      "source": "investingLive",
-      "url": "https://investinglive.com/commodities/ukmto-says-tanker-struck-by-projectile-and-set-alight-off-oman-as-it-left-strait-of-hormuz/",
-      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/ukmto-tanker-struck-hormuz-oman-december-2026-featured-1797214390.jpg?width=960&format=webp",
-      "headline": "A tanker leaving the Strait of Hormuz is hit by a projectile and catches fire off Oman",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "risk",
-      "summary": "The UK's maritime security agency said a tanker was struck by an unknown projectile and set on fire just after leaving the Strait of Hormuz early on Monday, December 14. No one was hurt, and oil rose only about 1% in Asian trade.",
-      "beats": {
-        "was": "The Strait of Hormuz, which carried about a fifth of the world's oil before the war, has been mostly shut since the US and Israel struck Iran on February 28. On Sunday, December 13 Iran's Revolutionary Guards said five tankers had hit mines there, and the US military called that false.",
-        "happened": "UK Maritime Trade Operations, which tracks attacks on shipping, said a tanker heading out of the strait was hit on its side about 11 nautical miles north-east of Limah, Oman, at 00:05 GMT on Monday, December 14. The ship caught fire, with no injuries reported. The agency described a projectile, not a mine, and did not name the ship.",
-        "means": "This is the first independently confirmed hit on a ship near Hormuz since Iran's mine claims, so the threat to tankers is real even if Iran's account was overstated. One damaged ship does not cut supply much, and Brent crude, at about $85 a barrel after Friday's steep fall, rose only about 1%.",
-        "fx": "A small lift for oil, which helps Canada's currency and weighs a little on Japan's, since Japan buys most of its oil from the Gulf. Currencies barely moved, with the dollar firm near its highest since March 2025."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A confirmed attack on a tanker keeps a risk premium in oil, though one ship changes little."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan imports most of its oil from the Gulf, so dearer oil adds to its import bill."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer oil helps Canada's biggest export."
-        }
-      ],
-      "watch": "Whether the ship is named and who fired, and whether more ships are hit. A run of attacks or insurers pulling cover would turn this into a real supply story."
-    },
-    {
-      "id": "reuters-dollar-firms-central-bank-week-20261214",
-      "ts": "2026-12-14T01:26:00Z",
-      "source": "Reuters via Investing.com",
-      "url": "https://www.investing.com/news/economy-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions-5084174",
-      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBD01W_L.jpg",
-      "headline": "The dollar starts the week firm ahead of rate decisions in Europe, Britain and Japan",
-      "story": "dollar-run",
-      "story_title": "The dollar's long run of gains",
-      "pillar": "policy",
-      "summary": "The dollar opened the week of December 14 firm in Asia, with the euro near $1.078, the pound near $1.29 and the New Zealand dollar near its weakest since 2009. Rate decisions from the European Central Bank, the Bank of England and the Bank of Japan come later in the week.",
-      "beats": {
-        "was": "The dollar has risen for seven weeks in a row, helped by the Fed raising its rate to 4.00–4.25% on Wednesday, December 9 and signalling more. Other central banks have been slower to raise rates, which has kept money flowing into the dollar.",
-        "happened": "In early Asian trading on Monday, December 14, the dollar index, which tracks the dollar against six major currencies, was near 105.5. The euro was near $1.078, close to its lowest in over 20 months, and the pound near $1.29, close to its lowest in over a year. The yen was near 161.4 per dollar, the Australian dollar near 65.3 US cents and the New Zealand dollar near 53.9 US cents.",
-        "means": "This is the week that could test the dollar's run. The European Central Bank and the Bank of Japan are both expected to raise rates on Thursday, December 17 and Friday, December 18, and the Bank of England's decision on Thursday, December 17 is a close call. If they all raise and hint at more, the rate gap with the US narrows.",
-        "fx": "The dollar keeps the upper hand going into the week. Rises elsewhere that are already expected may not shift it, but a firm signal of more rises from any of the three banks could lift that currency against the dollar."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "The dollar holds near its highs going into a busy week for other central banks."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The kiwi sits near its weakest against the dollar since 2009."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The euro stays near its lowest in more than 20 months before the European Central Bank decides."
-        }
-      ],
-      "watch": "The three rate decisions on Thursday, December 17 and Friday, December 18, and how much each bank signals about rises in 2027."
-    },
-    {
-      "id": "reuters-tankan-best-since-1991-20261214",
-      "ts": "2026-12-14T00:39:00Z",
-      "source": "Reuters via Investing.com",
-      "url": "https://www.investing.com/news/economy-news/japan-business-mood-improves-boj-tankan-shows-5084156",
-      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBD00H_L.jpg",
-      "headline": "Japan's big manufacturers are the most upbeat since 1991, the Bank of Japan's Tankan survey shows",
-      "story": "yen-boj",
-      "story_title": "The weak yen and the Bank of Japan",
-      "pillar": "growth",
-      "summary": "The Bank of Japan's quarterly Tankan survey, out on Monday, December 14, showed big manufacturers at their most upbeat since 1991, a touch above forecasts. It backs the rate rise most economists expect from the bank on Friday, December 18.",
-      "beats": {
-        "was": "The Bank of Japan has kept rates low while the Fed raises them, and that gap has pushed the yen to about 161 per dollar, close to its weakest since late July. The Tankan, a survey of thousands of Japanese firms, is one of the main things the bank looks at before deciding.",
-        "happened": "The mood score for big manufacturers rose to +27 in December from +24 in September, one point above forecasts and the best since 1991. Big service firms rose to +36 from +35. Large firms plan to raise spending on plants and equipment by about 11% this business year, and they expect inflation near 2.5%. Both groups expect conditions to worsen over the next three months, citing the slump in AI shares and the Middle East war.",
-        "means": "Firms are doing well enough to cope with higher borrowing costs, which removes one reason for the Bank of Japan to wait. A rise to 1.5%, the highest in about three decades, on Friday, December 18 now looks even more settled. The gloomier outlook for early 2027 may make the bank careful about promising more.",
-        "fx": "The yen barely moved, staying near 161.4 per dollar, because a rise is already expected. It would need a clear signal of further rises, or Japan buying yen, to turn it. Japanese shares rose about 2%."
-      },
-      "impact": [
-        {
-          "ccy": "JPY",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A strong survey backs a Bank of Japan rate rise, though markets already expect it."
-        }
-      ],
-      "watch": "The Bank of Japan's decision on Friday, December 18, and above all whether it hints at more rises in 2027."
-    },
-    {
-      "id": "investinglive-centcom-denies-five-tanker-mines-20261213",
-      "ts": "2026-12-13T22:51:00Z",
-      "source": "investingLive",
-      "url": "https://investinglive.com/commodities/iran-claims-five-tankers-hit-hormuz-mines-us-denies-it-two-stories-for-oil-traders/",
-      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/hormuz-mines-tankers-iran-us-claims-december-2026-featured-1797202109.jpg?width=960&format=webp",
-      "headline": "US military says Iran's claim of five tankers hit by mines in the Strait of Hormuz is false",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "risk",
-      "summary": "US Central Command said on Sunday, December 13 that no ships hit mines in the main shipping lanes of the Strait of Hormuz, rejecting Iran's claim that five tankers were struck and set on fire. Neither account has been backed up by ship owners or independent trackers.",
-      "beats": {
-        "was": "The Strait of Hormuz, the sea lane that carried about a fifth of the world's oil before the war, has been mostly shut since the US and Israel struck Iran on February 28. Brent crude fell to about $85 a barrel on Friday, December 11, its lowest since August, as fears of a wider war eased.",
-        "happened": "After Iran's Revolutionary Guards said across Sunday, December 13 that five tankers using routes Iran does not allow had hit mines and caught fire, US Central Command said on X that the claim was false. It said no ship had struck a mine in the recognised lanes, which US forces cleared earlier in the year. Iran also said it shot down a US drone, which the US did not confirm.",
-        "means": "There are now two opposite stories, and the oil market has to judge which holds. The US denial covers only the official lanes, while Iran's claims concern side routes, so the gap may not close quickly. If no ship owner or tracker reports damage, the worry should fade.",
-        "fx": "Oil may open firmer on Monday, December 14 on the headlines alone, which would help Canada's currency and weigh on Japan's. The US denial limits how far that goes unless damage is confirmed."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Iran's claims lift supply worry, but the US denial takes much of it back."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys most of its oil from the Gulf, so any rise in oil hurts it."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A small lift to oil helps Canada's main export."
-        }
-      ],
-      "watch": "Whether ship owners, insurers or ship trackers report any damaged or turned-back tankers. Confirmed damage would make this a real supply story, while silence would favour the US account."
     }
   ]
 }
