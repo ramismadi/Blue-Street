@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T02:25:00Z",
+  "updated": "2026-12-15T03:47:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-15T02:25:00Z",
-      "text": "The Australian dollar was the weakest major currency on Monday, December 14, near 64.5 US cents and close to a one-year low, as markets lean toward Reserve Bank of Australia rate cuts next year after the jobless rate jumped to 4.9% in October. Weak Chinese shop sales and investment for November, out on December 15, add to the drag, and Australia's November jobs figures on Thursday, December 17 will show whether that view holds."
+      "ts": "2026-12-15T03:47:00Z",
+      "text": "The Australian dollar was the weakest major currency on Monday, December 14 and sits near 64.5 US cents, close to a one-year low, as markets lean toward Reserve Bank of Australia rate cuts next year after the jobless rate jumped to 4.9% in October. Consumer mood improved in December but job worries grew, and weak Chinese spending adds to the drag, so Australia's November jobs figures on Thursday, December 17 will show whether that view holds."
     },
     "NZD": {
       "lean": "mixed",
@@ -49,11 +49,44 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-15T02:25:00Z",
-      "text": "Brent crude ended Monday, December 14 flat near $84.80 a barrel, just above its lowest since August. Two tankers were confirmed hit near Hormuz that day and Iran claims many more, but no oil supply has been lost yet, and with OPEC cutting its demand forecast and Chinese demand still weak, the market is paying little extra for war risk."
+      "ts": "2026-12-15T03:47:00Z",
+      "text": "Brent crude slipped to about $84.30 a barrel early on Tuesday, December 15, near its lowest since August. Iran claims many tankers hit near Hormuz and two attacks are confirmed, but no oil supply has been lost yet, and with the International Energy Agency still expecting a surplus in 2027 and Chinese demand weak, the market is paying little extra for war risk."
     }
   },
   "items": [
+    {
+      "id": "yahoo-reuters-oil-near-4-month-low-iea-surplus-20261215",
+      "ts": "2026-12-15T02:01:00Z",
+      "source": "Reuters (via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/energy/articles/oil-holds-near-4-mth-020157461.html",
+      "image": null,
+      "headline": "Oil slips back toward its lowest since August as worry about too much supply outweighs the Hormuz attacks",
+      "story": "opec-supply",
+      "story_title": "OPEC: oil demand and Saudi output",
+      "pillar": "commodities",
+      "summary": "Brent crude fell about 0.6% to near $84.30 a barrel early on Tuesday, December 15, close to its lowest since August. Fears of a supply surplus next year are weighing more than attacks on tankers near the Strait of Hormuz.",
+      "beats": {
+        "was": "The US–Iran war has brought repeated attacks on ships near the Strait of Hormuz, the route for about a fifth of the world's oil, yet prices have drifted lower since November because supply looks ample.",
+        "happened": "The International Energy Agency, which advises rich countries on energy, now sees a surplus of about 2.5 million barrels a day in 2027, smaller than its earlier 3.8 million estimate. OPEC said Saudi output fell about 12% in November from its October high. Iran claims more tankers hit mines, and Yemen's Houthis say they struck Saudi oil sites.",
+        "means": "Traders still see more oil than buyers next year, so attacks that have not cut actual supply add little to the price. Hopes that President Trump wants to end the conflict also keep the war premium small.",
+        "fx": "Cheaper oil weighs on the Canadian and Norwegian currencies and helps big oil buyers such as Japan and the euro area, though only slightly at this pace."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Expected 2027 surplus outweighs tanker attacks that have not cut supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Lower oil prices trim Canada's export income."
+        }
+      ],
+      "watch": "Whether any attack near Hormuz actually cuts oil flows, and US crude stock figures from the American Petroleum Institute on Tuesday, December 15."
+    },
     {
       "id": "scmp-china-retail-sales-05-november-20261215",
       "ts": "2026-12-15T02:00:00Z",
@@ -131,6 +164,33 @@
         }
       ],
       "watch": "Whether any ship is disabled or named, whether insurers raise costs for the route, and whether the US answers Rezaei's threat."
+    },
+    {
+      "id": "investing-reuters-westpac-sentiment-rebounds-20261215",
+      "ts": "2026-12-14T23:39:00Z",
+      "source": "Reuters (via Investing.com)",
+      "url": "https://www.investing.com/news/economy-news/australia-consumer-sentiment-bounces-from-deep-lows-in-december-5086084",
+      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBD27Q_L.jpg",
+      "headline": "Australian shoppers turn a little less gloomy in December, but worry more about losing their jobs",
+      "story": "aud-nzd",
+      "story_title": "Australia and New Zealand: rates heading opposite ways",
+      "pillar": "growth",
+      "summary": "Australia's Westpac–Melbourne Institute consumer mood index rose 6.7% to 83.5 in December, survey results out on Tuesday, December 15 showed. It is the first rise in four months, yet the mood is still among the gloomiest since the survey began in the 1970s.",
+      "beats": {
+        "was": "Australian households have been squeezed by higher borrowing costs, and the jobless rate jumped to 4.9% in October, a five-year high. The Reserve Bank of Australia left its rate unchanged in early December, and markets now lean toward cuts in 2027.",
+        "happened": "The index climbed for the first time in four months as petrol got cheaper and fewer people expect rate rises: 58% now see higher rates within a year, down from 71% in November. Views on the economy and on family finances both improved by about 8%, but worry about job losses rose.",
+        "means": "Households feel slightly better because the threat of more rate rises has faded, not because things are going well. Rising fear about jobs keeps the outlook soft and fits the view that the Reserve Bank's next step is a cut.",
+        "fx": "Little help for the Australian dollar, which sits near a one-year low. Australia's November jobs figures on Thursday, December 17 matter more."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A small lift in household mood, but growing job worries keep rate cuts in view."
+        }
+      ],
+      "watch": "Australia's November jobs figures on Thursday, December 17."
     },
     {
       "id": "fxstreet-yen-five-month-low-tokyo-noticed-20261214",
@@ -1343,60 +1403,6 @@
         }
       ],
       "watch": "China's November figures for factory output, shop sales and investment on Tuesday, December 15, and whether March's parliament session sets a higher deficit target."
-    },
-    {
-      "id": "spokesman-reuters-canada-india-trade-deal-20261212",
-      "ts": "2026-12-13T02:22:17Z",
-      "source": "Reuters via The Spokesman-Review",
-      "url": "https://www.spokesman.com/stories/2026/dec/12/canada-clinches-india-trade-deal-with-farm-tariff-/",
-      "image": "https://thumb.spokesman.com/yCXAN2hDucqKp74UvHOnLrrMgl8=/2400x1260/smart/media.spokesman.com/photos/2026/12/12/6b1e00d387d75.image.jpg",
-      "headline": "Canada and India finish a trade deal that cuts tariffs on most of their trade",
-      "story": "canada-trade",
-      "story_title": "Canada's hunt for trade beyond the US",
-      "pillar": "trade",
-      "summary": "Canada and India finished talks on a broad trade deal on Saturday, December 12, cutting or removing tariffs on about 95% of the goods they trade. It still needs approval in both countries.",
-      "beats": {
-        "was": "Canada sends most of its exports to the US, and US tariffs have hurt them this year. Prime Minister Mark Carney failed to get a trade deal with President Trump and has promised to double Canada's sales to other countries by 2035. Ties with India had been poor since 2023.",
-        "happened": "Carney hosted India's Prime Minister Narendra Modi in Ottawa and the two finished talks on the deal. India will let in set amounts of Canadian lentils and peas without tariffs, tariffs on aircraft parts drop to zero, and Canadian pension funds plan to invest in Indian projects. Lawyers and both parliaments still have to approve it.",
-        "means": "It gives Canadian farmers and plane makers a large new buyer, and shows Canada can find other partners while US talks are stuck. But India buys far less from Canada than the US does, so it cannot make up for US tariffs any time soon.",
-        "fx": "A small long-term help for the Canadian dollar. Its near-term path still turns on oil, the Bank of Canada, and whether US tariffs on Canada go ahead from January 1."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A new big buyer for Canadian goods, though small next to US trade and still awaiting approval."
-        }
-      ],
-      "watch": "Whether Canada gets any trade progress with the US at the G20 on December 14–15, since US tariffs matter far more to Canada than this deal."
-    },
-    {
-      "id": "aljazeera-belgium-government-collapses-20261212",
-      "date": "2026-12-12",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2025/10/AFP__20251002__77HB26M__v1__HighRes__DenmarkEuPoliticsDiplomacyEpc-1760063033.jpg?resize=1920%2C1440",
-      "headline": "Belgium's government falls as the king accepts Prime Minister Bart De Wever's resignation over the budget",
-      "story": "eu-budgets",
-      "story_title": "Euro area budget fights: Belgium and France",
-      "pillar": "risk",
-      "summary": "Belgium's King Philippe accepted Prime Minister Bart De Wever's resignation on Saturday, December 12 after his five-party coalition failed to agree a 2027 budget. The government stays on only for day-to-day business, with a deficit above 5% of the economy still unfixed.",
-      "beats": {
-        "was": "Belgium runs one of the largest budget gaps in Europe, above 5% of its economy, and must find about €10 billion in savings by 2029. De Wever first tried to step down on November 2, but the king refused and set December 31 as the deadline for a deal.",
-        "happened": "Talks on the 2027 budget broke down again over plans such as health spending cuts and a higher sales tax, which unions and the centre-left Vooruit party oppose. The king accepted the resignation on Saturday, December 12 and asked the outgoing team to run day-to-day business. No timetable for a new government was given.",
-        "means": "Belgium is a small part of the euro area, so this alone is unlikely to move the currency much. It adds to a wider worry about public finances in Europe, coming the same week France's government only just survived no-confidence votes over its own budget.",
-        "fx": "A mild weight on the euro through political worry, ahead of the European Central Bank's decision on Thursday, December 17, which matters far more."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Another euro area government falling over its budget adds a little to doubts about Europe's public finances."
-        }
-      ],
-      "watch": "Whether Belgium heads to an early election or a new coalition forms quickly, and whether ratings firms or bond buyers react. A spread of budget trouble to bigger countries would matter far more for the euro."
     }
   ]
 }
