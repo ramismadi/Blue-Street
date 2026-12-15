@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-15T13:34:45.715Z",
+ "updated": "2026-12-15T15:09:39.308Z",
  "as_of": "2026-12-15",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -105,7 +105,7 @@
      "points": -0.6
     },
     "risk": {
-     "value": 0.97,
+     "value": 1,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to park money in the dollar as a safe place, which helps it at first.",
      "counted": false,
@@ -139,18 +139,18 @@
    }
   },
   "EUR": {
-   "points": -3.7,
-   "score": -38,
-   "tested_score": -13,
+   "points": -3.6,
+   "score": -36,
+   "tested_score": -10,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.31,
+     "value": -0.22,
      "measured": true,
-     "why": "The European Central Bank's interest rate is among the lowest of the eight, and euro-area bond yields sit nearer the middle, so holding the euro pays a bit less than average.",
+     "why": "The European Central Bank's interest rate is in the middle of the eight, so the euro has no real edge on interest.",
      "counted": true,
      "tested": true,
-     "points": -0.5
+     "points": -0.4
     },
     "inflation": {
      "value": 0.66,
@@ -203,18 +203,18 @@
    }
   },
   "GBP": {
-   "points": 2.5,
-   "score": 26,
-   "tested_score": 55,
+   "points": 2.7,
+   "score": 27,
+   "tested_score": 57,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.77,
+     "value": 1.86,
      "measured": true,
      "why": "The Bank of England's interest rate is among the highest of the eight, so holding the pound pays more than most. That draws money in.",
      "counted": true,
      "tested": true,
-     "points": 3.1
+     "points": 3.3
     },
     "inflation": {
      "value": 0.15,
@@ -233,7 +233,7 @@
      "points": -0.6
     },
     "risk": {
-     "value": -0.49,
+     "value": -0.5,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to pull money from the pound, which is tied to global growth, so it usually suffers at first.",
      "counted": false,
@@ -267,18 +267,18 @@
    }
   },
   "JPY": {
-   "points": -6.6,
-   "score": -64,
-   "tested_score": -96,
+   "points": -6.4,
+   "score": -62,
+   "tested_score": -94,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -1.91,
+     "value": -1.82,
      "measured": true,
      "why": "The Bank of Japan's interest rate is among the lowest of the eight, so holding the yen pays less than most. Money tends to go elsewhere.",
      "counted": true,
      "tested": true,
-     "points": -3.4
+     "points": -3.2
     },
     "inflation": {
      "value": -1.92,
@@ -297,7 +297,7 @@
      "points": -0.9
     },
     "risk": {
-     "value": 1.95,
+     "value": 2,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to park money in the yen as a safe place, which helps it at first.",
      "counted": false,
@@ -361,7 +361,7 @@
      "points": -0.9
     },
     "risk": {
-     "value": 1.95,
+     "value": 2,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to park money in the franc as a safe place, which helps it at first.",
      "counted": false,
@@ -396,12 +396,12 @@
   },
   "CAD": {
    "points": 0.5,
-   "score": 5,
-   "tested_score": 14,
+   "score": 4,
+   "tested_score": 12,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": 0,
+     "value": -0.08,
      "measured": true,
      "why": "The Bank of Canada's interest rate is in the middle of the eight, so the Canadian dollar has no real edge on interest.",
      "counted": true,
@@ -425,7 +425,7 @@
      "points": -0.3
     },
     "risk": {
-     "value": -0.97,
+     "value": -1,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to pull money from the Canadian dollar, which is tied to global growth, so it usually suffers at first.",
      "counted": false,
@@ -489,7 +489,7 @@
      "points": 0.3
     },
     "risk": {
-     "value": -1.95,
+     "value": -2,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to pull money from the Australian dollar, which is tied to global growth, so it usually suffers at first.",
      "counted": false,
@@ -523,18 +523,18 @@
    }
   },
   "NZD": {
-   "points": 1.8,
-   "score": 18,
-   "tested_score": 22,
+   "points": 2.1,
+   "score": 21,
+   "tested_score": 28,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 0,
+     "value": 0.17,
      "measured": true,
      "why": "The Reserve Bank of New Zealand's interest rate is in the middle of the eight, so the New Zealand dollar has no real edge on interest.",
      "counted": true,
      "tested": true,
-     "points": 0
+     "points": 0.3
     },
     "inflation": {
      "value": 0.24,
@@ -553,7 +553,7 @@
      "points": 0.6
     },
     "risk": {
-     "value": -1.95,
+     "value": -2,
      "measured": true,
      "why": "Markets are more nervous than usual. Investors tend to pull money from the New Zealand dollar, which is tied to global growth, so it usually suffers at first.",
      "counted": false,
@@ -1529,33 +1529,33 @@
    "date": "2026-12-15",
    "points": {
     "USD": 1.7,
-    "EUR": -3.7,
-    "GBP": 2.5,
-    "JPY": -6.6,
+    "EUR": -3.6,
+    "GBP": 2.7,
+    "JPY": -6.4,
     "CHF": -5.2,
     "CAD": 0.5,
     "AUD": 3.3,
-    "NZD": 1.8
+    "NZD": 2.1
    },
    "scores": {
     "USD": 19,
-    "EUR": -38,
-    "GBP": 26,
-    "JPY": -64,
+    "EUR": -36,
+    "GBP": 27,
+    "JPY": -62,
     "CHF": -53,
-    "CAD": 5,
+    "CAD": 4,
     "AUD": 33,
-    "NZD": 18
+    "NZD": 21
    },
    "tested": {
     "USD": 63,
-    "EUR": -13,
-    "GBP": 55,
-    "JPY": -96,
+    "EUR": -10,
+    "GBP": 57,
+    "JPY": -94,
     "CHF": -74,
-    "CAD": 14,
+    "CAD": 12,
     "AUD": 50,
-    "NZD": 22
+    "NZD": 28
    }
   }
  ]
