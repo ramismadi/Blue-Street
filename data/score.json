@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-16T16:05:06.125Z",
+ "updated": "2026-12-16T21:02:01.390Z",
  "as_of": "2026-12-16",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -70,13 +70,13 @@
   "NZD",
   "CAD",
   "EUR",
-  "CHF",
-  "JPY"
+  "JPY",
+  "CHF"
  ],
  "currencies": {
   "USD": {
-   "points": 2,
-   "score": 22,
+   "points": 1.7,
+   "score": 19,
    "tested_score": 63,
    "measured_share": 76,
    "drivers": {
@@ -97,12 +97,12 @@
      "points": 0
     },
     "growth": {
-     "value": -0.33,
+     "value": -0.67,
      "measured": true,
-     "why": "Recent US data has been mixed, with none of the last 6 releases beating forecasts, so growth gives the dollar no clear push.",
+     "why": "The US economy has been weaker than expected: 2 of its last 6 releases missed forecasts. That weighs on the dollar.",
      "counted": true,
      "tested": false,
-     "points": -0.3
+     "points": -0.6
     },
     "risk": {
      "value": 1,
@@ -139,9 +139,9 @@
    }
   },
   "EUR": {
-   "points": -3.7,
-   "score": -38,
-   "tested_score": -13,
+   "points": -2.5,
+   "score": -26,
+   "tested_score": 7,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -177,12 +177,12 @@
      "points": 0
     },
     "tot": {
-     "value": -1,
+     "value": 1,
      "measured": true,
-     "why": "Oil has risen over the past month. The euro area buys most of its oil abroad, so dearer oil sends more money out, which weighs on the euro.",
+     "why": "Oil has fallen over the past month. The euro area buys most of its oil abroad, so cheaper oil saves it money, which helps the euro.",
      "counted": true,
      "tested": true,
-     "points": -0.6
+     "points": 0.6
     },
     "positioning": {
      "value": -0.15,
@@ -267,9 +267,9 @@
    }
   },
   "JPY": {
-   "points": -6.5,
-   "score": -63,
-   "tested_score": -95,
+   "points": -4.1,
+   "score": -40,
+   "tested_score": -55,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -305,12 +305,12 @@
      "points": 0
     },
     "tot": {
-     "value": -2,
+     "value": 2,
      "measured": true,
-     "why": "Oil has risen over the past month. Japan buys most of its oil abroad, so dearer oil sends more money out, which weighs on the yen.",
+     "why": "Oil has fallen over the past month. Japan buys most of its oil abroad, so cheaper oil saves it money, which helps the yen.",
      "counted": true,
      "tested": true,
-     "points": -1.2
+     "points": 1.2
     },
     "positioning": {
      "value": 0.28,
@@ -395,9 +395,9 @@
    }
   },
   "CAD": {
-   "points": 0.5,
-   "score": 5,
-   "tested_score": 14,
+   "points": -1.9,
+   "score": -18,
+   "tested_score": -26,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -433,12 +433,12 @@
      "points": 0
     },
     "tot": {
-     "value": 2,
+     "value": -2,
      "measured": true,
-     "why": "Oil has risen over the past month. Canada sells oil abroad, so dearer oil brings more money in, which supports the Canadian dollar.",
+     "why": "Oil has fallen over the past month. Canada sells oil abroad, so cheaper oil brings less money in, which weighs on the Canadian dollar.",
      "counted": true,
      "tested": true,
-     "points": 1.2
+     "points": -1.2
     },
     "positioning": {
      "value": -0.01,
@@ -1561,32 +1561,32 @@
   {
    "date": "2026-12-16",
    "points": {
-    "USD": 2,
-    "EUR": -3.7,
+    "USD": 1.7,
+    "EUR": -2.5,
     "GBP": 1.6,
-    "JPY": -6.5,
+    "JPY": -4.1,
     "CHF": -5.2,
-    "CAD": 0.5,
+    "CAD": -1.9,
     "AUD": 3.3,
     "NZD": 0.6
    },
    "scores": {
-    "USD": 22,
-    "EUR": -38,
+    "USD": 19,
+    "EUR": -26,
     "GBP": 16,
-    "JPY": -63,
+    "JPY": -40,
     "CHF": -53,
-    "CAD": 5,
+    "CAD": -18,
     "AUD": 33,
     "NZD": 6
    },
    "tested": {
     "USD": 63,
-    "EUR": -13,
+    "EUR": 7,
     "GBP": 54,
-    "JPY": -95,
+    "JPY": -55,
     "CHF": -74,
-    "CAD": 14,
+    "CAD": -26,
     "AUD": 50,
     "NZD": 2
    }
