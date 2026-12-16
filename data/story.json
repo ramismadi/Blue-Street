@@ -1,17 +1,17 @@
 {
  "date": "2026-12-16",
- "headline": "UK inflation held at 3.6% in November, below forecasts, which makes Thursday's Bank of England hike a closer call and pushed the pound toward $1.28. The dollar held near its highest since March 2025.",
+ "headline": "US shoppers kept spending once cars and gasoline are left out, and the dollar rose to its highest since March 2025. The pound and the euro hit 20-month lows after weak business surveys.",
  "chapters": [
   {
    "title": "US Dollar",
-   "teaser": "The dollar index held near 105.8, close to its highest since March 2025, while Asian stock markets dropped about 2% and then won most of it back. US retail sales at 7:30 AM CT on Wednesday, December 16 come next.",
-   "meaning": "The story so far: The Fed raised rates to 4.00–4.25% on December 9 and pencilled in more hikes for 2027, which lifted the dollar to a 21-month high. What changed: Overnight, Asian shares slid on doubts about debt-funded spending on artificial intelligence and on further US hikes, then recovered most of the drop. The dollar barely moved through both swings. A dinner between President Trump and China's President Xi Jinping ended with no extension of their tariff truce announced, leaving its January 10 expiry in place. Markets still put a January Fed hike at about 81%. What it means: The dollar's strength comes from the Fed's rate edge, so a scare in stocks neither lifts it much nor knocks it back. The question: do US shoppers keep spending even with rates rising?",
+   "teaser": "US retail sales were flat in November as forecast, but leaving out cars and gasoline they rose 0.7%, a sign shoppers are still spending. The dollar index rose to about 106.05, its highest since March 2025.",
+   "meaning": "The story so far: The Fed raised rates to 4.00–4.25% on December 9 and pencilled in more hikes for 2027. On Tuesday, New York Fed President John Williams said some further tightening is likely needed next year. What changed: Cheaper gasoline held the headline retail figure at zero, but the measure that feeds into US growth figures rose 0.7%, above the 0.4% expected. Weak business surveys in Europe and Britain added to the dollar's lead. Markets still price a January hike at about 82%. What it means: Firm spending backs the Fed's case for more hikes, while softer news abroad makes other central banks look closer to done. Both keep the dollar strong. The question: do the Bank of England and the European Central Bank sound done on Thursday?",
    "fx": "What's next: Coming up, all times CT: Wednesday, December 16 at 7:30 AM, US retail sales for November, expected flat on the month. Thursday, December 17, rate decisions from the Bank of England at 6:00 AM and the European Central Bank at 7:15 AM, then the Bank of Japan late Thursday evening. The Fed next decides on Wednesday, January 27.",
    "numbers": [
-    "Dollar index 105.80, +0.06% in Asia (Hercules: Reuters)",
-    "January Fed hike ~81% priced (Hercules: Reuters)",
-    "US 2-year Treasury yield 4.67% at Tuesday's close, −5bp (Hercules: US Treasury)",
-    "US retail sales Nov forecast 0.0% m/m, 7:30 AM CT (Hercules calendar)"
+    "Dollar index 106.05, +0.30%, highest since March 2025 (Hercules)",
+    "US retail sales Nov 0.0% m/m as forecast; control group +0.7% vs +0.4% (Hercules calendar)",
+    "January Fed hike ~82% priced (Hercules: CME FedWatch)",
+    "US 2-year yield 4.68%, 10-year 4.84% (Hercules)"
    ],
    "scenarios": {
     "base": "If US retail sales land near forecast, the dollar index stays roughly between 105.0 and 106.6.",
@@ -20,12 +20,20 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Reuters (Dec 16): Dollar holds ground as traders brace for more rate rises",
@@ -38,22 +46,18 @@
     {
      "label": "GSM (Dec 15, AP/Reuters): Trump–Xi dinner ends without truce extension",
      "url": "https://gsmglobalnews.com/article/d20261215-trumpwatch-xidinner1.html"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "title": "Euro",
-   "teaser": "The euro held near $1.076 overnight, little changed, ahead of business surveys from France and Germany early on Wednesday, December 16. A European Central Bank hike on Thursday, December 17 is all but certain.",
-   "meaning": "The story so far: The euro has slid since the Fed's hike on December 9, touching a 21-month low near $1.072 on Tuesday, December 15, as rising US rates pull money toward the dollar. What changed: Little overnight. The euro edged down about 0.1% as the dollar held firm, and it gained against the pound after soft UK inflation figures. What it means: The European Central Bank's hike on Thursday is fully expected, so it gives the euro little lift on its own. What matters is whether President Christine Lagarde leaves the door open to more hikes in 2027, and today's surveys show how much room slow growth leaves her.",
+   "teaser": "The euro fell to about $1.071, a new 21-month low, after December business surveys from France and Germany came in well below forecasts. A European Central Bank hike on Thursday, December 17 is still all but certain.",
+   "meaning": "The story so far: The euro has slid since the Fed's hike on December 9, as rising US rates pull money toward the dollar. What changed: The euro area's flash business survey fell to 51.3 against 52.0 expected, its slowest growth since June. France shrank at its fastest pace since May, and Germany's reading fell well short of forecasts. Firm US retail sales added to the dollar's pull. What it means: Thursday's hike is fully priced, but slowing growth makes it harder for President Christine Lagarde to promise more in 2027. That leaves the euro with little to lean on. The question: does Lagarde signal a pause after Thursday?",
    "fx": "What's next: Coming up, all times CT: Wednesday, December 16, flash business surveys for France at 2:15 AM and Germany at 2:30 AM, then US retail sales at 7:30 AM. Thursday, December 17 at 7:15 AM, the ECB decision, then Lagarde's press conference at 7:45 AM.",
    "numbers": [
-    "EUR/USD 1.0759, −0.11% (Hercules: Reuters)",
-    "ECB hike to a 2.75% deposit rate on Dec 17 ~99% priced (Hercules)",
-    "Germany flash services survey forecast 54.6, France 48.1 (Hercules calendar)"
+    "EUR/USD 1.0714, −0.43%, low ~1.0709, a 21-month low (Hercules)",
+    "Euro-area flash composite PMI 51.3 vs 52.0; Germany 53.1, France 46.0 (Hercules calendar)",
+    "ECB hike to a 2.75% deposit rate on Dec 17 ~99% priced (Hercules)"
    ],
    "scenarios": {
     "base": "If the ECB hikes and keeps its options open, the euro stays roughly between $1.068 and $1.088.",
@@ -62,29 +66,33 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "title": "British Pound",
-   "teaser": "UK inflation held at 3.6% in November, below the 3.7% forecast, and the pound slipped about 0.3% to near $1.281, close to a 20-month low. That makes Thursday's Bank of England hike a closer call.",
-   "meaning": "The story so far: The Bank of England raised Bank Rate to 4.00% in November, and markets have leaned toward a second hike on Thursday, December 17, though rising unemployment on Tuesday, December 15 made it less certain. What changed: Consumer prices rose 3.6% from a year earlier in November, the same as October and below the 3.7% forecast. Core inflation, which leaves out food and energy, stayed at 2.8% against 2.9% expected, and services inflation came in a touch light too. Prices fell 0.3% on the month. What it means: Inflation is still well above the bank's 2% goal, but this is the second soft UK figure in two days. That strengthens rate-setters who want to wait, and a pause would leave the pound with less of a rate edge. The question: how many of the nine votes go for a hike on Thursday?",
+   "teaser": "The pound fell about 0.5% to near $1.277, a new 20-month low, after UK inflation held at 3.6% and a business survey slumped. Markets now see Thursday's Bank of England hike as likely but far from certain.",
+   "meaning": "The story so far: The Bank of England raised Bank Rate to 4.00% in November, and markets had leaned toward a second hike on Thursday, December 17, though rising unemployment on Tuesday made it less certain. What changed: Inflation stayed at 3.6% in November against 3.7% expected, with core inflation at 2.8%. Then the UK flash business survey fell to 50.5, well below the 52.8 expected, close to the line between growth and shrinking. Hike odds slipped to about 74%. What it means: Three soft UK figures in two days give rate-setters who want to wait a stronger case, and a hold would remove the pound's support. The question: how many of the nine votes go for a hike on Thursday?",
    "fx": "What's next: Coming up, all times CT: Wednesday, December 16 at 3:30 AM, UK flash business surveys. Thursday, December 17 at 6:00 AM, the Bank of England decision and vote split. Friday, December 18 at 1:00 AM, UK retail sales for November.",
    "numbers": [
-    "GBP/USD 1.2805, −0.30% after the figures (FXStreet)",
-    "UK CPI Nov 3.6% y/y vs 3.7% forecast, core 2.8% vs 2.9% (ONS)",
-    "UK prices −0.3% on the month (ONS)",
-    "Bank of England hike on Dec 17 ~70–75% priced before the figures (Hercules)"
+    "GBP/USD 1.2773, −0.54%, a 20-month low (Hercules)",
+    "UK CPI Nov 3.6% y/y vs 3.7%; core 2.8% vs 2.9% (Hercules calendar)",
+    "UK flash composite PMI 50.5 vs 52.8 expected (Hercules)",
+    "Bank of England hike on Dec 17 ~74% priced (Hercules: Reuters, LSEG)"
    ],
    "scenarios": {
     "base": "If the bank hikes with a split vote, the pound stays roughly between $1.270 and $1.292.",
@@ -93,36 +101,39 @@
    },
    "sources": [
     {
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
      "label": "FXStreet (Dec 16, 07:01 GMT): UK CPI stays at 3.6%, misses estimates",
      "url": "https://www.fxstreet.com/news/breaking-united-kingdom-cpi-inflation-stays-unchanged-at-36-yoy-in-november-misses-estimates-202612160701"
     },
     {
      "label": "ONS: Consumer price inflation, November 2026 (released Dec 16)",
      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "title": "Japanese Yen",
-   "teaser": "The dollar held near 161.8 yen overnight. Japan's factory survey beat forecasts, but its trade deficit for November came in at about twice what was expected. A Bank of Japan hike on Friday, December 18 is almost fully expected.",
-   "meaning": "The story so far: Japan's rates are far below the others, and the yen has weakened for months even as the Bank of Japan prepares its next hike. The dollar briefly topped 162 yen on Tuesday, December 15, a level traders watch for Japanese action. What changed: Japan's flash factory survey rose to a four-month high, with output and hiring picking up. Its trade deficit for November widened to about 1.2 trillion yen as exports grew more slowly than expected. What it means: Firmer factories back the bank's case for hiking, while a wider trade gap means more yen sold to pay for imports. Neither moved the dollar–yen rate, which still follows the gap between US and Japanese rates and the risk of Japanese action.",
+   "teaser": "The dollar rose to about 162.2 yen in London trading, the yen's weakest in four and a half months, before easing to near 162.0. No Japanese action was reported, and a Bank of Japan hike on Friday, December 18 is almost fully priced.",
+   "meaning": "The story so far: Japan's rates are far below the others, and the yen has weakened for months even as the Bank of Japan prepares its next hike. Traders watch the area above 162 yen for Japanese action. What changed: Japan's factory survey rose to a four-month high, but the dollar kept climbing as US yields held up and firm US spending backed more Fed hikes. What it means: A fully expected hike does little for the yen while the gap with US rates stays wide. The checks on the dollar's rise are Japanese action and any hint from Governor Kazuo Ueda of more hikes in 2027. The question: does Tokyo act before Friday?",
    "fx": "What's next: Coming up, all times CT: US retail sales on Wednesday, December 16 at 7:30 AM. Japan's November inflation figures on Thursday, December 17 at 5:30 PM, then the Bank of Japan decision at about 9:00 PM and Governor Kazuo Ueda's press conference at 12:30 AM Friday.",
    "numbers": [
-    "USD/JPY 161.78, flat (Hercules: Reuters)",
-    "Japan flash manufacturing survey 54.8 vs 53.5 forecast (Reuters)",
-    "Japan Nov trade deficit ¥1.22tn vs ¥602bn forecast (Reuters)",
+    "USD/JPY 162.04, high 162.20, a four-and-a-half-month high (Hercules)",
+    "Japan flash manufacturing PMI 54.8 vs 53.5 (Hercules calendar)",
     "Bank of Japan hike to 1.50% on Dec 18 ~97% priced (Hercules)"
    ],
    "scenarios": {
@@ -132,8 +143,20 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Reuters (Dec 16): Japan factory activity hits four-month high",
@@ -142,22 +165,17 @@
     {
      "label": "Reuters (Dec 16): Japan exports rise 11.5% in November",
      "url": "https://www.reuters.com/markets/asia/japan-exports-rise-115-yearyear-november-2026-12-16/"
-    },
-    {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
   },
   {
    "title": "Swiss Franc",
-   "teaser": "The dollar edged up to about 0.868 francs overnight. Even a 2% drop in Asian shares, quickly reversed, brought the franc no safe-haven lift.",
-   "meaning": "The story so far: The Swiss National Bank held its rate at zero on December 10, the lowest of the eight, while the Fed keeps hiking. What changed: The dollar rose about 0.1% against the franc, and the euro held near 0.934 francs. Asian stock markets fell sharply on worries about artificial-intelligence spending and US rates, then recovered most of the loss before Europe opened. What it means: With Swiss rates at zero and US rates rising, holding francs pays little. A brief stock scare is not enough to change that, so the franc drifts unless a lasting shock sends money into it.",
+   "teaser": "The dollar rose to about 0.871 francs as it gained across the board on firm US spending and weak European surveys.",
+   "meaning": "The story so far: The Swiss National Bank held its rate at zero on December 10, the lowest of the eight, while the Fed keeps hiking. What changed: The dollar rose about 0.4% against the franc. What it means: With Swiss rates at zero and US rates rising, holding francs pays little, so the franc drifts lower against the dollar unless a lasting shock sends money into it. The question: does anything scare markets enough to outweigh the rate gap?",
    "fx": "What's next: Coming up, all times CT: US retail sales on Wednesday, December 16 at 7:30 AM and the European Central Bank decision on Thursday, December 17 at 7:15 AM matter most for the franc this week. The Swiss National Bank next decides on Thursday, March 18, 2027.",
    "numbers": [
-    "USD/CHF 0.8681, +0.07% (Hercules)",
-    "EUR/CHF 0.9339, −0.05% (Hercules)",
-    "MSCI Asia-Pacific trimmed a ~2% fall to −0.2% (Hercules: Reuters)"
+    "USD/CHF 0.8710, +0.43% (Hercules)",
+    "Swiss March hike ~69% priced (Hercules)"
    ],
    "scenarios": {
     "base": "If markets stay calm, the dollar stays roughly between 0.858 and 0.877 francs.",
@@ -166,12 +184,20 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Reuters (Dec 16): Asian stocks fall sharply on AI and rate worries",
@@ -181,13 +207,13 @@
   },
   {
    "title": "Australian Dollar",
-   "teaser": "Australian business activity shrank at its fastest pace since May 2020 in December, a survey showed, and the Aussie slipped to about 64.2 US cents, its weakest since August 2025. November jobs figures come at 6:30 PM CT on Wednesday, December 16.",
-   "meaning": "The story so far: The Reserve Bank of Australia held its rate at 4.85%, the highest of the eight, on December 8 and left a February hike possible, but the Aussie has slid as the Fed keeps hiking and Chinese demand weakens. What changed: The flash business survey for December fell to 42.4 from 46.3, a third month below the 50 line that separates growth from shrinking, with both services and factories weaker and firms cutting jobs. Firms did raise their selling prices a little faster. What it means: A slump this sharp makes another Australian hike harder to justify, even with prices still rising, and some analysts already expect cuts in 2027. A shrinking rate edge weighs on the Aussie. The question: do Australian jobs figures confirm the slowdown?",
+   "teaser": "The Aussie fell to about 64.0 US cents, its weakest in 17 months, after a survey showed Australian business shrinking at its fastest pace since 2020. November jobs figures come at 6:30 PM CT on Wednesday.",
+   "meaning": "The story so far: The Reserve Bank of Australia held its rate at 4.85%, the highest of the eight, on December 8 and left a February hike possible, but the Aussie has slid as the Fed keeps hiking and Chinese demand weakens. What changed: Australia's December flash business survey fell to 42.4, the weakest since May 2020, and the dollar's gains on firm US spending added to the pressure. What it means: A slump this sharp makes another Australian hike harder to justify, so the Aussie's rate edge is shrinking. Economists expect November jobs to rise by about 23,000. The question: do jobs figures confirm the slowdown?",
    "fx": "What's next: Coming up, all times CT: US retail sales on Wednesday, December 16 at 7:30 AM, then Australian jobs figures for November at 6:30 PM, expected to show about 23,000 new jobs after October's drop. The Reserve Bank of Australia next decides on February 9.",
    "numbers": [
-    "AUD/USD 0.6424, −0.28%, weakest since August 2025 (Hercules)",
-    "Australia flash composite survey 42.4 vs 46.3 in November (Dow Jones)",
-    "Australia jobs Nov forecast +23,000 (Hercules calendar)"
+    "AUD/USD 0.6403, −0.51%, a 17-month low (Hercules)",
+    "Australia flash composite PMI 42.4, weakest since May 2020 (Hercules calendar)",
+    "Australia jobs Nov forecast +23,000, 6:30 PM CT (Hercules calendar)"
    ],
    "scenarios": {
     "base": "If jobs land near forecast, the Aussie stays roughly between 63.5 and 64.9 US cents.",
@@ -196,32 +222,36 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Dow Jones via TradingView (Dec 15): Australian business activity weakest since pandemic",
      "url": "https://www.tradingview.com/news/DJN_DN20261215008661:0-australian-business-activity-weakest-since-pandemic/"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "title": "Canadian Dollar",
-   "teaser": "The loonie eased slightly to about 1.442 per US dollar overnight as oil bounced off a four-month low. Weekly US crude stockpile figures at 9:30 AM CT on Wednesday, December 16 matter most for it today.",
-   "meaning": "The story so far: The Bank of Canada raised its rate to 2.75% on December 9 and signalled a pause, and Canadian inflation fell to 2.4% in November. Governor Tiff Macklem said on Tuesday, December 15 that the loonie's weakness reflects a strong US dollar more than a Canadian problem. What changed: Little for Canada overnight. Brent recovered about 0.5% after an industry report showed US crude stocks fell, but the loonie stayed near its weakest since March 2025. What it means: An expected Canadian pause while the Fed keeps hiking keeps the loonie weak, and oil's small bounce does not change that.",
+   "teaser": "The US dollar rose to about 1.446 Canadian, near the loonie's weakest since March 2025, as the dollar gained across the board. Bank of Canada Governor Tiff Macklem gave no hint about rates in his speech on Tuesday.",
+   "meaning": "The story so far: The Bank of Canada raised its rate to 2.75% on December 9 and signalled a pause, and Canadian inflation fell to 2.4% in November. What changed: Macklem spoke about risks from AI financing on Tuesday and said nothing new about rates. Firm US retail sales lifted the US dollar, while Brent rose about 0.8% after a surprise drop in US crude stocks. What it means: A Canadian pause while the Fed keeps hiking keeps the loonie weak, and oil's small bounce does not change that. The question: do official US oil stock figures at 9:30 AM CT confirm the draw?",
    "fx": "What's next: Coming up, all times CT: US retail sales on Wednesday, December 16 at 7:30 AM and weekly US crude stockpile figures at 9:30 AM. The Bank of Canada next decides on Wednesday, January 27.",
    "numbers": [
-    "USD/CAD 1.4422, +0.08% (Hercules)",
-    "Brent $83.58, +0.49% in Asia (Hercules: Reuters)",
-    "Bank of Canada January hold expected (Hercules)"
+    "USD/CAD 1.4458, +0.35% (Hercules)",
+    "Brent $83.81, +0.8% (Hercules)",
+    "Canada CPI Nov 2.4%; January hold expected (Hercules)"
    ],
    "scenarios": {
     "base": "If oil steadies and US data lands near forecast, the US dollar stays roughly between 1.432 and 1.452 Canadian.",
@@ -230,27 +260,35 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Reuters (Dec 16): Oil edges higher on US inventory draw",
      "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
-    },
-    {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
   },
   {
    "title": "New Zealand Dollar",
-   "teaser": "The kiwi slipped to about 53.6 US cents overnight, near its weakest since 2009. Third-quarter growth figures come at 3:45 PM CT on Wednesday, December 16, expected to show 0.5% growth for the quarter.",
-   "meaning": "The story so far: The Reserve Bank of New Zealand raised its rate to 3.00% on December 9 and said more hikes are likely, but the kiwi has fallen with a stronger US dollar. Dairy prices fell at the Global Dairy Trade auction on Tuesday, December 15, a second drop in a row. What changed: The kiwi eased about 0.1% as weak Australian figures and swings in Asian shares kept demand for growth-linked currencies soft. What it means: Lower dairy prices and weak demand in Asia weigh on the kiwi, while the bank's plan for more hikes supports it. Growth figures decide which side looks stronger. The question: does the economy look strong enough for a February hike?",
+   "teaser": "The kiwi fell about 0.5% to near 53.4 US cents, close to its weakest since 2009, as the dollar gained. Third-quarter growth figures come at 3:45 PM CT on Wednesday, expected to show 0.5% growth.",
+   "meaning": "The story so far: The Reserve Bank of New Zealand raised its rate to 3.00% on December 9 and said more hikes are likely, but the kiwi has fallen with a stronger US dollar. Dairy prices fell 3.0% at Tuesday's auction, a second drop in a row. What changed: The kiwi slid with the Aussie after Australia's weak business survey and firm US spending. What it means: Lower dairy prices and a strong dollar weigh on the kiwi, while the bank's plan for more hikes supports it. Growth figures tonight decide which side looks stronger. The question: does the economy look strong enough for a February hike?",
    "fx": "What's next: Coming up, all times CT: Wednesday, December 16 at 3:45 PM, New Zealand's third-quarter growth figures, expected at 0.5% after 0.2%, then Australian jobs figures at 6:30 PM. The bank next decides on February 10, 2027.",
    "numbers": [
-    "NZD/USD 0.5359, −0.11% (Hercules)",
-    "Global Dairy Trade −3.0% on Dec 15, after −3.6% (Hercules)",
+    "NZD/USD 0.5339, −0.52% (Hercules)",
+    "Global Dairy Trade −3.0% on Dec 15 (Hercules calendar)",
     "Q3 growth forecast +0.5% q/q, 3:45 PM CT (Hercules calendar)"
    ],
    "scenarios": {
@@ -260,28 +298,32 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "title": "Oil",
-   "teaser": "Brent rose about 0.5% to near $83.6 in Asia, bouncing off a four-month low after an industry report showed US crude stocks fell unexpectedly. Worries about too much supply next year kept the gain small.",
-   "meaning": "The story so far: Oil climbed on the US–Iran conflict, then fell sharply on Friday, December 11, after a US House vote to curb the war, and attacks on Gulf shipping since have lifted it less and less. On Tuesday, December 15, Brent settled at $83.17, its lowest since early August. What changed: The American Petroleum Institute reported that US crude stocks fell by about 1.4 million barrels last week, when a rise was expected. US crude rose about 0.3% to near $76.3. What it means: This is a small bounce, not a return of the war premium, since the market still expects a supply glut in 2027. Cheap oil gives the Canadian dollar little help and eases inflation worries for oil buyers like Japan and the euro area.",
+   "teaser": "Brent rose about 0.8% to near $83.8, bouncing from a four-month low after an industry report showed a surprise drop in US crude stocks. Worries about too much supply next year keep the bounce small.",
+   "meaning": "The story so far: Oil climbed on the US–Iran conflict, then fell sharply on Friday, December 11, after a US House vote to curb the war, and attacks on Gulf shipping since have lifted it less and less. Brent settled near $83.2 on Tuesday, its lowest close since early August. What changed: An industry report showed US crude stocks fell last week when a rise was expected,. What it means: This is a small bounce, not a return of the war premium, since markets still expect a glut in 2027. Cheap oil gives the Canadian dollar little help and eases inflation for oil buyers like Japan and the euro area. The question: do official US figures at 9:30 AM CT confirm the drop in stocks?",
    "fx": "What's next: Coming up, all times CT: official US crude stockpile figures on Wednesday, December 16 at 9:30 AM, and any attack that actually stops oil flowing from the Gulf.",
    "numbers": [
-    "Brent $83.58, +0.49% (Hercules: Reuters)",
-    "WTI $76.34, +0.34% (Hercules: Reuters)",
-    "US crude stocks −1.43M barrels, industry data (Hercules: Reuters)"
+    "Brent $83.81, +0.8% (Hercules)",
+    "WTI $76.56, +0.6% (Hercules)",
+    "US oil stock figures 9:30 AM CT (Hercules calendar)"
    ],
    "scenarios": {
     "base": "If no supply is lost, Brent settles roughly between $80 and $87 this week.",
@@ -290,8 +332,20 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
      "label": "Reuters (Dec 16): Oil edges higher on US inventory draw",
@@ -301,13 +355,13 @@
   },
   {
    "title": "Gold",
-   "teaser": "Gold slipped about 0.5% to near $3,686 in Asia, giving back part of Tuesday's rebound. US retail sales at 7:30 AM CT on Wednesday, December 16 decide whether US yields push it lower.",
-   "meaning": "The story so far: Since the Fed's hike on December 9, gold has swung between Middle East fears, which lift it, and rising US rates, which weigh on it. It fell almost 2% on Monday, December 14 and won back about 1.2% on Tuesday as US yields eased. What changed: Gold eased overnight as the dollar held firm, and the sharp but brief fall in Asian shares brought it no lasting demand. What it means: While the Fed keeps hiking, gold's gains stay hard to hold. Lower US two-year yields would help it, firmer ones would not. The question: do US shoppers keep spending?",
+   "teaser": "Gold fell about 0.9% to near $3,670 an ounce as the dollar hit a 21-month high and firm US spending backed more Fed hikes.",
+   "meaning": "The story so far: Since the Fed's hike on December 9, gold has swung between Middle East fears, which lift it, and rising US rates, which weigh on it. It fell almost 2% on Monday, then won back about 1.2% on Tuesday. What changed: Gold slipped as the dollar rose, and firm US retail sales kept a January Fed hike near 82% priced. What it means: While the Fed keeps hiking, gold's gains stay hard to hold. The question: do the European and British decisions on Thursday soften the dollar enough to help it?",
    "fx": "What's next: Coming up, all times CT: US retail sales on Wednesday, December 16 at 7:30 AM, then rate decisions in Britain and Europe on Thursday, December 17.",
    "numbers": [
-    "Gold $3,686.46, −0.5% (Hercules: Reuters)",
-    "Tuesday close ~$3,710 (Hercules)",
-    "US 2-year Treasury yield 4.67% (Hercules: US Treasury)"
+    "Gold $3,670, −0.9% (Hercules)",
+    "Dollar index 106.05 (Hercules)",
+    "US 2-year yield 4.68% (Hercules)"
    ],
    "scenarios": {
     "base": "If US retail sales land near forecast, gold stays roughly between $3,630 and $3,760.",
@@ -316,12 +370,20 @@
    },
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   }
@@ -330,92 +392,98 @@
   {
    "date": "2026-12-16",
    "status": "pending",
-   "text": "Pound near $1.2805 after soft UK inflation figures: it stays between $1.270 and $1.292 by Thursday's close, December 17, unless the Bank of England holds, which sends it below $1.270",
+   "text": "Euro near $1.0714, a 21-month low, after weak European business surveys: it stays between $1.062 and $1.082 by Thursday's close, December 17, unless the European Central Bank signals more hikes in 2027, which sends it above $1.082",
    "note": ""
+  },
+  {
+   "date": "2026-12-16",
+   "status": "pending",
+   "text": "Pound near $1.2805 after soft UK inflation figures: it stays between $1.270 and $1.292 by Thursday's close, December 17, unless the Bank of England holds, which sends it below $1.270",
+   "note": "Dec 16 New York open: the pound near $1.2773, inside the range."
   },
   {
    "date": "2026-12-16",
    "status": "pending",
    "text": "Aussie near 64.2 US cents after Australia's weakest business survey since 2020: it stays between 63.5 and 64.9 cents by Thursday's close, December 17, unless Australian jobs figures on Wednesday evening disappoint, which sends it below 63.5",
-   "note": ""
+   "note": "Dec 16 New York open: the Aussie near 64.0 cents, inside the range."
   },
   {
    "date": "2026-12-16",
    "status": "pending",
    "text": "Dollar index near 105.80 before US retail sales: it stays between 105.0 and 106.6 by Thursday's close, December 17, unless spending comes in strong, which sends it above 106.6",
-   "note": ""
+   "note": "Dec 16 New York open: the dollar index near 106.05, inside the range."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Dollar index near 105.74 after slipping back from 106.1: it stays between 105.0 and 106.5 by Wednesday's close, December 16, unless US retail sales come in strong, which sends it above 106.5",
-   "note": ""
+   "note": "Dec 16 New York open: the dollar index near 106.05, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Pound near $1.285 before UK inflation figures on Wednesday, December 16: it stays between $1.275 and $1.297 by Thursday's close, December 17, unless inflation comes in soft and the Bank of England holds, which sends it below $1.275",
-   "note": ""
+   "note": "Dec 16 New York open: the pound near $1.2773, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Kiwi near 53.65 US cents before New Zealand growth figures on Wednesday, December 16: it stays between 53.0 and 54.3 cents by Thursday's close, December 17, unless growth disappoints, which sends it below 53.0",
-   "note": ""
+   "note": "Dec 16 New York open: the kiwi near 53.4 cents, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Dollar near 161.7 yen after briefly topping 162: it stays between 160.4 and 163.0 yen by Thursday's close, December 17, unless Japan buys yen, which sends it below 160.4",
-   "note": "Dec 15 New York close: the dollar near 161.76 yen, inside the range."
+   "note": "Dec 15 New York close: the dollar near 161.76 yen, inside the range. Dec 16 New York open: the dollar near 162.0 yen, inside the range."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Pound near $1.284 after soft UK jobs figures: it stays between $1.274 and $1.294 by Wednesday's close, December 16, unless UK inflation that morning comes in soft, which sends it below $1.274",
-   "note": "Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range."
+   "note": "Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range. Dec 16 New York open: the pound near $1.2773, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Dollar index near 105.93 before US producer prices: it stays between 105.2 and 106.6 by Wednesday's close, December 16, unless prices run hot, which sends it above 106.6",
-   "note": "Dec 15 New York open: the dollar index near 105.97, inside the range. Dec 15 New York close: the dollar index near 105.74, inside the range."
+   "note": "Dec 15 New York open: the dollar index near 105.97, inside the range. Dec 15 New York close: the dollar index near 105.74, inside the range. Dec 16 New York open: the dollar index near 106.05, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Aussie near 64.5 US cents after weak Chinese figures: it stays between 63.8 and 65.4 cents by Thursday's close, December 17, unless Australian jobs figures on Wednesday evening disappoint, which sends it below 63.8",
-   "note": "Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range."
+   "note": "Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range. Dec 16 New York open: the Aussie near 64.0 cents, inside the range."
   },
   {
    "date": "2026-12-15",
    "status": "pending",
    "text": "Gold near $3,696 after bouncing from $3,654: it stays between $3,620 and $3,780 by Wednesday's close, December 16, unless US producer prices run hot, which sends it below $3,620",
-   "note": "Dec 15 New York open: gold near $3,709, inside the range. Dec 15 New York close: gold near $3,710, inside the range."
+   "note": "Dec 15 New York open: gold near $3,709, inside the range. Dec 15 New York close: gold near $3,710, inside the range. Dec 16 New York open: gold near $3,670, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-14",
    "status": "pending",
    "text": "Aussie near 64.6 US cents, a 13-month low: it stays between 63.8 and 65.4 cents by Thursday's close, December 17, unless Australian jobs figures on Wednesday evening disappoint, which sends it below 63.8",
-   "note": "Dec 15 London open: the Aussie near 64.5 cents in Asia, inside the range. Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range."
+   "note": "Dec 15 London open: the Aussie near 64.5 cents in Asia, inside the range. Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range. Dec 16 New York open: the Aussie near 64.0 cents, inside the range."
   },
   {
    "date": "2026-12-14",
    "status": "pending",
    "text": "Pound near $1.2846 before UK jobs figures on Tuesday, December 15: it stays between $1.276 and $1.296 by Wednesday's close, December 16, unless UK pay or inflation comes in soft, which sends it below $1.276",
-   "note": "Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range."
+   "note": "Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range. Dec 16 New York open: the pound near $1.2773, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-14",
    "status": "pending",
    "text": "Gold near $3,668 after Fed hike talk: it stays between $3,600 and $3,760 by Wednesday's close, December 16, unless US producer prices on Tuesday run hot, which sends it below $3,600",
-   "note": "Dec 15 London open: gold near $3,696 in Asia, inside the range. Dec 15 New York open: gold near $3,709, inside the range. Dec 15 New York close: gold near $3,710, inside the range."
+   "note": "Dec 15 London open: gold near $3,696 in Asia, inside the range. Dec 15 New York open: gold near $3,709, inside the range. Dec 15 New York close: gold near $3,710, inside the range. Dec 16 New York open: gold near $3,670, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-14",
    "status": "pending",
    "text": "US dollar near 1.443 Canadian after Canadian inflation fell to 2.4%: it stays between 1.432 and 1.455 by Wednesday's close, December 16, unless Governor Macklem leaves room for another hike on Tuesday, which sends it below 1.432",
-   "note": "Dec 14 New York close: the US dollar near 1.443 Canadian, inside the range. Dec 15 London open: the US dollar near 1.443 Canadian in Asia, inside the range. Dec 15 New York open: the US dollar near 1.444 Canadian, inside the range. Dec 15 New York close: the US dollar near 1.441 Canadian, inside the range."
+   "note": "Dec 14 New York close: the US dollar near 1.443 Canadian, inside the range. Dec 15 London open: the US dollar near 1.443 Canadian in Asia, inside the range. Dec 15 New York open: the US dollar near 1.444 Canadian, inside the range. Dec 15 New York close: the US dollar near 1.441 Canadian, inside the range. Dec 16 New York open: the US dollar near 1.446 Canadian, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-14",
@@ -435,37 +503,37 @@
    "date": "2026-12-14",
    "status": "pending",
    "text": "Dollar near 161.4 yen after Japan's upbeat Tankan survey: it stays between 160.2 and 162.6 yen by Wednesday's close, December 16, unless Japan buys yen, which sends it below 160.2",
-   "note": "Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range."
+   "note": "Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range. Dec 16 New York open: the dollar near 162.0 yen, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-13",
    "status": "pending",
    "text": "Euro near $1.078 before the European Central Bank decision on December 17: it stays between $1.066 and $1.090 by Friday's close, December 18, unless the bank signals more hikes in 2027, which sends it above $1.090",
-   "note": "Dec 14 London open: the euro near $1.0783 in Asia, inside the range. Dec 14 New York open: the euro near $1.0755, inside the range. Dec 14 New York close: the euro near $1.0743, inside the range. Dec 15 London open: the euro near $1.0738 in Asia, inside the range. Dec 15 New York open: the euro near $1.0726, inside the range. Dec 15 New York close: the euro near $1.0771, inside the range."
+   "note": "Dec 14 London open: the euro near $1.0783 in Asia, inside the range. Dec 14 New York open: the euro near $1.0755, inside the range. Dec 14 New York close: the euro near $1.0743, inside the range. Dec 15 London open: the euro near $1.0738 in Asia, inside the range. Dec 15 New York open: the euro near $1.0726, inside the range. Dec 15 New York close: the euro near $1.0771, inside the range. Dec 16 New York open: the euro near $1.0714, inside the range."
   },
   {
    "date": "2026-12-13",
    "status": "pending",
    "text": "Pound near $1.291 before the Bank of England decision on December 17: it stays between $1.278 and $1.304 by Friday's close, December 18, unless the bank holds, which sends it below $1.278",
-   "note": "Dec 14 London open: the pound near $1.2916 in Asia, inside the range. Dec 14 New York open: the pound near $1.2875, inside the range. Dec 14 New York close: the pound near $1.2846, inside the range. Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range."
+   "note": "Dec 14 London open: the pound near $1.2916 in Asia, inside the range. Dec 14 New York open: the pound near $1.2875, inside the range. Dec 14 New York close: the pound near $1.2846, inside the range. Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range. Dec 16 New York open: the pound near $1.2773, below the range so far."
   },
   {
    "date": "2026-12-13",
    "status": "pending",
    "text": "Dollar near 161.4 yen before the Bank of Japan decision on December 18: it stays between 158.8 and 163.2 yen by Friday's close, December 18, unless Governor Ueda signals more hikes or Japan buys yen, which sends it below 158.8",
-   "note": "Dec 14 London open: the dollar near 161.39 yen in Asia, inside the range. Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range."
+   "note": "Dec 14 London open: the dollar near 161.39 yen in Asia, inside the range. Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range. Dec 16 New York open: the dollar near 162.0 yen, inside the range."
   },
   {
    "date": "2026-12-13",
    "status": "pending",
    "text": "Dollar index near 105.49 before a week of central bank hikes abroad: it stays between 104.6 and 106.4 by Friday's close, December 18, unless US prices and spending run hot, which sends it above 106.4",
-   "note": "Dec 14 London open: the dollar index near 105.49 in Asia, inside the range. Dec 14 New York open: the dollar index near 105.78, inside the range. Dec 14 New York close: the dollar index near 105.91, inside the range. Dec 15 London open: the dollar index near 105.93 in Asia, inside the range. Dec 15 New York open: the dollar index near 105.97, inside the range. Dec 15 New York close: the dollar index near 105.74, inside the range."
+   "note": "Dec 14 London open: the dollar index near 105.49 in Asia, inside the range. Dec 14 New York open: the dollar index near 105.78, inside the range. Dec 14 New York close: the dollar index near 105.91, inside the range. Dec 15 London open: the dollar index near 105.93 in Asia, inside the range. Dec 15 New York open: the dollar index near 105.97, inside the range. Dec 15 New York close: the dollar index near 105.74, inside the range. Dec 16 New York open: the dollar index near 106.05, inside the range."
   },
   {
    "date": "2026-12-13",
    "status": "pending",
    "text": "Brent near $84.77 after unconfirmed claims of tankers hit near Hormuz: it settles between $79 and $91 on Friday, December 18, unless a loss of Gulf supply is confirmed, which sends it above $91",
-   "note": "Dec 14 London open: Brent near $85.5 in Asia after a confirmed tanker strike, inside the range. Dec 14 New York open: Brent near $85.8, inside the range. Dec 14 New York close: Brent near $84.78, inside the range. Dec 15 London open: Brent near $84.09 in Asia, inside the range. Dec 15 New York open: Brent near $83.5, inside the range. Dec 15 New York close: Brent near $83.17, inside the range."
+   "note": "Dec 14 London open: Brent near $85.5 in Asia after a confirmed tanker strike, inside the range. Dec 14 New York open: Brent near $85.8, inside the range. Dec 14 New York close: Brent near $84.78, inside the range. Dec 15 London open: Brent near $84.09 in Asia, inside the range. Dec 15 New York open: Brent near $83.5, inside the range. Dec 15 New York close: Brent near $83.17, inside the range. Dec 16 New York open: Brent near $83.8, inside the range."
   },
   {
    "date": "2026-12-11",
@@ -485,13 +553,13 @@
    "date": "2026-12-11",
    "status": "pending",
    "text": "Euro near $1.078 before the European Central Bank decision on December 17: it stays between $1.070 and $1.088 by Wednesday's close, December 16",
-   "note": "Dec 13 weekend edition: the euro near $1.078 at Friday's close, inside the range. Dec 14 London open: the euro near $1.0783 in Asia, inside the range. Dec 14 New York open: the euro near $1.0755, inside the range. Dec 14 New York close: the euro near $1.0743, inside the range. Dec 15 London open: the euro near $1.0738 in Asia, inside the range. Dec 15 New York open: the euro near $1.0726, inside the range. Dec 15 New York close: the euro near $1.0771, inside the range."
+   "note": "Dec 13 weekend edition: the euro near $1.078 at Friday's close, inside the range. Dec 14 London open: the euro near $1.0783 in Asia, inside the range. Dec 14 New York open: the euro near $1.0755, inside the range. Dec 14 New York close: the euro near $1.0743, inside the range. Dec 15 London open: the euro near $1.0738 in Asia, inside the range. Dec 15 New York open: the euro near $1.0726, inside the range. Dec 15 New York close: the euro near $1.0771, inside the range. Dec 16 New York open: the euro near $1.0714, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-11",
    "status": "pending",
    "text": "Dollar near 161.4 yen after Japan's latest warnings: it stays between 159.8 and 162.8 yen by Wednesday's close, December 16, unless Japan buys yen, which sends it below 159.8",
-   "note": "Dec 13 weekend edition: the dollar near 161.4 yen at Friday's close, inside the range. Dec 14 London open: the dollar near 161.39 yen in Asia, inside the range. Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range."
+   "note": "Dec 13 weekend edition: the dollar near 161.4 yen at Friday's close, inside the range. Dec 14 London open: the dollar near 161.39 yen in Asia, inside the range. Dec 14 New York open: the dollar near 161.8 yen, inside the range. Dec 14 New York close: the dollar near 161.82 yen, inside the range. Dec 15 London open: the dollar near 161.84 yen in Asia, inside the range. Dec 15 New York open: the dollar near 161.7 yen, inside the range. Dec 15 New York close: the dollar near 161.76 yen, inside the range. Dec 16 New York open: the dollar near 162.0 yen, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-11",
@@ -504,19 +572,19 @@
    "date": "2026-12-11",
    "status": "pending",
    "text": "Pound near $1.291 after flat UK growth in October: it stays between $1.280 and $1.302 by Wednesday's close, December 16, unless markets start to doubt a Bank of England hike on December 17, which sends it below $1.280",
-   "note": "Dec 11 New York close: the pound near $1.291, inside the range. Dec 13 weekend edition: the pound near $1.291 at Friday's close, inside the range. Dec 14 London open: the pound near $1.2916 in Asia, inside the range. Dec 14 New York open: the pound near $1.2875, inside the range. Dec 14 New York close: the pound near $1.2846, inside the range. Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range."
+   "note": "Dec 11 New York close: the pound near $1.291, inside the range. Dec 13 weekend edition: the pound near $1.291 at Friday's close, inside the range. Dec 14 London open: the pound near $1.2916 in Asia, inside the range. Dec 14 New York open: the pound near $1.2875, inside the range. Dec 14 New York close: the pound near $1.2846, inside the range. Dec 15 London open: the pound near $1.284 after soft UK jobs figures, inside the range. Dec 15 New York open: the pound near $1.2836, inside the range. Dec 15 New York close: the pound near $1.2850, inside the range. Dec 16 New York open: the pound near $1.2773, below the range so far. Judged at today's close."
   },
   {
    "date": "2026-12-11",
    "status": "pending",
    "text": "Brent near $87.25 after the US House vote to curb the Iran war: it settles between $83 and $92 on Wednesday, December 16, unless an attack cuts Gulf supply, which sends it above $92",
-   "note": "Dec 11 New York close: Brent near $84.77, inside the range. Dec 13 weekend edition: Brent near $84.77 at Friday's close, inside the range. Dec 14 London open: Brent near $85.5 in Asia, inside the range. Dec 14 New York open: Brent near $85.8, inside the range. Dec 14 New York close: Brent near $84.78, inside the range. Dec 15 London open: Brent near $84.09 in Asia, inside the range. Dec 15 New York open: Brent near $83.5, inside the range. Dec 15 New York close: Brent near $83.17, inside the range."
+   "note": "Dec 11 New York close: Brent near $84.77, inside the range. Dec 13 weekend edition: Brent near $84.77 at Friday's close, inside the range. Dec 14 London open: Brent near $85.5 in Asia, inside the range. Dec 14 New York open: Brent near $85.8, inside the range. Dec 14 New York close: Brent near $84.78, inside the range. Dec 15 London open: Brent near $84.09 in Asia, inside the range. Dec 15 New York open: Brent near $83.5, inside the range. Dec 15 New York close: Brent near $83.17, inside the range. Dec 16 New York open: Brent near $83.8, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-11",
    "status": "pending",
    "text": "Aussie near 65 US cents as Asian shares slide on AI worries: it stays between 64.0 and 65.8 cents by Wednesday's close, December 16, unless the share sell-off deepens, which sends it below 64.0",
-   "note": "Dec 11 New York close: the Aussie near 65.2 cents, inside the range. Dec 13 weekend edition: the Aussie near 65.2 cents at Friday's close, inside the range. Dec 14 London open: the Aussie near 65.3 cents in Asia, inside the range. Dec 14 New York open: the Aussie near 65.0 cents, inside the range. Dec 14 New York close: the Aussie near 64.6 cents, inside the range. Dec 15 London open: the Aussie near 64.5 cents in Asia, inside the range. Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range."
+   "note": "Dec 11 New York close: the Aussie near 65.2 cents, inside the range. Dec 13 weekend edition: the Aussie near 65.2 cents at Friday's close, inside the range. Dec 14 London open: the Aussie near 65.3 cents in Asia, inside the range. Dec 14 New York open: the Aussie near 65.0 cents, inside the range. Dec 14 New York close: the Aussie near 64.6 cents, inside the range. Dec 15 London open: the Aussie near 64.5 cents in Asia, inside the range. Dec 15 New York open: the Aussie near 64.4 cents, inside the range. Dec 15 New York close: the Aussie near 64.4 cents, inside the range. Dec 16 New York open: the Aussie near 64.0 cents, inside the range. Judged at today's close."
   },
   {
    "date": "2026-12-11",

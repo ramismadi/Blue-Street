@@ -1,67 +1,51 @@
 {
- "updated": "2026-12-16T01:40:00-06:00",
+ "updated": "2026-12-16T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan hike ~81% (Reuters via Hercules); UK CPI miss before BoE Dec 17 (priced ~70–75% before the figures); ECB Dec 17 ~99% to 2.75%; BoJ Dec 18 ~97% to 1.50%; BoC January hold",
-   "read": "The Fed keeps signalling more hikes, so the dollar's rate edge stays wide. Soft UK inflation makes Thursday's Bank of England hike a closer call, while hikes in Europe and Japan are all but certain. Canada and Australia look set to pause, which weighs on their currencies.",
+   "figure": "BoE Dec 17 ~74% to 4.25%; ECB Dec 17 ~99% (deposit 2.75%); BoJ Dec 18 ~97% to 1.50%; Fed Jan hike ~82% (CME)",
+   "read": "The Bank of England and the European Central Bank decide on Thursday and the Bank of Japan on Friday, with hikes expected from all three. Soft UK figures make the Bank of England the closest call. Fed officials keep pointing to more hikes in 2027, which keeps the dollar's rate edge wide.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "FXStreet (Dec 16, 07:01 GMT): UK CPI stays at 3.6%, misses estimates",
-     "url": "https://www.fxstreet.com/news/breaking-united-kingdom-cpi-inflation-stays-unchanged-at-36-yoy-in-november-misses-estimates-202612160701"
-    },
-    {
-     "label": "Reuters (Dec 16): Dollar holds ground as traders brace for more rate rises",
-     "url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/"
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Australia flash composite 42.4 (46.3 prior), weakest since May 2020; Japan flash manufacturing 54.8 (fcst 53.5); Japan Nov trade deficit ¥1.22tn (fcst ¥602bn); UK unemployment 4.7%",
-   "read": "Australian business activity is shrinking at its fastest pace since 2020, which weighs on the Aussie, while Japan's factories are picking up. Britain's jobs market is loosening. US retail sales, New Zealand growth and Australian jobs, all out on Wednesday, show who is holding up.",
+   "figure": "US retail Nov 0.0% m/m, control +0.7% (fcst +0.4%); flash composite PMIs: euro area 51.3 (fcst 52.0), UK 50.5 (fcst 52.8), Australia 42.4, France 46.0",
+   "read": "Business surveys for December came in weak across Europe, Britain and Australia, while US shoppers kept spending. That gap backs the Fed's case for more hikes and makes other central banks look closer to done, which favours the dollar.",
    "sources": [
     {
-     "label": "Dow Jones via TradingView (Dec 15): Australian business activity weakest since pandemic",
-     "url": "https://www.tradingview.com/news/DJN_DN20261215008661:0-australian-business-activity-weakest-since-pandemic/"
-    },
-    {
-     "label": "Reuters (Dec 16): Japan factory activity hits four-month high",
-     "url": "https://www.reuters.com/business/japan-dec-manufacturing-activity-hits-four-month-high-pmi-shows-2026-12-16/"
-    },
-    {
-     "label": "Reuters (Dec 16): Japan exports rise 11.5% in November",
-     "url": "https://www.reuters.com/markets/asia/japan-exports-rise-115-yearyear-november-2026-12-16/"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "UK CPI Nov 3.6% y/y (fcst 3.7%), core 2.8% (fcst 2.9%), −0.3% m/m; US PPI ex food, energy and trade +0.4% m/m; Canada CPI Nov 2.4%",
-   "read": "UK inflation stopped rising in November and came in below forecasts, which helps Bank of England officials who want to wait. In the US, price pressure under the surface still backs the Fed's hikes, and in Canada inflation is cooling.",
+   "figure": "UK CPI Nov 3.6% (fcst 3.7%), core 2.8%; US PPI Nov ex food, energy and trade +0.4% m/m; Canada CPI Nov 2.4%",
+   "read": "UK inflation held below forecasts, which makes Thursday's Bank of England hike a closer call. US prices keep rising fast underneath, while Canada's inflation is back near target.",
    "sources": [
     {
-     "label": "ONS: Consumer price inflation, November 2026 (released Dec 16)",
-     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
-    },
-    {
-     "label": "FXStreet (Dec 16, 07:01 GMT): UK CPI stays at 3.6%, misses estimates",
-     "url": "https://www.fxstreet.com/news/breaking-united-kingdom-cpi-inflation-stays-unchanged-at-36-yoy-in-november-misses-estimates-202612160701"
-    },
-    {
-     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -88,19 +72,15 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $83.58 (+0.49%), WTI $76.34; API crude −1.43M bbl; GDT −3.0% after −3.6%; gold $3,686.46",
-   "read": "Oil bounced a little off a four-month low but stays weighed down by expectations of too much supply in 2027, which gives the Canadian dollar no help. Two straight drops in dairy prices and weak Chinese demand weigh on New Zealand and Australia.",
+   "figure": "Brent $83.81 (+0.8%), WTI $76.56 (+0.6%); gold $3,670 (−0.9%)",
+   "read": "Oil bounced off a four-month low after a surprise drop in US crude stocks, but worries about too much supply next year keep it low. That gives the Canadian dollar little help, and gold fell as the dollar rose.",
    "sources": [
     {
-     "label": "Reuters (Dec 16): Oil edges higher on US inventory draw",
-     "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 16, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "label": "Blue Street breaking watch (Hercules, Dec 16): retail sales, PMIs, UK inflation, yen, oil",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
