@@ -1,70 +1,86 @@
 {
- "updated": "2026-12-15T15:30:00-06:00",
+ "updated": "2026-12-16T01:40:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan hike ~85% (CME FedWatch, after PPI); Williams: 'some further tightening' in 2027; BoE Dec 17 ~70–75%; ECB Dec 17 ~99% to 2.75%; BoJ Dec 18 ~97% to 1.50%; BoC January hold, Macklem no steer",
-   "read": "Fed officials, including New York Fed President John Williams, keep backing more hikes next year, so the dollar's rate edge stays wide. Softer UK jobs figures make Thursday's Bank of England hike the week's closest call, while hikes in Europe and Japan are all but certain. Canada and Australia look set to pause, which weighs on their currencies.",
+   "figure": "Fed Jan hike ~81% (Reuters via Hercules); UK CPI miss before BoE Dec 17 (priced ~70–75% before the figures); ECB Dec 17 ~99% to 2.75%; BoJ Dec 18 ~97% to 1.50%; BoC January hold",
+   "read": "The Fed keeps signalling more hikes, so the dollar's rate edge stays wide. Soft UK inflation makes Thursday's Bank of England hike a closer call, while hikes in Europe and Japan are all but certain. Canada and Australia look set to pause, which weighs on their currencies.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 15 New York close run)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 16 London open run)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15): producer prices, Empire State survey, Williams, Macklem, dairy auction, oil, gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "FXStreet (Dec 16, 07:01 GMT): UK CPI stays at 3.6%, misses estimates",
+     "url": "https://www.fxstreet.com/news/breaking-united-kingdom-cpi-inflation-stays-unchanged-at-36-yoy-in-november-misses-estimates-202612160701"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 15): actuals, outcomes and this week's times",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Reuters (Dec 16): Dollar holds ground as traders brace for more rate rises",
+     "url": "https://www.reuters.com/world/africa/dollar-holds-ground-as-traders-brace-more-rate-rises-2026-12-16/"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK unemployment 4.7% (fcst 4.6%), total pay +3.3%; Empire State Dec 15.9 (fcst ~10); China Nov IP +4.6% y/y (fcst 4.9%), retail +0.5% (fcst 0.8%); German ZEW 24.0 (fcst ~31)",
-   "read": "China's economy slowed more than expected in November, which hurts the Australian and New Zealand dollars that rely on its demand. Britain's jobs market loosened, while a New York factory survey came in strong. US retail sales, New Zealand growth and Australian jobs later this week show who is holding up.",
+   "figure": "Australia flash composite 42.4 (46.3 prior), weakest since May 2020; Japan flash manufacturing 54.8 (fcst 53.5); Japan Nov trade deficit ¥1.22tn (fcst ¥602bn); UK unemployment 4.7%",
+   "read": "Australian business activity is shrinking at its fastest pace since 2020, which weighs on the Aussie, while Japan's factories are picking up. Britain's jobs market is loosening. US retail sales, New Zealand growth and Australian jobs, all out on Wednesday, show who is holding up.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 15): actuals, outcomes and this week's times",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Dow Jones via TradingView (Dec 15): Australian business activity weakest since pandemic",
+     "url": "https://www.tradingview.com/news/DJN_DN20261215008661:0-australian-business-activity-weakest-since-pandemic/"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15): producer prices, Empire State survey, Williams, Macklem, dairy auction, oil, gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters (Dec 16): Japan factory activity hits four-month high",
+     "url": "https://www.reuters.com/business/japan-dec-manufacturing-activity-hits-four-month-high-pmi-shows-2026-12-16/"
+    },
+    {
+     "label": "Reuters (Dec 16): Japan exports rise 11.5% in November",
+     "url": "https://www.reuters.com/markets/asia/japan-exports-rise-115-yearyear-november-2026-12-16/"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US PPI Nov −0.1% m/m (fcst −0.1%), +5.7% y/y; ex food, energy and trade +0.4% m/m; Empire prices paid 58.0 (+12); Canada CPI Nov 2.4%; UK CPI Nov fcst 3.7% Wed",
-   "read": "US producer prices kept rising fast underneath even as cheaper gasoline pulled the headline down, and factories report paying more, which backs the Fed's case for more hikes. Inflation is cooling in Canada, and UK figures on Wednesday decide how close Thursday's Bank of England call is.",
+   "figure": "UK CPI Nov 3.6% y/y (fcst 3.7%), core 2.8% (fcst 2.9%), −0.3% m/m; US PPI ex food, energy and trade +0.4% m/m; Canada CPI Nov 2.4%",
+   "read": "UK inflation stopped rising in November and came in below forecasts, which helps Bank of England officials who want to wait. In the US, price pressure under the surface still backs the Fed's hikes, and in Canada inflation is cooling.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 15): actuals, outcomes and this week's times",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "ONS: Consumer price inflation, November 2026 (released Dec 16)",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15): producer prices, Empire State survey, Williams, Macklem, dairy auction, oil, gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "FXStreet (Dec 16, 07:01 GMT): UK CPI stays at 3.6%, misses estimates",
+     "url": "https://www.fxstreet.com/news/breaking-united-kingdom-cpi-inflation-stays-unchanged-at-36-yoy-in-november-misses-estimates-202612160701"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, Dec 16): actuals and this week's times",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Tanker Pure Point hit by drone near Basra, minor damage (Reuters via Hercules); Houthi missile at Riyadh intercepted; DXY 105.74",
-   "read": "Markets stayed calm even as a drone hit a tanker near Iraq's Basra port and Saudi forces stopped a missile aimed at Riyadh. The safe-haven yen and franc got no lift. The dollar's strength still comes from interest rates, not fear.",
+   "figure": "MSCI Asia-Pacific −0.2% after −2%; Nasdaq futures +0.7%; DXY 105.80; USD/JPY 161.78",
+   "read": "Asian stocks fell sharply on worries about artificial-intelligence spending and US rate hikes, then won most of it back. Currency markets barely reacted, so the safe-haven yen and franc got no lift. The dollar's strength still comes from interest rates, not fear.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15): producer prices, Empire State survey, Williams, Macklem, dairy auction, oil, gold",
+     "label": "Reuters (Dec 16): Asian stocks fall sharply on AI and rate worries",
+     "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-16/"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York close read, Tue Dec 15, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
@@ -72,16 +88,20 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent settled $83.17 (−1.9%), WTI $76.08 (−1.9%); GDT −3.0% after −3.6%; gold $3,710.2 (+1.2%)",
-   "read": "Oil fell to its lowest since early August as expectations of more supply than the world needs in 2027 outweighed Gulf attacks. That gives the Canadian dollar no help, and falling dairy prices and weak Chinese demand weigh on New Zealand and Australia. Gold bounced as US yields eased.",
+   "figure": "Brent $83.58 (+0.49%), WTI $76.34; API crude −1.43M bbl; GDT −3.0% after −3.6%; gold $3,686.46",
+   "read": "Oil bounced a little off a four-month low but stays weighed down by expectations of too much supply in 2027, which gives the Canadian dollar no help. Two straight drops in dairy prices and weak Chinese demand weigh on New Zealand and Australia.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 15): producer prices, Empire State survey, Williams, Macklem, dairy auction, oil, gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters (Dec 16): Oil edges higher on US inventory draw",
+     "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York close read, Tue Dec 15, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open run, Wed Dec 16, 12:45 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 15–16 overnight)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
