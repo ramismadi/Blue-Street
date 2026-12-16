@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:40:00-06:00",
+  "updated": "2026-12-16T15:00:00-06:00",
   "events": [
     {
       "id": "aud-gdp-20261202",
@@ -1752,6 +1752,56 @@
         {
           "label": "FXBlue: Retail Sales Control Group (Census Bureau)",
           "url": "https://api.fxblue.com/calendar/item/Retail_Sales_Control_Group_US"
+        }
+      ]
+    },
+    {
+      "id": "us-ip-20261216",
+      "ts": "2026-12-16T14:15:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "US industrial production (Nov) m/m",
+      "focus": false,
+      "actual": "-0.1% m/m (manufacturing -0.2% m/m; capacity utilization 76.7%)",
+      "forecast": "+0.1% m/m",
+      "previous": "-0.4% m/m (Oct)",
+      "better": "higher",
+      "why": "Factory output read alongside retail sales — goods-sector softness vs firm consumer spending.",
+      "if_beat": "Beat: production resilient — USD supported.",
+      "if_miss": "Miss: goods sector contracting — USD offered at the margin.",
+      "outcome": "Miss — industrial production -0.1% m/m vs +0.1% expected, manufacturing -0.2% vs +0.2% expected (Federal Reserve G.17 via Reuters); second straight monthly fall, but dollar leg stayed rates-driven.",
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "Reuters Dec 16 — US manufacturing output falls in November",
+          "url": "https://www.reuters.com/business/us-manufacturing-output-falls-november-2026-12-16/"
+        }
+      ]
+    },
+    {
+      "id": "us-pmi-20261216",
+      "ts": "2026-12-16T14:45:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "US flash PMIs (Dec)",
+      "focus": false,
+      "actual": "51.3 composite (mfg 52.2; services 51.7; factory output 49.2; input prices 62.1)",
+      "forecast": "mfg 54.0; services 54.5",
+      "previous": "53.7 composite (Nov)",
+      "better": "higher",
+      "why": "First December activity read — growth vs input-price pressure into the January Fed debate.",
+      "if_beat": "Beat: growth firm — USD supported.",
+      "if_miss": "Miss: activity slowing — USD offered unless prices stay hot.",
+      "outcome": "Miss — composite 51.3 vs 53.7 in November, lowest since March; mfg 52.2 vs 54.0 expected, services 51.7 vs 54.5, factory output contracted (49.2) while input prices rose to 62.1 (S&P Global via Reuters) — sluggish growth with stubborn inflation, no dovish repricing.",
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "Reuters Dec 16 — US business activity slows sharply, factory output contracts",
+          "url": "https://www.reuters.com/business/us-business-activity-slows-sharply-factory-output-contracts-survey-shows-2026-12-16/"
         }
       ]
     },
