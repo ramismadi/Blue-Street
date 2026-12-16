@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T23:55:00Z",
+  "updated": "2026-12-16T01:47:09Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -19,8 +19,8 @@
     },
     "JPY": {
       "lean": "bearish",
-      "ts": "2026-12-15T23:55:00Z",
-      "text": "The yen weakened to just short of 162 per dollar on Monday, December 14, its weakest in about five months, because the Fed is raising rates while Japan's stay low. Big Japanese manufacturers are the most upbeat since 1991 and Finance Minister Satsuki Katayama has warned she may act, but a Bank of Japan rise on Friday, December 18 is expected, so only a clear signal of further rises or Japan actually buying yen is likely to turn it."
+      "ts": "2026-12-16T01:47:09Z",
+      "text": "The yen is near 162 per dollar, its weakest in about five months, because the Fed is raising rates while Japan's stay low, and a trade deficit twice the forecast in November shows dearer energy draining more yen abroad. Business surveys are strong enough for a Bank of Japan rise on Friday, December 18, but cooling prices make a promise of more rises, the thing most likely to lift the yen, less certain."
     },
     "CHF": {
       "lean": "bearish",
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-15T23:55:00Z",
-      "text": "The Australian dollar sits near 64.5 US cents, close to a one-year low, as markets lean toward Reserve Bank of Australia rate cuts next year after the jobless rate jumped to 4.9% in October. Weak Chinese spending, softer US share prices and a G20 meeting in Miami that ended on Tuesday, December 15 without extending the US–China tariff truce add to the drag, and Australia's November jobs figures on Thursday, December 17 could confirm or ease the case for cuts."
+      "ts": "2026-12-16T01:47:09Z",
+      "text": "The Australian dollar sits near 64.3 US cents, close to a one-year low, after a December business survey showed activity shrinking at its fastest pace since 2020, on top of a jump in the jobless rate to 4.9% in October. That strengthens the case for Reserve Bank of Australia rate cuts next year, so Australia's November jobs figures on Thursday, December 17 matter a lot, while the US–China tariff truce still runs out on January 10."
     },
     "NZD": {
       "lean": "bearish",
@@ -54,6 +54,93 @@
     }
   },
   "items": [
+    {
+      "id": "fxbrokertrust-australia-flash-pmi-424-20261216",
+      "date": "2026-12-16",
+      "source": "FX Broker Trust",
+      "url": "https://www.fxbrokertrust.com/insights/australia-composite-pmi-falls-to-424-fastest-decline-since-may-2020",
+      "image": "https://www.fxbrokertrust.com/static/pic/news-covers/PMI/DMS11248_-S-768x404.jpg",
+      "headline": "Australian business activity shrinks at its fastest pace since 2020",
+      "story": "aud-nzd",
+      "story_title": "Australia and New Zealand: rates heading opposite ways",
+      "pillar": "growth",
+      "summary": "S&P Global's early survey of Australian businesses fell to 42.4 in December from 46.3, published on Wednesday, December 16 (Sydney time). It is the sharpest shrinking since May 2020, and firms cut staff at the fastest rate since September 2020.",
+      "beats": {
+        "was": "Australia's economy was already cooling, with the jobless rate jumping to 4.9% in October and big banks starting to expect Reserve Bank of Australia rate cuts in 2027. Readings below 50 mean activity is shrinking.",
+        "happened": "Both halves of the survey fell hard: services to 42.4 and the factory reading to 45.7 from 49.1. Firms blamed uncertainty, careful shoppers, high prices and high interest rates, and orders from abroad fell faster too.",
+        "means": "A drop this deep points to a real slowdown at the end of the year and strengthens the case for the central bank to cut rates sooner.",
+        "fx": "Weaker growth and a stronger case for rate cuts push down on the Australian dollar, with the New Zealand dollar often pulled along."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "The weakest business survey since 2020 adds to the case for rate cuts."
+        },
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Often moves with its Australian neighbour."
+        }
+      ],
+      "watch": "Australia's November jobs figures on Thursday, December 17."
+    },
+    {
+      "id": "investinglive-japan-flash-pmi-53-confidence-low-20261216",
+      "ts": "2026-12-16T00:36:46Z",
+      "source": "investingLive",
+      "url": "https://investinglive.com/news/japan-flash-pmi-rises-to-four-month-high-of-53-0-but-confidence-is-weakest-since-2020/",
+      "image": null,
+      "headline": "Japanese business activity hits a four-month high, but firms grow gloomy",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "growth",
+      "summary": "S&P Global's early survey of Japanese businesses rose to 53.0 in December from 51.7, published on Wednesday, December 16, with factories at 54.8 and services at a nine-month high. Yet firms' hopes for the next year fell to the lowest since August 2020.",
+      "beats": {
+        "was": "The Bank of Japan has raised rates twice in 2026, in June and September, and is widely expected to lift its rate to 1.50% from 1.25% on Friday, December 18. Readings above 50 mean activity is growing.",
+        "happened": "New orders grew at the fastest pace in six months and factories hired at the fastest rate since January 2007. Price rises eased to their slowest in about a year, and firms named inflation, staff shortages and higher rates as reasons for worry.",
+        "means": "The economy is strong enough for the Bank of Japan to raise rates on Friday, December 18, but cooling prices and weak confidence give it little reason to promise many more rises.",
+        "fx": "Solid activity backs Friday's expected rate rise, which supports the yen a little, but the gloomy outlook limits the help."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Strong activity backs a rate rise, but gloom and cooling prices cap how far it goes."
+        }
+      ],
+      "watch": "The Bank of Japan's rate decision and its comments on Friday, December 18."
+    },
+    {
+      "id": "investing-reuters-japan-trade-deficit-122t-20261216",
+      "ts": "2026-12-16T00:19:00Z",
+      "source": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/japans-exports-rise-in-november-but-surging-imports-weigh-on-trade-balance-5088637",
+      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBF011_L.jpg",
+      "headline": "Japan's trade gap doubles forecasts as energy imports surge",
+      "story": "yen-boj",
+      "story_title": "The weak yen and the Bank of Japan",
+      "pillar": "tot",
+      "summary": "Japan ran a trade deficit of 1.22 trillion yen in November, about twice what forecasters expected, the government said on Wednesday, December 16. Imports jumped 27.5% from a year earlier while exports rose 11.5%, less than the 15.1% forecast.",
+      "beats": {
+        "was": "Japan buys almost all of its oil and gas from abroad, so the Gulf war has pushed up its import bill and shipping costs, and November is its seventh trade deficit in a row.",
+        "happened": "Chip demand kept exports growing for a 15th month, but more slowly than in October, while dearer energy and tanker rates swelled imports.",
+        "means": "Japan is paying out more yen to buy foreign goods than it earns back, which adds to steady selling of the currency.",
+        "fx": "A wider trade gap adds a little more weight on the yen, which is already near its weakest in five months against the dollar."
+      },
+      "impact": [
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A bigger energy bill means more yen sold to pay for imports."
+        }
+      ],
+      "watch": "The Bank of Japan's rate decision on Friday, December 18."
+    },
     {
       "id": "ksby-ap-g20-trump-xi-no-trade-deal-20261215",
       "ts": "2026-12-15T22:25:46Z",
@@ -994,45 +1081,6 @@
       "watch": "Speeches by Fed officials Michelle Bowman and John Williams and US producer prices on Tuesday, December 15, and any warning from Japan's finance ministry as the yen nears 162."
     },
     {
-      "id": "koreatimes-reuters-xi-trump-split-tariffs-g20-20261214",
-      "ts": "2026-12-14T19:05:03Z",
-      "source": "Korea Times (Reuters)",
-      "url": "https://www.koreatimes.co.kr/world/20261215/xi-trump-split-on-tariffs-ahead-of-trade-talks-at-g20-summit",
-      "image": "https://newsimg.koreatimes.co.kr/2026/12/15/672a71b8-5f4a-4fc1-9ec3-33105e706353.jpg",
-      "headline": "Xi and Trump take opposite sides on tariffs at the G20, a day before their trade talks",
-      "story": "us-china-truce",
-      "story_title": "US–China tariff truce before its January 10 expiry",
-      "pillar": "trade",
-      "summary": "At the G20 summit near Miami on Monday, December 14, Chinese President Xi Jinping spoke against new trade barriers while US President Donald Trump defended his tariffs. Trump also floated selling US crude to China to be refined there.",
-      "beats": {
-        "was": "A US–China truce that caps US tariffs on Chinese goods at 20% and restored some Chinese rare earth exports runs out on January 10, and the two leaders were due to discuss extending it on Tuesday, December 15.",
-        "happened": "Xi told the summit that trade gaps should be fixed through more cooperation, not new restrictions. Trump said tariffs are bringing factory investment to the US and suggested a deal for China to buy and refine US crude oil.",
-        "means": "The two sides still disagree on the basics, so any extension may be short or narrow. A crude deal, if it happened, would give US oil a new buyer at a time when supply looks ample.",
-        "fx": "Currencies tied to China's economy, such as the Australian and New Zealand dollars, stay sensitive to the talks and sit near multi-year lows."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "An extended truce would help China-linked trade, but the public split keeps doubt alive."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Moves with the mood on Chinese demand."
-        },
-        {
-          "ccy": "OIL",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "A US crude sale to China is only an idea so far, with no detail on how it would work."
-        }
-      ],
-      "watch": "Whether the Tuesday, December 15 meeting ends with a signed extension before the January 10 expiry."
-    },
-    {
       "id": "fxstreet-ocbc-yen-gradual-strength-boj-20261214",
       "ts": "2026-12-14T16:23:35Z",
       "source": "FXStreet",
@@ -1058,72 +1106,6 @@
         }
       ],
       "watch": "Whether the Bank of Japan hints at more rises on Friday, December 18, and any warning from Japan's finance ministry about the yen."
-    },
-    {
-      "id": "thenational-g20-opens-doral-iran-saudi-20261214",
-      "ts": "2026-12-14T16:04:37Z",
-      "source": "The National",
-      "url": "https://www.thenationalnews.com/news/us/2026/12/14/trump-opens-g20-summit-at-miami-golf-resort-amid-iran-war-and-saudi-nuclear-deal-questions/",
-      "image": "https://www.thenationalnews.com/resizer/v2/WVR6LQ5JWVRKWQNQQEPFZUIGKU.jpg?auth=6b595f81386188c40ad60be82c494dd6590edfbbdfebb8c96b611df54119c847&smart=true&width=1200&height=630",
-      "headline": "G20 summit opens at Trump's Miami resort with trade, AI, China and the Iran war on the table",
-      "story": "g20-miami",
-      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
-      "pillar": "trade",
-      "summary": "The G20 leaders' summit opened at Trump National Doral near Miami on Monday, December 14, with China's President Xi Jinping attending. President Trump said the Iran war is not over and that whether Israel resumes strikes is up to Israel.",
-      "beats": {
-        "was": "The G20 is the yearly meeting of the leaders of the 20 largest economies. The US is hosting it on December 14–15 with a narrow agenda of growth, trade and finance, and a private Trump–Xi dinner is planned for Tuesday, December 15.",
-        "happened": "Leaders began the first sessions on growth and cutting red tape. Trump said a trade deal with India is very close and a deal with Vietnam is expected, but gave no tariff details, and he left the door open to more Israeli strikes on Iran.",
-        "means": "No new trade terms came out of the first day, so the summit has not yet changed the picture for trade or tariffs. Trump's words on Iran keep the risk of renewed fighting alive, which matters most for oil.",
-        "fx": "Little direct effect so far. A friendly Trump–Xi dinner would help the Australian and New Zealand dollars, which track China's economy, while more talk of strikes on Iran would lift oil."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Trump leaving room for renewed Israeli strikes on Iran keeps a risk to supply alive."
-        },
-        {
-          "ccy": "AUD",
-          "dir": "mixed",
-          "strength": 1,
-          "why": "Xi's attendance keeps hopes for calmer US–China trade, but nothing concrete came on the first day."
-        }
-      ],
-      "watch": "The Trump–Xi dinner on Tuesday, December 15 and any trade deals signed before the summit ends that day."
-    },
-    {
-      "id": "qz-musalem-few-more-hikes-spring-20261214",
-      "ts": "2026-12-14T14:34:00Z",
-      "source": "Quartz",
-      "url": "https://qz.com/musalem-st-louis-fed-rate-hikes-spring-121426",
-      "image": "https://qz.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/https://assets.qz.com/media/alberto-musalem-president-of-the-federal-reserve-bank-121426-1200x630.jpg",
-      "headline": "St. Louis Fed head Alberto Musalem wants a few more US rate rises through the spring",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "Alberto Musalem, head of the St. Louis Fed, told CNBC on Monday, December 14 that the Fed needs a few more rate rises through the spring to bring inflation back to 2%. The dollar held near its highest since March 2025.",
-      "beats": {
-        "was": "The Fed raised its rate to 4.00–4.25% on Wednesday, December 9, its second rise since September, and its officials' forecasts pointed to more in 2027. The dollar has gained for seven weeks in a row.",
-        "happened": "Musalem said core inflation is near 3.5%, too high and spread across many prices, and that the economy is strong enough to handle higher rates. He wants inflation back at 2% by the first half of 2028 and said money is still easy to borrow, so policy is not yet holding the economy back.",
-        "means": "He repeats what the Fed signalled on December 9 rather than adding something new, but it shows the Fed's more hawkish members are in no hurry to stop.",
-        "fx": "Talk of more US rises keeps the dollar firm; the dollar index was up about 0.3% near 105.8 after his comments. Currencies whose central banks are raising more slowly, like the yen and the euro, stay under pressure."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A Fed official backing more rises supports the dollar, though it repeats what markets already expect."
-        },
-        {
-          "ccy": "XAU",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Higher US rates make gold, which pays no interest, less attractive."
-        }
-      ],
-      "watch": "Comments from Fed Governor Michelle Bowman and New York Fed President John Williams, and US producer prices, on Tuesday, December 15."
     },
     {
       "id": "finscans-nab-doubles-rba-cut-call-20261214",
