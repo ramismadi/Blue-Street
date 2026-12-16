@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T19:55:00Z",
+  "updated": "2026-12-16T23:48:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -39,8 +39,8 @@
     },
     "NZD": {
       "lean": "bearish",
-      "ts": "2026-12-16T19:55:00Z",
-      "text": "The New Zealand dollar is near 53.6 US cents, close to its weakest since 2009, even after the Reserve Bank of New Zealand raised its rate to 3% on December 9, because falling dairy prices and a much wider gap with the rest of the world add to the pull of higher US rates. Third-quarter growth figures early on Thursday, December 17 carry extra weight."
+      "ts": "2026-12-16T23:48:00Z",
+      "text": "The New Zealand dollar fell to about 53.1 US cents, its weakest in about 17 years, after the economy grew only 0.3% in the third quarter, figures out on Thursday, December 17 local time, half what the Reserve Bank expected. The bank raised its rate to 3% on December 9, but weak growth makes a further rise in February less likely while higher US rates keep pulling money toward the US dollar."
     },
     "XAU": {
       "lean": "bearish",
@@ -49,11 +49,44 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-16T19:55:00Z",
-      "text": "Oil climbed almost 4% on Wednesday, December 16, with Brent near $86 a barrel, after Iran's Revolutionary Guards said four tankers were on fire near Hormuz, drones hit tankers at Iraq's Basra port and US crude stocks fell unexpectedly. That follows a slide to the lowest since early August, so forecasts of more oil than the world needs in 2027 still pull against rising war risk at sea."
+      "ts": "2026-12-16T23:48:00Z",
+      "text": "Oil closed about 3.5% higher on Wednesday, December 16, with Brent near $86 a barrel, after Iran's Revolutionary Guards said four tankers were on fire near Hormuz, tankers were hit off Iraq and Saudi Arabia, a tanker sank near Djibouti and US crude stocks fell unexpectedly. Forecasts of more oil than the world needs in 2027 still pull against this rising war risk at sea."
     }
   },
   "items": [
+    {
+      "id": "yahoo-reuters-nz-q3-gdp-03-misses-20261216",
+      "ts": "2026-12-16T21:58:00Z",
+      "source": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/economy/articles/zealand-economy-grows-q3-misses-215227151.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/f8b5d8088257298473e5dc60ef4b1d5e43cd62487da5af570a080b8e1817ccfb/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fe33eb0a10327a6338c1e6cec37d7d78b.jpg_up.jpg",
+      "headline": "New Zealand's economy grows only 0.3% in the third quarter, half what its central bank expected",
+      "story": "aud-nzd",
+      "story_title": "Australia and New Zealand: rates heading opposite ways",
+      "pillar": "growth",
+      "summary": "New Zealand's economy grew 0.3% from July to September, Statistics New Zealand said on Thursday, December 17 local time, below the 0.5% economists expected and half the Reserve Bank's 0.6% estimate. The New Zealand dollar dropped to about 53.1 US cents, its lowest in about 17 years.",
+      "beats": {
+        "was": "The Reserve Bank of New Zealand raised its rate to 3% on December 9 because inflation, 3.7% in the third quarter, is above its 1–3% target, and it said more rises were likely. Before this release, markets saw roughly even odds of another rise in February.",
+        "happened": "Growth was 0.3% on the quarter and 1.7% on the year, both below forecasts, and the April to June quarter was cut to no growth from 0.2%. Services grew while building and factories shrank.",
+        "means": "A weaker economy gives the Reserve Bank more reason to wait before raising again. With inflation near 4%, it is more likely to delay the next rise than to give up on it.",
+        "fx": "Slower growth and fewer near-term rate rises weigh on the New Zealand dollar, which was already near its weakest since 2009 against a strong US dollar."
+      },
+      "impact": [
+        {
+          "ccy": "NZD",
+          "dir": "bearish",
+          "strength": 2,
+          "why": "A clear growth miss lowers the odds of a rate rise in February."
+        },
+        {
+          "ccy": "AUD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Weak news from New Zealand often weighs on the Australian dollar too."
+        }
+      ],
+      "watch": "Whether markets cut the odds of a Reserve Bank rise in February, and Australia's November jobs figures on Thursday, December 17."
+    },
     {
       "id": "koreatimes-reuters-irgc-four-tankers-oil-up-37-20261216",
       "ts": "2026-12-16T18:39:04Z",
@@ -137,6 +170,39 @@
         }
       ],
       "watch": "The Bank of England and European Central Bank decisions on Thursday, December 17, and the Bank of Japan's on Friday, December 18."
+    },
+    {
+      "id": "gcaptain-tanker-sinks-off-djibouti-jazan-strike-20261216",
+      "ts": "2026-12-16T17:29:00Z",
+      "source": "gCaptain",
+      "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
+      "image": null,
+      "headline": "A tanker sinks after a strike near Djibouti, and Yemen's Houthis hit a Saudi power plant",
+      "story": "red-sea",
+      "story_title": "Red Sea: Houthi attacks on ships and Saudi Arabia",
+      "pillar": "risk",
+      "summary": "An oil and chemical tanker sank about 33 nautical miles northeast of Djibouti on Wednesday, December 16 after being hit by a projectile, with four crew missing, the UK navy's shipping office said. The same day, the Saudi-led coalition said Yemen's Houthis hit a power plant in Saudi Arabia's Jazan province.",
+      "beats": {
+        "was": "Yemen's Houthi group, which is aligned with Iran, declared a blockade of Saudi Arabia on July 20 and has attacked at least four ships since, though shipping monitors saw no confirmed attacks on Red Sea merchant ships from late August until early December. This sits alongside the US–Iran war that began on February 28.",
+        "happened": "UK Maritime Trade Operations said the strike caused several casualties and sank the tanker, which a security firm named as the Lilac. A passing yacht rescued 19 of its 23 crew. Nobody has claimed the attack. Separately, the coalition said a Houthi projectile struck a power station in southwestern Saudi Arabia and promised a response, without giving damage details.",
+        "means": "Attacks are spreading from the Gulf to the southern entrance of the Red Sea, the other main sea route for oil and goods between Asia and Europe. That raises shipping and insurance costs and adds to oil's war risk.",
+        "fx": "More danger on sea routes supports oil prices, which helps the Canadian dollar a little and hurts big oil buyers such as Japan."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "A sunk tanker near the Red Sea entrance adds to worries about a second shipping route."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Firmer oil helps Canada's biggest export."
+        }
+      ],
+      "watch": "Whether the Houthis claim the sinking, whether more ships avoid the Red Sea, and how the Saudi-led coalition responds."
     },
     {
       "id": "fxstreet-aud-lowest-since-mid-2025-jobs-ahead-20261216",
@@ -521,6 +587,39 @@
         }
       ],
       "watch": "New Zealand's third-quarter growth figures on Thursday, December 17 (Wellington time)."
+    },
+    {
+      "id": "iranwire-irgc-seizes-us-unmanned-boat-20261216",
+      "date": "2026-12-16",
+      "source": "IranWire",
+      "url": "https://iranwire.com/en/news/161637-irgc-claims-it-seized-us-unmanned-vessel-in-strait-of-hormuz/",
+      "image": "https://static.prod.iranwire.com/_versions_jpeg/articleslide/2026-12-15_16.24.09_sdjV__v1024x512__box_0%2C96%2C1280%2C769.jpeg",
+      "headline": "Iran's Revolutionary Guards say they seized a US drone boat in the Strait of Hormuz",
+      "story": "hormuz",
+      "story_title": "Hormuz: Iran's mine claims and ship attacks",
+      "pillar": "risk",
+      "summary": "Iran's Revolutionary Guards said on Tuesday, December 15 that their navy seized an unmanned US surface boat in the Strait of Hormuz, the third they say they have taken there. The US has not commented, so the claim is unconfirmed.",
+      "beats": {
+        "was": "The US and Iran have been at war since February 28. Iran lets ships through the Strait of Hormuz, the route for much of the world's oil, only with its permission, and the US enforces a naval blockade of Iran's oil sales.",
+        "happened": "The Guards said they captured the boat along with its radar and cameras. A news agency close to them said it had been guiding ships along the strait's southern route after crewed US ships left the area. The Guards repeated that they fully control the strait.",
+        "means": "If true, it shows Iran directly challenging US forces in the strait in the same week its officials threatened strikes on US ships, which keeps the risk of a wider clash alive.",
+        "fx": "Signs of a US–Iran clash at sea tend to lift oil and gold and give some support to the Swiss franc as a safe place to park money."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "An unconfirmed Iranian claim of a run-in with US forces adds a little war risk."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Gold tends to gain when the risk of a wider war rises."
+        }
+      ],
+      "watch": "Any US statement on the boat and any direct clash between Iranian and US ships."
     },
     {
       "id": "forbes-china-says-trump-open-more-chips-20261216",
@@ -1198,33 +1297,6 @@
       "watch": "Whether insurers or shippers start avoiding the strait, and Qatar's reply."
     },
     {
-      "id": "tmgm-german-zew-24-december-20261215",
-      "ts": "2026-12-15T10:02:00Z",
-      "source": "TMGM / FXStreet",
-      "url": "https://www.tmgm.com/en-in/analysis/market-news/article/germany-zew-survey-economic-sentiment-deteriorates-to-240-in-december-202612151002",
-      "image": "https://editorial.fxsstatic.com/images/i/german-bank-02_Large.jpg",
-      "headline": "German investor mood falls more than expected in December",
-      "story": "euro-growth",
-      "story_title": "Germany and the euro area economy",
-      "pillar": "growth",
-      "summary": "The ZEW survey of German investors' hopes for the next six months fell to 24.0 in December from 35.6, well below the 31.0 expected, on Tuesday, December 15. Their view of current conditions also got worse.",
-      "beats": {
-        "was": "The ZEW survey asks financial analysts how they see Germany's economy, Europe's largest. Hopes had been held up by the government's big spending plans, but those reforms have been slow to arrive.",
-        "happened": "The ZEW institute said the outlook reading dropped to 24.0, the biggest miss in months. Its gauge of current conditions fell to -38.1 from -33.2, also worse than the -35.5 expected.",
-        "means": "Investors see Germany's recovery taking longer, two days before the European Central Bank's decision on Thursday, December 17. That could make the bank more careful about signalling further rises after its December 17 meeting.",
-        "fx": "Mild pressure on the euro, which was already near $1.074, its lowest since March 2025."
-      },
-      "impact": [
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Weaker German investor mood argues for a cautious European Central Bank after December."
-        }
-      ],
-      "watch": "The European Central Bank's decision and new forecasts on Thursday, December 17."
-    },
-    {
       "id": "pollar-uk-jobless-47-pay-stalls-20261215",
       "ts": "2026-12-15T07:59:00Z",
       "source": "Pollar",
@@ -1256,72 +1328,6 @@
         }
       ],
       "watch": "UK inflation for November on Wednesday, December 16, and the Bank of England's vote split on Thursday, December 17."
-    },
-    {
-      "id": "scmp-china-retail-sales-05-november-20261215",
-      "ts": "2026-12-15T02:00:00Z",
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/economy/economic-indicators/article/3378081/chinas-retail-sales-edge-05-november-economy-shows-continued-signs-strain",
-      "image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/15/5723ea08-b240-4b0d-8077-664899d42e4d_d3d0bb51.jpg?itok=IZ25Qv0t&v=1797300007",
-      "headline": "China's shop sales grow just 0.5% in November, below forecasts, and investment shrinks faster",
-      "story": "china-economy",
-      "story_title": "China's economy and government spending",
-      "pillar": "growth",
-      "summary": "China's retail sales rose only 0.5% from a year earlier in November, below the roughly 0.9% forecasters expected, figures out on Tuesday, December 15 showed. Investment in factories, property and roads fell 8.9% over the first 11 months, a deeper drop than expected.",
-      "beats": {
-        "was": "China's shoppers have been cautious for months, with retail sales up just 0.4% a year in October, and investment has been shrinking as the property slump drags on. On Sunday, December 13 the finance ministry promised a more active 2027 budget but gave no bigger deficit target.",
-        "happened": "The National Bureau of Statistics said retail sales grew 0.5% in November, barely faster than October. Fixed-asset investment, which covers spending on buildings, plants and roads, was down 8.9% for January to November, worse than the 8.3% drop forecasters expected and the 8.1% fall through October.",
-        "means": "Demand at home is still very weak, and the government's plans so far look too modest to turn it. That keeps China buying fewer raw materials than it used to.",
-        "fx": "A drag on the Australian and New Zealand dollars, since China is the biggest buyer of their exports. Weak Chinese demand also holds down oil and metal prices."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Weak Chinese spending and investment point to softer demand for Australia's iron ore and coal."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "China is New Zealand's top export market, and its shoppers are still holding back."
-        },
-        {
-          "ccy": "OIL",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Slow growth in the world's biggest oil importer weighs on demand."
-        }
-      ],
-      "watch": "Whether Beijing adds new support before March's parliament session, and the Trump–Xi dinner on Tuesday, December 15."
-    },
-    {
-      "id": "fxstreet-nzd-2009-low-after-hike-20261214",
-      "ts": "2026-12-14T23:00:00Z",
-      "source": "FXStreet",
-      "url": "https://www.fxstreet.com/news/new-zealand-dollar-falls-to-a-2009-low-five-days-after-a-rate-hike-202612142300",
-      "image": "https://editorial.fxsstatic.com/images/i/nzd-usd-002.jpg",
-      "headline": "New Zealand dollar falls to its lowest since 2009 despite a rate rise",
-      "story": "aud-nzd",
-      "story_title": "Australia and New Zealand: rates heading opposite ways",
-      "pillar": "policy",
-      "summary": "The New Zealand dollar fell below 53.5 US cents on Monday, December 14, its weakest since March 2009, only five days after the Reserve Bank of New Zealand raised its rate.",
-      "beats": {
-        "was": "The Reserve Bank of New Zealand raised its rate to 3% on Wednesday, December 9 and said more rises are likely. The Fed raised on the same day, to 4.00–4.25%, keeping US rates at least a full point higher.",
-        "happened": "The kiwi briefly rose after the New Zealand rise, then gave it all back the next day and has kept falling. It has made a new low in each of the last seven weeks.",
-        "means": "The rate gap with the US and weak demand from China, New Zealand's top buyer, are outweighing the central bank's tougher tone at home.",
-        "fx": "The New Zealand dollar keeps losing ground against the US dollar."
-      },
-      "impact": [
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The US rate lead and weak China outweigh New Zealand's own rate rise."
-        }
-      ],
-      "watch": "New Zealand's third-quarter growth figures, due early on Thursday, December 17 New Zealand time."
     },
     {
       "id": "yahoo-reuters-canada-cpi-falls-24-20261214",
