@@ -1,115 +1,107 @@
 {
- "updated": "2026-12-16T15:30:00-06:00",
+ "updated": "2026-12-17T01:40:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoE Dec 17 about 74% to 4.25%; ECB Dec 17 about 99% (deposit 2.75%); BoJ Dec 18 about 97% to 1.50%; Fed Jan hike about 82% (CME)",
-   "read": "The Bank of England and the European Central Bank decide on Thursday and the Bank of Japan on Friday, and markets expect hikes from all three. Soft UK figures make the Bank of England the closest call. In the US, firm spending kept bets on a January Fed hike high, so the dollar's rate edge stays wide.",
+   "figure": "BoE Dec 17 about 74% to 4.25%; ECB Dec 17 about 97% (deposit 2.75%); BoJ Dec 18 about 97% to 1.50%; Fed Jan hike about 80% (CME)",
+   "read": "Three big central banks decide in two days. The European Central Bank is all but certain to hike on Thursday, the Bank of England probably will, and the Bank of Japan is expected to on Friday. The Fed still looks set to hike again in January, so the dollar keeps its rate edge unless Europe sounds ready to do more.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 16 New York close)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 17 London open run)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 17): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Reuters via Business Recorder (Dec 17): Dollar holds near 21-month high as focus turns to ECB, BoE meetings",
+     "url": "https://www.brecorder.com/news/40454054/dollar-holds-near-21-month-high-as-focus-turns-to-ecb-boe-meetings"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US retail Nov 0.0%, control +0.7% (fcst +0.4%); US flash composite PMI 51.3; US IP -0.1% (fcst +0.1%); GDPNow Q4 1.7%; flash composites: euro area 51.3, UK 50.5, Australia 42.4",
-   "read": "US business surveys slowed and factory output slipped, but shoppers kept spending and growth tracking edged up. Surveys in Europe, Britain and Australia came in weaker still. That gap keeps favouring the dollar.",
+   "figure": "NZ GDP Q3 +0.3% (fcst +0.5%), Q2 revised to 0.0%; Australia jobs Nov +17.9K (fcst +23K), unemployment 4.8%; US retail control group Nov +0.7%; flash composites: euro area 51.3, UK 50.5, Australia 42.4",
+   "read": "New Zealand's economy grew less than expected in the third quarter, and Australian hiring slowed as full-time jobs fell. With weak business surveys in Europe and Britain this week too, the US still looks like the stronger economy, which favours the dollar.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 17): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "US Census Bureau (Dec 16): November retail sales",
-     "url": "https://www.census.gov/retail/marts/www/marts_current.pdf"
+     "label": "Stats NZ: gross domestic product, September 2026 quarter",
+     "url": "https://www.stats.govt.nz/topics/gross-domestic-product/"
     },
     {
-     "label": "Reuters (Dec 16): US business activity slows sharply as factory output contracts",
-     "url": "https://www.reuters.com/business/us-business-activity-slows-sharply-factory-output-contracts-survey-shows-2026-12-16/"
+     "label": "Reuters (Dec 16): New Zealand economy grows in Q3 but misses forecasts",
+     "url": "https://www.reuters.com/world/asia-pacific/new-zealand-economy-grows-q3-misses-forecasts-2026-12-16/"
     },
     {
-     "label": "Federal Reserve G.17 (Dec 16): November industrial production",
-     "url": "https://www.federalreserve.gov/releases/G17/Current/g17_sup.pdf"
-    },
-    {
-     "label": "MaceNews via TradingView (Dec 16): Atlanta Fed GDPNow sees fourth-quarter growth at 1.7%",
-     "url": "https://www.tradingview.com/news/macenews:980a06156094b:0-us-atlanta-fed-gdpnow-model-sees-us-q4-gdp-growth-rate-at-1-7-up-from-1-5-last-week-after-latest-economic-reports/"
+     "label": "Australian Bureau of Statistics (Dec 17 AEDT): Labour Force, Australia, November 2026",
+     "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "UK CPI Nov 3.6% (fcst 3.7%), core 2.8%; US flash PMI input prices 62.1; Canada CPI Nov 2.4%",
-   "read": "UK inflation held below forecasts, which makes Thursday's Bank of England hike a closer call. US firms say their costs are still rising fast, so the Fed sees no reason to relax. Oil's jump adds a fresh push to prices if it lasts.",
+   "figure": "UK CPI Nov 3.6% (fcst 3.7%), core 2.8%; US flash PMI input prices 62.1; euro-area HICP Nov 3.7% (final due Dec 17); Japan core CPI Nov fcst 2.6%",
+   "read": "UK inflation came in below forecasts this week, which makes the Bank of England's choice a closer call. US firms say their costs are still rising fast, so the Fed sees no reason to relax. Oil's climb adds a fresh push to prices if it lasts.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 16): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 17): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Reuters (Dec 16): US business activity slows sharply as factory output contracts",
-     "url": "https://www.reuters.com/business/us-business-activity-slows-sharply-factory-output-contracts-survey-shows-2026-12-16/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "DXY 106.55 (+0.8%); USD/JPY 162.18; USD/CHF 0.8730; Brent +3.6% on Gulf tanker attacks",
-   "read": "Attacks on tankers in the Gulf and an Iranian threat against US ships raised the risk of a wider clash. Markets treated it as an oil story, not a reason to seek safety, so the yen and franc fell with the rest. The dollar's strength still comes from interest rates, not fear.",
+   "figure": "DXY 106.47 (overnight high 106.65); USD/JPY 162.13; USD/CHF 0.8720; Brent $88.04 (+2.2%)",
+   "read": "Oil kept climbing overnight on the Gulf tanker attacks, though no new strike was reported. Markets treat it as an oil story, not a reason to seek safety, so the yen and franc stay weak. The dollar's strength still comes from interest rates, not fear.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close read, Wed Dec 16, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open read, Thu Dec 17, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Reuters via Business Recorder (Dec 17): Dollar holds near 21-month high as focus turns to ECB, BoE meetings",
+     "url": "https://www.brecorder.com/news/40454054/dollar-holds-near-21-month-high-as-focus-turns-to-ecb-boe-meetings"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 16–17 overnight): jobs, growth, oil, gold, dollar",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
      "label": "Reuters (Dec 16): Iran says oil tankers on fire in Hormuz",
      "url": "https://www.reuters.com/world/middle-east/iran-says-oil-tankers-fire-hormuz-announces-new-phase-management-2026-12-16/"
-    },
-    {
-     "label": "Arab News (Dec 16, Reuters/AP): Iranian army official warns of attacks on US ships enforcing blockade",
-     "url": "https://arabnews-pk.maestronewsroom.com/middle-east/iranian-army-official-warns-of-attacks-on-us-ships-enforcing-blockade-3010179"
-    },
-    {
-     "label": "Reuters (Dec 16): Dollar scales new highs",
-     "url": "https://longbridge.com/en/news/308932898"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $86.18 (+3.6%), WTI $78.34 (+3.0%); US crude stocks -2.07M bbl; gold $3,617.80 (-2.65%); USD/CAD 1.4474",
-   "read": "Oil jumped almost 4% on tanker attacks and a surprise drop in US crude stocks, but worries about too much supply next year keep a lid on it. The Canadian dollar still slipped, because the rate gap with the US matters more right now. Gold fell to a two-week low as the dollar rose.",
+   "figure": "Brent $88.04 (+2.2%), WTI $79.93 (+2.0%); US crude stocks -2.07M bbl; gold $3,675 (+0.5%); USD/CAD 1.4467",
+   "read": "Oil rose again overnight on supply fears, which gives the Canadian dollar some support, though the rate gap with the US still matters more. Gold bounced from a two-week low but stays tied to the dollar.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close read, Wed Dec 16, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open read, Thu Dec 17, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "SquawkNews (Dec 16): Brent futures settle at $86.18, up 3.62%",
-     "url": "https://squawknews.com/news/1072666-brent-crude-futures-settle-at-86-18-bbl-up-3-01-3-62"
+     "label": "Blue Street breaking watch (Hercules, Dec 16–17 overnight): jobs, growth, oil, gold, dollar",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
      "label": "Reuters via Euronext (Dec 16): Oil climbs over 3% on surprise US crude draw and tanker attacks",
      "url": "https://live.euronext.com/en/financial-news/oil-climbs-over-3-surprise-us-crude-draw-middle-east-tanker-attacks"
     },
     {
-     "label": "Reuters (Dec 16): US crude stocks fall, gasoline and distillate stocks rise, EIA says",
-     "url": "https://newssignalsai.com/news/us-crude-stocks-fall-gasoline-and-distillate-inventories-rise-eia--WyJ0cmFkaW5ndmlldyIsInRhZzpyZXV0ZXJzLmNvbSwyMDI2Om5ld3NtbF9MMk40N1IwTkg6MCJd"
-    },
-    {
-     "label": "Reuters (Dec 16): Spot gold at two-week low",
-     "url": "https://vizdumb.com/spot-gold-364146-two-week-low-december-16-2026/"
+     "label": "Reuters (Dec 17): Gold rebounds from two-week low as markets assess Fed outlook",
+     "url": "https://www.reuters.com/world/india/gold-rebounds-two-week-low-markets-assess-fed-rate-outlook-2026-12-17/"
     }
    ]
   },
