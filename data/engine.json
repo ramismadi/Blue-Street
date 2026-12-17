@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-17T01:40:00-06:00",
+ "updated": "2026-12-17T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoE Dec 17 about 74% to 4.25%; ECB Dec 17 about 97% (deposit 2.75%); BoJ Dec 18 about 97% to 1.50%; Fed Jan hike about 80% (CME)",
-   "read": "Three big central banks decide in two days. The European Central Bank is all but certain to hike on Thursday, the Bank of England probably will, and the Bank of Japan is expected to on Friday. The Fed still looks set to hike again in January, so the dollar keeps its rate edge unless Europe sounds ready to do more.",
+   "figure": "BoE held 4.00% (5-4); ECB deposit 2.75% (+25bp); BoJ Dec 18 ~97% to 1.50%; Fed Jan hike ~82% (CME)",
+   "read": "The Bank of England held when a hike was expected, while the European Central Bank hiked and kept more hikes possible. The Bank of Japan decides on Friday, and the Fed still looks set to hike in January, which keeps the dollar's rate edge wide.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 17 London open run)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 17 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
@@ -16,44 +16,40 @@
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Reuters via Business Recorder (Dec 17): Dollar holds near 21-month high as focus turns to ECB, BoE meetings",
-     "url": "https://www.brecorder.com/news/40454054/dollar-holds-near-21-month-high-as-focus-turns-to-ecb-boe-meetings"
+     "label": "Blue Street breaking watch (Hercules, Dec 17): Bank of England hold, European Central Bank hike, US claims and Philly Fed",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "NZ GDP Q3 +0.3% (fcst +0.5%), Q2 revised to 0.0%; Australia jobs Nov +17.9K (fcst +23K), unemployment 4.8%; US retail control group Nov +0.7%; flash composites: euro area 51.3, UK 50.5, Australia 42.4",
-   "read": "New Zealand's economy grew less than expected in the third quarter, and Australian hiring slowed as full-time jobs fell. With weak business surveys in Europe and Britain this week too, the US still looks like the stronger economy, which favours the dollar.",
+   "figure": "US jobless claims 181K (fcst 195K); Philly Fed 2.3 (fcst 12.3); ECB growth 1.1% in 2026, 1.4% 2027-29",
+   "read": "US layoffs stay rare, but factory activity in the Philadelphia area nearly stalled. The European Central Bank expects modest growth of about 1.4% a year from 2027.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 17): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Stats NZ: gross domestic product, September 2026 quarter",
-     "url": "https://www.stats.govt.nz/topics/gross-domestic-product/"
-    },
-    {
-     "label": "Reuters (Dec 16): New Zealand economy grows in Q3 but misses forecasts",
-     "url": "https://www.reuters.com/world/asia-pacific/new-zealand-economy-grows-q3-misses-forecasts-2026-12-16/"
-    },
-    {
-     "label": "Australian Bureau of Statistics (Dec 17 AEDT): Labour Force, Australia, November 2026",
-     "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026"
+     "label": "Blue Street breaking watch (Hercules, Dec 17): Bank of England hold, European Central Bank hike, US claims and Philly Fed",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "UK CPI Nov 3.6% (fcst 3.7%), core 2.8%; US flash PMI input prices 62.1; euro-area HICP Nov 3.7% (final due Dec 17); Japan core CPI Nov fcst 2.6%",
-   "read": "UK inflation came in below forecasts this week, which makes the Bank of England's choice a closer call. US firms say their costs are still rising fast, so the Fed sees no reason to relax. Oil's climb adds a fresh push to prices if it lasts.",
+   "figure": "ECB 2027 inflation 3.1% (core 2.8%); euro-area Nov 3.7%, core 2.4%; UK Nov 3.6%; BoE peak ~4% mid-2027",
+   "read": "The European Central Bank raised its inflation forecasts and sees its target reached only in 2029. The Bank of England now sees UK inflation peaking near 4% in mid-2027, lower than it expected in November.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 17): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 17): Bank of England hold, European Central Bank hike, US claims and Philly Fed",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -84,24 +80,16 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $88.04 (+2.2%), WTI $79.93 (+2.0%); US crude stocks -2.07M bbl; gold $3,675 (+0.5%); USD/CAD 1.4467",
-   "read": "Oil rose again overnight on supply fears, which gives the Canadian dollar some support, though the rate gap with the US still matters more. Gold bounced from a two-week low but stays tied to the dollar.",
+   "figure": "Brent $87.69 (+1.75%), WTI $78.84 (+1.9%); gold ~$3,695 (+0.5%)",
+   "read": "Oil climbed again after more tanker attacks in the Gulf, which gives the Canadian dollar a little help and adds to inflation worries for oil buyers. Gold rose as the dollar eased.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open read, Thu Dec 17, 12:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Thu Dec 17, about 7:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 16–17 overnight): jobs, growth, oil, gold, dollar",
+     "label": "Blue Street breaking watch (Hercules, Dec 17): Bank of England hold, European Central Bank hike, US claims and Philly Fed",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Reuters via Euronext (Dec 16): Oil climbs over 3% on surprise US crude draw and tanker attacks",
-     "url": "https://live.euronext.com/en/financial-news/oil-climbs-over-3-surprise-us-crude-draw-middle-east-tanker-attacks"
-    },
-    {
-     "label": "Reuters (Dec 17): Gold rebounds from two-week low as markets assess Fed outlook",
-     "url": "https://www.reuters.com/world/india/gold-rebounds-two-week-low-markets-assess-fed-rate-outlook-2026-12-17/"
     }
    ]
   },
