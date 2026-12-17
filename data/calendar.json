@@ -1,176 +1,6 @@
 {
-  "updated": "2026-12-16T16:02:10-06:00",
+  "updated": "2026-12-17T00:40:00-06:00",
   "events": [
-    {
-      "id": "aud-gdp-20261202",
-      "ts": "2026-12-02T00:30:00Z",
-      "ccy": "AUD",
-      "impact": "high",
-      "category": "growth",
-      "title": "Australia GDP (Q3) q/q",
-      "focus": false,
-      "actual": "+0.3%",
-      "forecast": "0.5% (FF consensus; Q2 0.4%)",
-      "previous": "0.5% (Q2, revised from 0.4%)",
-      "better": "higher",
-      "why": "Australia Q3 GDP — the last big domestic read before the Dec 7-8 RBA decision; Q3 capex surged +12.2% and Oct CPI beat, but the RBA is still ~99% to hold.",
-      "if_beat": "Beat: growth firming — Feb hike pricing firms, AUD bid.",
-      "if_miss": "Miss: growth soft — AUD offered, hold confirmed.",
-      "outcome": "Miss — 0.3% q/q vs 0.5% expected; 1.9% y/y vs 2.1% expected",
-      "chapter": null,
-      "bank": "rba",
-      "sources": [
-        {
-          "label": "ABS — Australian National Accounts, September 2026",
-          "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release"
-        },
-        {
-          "label": "FXStreet — Australia Q3 GDP misses estimates",
-          "url": "https://www.fxstreet.com/news/03-australia-q3-gdp-misses-estimates-202612020031"
-        }
-      ]
-    },
-    {
-      "id": "chf-cpi-20261202",
-      "ts": "2026-12-02T07:30:00Z",
-      "ccy": "CHF",
-      "impact": "high",
-      "category": "inflation",
-      "title": "Switzerland CPI (Nov) m/m",
-      "focus": false,
-      "actual": "-0.3%",
-      "forecast": "-0.2% (FF consensus; Oct +0.2%)",
-      "previous": "+0.2% (Oct)",
-      "better": "higher",
-      "why": "Swiss CPI — the last inflation read before the Dec 10 SNB decision; SNB pricing is split (~50-50 hike vs hold) and a soft print argues for the hold.",
-      "if_beat": "Hotter: hike case firms — CHF bid.",
-      "if_miss": "Softer: hold case firms — CHF offered.",
-      "outcome": "Miss — -0.3% m/m vs -0.2% expected; 1.4% y/y vs 1.5% prior, in line with 1.4% est",
-      "chapter": null,
-      "bank": "snb",
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec2.2026"
-        },
-        {
-          "label": "FSO — Consumer prices fell by 0.3% in November; inflation +1.4% y/y",
-          "url": "https://www.europa.eda.admin.ch/en/newnsb?publisherIDs=all&topicIDs=412&newsCategoryIDs=all&sort=dateDecreasing&display=list&start_date=2020-01-01&end_date=none"
-        }
-      ]
-    },
-    {
-      "id": "eur-lagarde-20261202",
-      "ts": "2026-12-02T08:40:00Z",
-      "ccy": "EUR",
-      "impact": "medium",
-      "category": "central-bank",
-      "title": "ECB President Lagarde speaks",
-      "focus": false,
-      "actual": "Keynote on financial literacy and household savings at EMERGE Europe, Amsterdam — no monetary-policy signal",
-      "forecast": null,
-      "previous": null,
-      "better": null,
-      "why": "Lagarde's third appearance in three days — between the flash CPI and the Dec 17 decision; the market listens for any pushback on the ~93% hike.",
-      "if_beat": "Hawkish: Dec hike pricing firms — EUR bid.",
-      "if_miss": "Dovish: hold case grows — EUR offered.",
-      "outcome": "No policy signal — Dec 17 hike ~96% intact; EUR/USD 1.0862",
-      "chapter": null,
-      "bank": "ecb",
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec2.2026"
-        },
-        {
-          "label": "Econostream — Lagarde: mobilizing household savings could help meet Europe’s investment needs",
-          "url": "https://www.econostream-media.com/news/2026-12-02/ecb_s_lagarde:_mobilizing_household_savings_could_help_meet_europe_s_investment_needs_ease_fiscal_pressures.html"
-        }
-      ]
-    },
-    {
-      "id": "eur-unemployment-20261202",
-      "ts": "2026-12-02T10:00:00Z",
-      "ccy": "EUR",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "Eurozone unemployment rate (Oct)",
-      "focus": false,
-      "actual": "6.6%",
-      "forecast": "6.5% (FF consensus; Sep 6.5%)",
-      "previous": "6.5% (Sep)",
-      "better": "lower",
-      "why": "EZ jobless rate — the labor-market read between the flash CPI miss and the Dec 17 hike; a rise argues the ECB's tightening is biting into jobs.",
-      "if_beat": "Beat (lower): labor tight — EUR supported.",
-      "if_miss": "Miss (higher): labor loosening — EUR offered.",
-      "outcome": "Miss — 6.6% vs 6.5% expected, a 3-year high; EUR/USD $1.0840 at the NY close after a $1.0835 low",
-      "chapter": null,
-      "bank": "ecb",
-      "sources": [
-        {
-          "label": "Barchart — Dollar Gains on Crude Strength and Fed Rate Hike Expectations",
-          "url": "https://www.barchart.com/story/news/9102987/dollar-gains-on-crude-strength-and-fed-rate-hike-expectations"
-        },
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec2.2026"
-        }
-      ]
-    },
-    {
-      "id": "us-adp-20261202",
-      "ts": "2026-12-02T13:15:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "US ADP non-farm employment change (Nov)",
-      "focus": false,
-      "actual": "76K (Oct revised to 67K from 86K)",
-      "forecast": "80K (FF consensus; Oct 86K)",
-      "previous": "67K (Oct, revised from 86K)",
-      "better": "higher",
-      "why": "ADP private payrolls — the traditional payrolls preview two days before NFP (92K fcst); the weekly ADP series has been cooling (21K latest).",
-      "if_beat": "Beat: hiring firm — USD supported into NFP.",
-      "if_miss": "Miss: hiring cooling — USD offered.",
-      "outcome": "Miss — 76K vs 80K expected; October revised down to 67K from 86K",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec2.2026"
-        },
-        {
-          "label": "ADP — Private-sector employment increased by 76,000 jobs in November",
-          "url": "https://mediacenter.adp.com/"
-        }
-      ]
-    },
-    {
-      "id": "us-eia-20261202",
-      "ts": "2026-12-02T15:30:00Z",
-      "ccy": "USD",
-      "impact": "low",
-      "category": "energy",
-      "title": "EIA crude inventories",
-      "focus": false,
-      "actual": "+3.3M bbl (vs +1.0M fcst; prev +1.1M); stocks 422.2M, ~2% below 5-yr avg",
-      "forecast": "1.0M (FF consensus; Nov 25 +1.1M)",
-      "previous": "+1.1M (Nov 25)",
-      "better": null,
-      "why": "Weekly crude stocks — last week built 1.1M bbl; oil tape trades the Gulf arc and the surplus call after Sunday's OPEC+ meeting.",
-      "if_beat": null,
-      "if_miss": null,
-      "outcome": "Bigger build than expected — crude +3.3M vs +1.0M consensus (prior +1.1M); API had pointed to a 1.19M draw. Stocks 422.2M, ~2% below 5-yr avg; oil looked past the build, holding Tuesday's Hormuz-driven gains.",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec2.2026"
-        }
-      ]
-    },
     {
       "id": "eur-lagarde-20261203",
       "ts": "2026-12-03T09:00:00Z",
@@ -1889,6 +1719,56 @@
       ]
     },
     {
+      "id": "de-ifo-20261217",
+      "ts": "2026-12-17T09:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "data",
+      "title": "German ifo business climate (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": "90.9",
+      "previous": "90.6",
+      "better": "higher",
+      "why": "ifo at 3:00 AM CT, hours before the ECB — whether German sentiment holds near its 3-year high (90.6) after the flash PMI miss (DE composite 53.1).",
+      "if_beat": "Firmer German sentiment supports the ECB follow-through case for early 2027.",
+      "if_miss": "A softer ifo reinforces the PMI signal and caps euro follow-through after a priced-in hike.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory calendar Dec 17",
+          "url": "https://www.forexfactory.com/calendar?day=dec17.2026"
+        }
+      ]
+    },
+    {
+      "id": "eur-hicp-final-202611",
+      "ts": "2026-12-17T10:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "data",
+      "title": "Eurozone final HICP (Nov)",
+      "focus": false,
+      "actual": null,
+      "forecast": "3.7% y/y (core 2.4%)",
+      "previous": "3.7% y/y (core 2.4%)",
+      "better": "higher",
+      "why": "Final Nov HICP at 4:00 AM CT ahead of the ECB — expected to confirm 3.7% headline / 2.4% core, roughly double target.",
+      "if_beat": "An upward revision firms the case for another ECB hike in Q1 2027.",
+      "if_miss": "A downward revision trims Q1 follow-through pricing (~50%).",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory calendar Dec 17",
+          "url": "https://www.forexfactory.com/calendar?day=dec17.2026"
+        }
+      ]
+    },
+    {
       "id": "boe-20261217",
       "ts": "2026-12-17T12:00:00Z",
       "ccy": "GBP",
@@ -1900,13 +1780,18 @@
       "forecast": "4.25% (prev 4.00%; MPC votes 5-0-4 fcst)",
       "previous": null,
       "better": "higher",
-      "why": "BoE Dec 17 — back-to-back hike ~82-90% priced (Polymarket 82%; LSEG ~90% per Reuters; JAFX 87%) after Greene's hawkish steer (disinflation stalled); Reuters poll split 30 hold / 26 hike; FSR Nov 26 carried no policy signal.",
+      "why": "BoE today 6:00 AM CT — hike to 4.25% ~74% priced (LSEG via Reuters, down from >80% late Tue; investinglive ~77%) after UK CPI 3.6% vs 3.7% fcst and jobs/PMI misses; 5-4 vote expected, Bailey possibly deciding — vote split and 2027 guidance matter more than the move itself.",
       "if_beat": "Hike: GBP bid — back-to-back confirmed.",
       "if_miss": "Hold: GBP offered, one-and-done case grows.",
       "outcome": null,
       "chapter": null,
       "bank": "boe",
-      "sources": []
+      "sources": [
+        {
+          "label": "Reuters Dec 17: dollar near 21-month high, BoE hike 74% (LSEG)",
+          "url": "https://www.reuters.com/world/africa/dollar-holds-near-21-month-high-focus-turns-ecb-boe-meetings-2026-12-17/"
+        }
+      ]
     },
     {
       "id": "ecb-20261217",
@@ -1920,13 +1805,18 @@
       "forecast": "2.90% refi (prev 2.65%)",
       "previous": null,
       "better": "higher",
-      "why": "ECB Dec 17 — hike ~95-97% priced after the Oct hold; German ifo at a 3-year high (90.6, 7th straight rise) vs French fiscal strain (S&P affirmed A+ Nov 27, outlook cut to negative — all three agencies now negative).",
+      "why": "ECB today 7:15 AM CT — hike to 2.75% deposit 97.3% priced (LSEG via CNBC), all Reuters-poll economists for +25bp, ~50% another in Q1 2027; new staff projections and Lagarde's 2027 guidance are the swing factor after the flash PMI miss (composite 51.3).",
       "if_beat": "Hike: EUR bid — the gap to the Fed narrows.",
       "if_miss": "Hold: EUR offered, hike slips to 2027.",
       "outcome": null,
       "chapter": null,
       "bank": "ecb",
-      "sources": []
+      "sources": [
+        {
+          "label": "Reuters Dec 17: ECB to raise deposit rate to 2.75%, poll unanimous",
+          "url": "https://www.reuters.com/world/africa/dollar-holds-near-21-month-high-focus-turns-ecb-boe-meetings-2026-12-17/"
+        }
+      ]
     },
     {
       "id": "us-claims-20261217",
