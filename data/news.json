@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T23:48:00Z",
+  "updated": "2026-12-17T01:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-16T19:55:00Z",
-      "text": "The Australian dollar fell to about 63.8 US cents on Wednesday, December 16, its weakest since mid-2025, after a December business survey showed activity shrinking at its fastest pace since 2020 and the US dollar hit a 21-month high. Markets lean toward Australian rate cuts in 2027 while the Fed keeps raising, so Australia's November jobs figures on Thursday, December 17 matter a lot."
+      "ts": "2026-12-17T01:55:00Z",
+      "text": "The Australian dollar is near 64 US cents, its weakest since mid-2025, as the US dollar sits at a 21-month high and a December business survey showed activity shrinking fast. November jobs figures on Thursday, December 17 were mixed, a lower 4.8% jobless rate but a sharp fall in full-time work, so markets still lean toward Australian rate cuts in 2027 while the Fed keeps raising."
     },
     "NZD": {
       "lean": "bearish",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "abc-australia-jobless-48-fulltime-falls-20261217",
+      "ts": "2026-12-17T00:49:42Z",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/unemployment-rate-australia-november-2026/107510572",
+      "image": "https://live-production.wcms.abc-cdn.net.au/6801b5d7a0e9e521a27cad1dfe91570e?impolicy=wcms_watermark_news&cropH=1680&cropW=2983&xPos=17&yPos=120&width=862&height=485&imformat=generic",
+      "headline": "Australia's jobless rate dips to 4.8% but full-time jobs drop sharply",
+      "story": "aud-nzd",
+      "story_title": "Australia and New Zealand: rates heading opposite ways",
+      "pillar": "growth",
+      "summary": "Australia's jobless rate fell to 4.8% in November from 4.9%, figures showed on Thursday, December 17, but full-time jobs dropped by about 41,800 and total hiring of 17,900 came in below forecasts.",
+      "beats": {
+        "was": "The Reserve Bank of Australia kept its rate at 4.85% in early December after five rises this year, saying higher borrowing costs are slowing spending and hiring. Australia lost about 43,500 jobs in October and the jobless rate jumped to 4.9%.",
+        "happened": "The Australian Bureau of Statistics said employers added about 17,900 jobs in November, short of the roughly 23,000 expected, and every one of them was part-time. Full-time jobs fell by about 41,800, and slightly fewer people were looking for work, which helped pull the jobless rate down.",
+        "means": "The headline looks better, but the mix is weak: secure full-time work is shrinking and unemployment is still above the Reserve Bank's own forecast. That keeps the case for Australian rate cuts in 2027 alive.",
+        "fx": "A mixed result that doesn't settle much for the Australian dollar, which sits near its weakest since mid-2025. The wide gap between US and Australian rate paths still does most of the work."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "A lower jobless rate helps, but falling full-time jobs and soft hiring keep rate-cut talk going."
+        }
+      ],
+      "watch": "Australia's December jobs figures in mid-January 2027, and the Reserve Bank's first decision of 2027."
+    },
     {
       "id": "yahoo-reuters-nz-q3-gdp-03-misses-20261216",
       "ts": "2026-12-16T21:58:00Z",
@@ -1202,33 +1229,6 @@
         }
       ],
       "watch": "US retail sales and the Fed's preferred inflation gauge later in December, and the next producer price figures on January 14, 2027."
-    },
-    {
-      "id": "newswire-cmhc-housing-starts-november-20261215",
-      "ts": "2026-12-15T13:15:00Z",
-      "source": "CMHC via Newswire",
-      "url": "https://www.newswire.ca/news-releases/housing-starts-and-construction-data-for-november-2026-845429635.html",
-      "image": "https://mmx.prnewswire.com/media/MS927077/Canada-Mortgage-and-Housing-Corporation-CMHC-Housing-starts-an.jpg?id=OA3130779&p=facebook",
-      "headline": "Canadian home building picks up in November",
-      "story": "canada-rates",
-      "story_title": "Canada's rates and inflation",
-      "pillar": "growth",
-      "summary": "Canada started homes at a yearly pace of about 258,000 in November, up 6% from October, the national housing agency CMHC said on Tuesday, December 15. The six-month trend was roughly flat.",
-      "beats": {
-        "was": "Canadian inflation fell to 2.4% in November, so the Bank of Canada is expected to hold its rate at 2.75% for some time.",
-        "happened": "Canada Mortgage and Housing Corporation said starts rose to a pace of 258,438 homes a year from 243,442 in October, while the six-month trend barely moved.",
-        "means": "House building is steady rather than booming, which does not change the view that the Bank of Canada stays on hold.",
-        "fx": "Small help at most for the Canadian dollar, which is near its weakest against the US dollar in about 20 months."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer home building, though the trend is flat."
-        }
-      ],
-      "watch": "The Bank of Canada's next decision on January 27, 2027."
     },
     {
       "id": "invezz-brent-lowest-since-august-funds-short-20261215",
