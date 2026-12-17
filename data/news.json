@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-17T12:55:00Z",
+  "updated": "2026-12-17T14:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-16T19:55:00Z",
-      "text": "The dollar index rose above 106 on Wednesday, December 16, its highest since March 2025, as strong US shop spending and higher US bond yields kept more Fed rate rises in view, even though a US business survey the same day slowed sharply. The Fed raised its rate to 4.00–4.25% on December 9, and rate decisions in Europe and Japan on December 17–18 could bring a pullback if they surprise."
+      "ts": "2026-12-17T14:55:00Z",
+      "text": "The dollar index eased to about 106.2 on Thursday, December 17, a day after reaching 106.65, its highest since March 2025. New US jobless claims fell to their lowest in 57 years and the Fed still points to more rises in 2027, though cyberattacks on state systems cloud the claims count and a Philadelphia factory survey missed forecasts."
     },
     "EUR": {
-      "lean": "bearish",
-      "ts": "2026-12-16T19:55:00Z",
-      "text": "The euro fell to about $1.066 on Wednesday, December 16, its lowest since March 2025, after euro area business growth slowed to a six-month low and price rises eased. The European Central Bank is fully expected to raise its rate to 2.75% on Thursday, December 17, so the euro's next move depends on whether it leaves the door open to more rises."
+      "lean": "mixed",
+      "ts": "2026-12-17T14:55:00Z",
+      "text": "The European Central Bank raised its rate to 2.75% on Thursday, December 17, as expected, raised its inflation forecasts and made no promise of more rises. The euro rose to about $1.07 as the US dollar eased, but it stays near its lowest since March 2025, with many economists seeing this as the last rise while the Fed keeps going."
     },
     "GBP": {
       "lean": "bearish",
@@ -49,11 +49,92 @@
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-12-17T12:55:00Z",
-      "text": "Brent crude rose to about $88 a barrel on Thursday, December 17, up about 5.5% in two days, as drones hit tankers loading near Iraq's Basra port on top of attacks off Saudi Arabia, near Djibouti and around Hormuz. Forecasts of more oil than the world needs in 2027 still limit the rise, and prices are well below April's peak near $118."
+      "ts": "2026-12-17T14:55:00Z",
+      "text": "Brent crude rose to near $88.80 a barrel on Thursday, December 17, up about 6% in two days, as drones hit tankers near Iraq's Basra port and off the UAE's Fujairah hub, one of the routes that avoids Hormuz. Forecasts of more oil than the world needs in 2027 still limit the rise, and prices are well below April's peak near $118."
     }
   },
   "items": [
+    {
+      "id": "investing-reuters-us-claims-181k-57-year-low-20261217",
+      "ts": "2026-12-17T13:41:00Z",
+      "source": "Investing.com (Reuters)",
+      "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711",
+      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBG1F5_L.jpg",
+      "headline": "US jobless claims fall to 181,000, the lowest in more than 57 years, though cyberattacks on state systems may have cut the count",
+      "story": "fed-december",
+      "story_title": "The Fed's rate path after its December rise",
+      "pillar": "growth",
+      "summary": "New US claims for unemployment benefits fell by 14,000 to 181,000 in the week to December 12, the Labor Department said on Thursday, December 17, against about 195,000 expected. Cyberattacks that took some state benefit websites offline probably made the drop look bigger than it is.",
+      "beats": {
+        "was": "Weekly claims for unemployment benefits are the quickest regular read on layoffs. The Federal Reserve raised its rate to 4.00–4.25% on December 9 and pointed to more rises in 2027, and a strong job market is part of why. Yet US payrolls fell by 6,000 in November.",
+        "happened": "First-time claims dropped to 181,000, the lowest since 1969. People still claiming benefits rose by 30,000 to about 1.68 million in the week to December 5. Reported cyberattacks on benefit systems in at least 17 states, some of which shut their websites, plus the holiday season, likely held the count down, and the Labor Department has opened a criminal inquiry.",
+        "means": "Layoffs stay very low, which supports the Fed's view that it can keep raising rates. But the cyberattack problem makes the figure for the week to December 12 hard to trust, and people are taking longer to find work, with the typical spell out of work at a five-year high in November.",
+        "fx": "The figure did little to stop the US dollar easing from its 21-month high on Thursday, December 17, as markets focused on rate decisions in Europe. It mildly supports the case for another Fed rise in January."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Very few layoffs support more Fed rises, though cyberattacks cloud this week's count."
+        }
+      ],
+      "watch": "Next week's claims on Thursday, December 24, to see if the low count holds once state systems are back, and US inflation figures on Wednesday, December 23."
+    },
+    {
+      "id": "investinglive-philly-fed-23-misses-prices-fall-20261217",
+      "ts": "2026-12-17T13:31:01Z",
+      "source": "investingLive",
+      "url": "https://investinglive.com/news/philadelphia-fed-business-index-for-december-2-3-vs-12-0-estimate/",
+      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/Philly%20Fed%20Business%20INdex-featured-1797514050.jpg?width=960&format=webp",
+      "headline": "Philadelphia Fed factory survey slows to 2.3 in December, well below forecasts, as factories raise prices much less",
+      "story": "fed-december",
+      "story_title": "The Fed's rate path after its December rise",
+      "pillar": "growth",
+      "summary": "The Philadelphia Federal Reserve's survey of factories in its region fell to 2.3 in December from 6.3, figures showed on Thursday, December 17, far below the roughly 12 forecasters expected. Firms raised their own selling prices much less than in November.",
+      "beats": {
+        "was": "The Philadelphia Fed asks factories in Pennsylvania, New Jersey and Delaware each month whether business is better or worse, and a reading above zero means growth. A national business survey on Wednesday, December 16 had already slowed to its weakest in months.",
+        "happened": "The main reading barely stayed above zero, but new orders jumped to 21.5 from slightly below zero. Hiring slowed to 5.3 from 11.6. The share of firms raising their own prices fell sharply, to 23.2 from 47.0, though costs they pay are still rising fast.",
+        "means": "Factories are still growing a little, and more orders hint at a pickup, but firms are passing on less of their higher costs. Slower price rises at factories would ease some pressure on the Fed to keep raising rates.",
+        "fx": "A small, mixed signal for the US dollar: weaker activity and softer selling prices lean against more Fed rises, while stronger orders and very low layoff claims the same morning point the other way."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Activity missed forecasts and price rises slowed, but new orders jumped."
+        }
+      ],
+      "watch": "The Philadelphia Fed's January survey on Thursday, January 21, 2027, and whether other regional surveys also show prices cooling."
+    },
+    {
+      "id": "yahoo-euronews-ecb-hikes-275-third-2026-20261217",
+      "ts": "2026-12-17T13:30:00Z",
+      "source": "Euronews (via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-raises-interest-rates-third-133049037.html",
+      "image": "https://s.yimg.com/lo/mysterio/api/81c61a5373a63a2a32d16a0b998cdd84b04e884e7d8b75d970e9d67caceb20ff/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Feuronews_us_articles_576%2F8bcab199a9ece516acc5c4dbef3b83d8.jpg_up.jpg",
+      "headline": "European Central Bank raises its rate to 2.75%, its third rise of 2026, and lifts its inflation forecasts",
+      "story": "ecb-december",
+      "story_title": "The European Central Bank's December decision",
+      "pillar": "policy",
+      "summary": "The European Central Bank raised its deposit rate by a quarter point to 2.75% on Thursday, December 17, as markets expected. Its economists now see euro area inflation at 3.1% in both 2026 and 2027, higher than they thought in September, and the euro barely moved.",
+      "beats": {
+        "was": "The European Central Bank raised rates in June and September to fight inflation pushed up by the energy shock from the US–Iran war, then held in October. Markets had fully priced a December rise, but euro area business growth slowed to a six-month low in a survey on Wednesday, December 16, and the euro had fallen to its lowest since March 2025.",
+        "happened": "The bank lifted its deposit rate from 2.50% to 2.75%, taking effect on December 23, and said it is not committing to any path for future rates. Its staff raised their inflation forecasts because of dearer energy and expect prices to slow to about 2% only by 2029. President Christine Lagarde said the energy shock has lasted longer than hoped and that the outlook is very uncertain, and that the bank will watch wage deals due around the new year.",
+        "means": "The bank kept the door open to more rises without promising any. Several economists think this may be the last rise of the cycle because the economy is slowing, so the next step depends on wages and energy prices early in 2027. Lagarde is leaving early to lead the World Economic Forum, and her last meeting as president is set for February 4, 2027.",
+        "fx": "The euro traded near $1.0706 after the decision, up about 0.4% on the day, mostly because the US dollar eased from a 21-month high rather than because of the rise itself. Against the pound the euro is firmer, after the Bank of England held earlier the same day."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "mixed",
+          "strength": 2,
+          "why": "An expected rise with higher inflation forecasts, but no promise of more and talk that this may be the last."
+        }
+      ],
+      "watch": "Euro area wage deals around the new year, energy prices, and the European Central Bank's next decision on February 4, 2027."
+    },
     {
       "id": "gbf-reuters-boe-surprise-hold-4pct-5-4-20261217",
       "ts": "2026-12-17T12:21:09Z",
@@ -152,6 +233,45 @@
         }
       ],
       "watch": "Whether attacks reach more loading ports, and the weekly US crude stock figures on Wednesday, December 23."
+    },
+    {
+      "id": "brecorder-reuters-drones-hit-three-tankers-fujairah-20261217",
+      "ts": "2026-12-17T05:08:00Z",
+      "source": "Business Recorder (Reuters)",
+      "url": "https://www.brecorder.com/news/40454060/drones-attack-three-tankers-near-uaes-fujairah-port",
+      "image": "https://i.brecorder.com/large/2026/08/21183416e874648.webp",
+      "headline": "Drones hit three tankers at anchor off the UAE's Fujairah oil hub, a key route around Hormuz",
+      "story": "hormuz",
+      "story_title": "Hormuz: Iran's mine claims and ship attacks",
+      "pillar": "commodities",
+      "summary": "Drones struck three tankers anchored off Fujairah in the United Arab Emirates on Wednesday, December 16, including two giant crude carriers, damaging them and injuring one crew member. Fujairah sits outside the Strait of Hormuz and is one of the main places where Gulf oil is moved between ships.",
+      "beats": {
+        "was": "The US and Iran are at war, and ships in and near the Strait of Hormuz have been attacked for weeks. Fujairah, on the UAE's coast beyond the strait, matters because oil can reach it by pipeline and be loaded without passing through Hormuz, so it is one of the region's escape routes.",
+        "happened": "According to maritime security firm Marisks, two very large crude carriers, the Ocean Loyalty and the Plata Singapore, were hit about 12 nautical miles offshore, and a smaller tanker, the Mooni, caught fire in the area where ships pass oil between each other. No one has said who carried out the attacks. Drones also hit tankers near Iraq's Basra port the same day.",
+        "means": "Attacks now reach the routes built to avoid Hormuz, so shippers have fewer safe options and insurance costs are likely to rise further. That helped push Brent crude up about 3% to near $88.80 a barrel by early Thursday, December 17.",
+        "fx": "Dearer oil gives the Canadian dollar a little help and adds to the fuel bill of big importers such as Japan, where the yen is already near 162 per dollar."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 2,
+          "why": "Attacks reach Fujairah, one of the main routes for Gulf oil that avoids Hormuz."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan buys nearly all its oil abroad, so dearer oil weighs on the yen."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Canada sells oil abroad, so higher prices bring in more money."
+        }
+      ],
+      "watch": "Whether ships start avoiding Fujairah, any claim of responsibility, and whether Brent holds near $88 or climbs toward $90."
     },
     {
       "id": "wtvbam-reuters-yen-intervention-dilemma-20261217",
@@ -1075,45 +1195,6 @@
       "watch": "The Bank of Japan's rate decision on Friday, December 18."
     },
     {
-      "id": "ksby-ap-g20-trump-xi-no-trade-deal-20261215",
-      "ts": "2026-12-15T22:25:46Z",
-      "source": "AP",
-      "url": "https://www.ksby.com/politics/foreign-policy/g20-takeaways-ai-anxiety-putins-virtual-return-trump-branded-diplomacy-rekindled-xi-bromance",
-      "image": "https://ewscripps.brightspotcdn.com/dims4/default/eecca54/2147483647/strip/true/crop/7677x4030+0+544/resize/1200x630!/quality/90/?url=https%3A%2F%2Fewscripps.brightspotcdn.com%2F5b%2F02%2F1df9a1ad4a8dbfd96db201bfe34c%2Fap26349733659015.jpg",
-      "headline": "G20 in Miami ends with no major US–China trade deal",
-      "story": "g20-miami",
-      "story_title": "G20 in Miami: trade deals and the Trump–Xi meeting",
-      "pillar": "trade",
-      "summary": "The G20 summit near Miami closed on Tuesday, December 15 without a major deal between President Trump and Chinese leader Xi Jinping on trade or on the risks of artificial intelligence. Their tariff truce, which runs out on January 10, has still not been extended.",
-      "beats": {
-        "was": "The US and China agreed a truce on tariffs and export controls earlier in 2026, and it ends on January 10 unless both sides renew it. The Miami meeting was the two leaders' fourth of the year.",
-        "happened": "Trump and Xi met at Trump's Doral resort but announced nothing on trade. Possible new US limits on sales of advanced computer chips to China still hang over the relationship, while Trump did sign a separate trade deal with Vietnam.",
-        "means": "No breakdown, but no relief either, so the risk of higher tariffs from January stays open for three more weeks.",
-        "fx": "Doubt over US–China trade weighs most on currencies tied to Chinese demand, such as the Australian and New Zealand dollars."
-      },
-      "impact": [
-        {
-          "ccy": "AUD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "No truce extension keeps doubt over China, Australia's biggest customer."
-        },
-        {
-          "ccy": "NZD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "New Zealand also sells heavily to China."
-        },
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Trade doubt tends to keep investors in dollars."
-        }
-      ],
-      "watch": "Any word from Washington or Beijing on extending the truce before January 10."
-    },
-    {
       "id": "investinglive-williams-further-tightening-2027-20261215",
       "ts": "2026-12-15T18:17:50Z",
       "source": "investingLive",
@@ -1178,39 +1259,6 @@
         }
       ],
       "watch": "US retail sales and the Fed's preferred inflation gauge later in December, and the next producer price figures on January 14, 2027."
-    },
-    {
-      "id": "aljazeera-qatar-lng-carrier-hit-hormuz-20261215",
-      "date": "2026-12-15",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2025/10/000_33L72ZJ-1760804658.jpg?resize=1200%2C675",
-      "headline": "Qatari gas carrier hit by an unknown object in the Strait of Hormuz",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "risk",
-      "summary": "A Qatari ship carrying liquefied natural gas, the Al Kharsaah, was struck by an unknown object while passing through the Strait of Hormuz on Monday, December 14, its owner Nakilat said on Tuesday, December 15. No crew were hurt.",
-      "beats": {
-        "was": "The Strait of Hormuz, between Iran and Oman, carries about a fifth of the world's oil and much of Qatar's gas exports. Since the US–Iran war began, Iran has claimed many ships hit by mines there, while the US says the route is safe.",
-        "happened": "Nakilat, Qatar's state gas-shipping company, said the carrier was hit in transit and it is checking for damage and pollution. It is the third Qatari gas ship caught up in an incident in the Gulf in recent weeks.",
-        "means": "This is a confirmed hit on a ship from a neutral Gulf country, not just an Iranian claim. Shipping and insurance costs through the strait are likely to keep rising, even though no gas or oil supply has been lost yet.",
-        "fx": "Gives oil and gas prices some support against the surplus worries, and is a small risk for energy importers such as Japan and the euro area."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A confirmed attack in the strait adds to shipping risk, though no supply has been lost."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys most of its energy from the Gulf, so higher shipping risk weighs on its import bill."
-        }
-      ],
-      "watch": "Whether insurers or shippers start avoiding the strait, and Qatar's reply."
     },
     {
       "id": "pollar-uk-jobless-47-pay-stalls-20261215",
