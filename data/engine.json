@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-18T07:56:00-06:00",
+ "updated": "2026-12-18T15:25:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoJ 1.50% (+25bp, 7-2); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~60%; Fed Jan hike ~85% (CME)",
-   "read": "This week Europe and Japan raised rates while the Bank of England held and left February open. The Fed still looks set to hike in January, which keeps the dollar's rate edge wide even as others tighten.",
+   "figure": "Fed Jan hike ~85% (CME); New York Fed's Williams: somewhat higher rates; BoJ 1.50%; ECB 2.75%, March ~60%; BoE 4.00%, Feb ~83%",
+   "read": "In the week to December 18, Europe and Japan raised rates while the Bank of England held. On Friday a senior Fed official backed somewhat higher US rates, so the Fed still looks set to hike in January and keeps the dollar's rate edge wide.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 18 New York open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 18 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
@@ -16,23 +16,23 @@
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters (Dec 18): Fed's Williams says demand-driven inflation calls for tighter policy",
+     "url": "https://www.reuters.com/business/finance/feds-williams-says-demand-driven-inflation-calls-tighter-monetary-policy-cnbc-2026-12-18/"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK retail Nov +0.3% (fcst −0.3%); German GfK −31.2 (fcst −29.6); Bank of France 2027 growth 0.5%; Canada retail Oct −1.0% (fcst −1.5%)",
-   "read": "UK shoppers spent more than expected in November, while German consumer mood weakened and the Bank of France cut its growth forecasts. Canadian retail sales fell less than feared.",
+   "figure": "Michigan sentiment Dec 56.4 (fcst 55.8); US leading index Nov −0.5% (fcst −0.1%); UK retail Nov +0.3% (fcst −0.3%); Canada retail Oct −1.0% (fcst −1.5%)",
+   "read": "US consumers felt a little better in December, but the US leading index points to slower growth next year. UK shoppers spent more than expected, while Europe's growth outlook keeps softening.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
+     "label": "Blue Street breaking watch (Hercules, Dec 18): Williams, Michigan survey, euro, oil and sanctions",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -40,52 +40,60 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Japan core CPI 2.6% y/y (Nov, as forecast); US import prices +0.8% m/m, +9.7% y/y; ECB 2027 inflation 3.1%",
-   "read": "Japan's core inflation rose to its fastest in a year, which backed the Bank of Japan's hike. US import prices jumped in November, and the European Central Bank sees its 2% target reached only in 2029. Inflation keeps central banks leaning toward higher rates.",
+   "figure": "Bundesbank German 2027 inflation 3.2% (from 2.7%); US 1-year inflation expectations 3.5%, long-run 3.2% (Michigan); Japan core CPI 2.6%",
+   "read": "Germany's central bank now expects inflation to stay well above target into 2029, and US consumers still expect prices to keep rising quickly. That keeps central banks leaning toward higher rates, with the Fed furthest ahead.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
-     "url": "https://ramismadi.github.io/Blue-Street/data/calendar.json"
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/latest.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 18): Williams, Michigan survey, euro, oil and sanctions",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "European Central Bank (Dec 17): monetary policy decisions",
-     "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+     "label": "Reuters (Dec 18): Bundesbank sees sharply higher German inflation",
+     "url": "https://www.reuters.com/world/europe/bundesbank-sees-sharply-higher-german-inflation-2026-12-18/"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "DXY 105.95 (−0.19%); USD/JPY 161.15; USD/CHF 0.8658; US stock futures −0.2% to −1% early Fri (FXStreet)",
-   "read": "Markets were calm overnight after Thursday's stock rally, and the dollar kept easing. Gulf tanker attacks still lift oil but bring no rush into the yen or franc. US stock futures dipped early Friday, a small sign the calm may not last.",
+   "figure": "DXY 106.40 (+0.35%); USD/JPY 161.86; USD/CHF 0.8682; AUD/JPY 104.61 (+0.44%)",
+   "read": "Markets stayed fairly calm despite new Gulf attack claims, and money did not rush into the yen or franc. The dollar gained mainly on higher US rates rather than fear.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open read, Fri Dec 18, 12:40 AM CT; indicative)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/markets.json"
+     "label": "Blue Street market levels (Hercules, New York close read, Fri Dec 18, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "FXStreet (Dec 18): Forex Today, yen gathers strength after Bank of Japan hike",
-     "url": "https://www.fxstreet.com/news/forex-today-japanese-yen-gathers-strength-after-boj-hike-us-dollar-extends-correction-202612180708"
+     "label": "FinancialMarkets.com (Dec 18): the dollar heads for an eighth weekly gain after a week of central bank moves",
+     "url": "https://www.financialmarkets.com/article/three-central-banks-tightened-or-leaned-hawkish-this-week-the-dollar-is-still-he"
+    },
+    {
+     "label": "Reuters via MarketScreener (Dec 18): Yemen's Houthis say they targeted energy sites across Saudi Arabia",
+     "url": "https://www.marketscreener.com/news/yemen-s-houthis-say-they-targeted-energy-facilities-across-saudi-arabia-no-saudi-confirmation-ce7850d2db88f724"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $88.47 (−1.3%), WTI $80.36 (−1.4%); gold ~$3,651 (−1.1%)",
-   "read": "Oil eased on Friday after a two-day jump on Gulf tanker attacks, but it is still heading for a weekly gain of about 5%. Gold fell as bets on a January Fed hike firmed.",
+   "figure": "Brent $90.01 (+0.4%, +6.2% wk), WTI $81.25 (−0.3%, +5.3% wk); gold ~$3,649 (−1.25%)",
+   "read": "Oil ended the week near $90, up about 6%, after attacks on Gulf tankers and new Houthi claims against Saudi energy sites. That helps oil sellers like Canada and hurts oil buyers like Japan and Europe. Gold fell as US rates rose.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Fri Dec 18, about 7:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close read, Fri Dec 18, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "EnergyNow (Dec 18): oil rebounds more than 5% this week, WTI closes at $81.25, Brent at $90.01",
+     "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+    },
+    {
+     "label": "Reuters via MarketScreener (Dec 18): Yemen's Houthis say they targeted energy sites across Saudi Arabia",
+     "url": "https://www.marketscreener.com/news/yemen-s-houthis-say-they-targeted-energy-facilities-across-saudi-arabia-no-saudi-confirmation-ce7850d2db88f724"
     }
    ]
   },
@@ -105,7 +113,7 @@
    "id": "fiscal",
    "title": "Fiscal",
    "figure": "US current account Q3 −$361.4B (fcst ~−$325B), 4.4% of GDP",
-   "read": "The US deficit with the rest of the world widened more than expected, to 4.4% of GDP. Together with large budget deficits, that is a slow weight on the dollar that matters more over months than days.",
+   "read": "The US deficit with the rest of the world widened more than expected in the third quarter. Together with large budget deficits, that is a slow weight on the dollar that matters more over months than days.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
