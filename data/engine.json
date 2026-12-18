@@ -1,47 +1,39 @@
 {
- "updated": "2026-12-18T01:40:00-06:00",
+ "updated": "2026-12-18T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoJ 1.50% (+25bp, 7-2), next Jan 22; ECB deposit 2.75%, Mar hike ~60%; BoE 4.00% held 5-4, Feb hike ~60%; Fed Jan hike ~85% (CME)",
-   "read": "The Bank of Japan raised rates overnight and said more hikes will come, closing a busy week in which the European Central Bank hiked and the Bank of England held. The Fed still looks set to hike in January, so the dollar keeps its rate edge, but the others are slowly narrowing it.",
+   "figure": "BoJ 1.50% (+25bp, 7-2); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~60%; Fed Jan hike ~85% (CME)",
+   "read": "This week Europe and Japan raised rates while the Bank of England held and left February open. The Fed still looks set to hike in January, which keeps the dollar's rate edge wide even as others tighten.",
    "sources": [
     {
-     "label": "FXStreet (Dec 18): Bank of Japan raises rates by 25 bps to 1.5%",
-     "url": "https://fxstreet.com/news/japanese-yen-faces-pressure-against-us-dollar-as-boj-raises-rates-by-25-bps-to-15-202612180300"
-    },
-    {
-     "label": "investingLive (Dec 18): Ueda sticks to the familiar script as focus turns to wage talks",
-     "url": "https://investinglive.com/central-banks/boj-governor-ueda-sticks-to-the-familiar-script-as-focus-turns-to-upcoming-wage-talks/"
-    },
-    {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 18 London open)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/banks.json"
+     "label": "Blue Street central banks and pricing (Hercules, Dec 18 New York open)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
      "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
-     "url": "https://ramismadi.github.io/Blue-Street/data/calendar.json"
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK retail sales +0.3% m/m (fcst −0.3%); US housing starts 1.191M (fcst 1.260M); US jobless claims 181K (fcst 195K)",
-   "read": "UK shoppers spent more than expected in November, a small boost after the Bank of England's hold. In the US, layoffs stay rare while home building and factories slow under higher rates. Weak growth elsewhere gives most central banks reasons to go slowly.",
+   "figure": "UK retail Nov +0.3% (fcst −0.3%); German GfK −31.2 (fcst −29.6); Bank of France 2027 growth 0.5%; Canada retail Oct −1.0% (fcst −1.5%)",
+   "read": "UK shoppers spent more than expected in November, while German consumer mood weakened and the Bank of France cut its growth forecasts. Canadian retail sales fell less than feared.",
    "sources": [
     {
-     "label": "ONS (Dec 18): Retail sales, Great Britain, November 2026 (link via Hercules)",
-     "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026"
-    },
-    {
      "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
-     "url": "https://ramismadi.github.io/Blue-Street/data/calendar.json"
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/latest.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -84,20 +76,16 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $89.51, WTI $80.64 early Asia; gold $3,678 (−0.43%); US tariff on Canadian cars due to rise to 50% Jan 1 (AP)",
-   "read": "Oil held near Thursday's high after two days of big gains on Gulf tanker attacks. That supports oil exporters like Canada and adds to inflation worries for importers like Japan and Europe. A possible delay to new US tariffs on Canadian cars would ease one risk to Canada's trade.",
+   "figure": "Brent $88.47 (−1.3%), WTI $80.36 (−1.4%); gold ~$3,651 (−1.1%)",
+   "read": "Oil eased on Friday after a two-day jump on Gulf tanker attacks, but it is still heading for a weekly gain of about 5%. Gold fell as bets on a January Fed hike firmed.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open read, Fri Dec 18, 12:40 AM CT; indicative)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/markets.json"
+     "label": "Blue Street market levels (Hercules, New York open read, Fri Dec 18, about 7:40 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "AP via The Samaja (Dec 17): Trump could delay 50% tariffs on Canadian vehicles, ambassador says",
-     "url": "https://thesamaja.com/en/jobs/trump-could-delay-50-pc-tariffs-on-canadian-vehicles-us-ambassador-says"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 18)",
-     "url": "https://ramismadi.github.io/Blue-Street/data/latest.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 18): Bank of Japan hike, UK and Canadian retail sales, oil and gold",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -116,16 +104,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US funded to Mar 19 (signed Dec 12, ABC News); France outlook negative at all three agencies (Hercules)",
-   "read": "The US government is funded until March 19, so there is no shutdown risk over the holidays. France's debts still weigh on the euro, with all three big rating agencies negative on its outlook.",
+   "figure": "US current account Q3 −$361.4B (fcst ~−$325B), 4.4% of GDP",
+   "read": "The US deficit with the rest of the world widened more than expected, to 4.4% of GDP. Together with large budget deficits, that is a slow weight on the dollar that matters more over months than days.",
    "sources": [
     {
-     "label": "ABC News (Dec 12): 'No shutdown', Trump signs funding bill to keep government open",
-     "url": "https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"
+     "label": "Blue Street calendar (Hercules, Dec 18): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 13): the week ahead, with times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Blue Street market levels (Hercules, New York open read, Fri Dec 18, about 7:40 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   }
