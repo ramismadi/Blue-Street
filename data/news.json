@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:00:00Z",
+  "updated": "2026-12-18T14:48:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -9,8 +9,8 @@
     },
     "EUR": {
       "lean": "mixed",
-      "ts": "2026-12-18T13:00:00Z",
-      "text": "The European Central Bank raised its rate to 2.75% on Thursday, December 17, and the euro held near $1.072 on Friday, December 18, still near its lowest since March 2025. German business mood is at its best since 2023, but German households grew gloomier for January, adding to doubts that the bank will raise again soon while the Fed keeps going."
+      "ts": "2026-12-18T14:48:00Z",
+      "text": "The European Central Bank raised its rate to 2.75% on Thursday, December 17, and the euro held near $1.07 on Friday, December 18, close to its lowest since March 2025. Germany's central bank now sees German inflation at 3.2% in 2027, which helps the case for another rise, but gloomier German households and a Fed that keeps raising still weigh."
     },
     "GBP": {
       "lean": "bearish",
@@ -29,8 +29,8 @@
     },
     "CAD": {
       "lean": "bearish",
-      "ts": "2026-12-17T23:47:00Z",
-      "text": "The Canadian dollar edged up to about 1.444 per US dollar on Thursday, December 17, as oil jumped about 4% on Gulf tanker attacks, but it is still near its weakest in 21 months. November inflation fell to 2.4% and the Bank of Canada is expected to pause after raising to 2.75%, while the Fed keeps raising, so the rate gap still weighs."
+      "ts": "2026-12-18T14:48:00Z",
+      "text": "Canadian shop sales fell 1.0% in October, less than feared, and an early estimate points to another dip in November, so spending is cooling. With the Bank of Canada expected to pause at 2.75% while the Fed keeps raising, the Canadian dollar stays near its weakest in 21 months, helped only by higher oil prices."
     },
     "AUD": {
       "lean": "bearish",
@@ -54,6 +54,33 @@
     }
   },
   "items": [
+    {
+      "id": "investing-canada-retail-minus1-october-20261218",
+      "date": "2026-12-18",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/economy-news/canada-retail-sales-fall-10-in-october-beating-consensus-as-volumes-slip-5095114",
+      "image": "https://content-media.investing.com/news/moved_LYNXMPEL5E04N_L.jpg",
+      "headline": "Canadian shop sales fall 1.0% in October, less than the 1.5% drop expected, and November looks soft too",
+      "story": "cad-rate-gap",
+      "story_title": "Canadian dollar: oil versus the rate gap",
+      "pillar": "growth",
+      "summary": "Statistics Canada said retail sales fell 1.0% in October to $74.4 billion, a smaller drop than the 1.5% forecast. An early estimate points to a further 0.2% dip in November.",
+      "beats": {
+        "was": "The Bank of Canada has raised its rate to 2.75% and is expected to pause, while the US Fed keeps raising. The Canadian dollar has been near its weakest in 21 months, at about 1.44 per US dollar.",
+        "happened": "Sales fell in seven of nine store types and in nine of ten provinces, led by a 2.5% drop at car dealers. Volumes fell 1.3%, and sales outside cars and fuel fell 0.7%. Only petrol stations grew, mostly because pump prices rose.",
+        "means": "Canadian shoppers are pulling back, and the early November figure suggests the weakness carried on. That backs the view that the Bank of Canada can stay on hold rather than keep pace with the Fed.",
+        "fx": "The drop was smaller than feared, which softens the blow, but softer spending keeps the rate gap with the US wide and gives the Canadian dollar little help beyond higher oil prices."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Spending fell for a second month in a row, supporting a Bank of Canada pause while the Fed keeps raising."
+        }
+      ],
+      "watch": "Canada's November retail figures on January 22, 2027, and the Bank of Canada's next decision in late January."
+    },
     {
       "id": "aol-reuters-pound-third-weekly-fall-retail-20261218",
       "ts": "2026-12-18T11:41:00Z",
@@ -80,6 +107,33 @@
         }
       ],
       "watch": "UK pay and inflation figures in January 2027, which decide whether the Bank of England raises rates on February 5."
+    },
+    {
+      "id": "kfgo-reuters-bundesbank-inflation-32-2027-20261218",
+      "ts": "2026-12-18T10:03:00Z",
+      "source": "Reuters via KFGO",
+      "url": "https://kfgo.com/2026/12/18/bundesbank-sees-sharply-higher-german-inflation/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/18/2026-12-18T100359Z_1_LYNXNPEMBH0WK_RTROPTP_3_EUROZONE-ECONOMY-INFLATION.JPG",
+      "headline": "Germany's central bank raises its 2027 inflation forecast to 3.2% and sees faster growth",
+      "story": "euro-growth",
+      "story_title": "Germany and the euro area economy",
+      "pillar": "inflation",
+      "summary": "The Bundesbank, Germany's central bank, now expects German inflation of 3.2% in 2027, up from 2.7% six months ago. It also lifted its 2027 growth forecast to 1.1% from 0.8%.",
+      "beats": {
+        "was": "The European Central Bank raised its rate to 2.75% on Thursday, December 17, its third rise of 2026, but markets doubt it will raise again soon. The euro has been near its lowest since March 2025, at about $1.07.",
+        "happened": "The Bundesbank blamed higher energy prices spreading into other goods. It expects inflation to ease to 2.6% in 2028 and 2.1% in 2029, with underlying prices slow to cool because wages are rising. President Joachim Nagel pointed to more government spending, rising exports and a slow pickup in household demand for growth.",
+        "means": "Inflation in the euro area's biggest economy is set to stay above the 2% goal for three more years. That gives members of the European Central Bank who want more rate rises a stronger case.",
+        "fx": "Higher inflation forecasts from Germany push against the view that the bank is done raising rates, which is mild support for the euro after a long slide against the dollar."
+      },
+      "impact": [
+        {
+          "ccy": "EUR",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Higher German inflation forecasts strengthen the case for another European Central Bank rate rise."
+        }
+      ],
+      "watch": "Euro area inflation for December on January 7, 2027, and the European Central Bank's next decision on February 4, 2027."
     },
     {
       "id": "babypips-boj-hikes-150-ueda-no-timing-20261218",
@@ -964,84 +1018,6 @@
       "watch": "Whether any ship named in the claims is confirmed hit, whether Iraq's Basra loadings slow, and any clash between Iranian forces and US ships."
     },
     {
-      "id": "finscans-dollar-index-cycle-high-106-20261216",
-      "ts": "2026-12-16T18:25:50Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/16/usd-index-hits-cycle-highs-above-10600-as-eurusd-slides-to",
-      "image": "https://finscans.com/assets/img/og-default.png",
-      "headline": "Dollar index climbs above 106 as the euro slides to about $1.066",
-      "story": "dollar-run",
-      "story_title": "The dollar's long run of gains",
-      "pillar": "policy",
-      "summary": "The dollar index, which tracks the dollar against six major currencies, rose above 106 on Wednesday, December 16, its highest since March 2025. The euro, the pound and the yen all fell to fresh lows for the year or longer.",
-      "beats": {
-        "was": "The Fed raised its rate to 4.00–4.25% on December 9 and its officials expect about two more rises in 2027, while other big central banks are moving more slowly or slowing down.",
-        "happened": "Higher US bond yields and steady bets on more Fed rises lifted the dollar across the board. The pound fell for a third day in a row after weak UK figures, and the yen hit its weakest in about five months.",
-        "means": "The rate gap still favours the dollar, even after a weak US business survey the same morning. Rate decisions in the UK and the euro area on Thursday, December 17 and in Japan on Friday, December 18 are the next chances for a turn.",
-        "fx": "Pressure on the euro, the pound and the yen, with much of the coming European rate rises already priced in."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A 21-month high on higher US yields and more expected Fed rises."
-        },
-        {
-          "ccy": "EUR",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "At its lowest since March 2025 a day before the European Central Bank decides."
-        },
-        {
-          "ccy": "GBP",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "A third daily fall after soft UK inflation and business figures."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "The yen at its weakest in about five months."
-        }
-      ],
-      "watch": "The Bank of England and European Central Bank decisions on Thursday, December 17, and the Bank of Japan's on Friday, December 18."
-    },
-    {
-      "id": "gcaptain-tanker-sinks-off-djibouti-jazan-strike-20261216",
-      "ts": "2026-12-16T17:29:00Z",
-      "source": "gCaptain",
-      "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
-      "image": null,
-      "headline": "A tanker sinks after a strike near Djibouti, and Yemen's Houthis hit a Saudi power plant",
-      "story": "red-sea",
-      "story_title": "Red Sea: Houthi attacks on ships and Saudi Arabia",
-      "pillar": "risk",
-      "summary": "An oil and chemical tanker sank about 33 nautical miles northeast of Djibouti on Wednesday, December 16 after being hit by a projectile, with four crew missing, the UK navy's shipping office said. The same day, the Saudi-led coalition said Yemen's Houthis hit a power plant in Saudi Arabia's Jazan province.",
-      "beats": {
-        "was": "Yemen's Houthi group, which is aligned with Iran, declared a blockade of Saudi Arabia on July 20 and has attacked at least four ships since, though shipping monitors saw no confirmed attacks on Red Sea merchant ships from late August until early December. This sits alongside the US–Iran war that began on February 28.",
-        "happened": "UK Maritime Trade Operations said the strike caused several casualties and sank the tanker, which a security firm named as the Lilac. A passing yacht rescued 19 of its 23 crew. Nobody has claimed the attack. Separately, the coalition said a Houthi projectile struck a power station in southwestern Saudi Arabia and promised a response, without giving damage details.",
-        "means": "Attacks are spreading from the Gulf to the southern entrance of the Red Sea, the other main sea route for oil and goods between Asia and Europe. That raises shipping and insurance costs and adds to oil's war risk.",
-        "fx": "More danger on sea routes supports oil prices, which helps the Canadian dollar a little and hurts big oil buyers such as Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A sunk tanker near the Red Sea entrance adds to worries about a second shipping route."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer oil helps Canada's biggest export."
-        }
-      ],
-      "watch": "Whether the Houthis claim the sinking, whether more ships avoid the Red Sea, and how the Saudi-led coalition responds."
-    },
-    {
       "id": "fxstreet-aud-lowest-since-mid-2025-jobs-ahead-20261216",
       "ts": "2026-12-16T15:55:15Z",
       "source": "FXStreet",
@@ -1180,33 +1156,6 @@
       "watch": "The Fed's preferred inflation gauge for November later in December."
     },
     {
-      "id": "finscans-uk-flash-pmi-505-december-20261216",
-      "ts": "2026-12-16T09:32:00Z",
-      "source": "FinScans",
-      "url": "https://finscans.com/news/2026/12/16/uk-services-pmi-drops-to-505-in-december-as-gbpusd-slips-05",
-      "image": "https://finscans.com/assets/img/og-default.png",
-      "headline": "UK business growth almost stalls in December",
-      "story": "boe-december",
-      "story_title": "The Bank of England's December decision",
-      "pillar": "growth",
-      "summary": "S&P Global's early survey of UK businesses fell to 50.5 in December from 53.4, well below the 52.8 expected, on Wednesday, December 16. Readings above 50 mean growth, so the economy barely grew.",
-      "beats": {
-        "was": "UK unemployment rose to 4.7% and inflation held at 3.6% in figures out on December 15 and 16, and the Bank of England is expected to raise its rate on Thursday, December 17 to keep prices in check.",
-        "happened": "Services, most of the UK economy, fell to 50.5 from 53.3 against 53.0 expected, and factories slipped to 51.5 from 53.0. S&P Global said order books got worse and higher interest rates are hurting firms.",
-        "means": "Coming on the same day as softer inflation, a near-stall in business activity gives the Bank of England more reason to slow down after December.",
-        "fx": "The pound fell almost 0.5% to about $1.277 before winning most of it back."
-      },
-      "impact": [
-        {
-          "ccy": "GBP",
-          "dir": "bearish",
-          "strength": 2,
-          "why": "A big miss on business activity, with firms blaming high rates."
-        }
-      ],
-      "watch": "Whether Bank of England policymakers mention weaker growth on Thursday, December 17."
-    },
-    {
       "id": "investinglive-eurozone-flash-pmi-513-december-20261216",
       "ts": "2026-12-16T09:01:08Z",
       "source": "investingLive",
@@ -1292,45 +1241,6 @@
         }
       ],
       "watch": "The Bank of England's decision and vote split on Thursday, December 17."
-    },
-    {
-      "id": "brecorder-reuters-tanker-fire-ras-al-khafji-oil-up-20261216",
-      "date": "2026-12-16",
-      "source": "Reuters via Business Recorder",
-      "url": "https://www.brecorder.com/news/40453873/oil-prices-rise-almost-3-on-middle-east-tanker-attacks",
-      "image": "https://i.brecorder.com/large/2026/12/1607440156011ed.webp",
-      "headline": "Oil jumps almost 3% after a tanker is set on fire off Saudi Arabia",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "risk",
-      "summary": "A tanker was hit by an unknown projectile about 96 nautical miles east of Ras Al Khafji, Saudi Arabia, on Wednesday, December 16, starting a fire in its engine room. Brent crude rose about 2.8% to near $85.50 a barrel.",
-      "beats": {
-        "was": "The US and Iran have been at war since late February, and ships near the Strait of Hormuz and Iraq's Basra port have been hit almost daily. Oil had still fallen to its lowest since early August on Tuesday, December 15, on fears of too much supply in 2027.",
-        "happened": "The UK's maritime security agency reported the strike and said it is being investigated, with no ship named and no attacker identified. It came a day after a drone hit a tanker at Basra, and as Iran said its forces have orders to break the US naval blockade. US crude rose about 2.5% to near $78.",
-        "means": "This attack is further north, near Saudi and Kuwaiti waters, and it caused a fire, so traders added back some of the war risk they had been taking out of the price. Forecasts of a supply surplus still limit how far oil can climb.",
-        "fx": "Higher oil helps the Canadian dollar a little and adds to the import bill of oil buyers such as Japan."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "A tanker set on fire in a new area of the Gulf brought back some war risk to prices."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer oil helps Canada's biggest export."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys most of its oil from the Gulf, so dearer oil adds to its import bill."
-        }
-      ],
-      "watch": "Who carried out the attack, whether more ships are hit near Saudi or Kuwaiti waters, and any clash between Iranian forces and US ships."
     }
   ]
 }
