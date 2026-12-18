@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T15:00:00-06:00",
+  "updated": "2026-12-18T00:40:00-06:00",
   "events": [
     {
       "id": "us-nfp-20261204",
@@ -1855,7 +1855,7 @@
       "forecast": null,
       "previous": null,
       "better": null,
-      "why": "Ueda's presser after the expected hike to 1.50% — guidance on the pace ahead decides the yen, with USD/JPY at 161.40.",
+      "why": "Ueda's presser after the priced hike to 1.50% (7-2) — guidance on 2027 pace decides whether USD/JPY 161.15 extends lower or the yen slide resumes; Jan hike not priced, Mar/Apr expected.",
       "if_beat": "Hawkish: JPY bid — faster path signalled.",
       "if_miss": "Dovish: JPY offered — slow path.",
       "outcome": null,
@@ -1880,7 +1880,7 @@
       "forecast": "-0.3% (prev +0.7%)",
       "previous": "+0.7%",
       "better": "higher",
-      "why": "November retail sales on BoJ decision day — the consumer read after the BoE's expected back-to-back hike.",
+      "why": "November retail sales after the BoE's surprise 5-4 hold — a weak consumer print argues against the February hike four MPC members already wanted; -0.3% m/m expected after +0.7% in October.",
       "if_beat": "Stronger: GBP supported.",
       "if_miss": "Weaker: GBP offered.",
       "outcome": null,
@@ -1915,6 +1915,181 @@
         {
           "label": "ForexFactory calendar",
           "url": "https://www.forexfactory.com/calendar?day=dec18.2026"
+        }
+      ]
+    },
+    {
+      "id": "cny-pboc-20261221",
+      "ts": "2026-12-21T01:15:00Z",
+      "ccy": "CNY",
+      "impact": "medium",
+      "category": "central-bank",
+      "title": "PBoC loan prime rate decision",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "PBoC LPR setting into year-end after Nov activity data missed across the board — any cut would widen the policy gap vs a hiking Fed.",
+      "if_beat": "Cut: CNY offered, AUD/NZD spillover.",
+      "if_miss": "Hold: CNY steady.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "LiteFinance weekly calendar Dec 21-27",
+          "url": "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-21122026-27122026/"
+        }
+      ]
+    },
+    {
+      "id": "aud-rba-minutes-20261222",
+      "ts": "2026-12-22T00:30:00Z",
+      "ccy": "AUD",
+      "impact": "medium",
+      "category": "central-bank",
+      "title": "RBA December meeting minutes",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Minutes of the Dec 8 hold at 4.85% — how close the board came to hiking sets Feb 9 pricing after soft flash PMIs and mixed jobs.",
+      "if_beat": "Hawkish: AUD supported, Feb hike odds up.",
+      "if_miss": "Dovish: AUD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "rba",
+      "sources": [
+        {
+          "label": "FXIFY week of Dec 21 brief",
+          "url": "https://fxify.com/blog/trading-desk-brief-21-december/"
+        }
+      ]
+    },
+    {
+      "id": "gb-gdp-final-20261222",
+      "ts": "2026-12-22T07:00:00Z",
+      "ccy": "GBP",
+      "impact": "medium",
+      "category": "growth",
+      "title": "UK GDP (Q3, final) q/q",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "+0.5% (Q2)",
+      "better": null,
+      "why": "Final Q3 GDP after the BoE surprise hold — revisions to growth/productivity feed the Feb 4 hike debate.",
+      "if_beat": "Stronger: GBP supported.",
+      "if_miss": "Weaker: GBP offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boe",
+      "sources": [
+        {
+          "label": "FXIFY week of Dec 21 brief",
+          "url": "https://fxify.com/blog/trading-desk-brief-21-december/"
+        }
+      ]
+    },
+    {
+      "id": "us-cb-confidence-20261222",
+      "ts": "2026-12-22T15:00:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "sentiment",
+      "title": "US Conference Board consumer confidence (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "103.3",
+      "better": null,
+      "why": "Consumer confidence before PCE/GDP day — mood vs the tight-labour, hot-import-prices mix the Fed is hiking into.",
+      "if_beat": "Firmer: USD supported.",
+      "if_miss": "Softer: USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "MarketWatch schedule via Democratic Underground Dec 15",
+          "url": "https://democraticunderground.com/1116102619"
+        }
+      ]
+    },
+    {
+      "id": "us-pce-202611",
+      "ts": "2026-12-23T13:30:00Z",
+      "ccy": "USD",
+      "impact": "high",
+      "category": "inflation",
+      "title": "US PCE price index (Nov) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": "+0.3% m/m (core +0.3% m/m; prev headline +0.3%)",
+      "previous": "+3.8% y/y headline; core +3.3% y/y (Oct)",
+      "better": "lower",
+      "why": "The Fed's preferred inflation gauge, last big print before Jan 27 — core PCE at 3.3% y/y is why ~85% of a January hike is priced; a hot print hardens it, a cool one is the only near-term dovish lever.",
+      "if_beat": "Hotter: USD bid, Jan hike pricing firms toward fully priced.",
+      "if_miss": "Cooler: USD offered, Jan odds slip.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "BEA release schedule via value.today",
+          "url": "https://www.value.today/economy/usa/calendar"
+        }
+      ]
+    },
+    {
+      "id": "us-gdp-q3-final-20261223",
+      "ts": "2026-12-23T13:30:00Z",
+      "ccy": "USD",
+      "impact": "high",
+      "category": "growth",
+      "title": "US GDP (Q3, third estimate) q/q ann.",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "+4.3% (second estimate)",
+      "better": null,
+      "why": "Third Q3 GDP estimate alongside PCE — growth revision vs the inflation print decides which half of the stagflation mix dominates into year-end.",
+      "if_beat": "Stronger: USD supported.",
+      "if_miss": "Weaker: USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "BEA release schedule via value.today",
+          "url": "https://www.value.today/economy/usa/calendar"
+        }
+      ]
+    },
+    {
+      "id": "us-durable-202611",
+      "ts": "2026-12-23T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "growth",
+      "title": "US durable goods orders (Nov) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "+0.2% (Oct)",
+      "better": null,
+      "why": "Advance durables with PCE/GDP — factory orders after Philly Fed stalled at 2.3.",
+      "if_beat": "Stronger: USD supported.",
+      "if_miss": "Weaker: USD offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "Census schedule via wallstreetlesson",
+          "url": "https://wallstreetlesson.com/economic-calendar"
         }
       ]
     }
