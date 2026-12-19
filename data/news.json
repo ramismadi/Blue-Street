@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-19T01:50:00Z",
+  "updated": "2026-12-19T03:55:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-18T23:50:00Z",
-      "text": "The US dollar rose against all seven other major currencies in the week to Friday, December 18, its eighth straight weekly gain, as New York Fed head John Williams backed somewhat higher rates. A White House report on Fed Governor Lisa Cook, which could lead to her removal, is the main risk to that support."
+      "ts": "2026-12-19T03:55:00Z",
+      "text": "The US dollar rose against all seven other major currencies in the week to Friday, December 18, its eighth straight weekly gain, as Fed officials backed somewhat higher rates. The main risk is political: President Trump said the same day he would like to fire Fed Governor Lisa Cook, which raises doubts about the Fed's independence."
     },
     "EUR": {
       "lean": "mixed",
@@ -29,8 +29,8 @@
     },
     "CAD": {
       "lean": "bearish",
-      "ts": "2026-12-18T19:55:00Z",
-      "text": "Canadian shop sales fell 1.0% in October, less than feared, and the Bank of Canada is expected to pause at 2.75% while the Fed keeps raising, so the Canadian dollar stays near its weakest in 21 months, helped only by higher oil prices. The US ambassador said on Thursday, December 17 that Trump's threatened 50% tariff on Canadian cars from January 1, 2027 could be delayed if talks progress, which would ease one risk."
+      "ts": "2026-12-19T03:55:00Z",
+      "text": "The Canadian dollar sits near its weakest in 21 months, as the Bank of Canada is expected to pause at 2.75% while the Fed keeps raising, with higher oil its main help. Prime Minister Mark Carney said on Friday, December 18 that a deal to cut US tariffs is close, which would ease the threat of a 50% US car tariff from January 1, 2027."
     },
     "AUD": {
       "lean": "bearish",
@@ -54,6 +54,66 @@
     }
   },
   "items": [
+    {
+      "id": "marketscreener-reuters-trump-would-like-to-fire-cook-20261218",
+      "ts": "2026-12-18T21:22:16Z",
+      "source": "Reuters via MarketScreener",
+      "url": "https://www.marketscreener.com/news/trump-says-he-would-like-to-fire-fed-s-lisa-cook-ce7850d2dd89f324",
+      "image": null,
+      "headline": "President Trump says he would like to fire Fed Governor Lisa Cook",
+      "story": "fed-independence",
+      "story_title": "The White House push to remove Fed Governor Lisa Cook",
+      "pillar": "policy",
+      "summary": "President Donald Trump said on Friday, December 18 that he would like to fire Lisa Cook, one of the Federal Reserve's seven governors. Hours earlier his top economic adviser, Kevin Hassett, said a White House report on her would reach Trump soon.",
+      "beats": {
+        "was": "Trump first tried to fire Cook in August 2025 over claims about her mortgage papers, which she denies, and she sued to keep her seat. In June 2026 the Supreme Court kept her in place until she got notice and a chance to respond, and a White House panel held a hearing on Monday, December 14 that she did not attend.",
+        "happened": "Asked about Cook on Friday, December 18, Trump said he would like to remove her. No firing has been announced, and the panel's report has not yet been made public.",
+        "means": "The president's own words make a second attempt to remove Cook more likely once the report lands. Her lawyers would be expected to go back to court, and a fight over firing a Fed governor raises questions about how free the Fed is to set rates without political pressure.",
+        "fx": "Markets had closed for the week, so there was little reaction. Doubts about the Fed's independence tend to weigh on the US dollar and help gold."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Open talk of firing a Fed governor can raise doubts about the Fed's freedom from politics."
+        },
+        {
+          "ccy": "XAU",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Worries about the Fed's independence can draw buyers to gold."
+        }
+      ],
+      "watch": "Whether Trump moves to fire Cook after reading the panel's report, and any new court challenge from her lawyers."
+    },
+    {
+      "id": "investing-reuters-carney-nearing-tariff-deal-20261218",
+      "date": "2026-12-18",
+      "source": "Investing.com (Reuters)",
+      "url": "https://www.investing.com/news/economy-news/canada-nearing-tariff-reduction-deal-with-us-carney-says-5096051",
+      "image": "https://content-media.investing.com/news/moved_LYNXMPEM751L5_1200_L.jpg",
+      "headline": "Canadian Prime Minister Mark Carney says a deal to cut US tariffs is close, with talks to go on over the holidays",
+      "story": "canada-us-trade",
+      "story_title": "Canada and US trade talks before the January 1 car tariff",
+      "pillar": "terms",
+      "summary": "Mark Carney, Canada's prime minister, told the public broadcaster CBC on Friday, December 18 that Canada is close to a deal with the US to lower tariffs, though some issues are still open. He expects talks to carry on through the holidays.",
+      "beats": {
+        "was": "In August President Trump threatened to raise US tariffs on Canadian cars, trucks and car parts to 50% from January 1, 2027. The US buys most of what Canada exports, and the US ambassador said on Thursday, December 17 the deadline could slip if talks make progress.",
+        "happened": "Carney said talks are nearing a deal but gave no new tariff rates, and no agreement has been announced. Canada wants relief for cars, steel and aluminum.",
+        "means": "With less than two weeks to the car tariff deadline, both sides now sound closer to a deal or a delay. That lowers, but does not remove, the risk of a heavy blow to one of Canada's biggest export industries.",
+        "fx": "Markets were shut for the weekend when he spoke. A deal would ease one weight on the Canadian dollar, which is near its weakest in 21 months against the US dollar, while a collapse in talks would add to it."
+      },
+      "impact": [
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Talk of a near deal eases the threat of a 50% US car tariff, but nothing is signed."
+        }
+      ],
+      "watch": "Any signed deal or delay before January 1, 2027, and whether Trump issues an order for the 50% car tariff."
+    },
     {
       "id": "babypips-weekly-recap-dollar-best-pound-worst-20261218",
       "ts": "2026-12-18T23:07:00Z",
@@ -1078,72 +1138,6 @@
       "watch": "Germany's flash business surveys for January 2027, and euro area inflation in early January."
     },
     {
-      "id": "baltimorechronicle-gold-rebounds-3680-20261217",
-      "ts": "2026-12-17T08:45:00Z",
-      "source": "Baltimore Chronicle",
-      "url": "https://baltimorechronicle.com/finances/gold-price-today-december-17-2026-bullion-rebounds-as-us-dollar-retreats-from-21-month-high/",
-      "image": "https://baltimorechronicle.com/wp-content/uploads/2026/12/photo_5269433287875174574_w.jpg",
-      "headline": "Gold bounces to about $3,680 as the dollar slips from a 21-month high",
-      "story": "gold-rates",
-      "story_title": "Gold and higher US rates",
-      "pillar": "policy",
-      "summary": "Gold rose about 0.6% to near $3,680 an ounce on Thursday, December 17, a day after briefly dropping below $3,630, as the US dollar eased from its highest level since March 2025.",
-      "beats": {
-        "was": "Gold fell about 1.8% on Wednesday, December 16 to a two-week low, because the Fed raised its rate to 4.00–4.25% on December 9 and markets see about an 83% chance of another rise in January 2027. Higher rates hurt gold, which pays no interest.",
-        "happened": "The dollar pulled back ahead of rate decisions in the UK and the euro area, and buyers returned after the sell-off. Silver rose about 2% to roughly $43.",
-        "means": "A bounce after a sharp fall, helped mostly by a softer dollar. It doesn't change the bigger pressure from rising US rates.",
-        "fx": "A small lift for gold. If the dollar keeps easing after the European rate decisions, gold could hold the gain."
-      },
-      "impact": [
-        {
-          "ccy": "XAU",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A softer dollar and Gulf attacks bring buyers back after a drop."
-        }
-      ],
-      "watch": "The weekly US jobless claims on Thursday, December 17, and the Fed's preferred inflation gauge in late December."
-    },
-    {
-      "id": "thenational-oil-second-day-basra-tankers-20261217",
-      "ts": "2026-12-17T05:50:28Z",
-      "source": "The National",
-      "url": "https://www.thenationalnews.com/business/energy/2026/12/17/oil-prices-climb-for-a-second-day-as-tanker-attacks-spread-across-the-gulf/",
-      "image": "https://www.thenationalnews.com/resizer/v2/VKRIPWY4DCQHZ3XNJDRCOYB74E.jpg",
-      "headline": "Oil climbs for a second day to about $88 as attacks on tankers spread across the Gulf",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "commodities",
-      "summary": "Brent crude rose about 2% to roughly $88 a barrel early on Thursday, December 17, about 5.5% above its level two days earlier, after drones hit two tankers loading near Iraq's Basra oil port and a third tanker carrying Iraqi oil further out to sea.",
-      "beats": {
-        "was": "The US and Iran are at war, and the US Navy is blocking Iranian shipping. Brent had fallen to a four-month low near $83 earlier in the week as worries about too much oil in 2027 outweighed the fighting, and the US military said on Sunday, December 13 that the main routes through the Strait of Hormuz were cleared of mines.",
-        "happened": "Drones struck two tankers loading near Basra in southern Iraq, and a third tanker with Iraqi crude was hit more than 100 nautical miles from the port. This came on top of a tanker struck off Saudi Arabia, a tanker that sank near Djibouti, and Iran's Revolutionary Guards saying four tankers were burning near Hormuz. Iraq called the attacks a serious breach of its sovereignty.",
-        "means": "Attacks are now reaching ships at loading ports, not just in the narrow strait, which raises shipping and insurance costs for Gulf oil. A drop in US crude stocks reported on Wednesday, December 16 added to the lift.",
-        "fx": "Dearer oil helps the Canadian dollar a little and hurts big importers like Japan, whose yen is already near where Japan stepped in to buy it in July. Oil is still well below its 2026 peak of about $118 in late April."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 2,
-          "why": "Attacks on tankers at Iraqi and Saudi loading points threaten Gulf supply."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Canada sells oil abroad, so higher prices bring in more money."
-        },
-        {
-          "ccy": "JPY",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Japan buys nearly all its oil abroad, so a bigger fuel bill weighs on the yen."
-        }
-      ],
-      "watch": "Whether attacks reach more loading ports, and the weekly US crude stock figures on Wednesday, December 23."
-    },
-    {
       "id": "brecorder-reuters-drones-hit-three-tankers-fujairah-20261217",
       "ts": "2026-12-17T05:08:00Z",
       "source": "Business Recorder (Reuters)",
@@ -1235,33 +1229,6 @@
         }
       ],
       "watch": "Australia's December jobs figures in mid-January 2027, and the Reserve Bank's first decision of 2027."
-    },
-    {
-      "id": "tilt-goolsbee-ai-investment-tech-prices-20261217",
-      "date": "2026-12-17",
-      "source": "Tilt",
-      "url": "https://tilt.now/news/story/2026-12-17-chicago-feds-goolsbee-says-ai-investment-is-pushing-tech-azlxvn548zt8o411a590spdau",
-      "image": null,
-      "headline": "Chicago Fed's Goolsbee says spending on AI is pushing up the price of tech goods",
-      "story": "fed-december",
-      "story_title": "The Fed's December decision",
-      "pillar": "policy",
-      "summary": "Austan Goolsbee, head of the Chicago Federal Reserve, said on Thursday, December 17 that heavy spending on artificial intelligence is raising the cost of technology goods, and that inflation will decide how fast the Fed keeps raising rates.",
-      "beats": {
-        "was": "The Fed raised its rate for the second time in 2026 at its December meeting and its officials pencilled in at least two more rises in 2027, because inflation has stayed high since the war with Iran pushed up energy prices.",
-        "happened": "Goolsbee said the pressure on prices may be moving from supply problems, like dearer oil, toward too much demand, with AI investment lifting tech prices. He called the jobs market fairly steady, with little hiring and few layoffs, and said the Fed should follow the figures rather than promise a set path.",
-        "means": "If inflation comes more from strong demand than from a one-off oil shock, it is harder to wait out, which supports the case for further Fed rises. He did not add anything new about timing.",
-        "fx": "Mild support for the US dollar, since it backs the idea that US rates keep rising while other central banks slow down."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "A Fed official sees demand-driven inflation, backing more rate rises, but no new timing."
-        }
-      ],
-      "watch": "US inflation figures for December in mid-January and the Fed's next decision on Wednesday, January 27, 2027, where markets put about an 83% chance on a rise."
     },
     {
       "id": "tradingpedia-franc-steadies-20-month-low-20261217",
