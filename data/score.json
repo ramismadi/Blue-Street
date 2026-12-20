@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-20T06:45:36.118Z",
+ "updated": "2026-12-20T12:42:20.369Z",
  "as_of": "2026-12-20",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -38,7 +38,7 @@
   "tot"
  ],
  "inputs": {
-  "vix": true,
+  "vix": false,
   "brent": true,
   "inflation": [
    "EUR",
@@ -52,12 +52,12 @@
   ],
   "aus_export_prices": true,
   "yields": [
-   "USD",
    "EUR",
    "JPY",
    "CAD",
    "AUD",
-   "GBP"
+   "GBP",
+   "USD"
   ],
   "yields_monthly": [
    "CHF"
@@ -101,14 +101,6 @@
      "measured": true,
      "why": "Recent US data has been mixed, with 3 of the last 6 releases beating forecasts, so growth gives the dollar no clear push.",
      "counted": true,
-     "tested": false,
-     "points": 0
-    },
-    "risk": {
-     "value": 0.46,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to park money in the dollar as a safe place, which helps it at first.",
-     "counted": false,
      "tested": false,
      "points": 0
     },
@@ -168,14 +160,6 @@
      "tested": false,
      "points": -1.5
     },
-    "risk": {
-     "value": 0,
-     "measured": true,
-     "why": "Markets are more nervous than usual. The euro is neither a safe place nor a bet on global growth, so it is barely affected.",
-     "counted": false,
-     "tested": false,
-     "points": 0
-    },
     "tot": {
      "value": 1,
      "measured": true,
@@ -231,14 +215,6 @@
      "counted": true,
      "tested": false,
      "points": -1.2
-    },
-    "risk": {
-     "value": -0.23,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to pull money from the pound, which is tied to global growth, so it usually suffers at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
     },
     "tot": {
      "value": 0,
@@ -296,14 +272,6 @@
      "tested": false,
      "points": -0.9
     },
-    "risk": {
-     "value": 0.92,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to park money in the yen as a safe place, which helps it at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
-    },
     "tot": {
      "value": 2,
      "measured": true,
@@ -359,14 +327,6 @@
      "counted": true,
      "tested": false,
      "points": -0.9
-    },
-    "risk": {
-     "value": 0.92,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to park money in the franc as a safe place, which helps it at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
     },
     "tot": {
      "value": 0,
@@ -424,14 +384,6 @@
      "tested": false,
      "points": 0.3
     },
-    "risk": {
-     "value": -0.46,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to pull money from the Canadian dollar, which is tied to global growth, so it usually suffers at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
-    },
     "tot": {
      "value": -2,
      "measured": true,
@@ -488,14 +440,6 @@
      "tested": false,
      "points": -0.3
     },
-    "risk": {
-     "value": -0.92,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to pull money from the Australian dollar, which is tied to global growth, so it usually suffers at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
-    },
     "tot": {
      "value": -1.03,
      "measured": true,
@@ -551,14 +495,6 @@
      "counted": true,
      "tested": false,
      "points": 0.6
-    },
-    "risk": {
-     "value": -0.92,
-     "measured": true,
-     "why": "Markets are more nervous than usual. Investors tend to pull money from the New Zealand dollar, which is tied to global growth, so it usually suffers at first.",
-     "counted": false,
-     "tested": false,
-     "points": 0
     },
     "tot": {
      "value": 0,
