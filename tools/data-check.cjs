@@ -54,7 +54,12 @@ if (d.words) {
   const w = d.words;
   words('words.story.headline', (w.story || {}).headline);
   const hl = String((w.story || {}).headline || '');
-  if ((hl.match(/[.!?](\s|$)/g) || []).length > 2) warns.push('words.story.headline: more than two sentences');
+  /* Today's read is one newspaper headline (Rami, 2026-12-21; rules in COLLAB.md). */
+  const hw = hl.trim().split(/\s+/).filter(Boolean).length, bad = m => warns.push('words.story.headline: ' + m + ' — "' + hl.slice(0, 90) + '"');
+  if (hw > 16) bad(hw + ' words, a headline is 8 to 14');
+  if (/[.!]$/.test(hl.trim()) || /[.!?]\s+[A-Z]/.test(hl.replace(/\b[A-Z]\.[A-Z]\./g, ''))) bad('written as sentences, write one headline with no full stop');
+  if (/[()]/.test(hl)) bad('has parentheses');
+  if (/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) \d{1,2}\b/.test(hl)) bad('has a date, which is already printed above it');
   Object.entries(((w.engine || {}).reads) || {}).forEach(([k, v]) => words('words.engine.' + k, v));
   Object.entries(((w.banks || {}).banks) || {}).forEach(([k, b]) => ['summary', 'priced', 'why', 'watch'].forEach(f => { words('words.banks.' + k + '.' + f, b[f]); hidden('words.banks.' + k + '.' + f, b[f]); }));
   Object.entries(((w.currencies || {}).currencies) || {}).forEach(([k, c]) => {
