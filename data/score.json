@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-21T13:37:55.782Z",
+ "updated": "2026-12-21T15:34:36.392Z",
  "as_of": "2026-12-21",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -38,7 +38,7 @@
   "tot"
  ],
  "inputs": {
-  "vix": false,
+  "vix": true,
   "brent": true,
   "inflation": [
    "EUR",
@@ -52,12 +52,12 @@
   ],
   "aus_export_prices": true,
   "yields": [
+   "USD",
+   "EUR",
    "JPY",
    "CAD",
    "AUD",
-   "GBP",
-   "USD",
-   "EUR"
+   "GBP"
   ],
   "yields_monthly": [
    "CHF"
@@ -104,6 +104,14 @@
      "tested": false,
      "points": 0
     },
+    "risk": {
+     "value": -0.04,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the dollar either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
+    },
     "tot": {
      "value": 0,
      "measured": false,
@@ -131,18 +139,18 @@
    }
   },
   "EUR": {
-   "points": -2.3,
-   "score": -24,
-   "tested_score": 6,
+   "points": -1.9,
+   "score": -20,
+   "tested_score": 3,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.36,
+     "value": -0.44,
      "measured": true,
      "why": "The European Central Bank's interest rate is among the lowest of the eight, and euro-area bond yields sit nearer the middle, so holding the euro pays a bit less than average.",
      "counted": true,
      "tested": true,
-     "points": -0.6
+     "points": -0.8
     },
     "inflation": {
      "value": 0.66,
@@ -153,12 +161,20 @@
      "points": 0.4
     },
     "growth": {
-     "value": -1.67,
+     "value": -1,
      "measured": true,
-     "why": "The euro-area economy has been weaker than expected: 5 of its last 6 releases missed forecasts. That weighs on the euro.",
+     "why": "The euro-area economy has been weaker than expected: 4 of its last 6 releases missed forecasts. That weighs on the euro.",
      "counted": true,
      "tested": false,
-     "points": -1.5
+     "points": -0.9
+    },
+    "risk": {
+     "value": 0,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the euro either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
     },
     "tot": {
      "value": 1,
@@ -187,18 +203,18 @@
    }
   },
   "GBP": {
-   "points": 1.7,
-   "score": 18,
-   "tested_score": 51,
+   "points": 1.6,
+   "score": 16,
+   "tested_score": 49,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.65,
+     "value": 1.57,
      "measured": true,
      "why": "The Bank of England's interest rate is among the highest of the eight, so holding the pound pays more than most. That draws money in. UK yields have slipped behind the others this month.",
      "counted": true,
      "tested": true,
-     "points": 2.9
+     "points": 2.8
     },
     "inflation": {
      "value": 0.15,
@@ -215,6 +231,14 @@
      "counted": true,
      "tested": false,
      "points": -1.2
+    },
+    "risk": {
+     "value": 0.02,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the pound either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
     },
     "tot": {
      "value": 0,
@@ -243,18 +267,18 @@
    }
   },
   "JPY": {
-   "points": -4,
-   "score": -40,
-   "tested_score": -54,
+   "points": -4.2,
+   "score": -41,
+   "tested_score": -57,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -1.84,
+     "value": -1.92,
      "measured": true,
      "why": "The Bank of Japan's interest rate is among the lowest of the eight, so holding the yen pays less than most. Money tends to go elsewhere. Japanese yields have risen faster than the others this month.",
      "counted": true,
      "tested": true,
-     "points": -3.2
+     "points": -3.4
     },
     "inflation": {
      "value": -1.92,
@@ -271,6 +295,14 @@
      "counted": true,
      "tested": false,
      "points": -0.9
+    },
+    "risk": {
+     "value": -0.09,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the yen either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
     },
     "tot": {
      "value": 2,
@@ -328,6 +360,14 @@
      "tested": false,
      "points": -0.9
     },
+    "risk": {
+     "value": -0.09,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the franc either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
+    },
     "tot": {
      "value": 0,
      "measured": false,
@@ -384,6 +424,14 @@
      "tested": false,
      "points": 0.3
     },
+    "risk": {
+     "value": 0.04,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the Canadian dollar either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
+    },
     "tot": {
      "value": -2,
      "measured": true,
@@ -411,18 +459,18 @@
    }
   },
   "AUD": {
-   "points": 2.4,
-   "score": 24,
-   "tested_score": 45,
+   "points": 2.3,
+   "score": 23,
+   "tested_score": 43,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": 1.89,
+     "value": 1.81,
      "measured": true,
      "why": "The Reserve Bank of Australia's interest rate is the highest of the eight, so holding the Australian dollar pays more than most. That draws money in.",
      "counted": true,
      "tested": true,
-     "points": 3.3
+     "points": 3.2
     },
     "inflation": {
      "value": -0.15,
@@ -439,6 +487,14 @@
      "counted": true,
      "tested": false,
      "points": -0.3
+    },
+    "risk": {
+     "value": 0.09,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the Australian dollar either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
     },
     "tot": {
      "value": -1.03,
@@ -495,6 +551,14 @@
      "counted": true,
      "tested": false,
      "points": 0.6
+    },
+    "risk": {
+     "value": 0.09,
+     "measured": true,
+     "why": "Market mood is close to normal, so it is not pushing the New Zealand dollar either way.",
+     "counted": false,
+     "tested": false,
+     "points": 0
     },
     "tot": {
      "value": 0,
@@ -1663,32 +1727,32 @@
    "date": "2026-12-21",
    "points": {
     "USD": 2.2,
-    "EUR": -2.3,
-    "GBP": 1.7,
-    "JPY": -4,
+    "EUR": -1.9,
+    "GBP": 1.6,
+    "JPY": -4.2,
     "CHF": -5.2,
     "CAD": -1.3,
-    "AUD": 2.4,
+    "AUD": 2.3,
     "NZD": 0.9
    },
    "scores": {
     "USD": 24,
-    "EUR": -24,
-    "GBP": 18,
-    "JPY": -40,
+    "EUR": -20,
+    "GBP": 16,
+    "JPY": -41,
     "CHF": -54,
     "CAD": -14,
-    "AUD": 24,
+    "AUD": 23,
     "NZD": 9
    },
    "tested": {
     "USD": 60,
-    "EUR": 6,
-    "GBP": 51,
-    "JPY": -54,
+    "EUR": 3,
+    "GBP": 49,
+    "JPY": -57,
     "CHF": -74,
     "CAD": -28,
-    "AUD": 45,
+    "AUD": 43,
     "NZD": 8
    }
   }
