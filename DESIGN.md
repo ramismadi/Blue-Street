@@ -167,9 +167,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     word for word. Driver lessons keep their hub layout, but How it works
     (the sections, as steps) now sits right under the header, above Today
     (the `engine.json` read), and they end with Next lesson too.
-  - **Alive hub (Rami, 2026-12-21).** Ideas from Brilliant (try a picture
-    before reading: the money-flow scene sits above "Start with lesson 1" in
-    `#learn-hero`), Duolingo (a winding path of round stops) and Khan (a
+  - **Alive hub (Rami, 2026-12-21).** Ideas from Duolingo (a winding path of round stops) and Khan (a
     picture per unit). Stops zigzag by `--zz` (classes `z0/z1/z2`, pattern
     0,1,2,1). `unitIcon(n)` draws each unit's small picture (seesaw, dial,
     bars, umbrella, barrel, curve, stack, pieces); its WAAPI loops play only
@@ -180,6 +178,14 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     reaches. Nothing is stored. Reduced motion: no loops, the line fully
     drawn, every stop lit. Lesson stills as thumbnails were tried and read as
     clutter, so lessons are numbered stones.
+  - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
+    screen, swipe left for the next lesson in course order and right for the
+    one before (`initLessonSwipe`; the page follows the finger, then slides
+    out; swipes that start at the screen edge or inside a sideways-scrolling
+    row are left alone). On a desktop (fine pointer, 900px+), round arrows
+    sit beside the lesson, mid-screen (`syncLessonArrows`; hovering shows
+    the lesson's title), and the left and right arrow keys do the same. No
+    drawing sits on the hub: pictures belong to their lessons.
   - **Never a dead end, never lost (Rami, 2026-12-21, step 2).** Every
     lesson ends in a card: "Next lesson" (or "Next: Unit N, title" when the
     unit changes), and the last written lesson's card leads "Back to the

@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '168';
+  var ASSET_VERSION = '169';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -741,6 +741,7 @@
     if (backY) setTimeout(function () { window.scrollTo(0, backY); }, 60);
     if (tab === 'learn') learnScrollBack();
     syncReturnPill();
+    syncLessonArrows();
     // Returning to a view at scroll 0 fires no scroll event: reveal now.
     measureScenes();
     queueScroll();
@@ -5630,8 +5631,6 @@
     if (!ol) return;
     var start = $('#learn-start'), first = courseOrder()[0];
     if (start && first) start.href = '#learn/' + encodeURIComponent(first);
-    var hero = $('#learn-hero');
-    if (hero && !hero.firstChild && SCENES['money-flow']) hero.appendChild(SCENES['money-flow']());
     if (course.built !== learn.data) {
       course.built = learn.data;
       ol.textContent = '';
@@ -5826,7 +5825,7 @@
       if (!a) return;
       var cur = courseLessonId();
       if (a.matches('.learn-return')) { if (course.ret) course.restoreY = course.ret.y; course.ret = null; return; }
-      if (a.matches('.lesson-next, #learn-start, .lc-lesson, .lc-dot')) { course.ret = null; return; }
+      if (a.matches('.lesson-next, #learn-start, .lc-lesson, .lc-dot, .lesson-arrow')) { course.ret = null; return; }
       if (a.classList.contains('learn-back')) {
         var u = cur && courseUnitOf(cur);
         if (u) { course.open[u.n] = true; course.focusUnit = u.n; }
@@ -5884,11 +5883,137 @@
     }
   }
   function slideLessonIn(root) {
+    syncLessonArrows();   // the lesson may have rendered after its data arrived
     if (!course.slide) return;
     course.slide = false;
+    var dir = course.slideDir || 1;
+    course.slideDir = 1;
     if (calm() || !root.animate) return;
-    root.animate([{ transform: 'translateX(56px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+    root.animate([{ transform: 'translateX(' + (56 * dir) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  /* Moving between lessons without scrolling to the end (Rami, 2026-12-21):
+     swipe left for the next lesson and right for the one before on a touch
+     screen; on a desktop, arrows beside the lesson and the arrow keys. */
+  function coursePrev(id) {
+    var o = courseOrder(), i = o.indexOf(id);
+    return i > 0 ? learn.byId[o[i - 1]] : null;
+  }
+  function goLesson(l, dir) {
+    if (!l) return;
+    course.slide = true;
+    course.slideDir = dir;
+    course.ret = null;
+    location.hash = '#learn/' + encodeURIComponent(l.id);
+  }
+  var arrows = null;
+  function placeArrows() {
+    if (!arrows || arrows.hidden) return;
+    var body = $('#learn-body'), box = body && (body.firstElementChild || body);
+    if (!box) return;
+    var r = box.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    var room = Math.min(r.left, W - r.right);
+    var gap = room >= 76 ? Math.min(room - 60, 28) : 12;
+    arrows.prev.style.left = Math.max(12, r.left - gap - 52) + 'px';
+    arrows.next.style.left = Math.min(W - 64, r.right + gap) + 'px';
+  }
+  function syncLessonArrows() {
+    var id = courseLessonId();
+    if (!arrows) {
+      arrows = { prev: el('a', 'lesson-arrow prev'), next: el('a', 'lesson-arrow next') };
+      [['prev', -1], ['next', 1]].forEach(function (d) {
+        var a = arrows[d[0]];
+        var ic = el('span', 'la-ic');
+        ic.setAttribute('aria-hidden', 'true');
+        a.appendChild(ic);
+        a.appendChild(el('span', 'la-t'));
+        a.addEventListener('click', function () { course.slide = true; course.slideDir = d[1]; });
+        document.body.appendChild(a);
+      });
+      window.addEventListener('resize', placeArrows);
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || (t.closest && t.closest('.t-strip, [role="tablist"], .gl-pop')))) return;
+        var cur = courseLessonId();
+        if (!cur) return;
+        var l = e.key === 'ArrowRight' ? courseNext(cur) : coursePrev(cur);
+        if (!l) return;
+        e.preventDefault();
+        goLesson(l, e.key === 'ArrowRight' ? 1 : -1);
+      });
+      initLessonSwipe();
+    }
+    var pv = id && coursePrev(id), nx = id && courseNext(id);
+    [['prev', pv, 'Previous lesson: '], ['next', nx, 'Next lesson: ']].forEach(function (d) {
+      var a = arrows[d[0]], l = d[1];
+      a.hidden = !l;
+      if (!l) return;
+      a.href = '#learn/' + encodeURIComponent(l.id);
+      a.setAttribute('aria-label', d[2] + l.title);
+      a.querySelector('.la-t').textContent = l.title;
+    });
+    arrows.hidden = !id;
+    if (id) requestAnimationFrame(placeArrows);
+  }
+  function initLessonSwipe() {
+    var body = $('#learn-body');
+    if (!body || !('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
+    var g = null;
+    function scrollsSideways(n) {
+      for (; n && n !== body; n = n.parentElement) {
+        if (n.scrollWidth > n.clientWidth + 2) {
+          var ox = getComputedStyle(n).overflowX;
+          if (ox === 'auto' || ox === 'scroll') return true;
+        }
+      }
+      return false;
+    }
+    body.addEventListener('touchstart', function (e) {
+      g = null;
+      if (e.touches.length !== 1 || !courseLessonId()) return;
+      var t = e.touches[0], W = window.innerWidth;
+      if (t.clientX < 24 || t.clientX > W - 24) return;   // leave the edges to the browser's own back swipe
+      if (scrollsSideways(e.target) || (e.target.closest && e.target.closest('input, textarea, select'))) return;
+      g = { x: t.clientX, y: t.clientY, dx: 0, mode: null, root: body.firstElementChild };
+    }, { passive: true });
+    body.addEventListener('touchmove', function (e) {
+      if (!g) return;
+      var t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.mode) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        g.mode = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'x' : 'y';
+      }
+      if (g.mode !== 'x') return;
+      g.dx = dx;
+      var cur = courseLessonId(), has = dx < 0 ? courseNext(cur) : coursePrev(cur);
+      var shift = has ? dx * 0.55 : dx * 0.18;   // a soft pull where there is nothing to go to
+      if (g.root && !calm()) {
+        g.root.style.transition = 'none';
+        g.root.style.transform = 'translateX(' + shift + 'px)';
+        g.root.style.opacity = String(1 - Math.min(0.35, Math.abs(shift) / 600));
+      }
+    }, { passive: true });
+    function end() {
+      if (!g) return;
+      var cur = courseLessonId(), d = g.dx, root = g.root, mode = g.mode;
+      g = null;
+      var l = mode === 'x' && Math.abs(d) > 70 ? (d < 0 ? courseNext(cur) : coursePrev(cur)) : null;
+      if (!root) return;
+      if (l) {
+        root.style.transition = 'transform 0.16s ease-in, opacity 0.16s ease-in';
+        root.style.transform = 'translateX(' + (d < 0 ? -80 : 80) + 'px)';
+        root.style.opacity = '0';
+        setTimeout(function () { root.style.transition = root.style.transform = root.style.opacity = ''; goLesson(l, d < 0 ? 1 : -1); }, calm() ? 0 : 150);
+        return;
+      }
+      root.style.transition = 'transform 0.25s cubic-bezier(.2,.7,.2,1), opacity 0.25s ease';
+      root.style.transform = '';
+      root.style.opacity = '';
+    }
+    body.addEventListener('touchend', end, { passive: true });
+    body.addEventListener('touchcancel', end, { passive: true });
   }
 
   /* ---- Scenes: small SVG pictures that teach by moving. Each plays while
