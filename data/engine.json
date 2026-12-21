@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-21T07:56:00-06:00",
+ "updated": "2026-12-21T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan hike 83.8% (CME via Reuters); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~83%; BoJ 1.50%, next move Mar/Apr; China 1Y 3.00% held",
-   "read": "The Fed looks likely to hike again in January, while Europe and Japan have just hiked and are in no hurry to go again. That keeps US rates well above most others and supports the dollar.",
+   "figure": "Fed Jan hike ~83% (CME FedWatch); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~83%; BoJ 1.50%, next move Mar/Apr; US 2Y 4.852%",
+   "read": "The Fed looks likely to hike again in January, while Europe and Japan have just hiked and seem in no hurry to go again. That keeps US rates well above most others, which supports the dollar even on days when it slips.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 21)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 21 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
+     "label": "Blue Street calendar (Hercules, Dec 21): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Reuters via Business Recorder (Dec 21): dollar retreats from highs as traders prepare for holidays",
-     "url": "https://www.brecorder.com/news/40454581/dollar-retreats-from-highs-as-traders-prepare-to-stand-down-for-holidays"
+     "label": "Blue Street market levels (Hercules, New York close, Mon Dec 21, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Australia private credit Nov +0.6% (fcst +0.4%); CBI retail Dec −16; US Q3 GDP third estimate fcst 4.3%",
-   "read": "Australian lending grew faster than expected, while a UK retail survey showed shop sales falling in December. US growth figures and spending come on Wednesday.",
+   "figure": "Euro-area consumer confidence Dec −16.1 (fcst −17.0); Australia private credit Nov +0.6% (fcst +0.4%); CBI retail Dec −16; US Q3 GDP third estimate fcst 4.3%",
+   "read": "Euro-area households are a little less gloomy and Australian lending is growing faster than expected, which gives both currencies mild support. UK shop sales fell in December, a small weight on the pound. US growth figures come on Wednesday, December 23.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 21): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 21): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street news read (Dec 21): Santos Pereira, CBI retail survey, Sakurai, Iran",
+     "label": "Blue Street news read (Dec 21): shares, yields, car tariff, Japan's budget, UK shops",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
@@ -41,14 +41,14 @@
    "id": "inflation",
    "title": "Inflation",
    "figure": "US core PCE Nov fcst +0.2% m/m, 3.3% y/y; headline fcst 0.0% m/m, 3.7% y/y; Tokyo core CPI Dec fcst 3.2%",
-   "read": "US inflation (PCE) for November comes on Wednesday, December 23. A firm reading would back a January Fed hike and help the dollar, and a soft one would ease that pressure.",
+   "read": "US inflation (PCE) for November comes on Wednesday, December 23. A firm reading would back a January Fed hike and help the dollar, and a soft one would ease that pressure. Oil above $90 keeps the risk of higher prices alive.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
+     "label": "Blue Street calendar (Hercules, Dec 21): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 21)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 21 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
@@ -56,31 +56,35 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Two ships hit in Hormuz Dec 20 (UKMTO); Basra loading paused (one source); S&P futures +0.5%",
-   "read": "Weekend attacks on ships in the Gulf and on Saudi sites lifted oil and the dollar only briefly, because no loss of supply was confirmed. Rising US stock futures point to calmer markets before Christmas, though thin trading can make moves bigger.",
+   "figure": "S&P 500 +0.66% at the close, fourth gain in a row; third ship hit in under a day, off Sohar (UKMTO); USD/CHF 0.8665",
+   "read": "US and European shares rose, so investors had less need for the dollar as a safe place, and the Aussie and the loonie gained. More ships were attacked near the Gulf, but markets stayed calm because no lasting loss of oil supply was confirmed. Holiday trading is thin, which can make moves bigger.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 20-21): Gulf attacks, China lending rates, oil and the dollar",
+     "label": "Canada News Media (Dec 21): closing levels for US and Canadian shares",
+     "url": "https://canadanewsmedia.ca/tsx-closes-up-177-points-for-fourth-straight-gain"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 20-21): Gulf attacks, oil and gold settlements, Canadian dollar, euro-area confidence",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street news read (Dec 21): Santos Pereira, CBI retail survey, Sakurai, Iran",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Reuters and Investing.com via PrimeXBT (Dec 21): dollar dips as stocks rally, euro bounces from 21-month low",
+     "url": "https://primexbt.com/news/dollar-dips-as-stocks-rally-euro-bounces-from-21-month-low/"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.27 (+0.3%, high ~$90.84); WTI Feb ~$80.99; gold ~$3,636 (−0.6%)",
-   "read": "Oil spiked early on Monday, then gave back most of the gain, which leaves the Canadian dollar with only a small lift. Gold slipped as Gulf fears faded.",
+   "figure": "Brent settled $90.61 (+0.7%); WTI Feb $81.67 (+1.2%); gold ~$3,620 (−1.0%)",
+   "read": "Oil held its gains after more attacks on ships, which helped lift the Canadian dollar to a one-week high. Costly oil works against Japan and the euro area, which buy most of theirs abroad. Gold fell as US yields rose.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Mon Dec 21, about 7:35 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close, Mon Dec 21, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 20-21): Gulf attacks, China lending rates, oil and the dollar",
+     "label": "Blue Street breaking watch (Hercules, Dec 20-21): Gulf attacks, oil and gold settlements, Canadian dollar, euro-area confidence",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -92,7 +96,7 @@
    "read": "Hedge funds lean against the euro, the pound, the franc, the Canadian dollar and the kiwi, and toward the Aussie and the yen, with no strong bet on the dollar. Their bet against US crude is near its largest since 2015, so oil can jump fast if Gulf supply is lost.",
    "sources": [
     {
-     "label": "Blue Street positioning (CFTC report of Dec 16, read Dec 19)",
+     "label": "Blue Street positioning (CFTC report of Dec 16)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
     }
    ]
@@ -100,16 +104,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US current account Q3 −$361.4B, 4.4% of GDP; US 10-year 4.98%",
-   "read": "The US borrows heavily from the rest of the world on top of large budget deficits, and France's debts worry investors in Europe. Both are slow weights on the dollar and the euro that matter more over months than weeks.",
+   "figure": "US 10-year 5.011%, back above 5%; Japan reported to plan over ¥150 trillion across two budgets (TBS, not official)",
+   "read": "The US borrows heavily to cover large budget deficits, and long-term yields back above 5% make that debt costlier. France's debts worry investors in Europe, and Japan is reported to be planning more spending. These are slow weights on the dollar, the euro and the yen that matter more over months than weeks.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Blue Street market levels (Hercules, New York close, Mon Dec 21, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, Dec 21, 12:40 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Blue Street news read (Dec 21): shares, yields, car tariff, Japan's budget, UK shops",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   }
