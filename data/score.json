@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-21T21:47:13.528Z",
+ "updated": "2026-12-21T21:59:39.724Z",
  "as_of": "2026-12-21",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -61,7 +61,100 @@
   ],
   "yields_monthly": [
    "CHF"
-  ]
+  ],
+  "reused": []
+ },
+ "inflation": {
+  "EUR": {
+   "period": "2026-11",
+   "rate": 3.7,
+   "from": "calendar"
+  },
+  "CAD": {
+   "period": "2026-11",
+   "rate": 2.4,
+   "from": "calendar"
+  },
+  "USD": {
+   "period": "2026-11",
+   "rate": 3.7,
+   "from": "calendar"
+  },
+  "NZD": {
+   "period": "2026-09",
+   "rate": 3.714936
+  },
+  "GBP": {
+   "period": "2026-11",
+   "rate": 3.6,
+   "from": "calendar"
+  },
+  "JPY": {
+   "period": "2026-11",
+   "rate": 2.5,
+   "from": "calendar"
+  },
+  "AUD": {
+   "period": "2026-10",
+   "rate": 4.9,
+   "from": "calendar"
+  },
+  "CHF": {
+   "period": "2026-11",
+   "rate": 1.4,
+   "from": "calendar"
+  }
+ },
+ "last_good": {
+  "inflation": {
+   "value": {
+    "EUR": {
+     "period": "2026-10",
+     "rate": 4.028436
+    },
+    "CAD": {
+     "period": "2026-10",
+     "rate": 3.085299
+    },
+    "USD": {
+     "period": "2026-09",
+     "rate": 3.737685
+    },
+    "NZD": {
+     "period": "2026-09",
+     "rate": 3.714936
+    },
+    "GBP": {
+     "period": "2026-10",
+     "rate": 3.648069
+    },
+    "JPY": {
+     "period": "2026-09",
+     "rate": 2.097902
+    },
+    "AUD": {
+     "period": "2026-09",
+     "rate": 3.920621
+    },
+    "CHF": {
+     "period": "2026-10",
+     "rate": 1.456053
+    }
+   },
+   "date": "2026-12-21"
+  },
+  "mood": {
+   "value": -0.0438558162253497,
+   "date": "2026-12-21"
+  },
+  "oil": {
+   "value": -1,
+   "date": "2026-12-21"
+  },
+  "aus_export_prices": {
+   "value": -0.5141388174807193,
+   "date": "2026-12-21"
+  }
  },
  "ranking": [
   "AUD",
@@ -75,9 +168,9 @@
  ],
  "currencies": {
   "USD": {
-   "points": 2.2,
-   "score": 24,
-   "tested_score": 60,
+   "points": 1.9,
+   "score": 20,
+   "tested_score": 58,
    "measured_share": 76,
    "drivers": {
     "rates": {
@@ -89,7 +182,7 @@
      "points": 3.4
     },
     "inflation": {
-     "value": 0.27,
+     "value": 0.07,
      "measured": true,
      "why": "Prices in the US are rising about 3.7% a year, about as fast as in most of the others, so this gives the dollar no edge. Inflation there is well above the Fed's 2% goal.",
      "counted": true,
@@ -97,12 +190,12 @@
      "points": 0
     },
     "growth": {
-     "value": 0,
+     "value": -0.33,
      "measured": true,
-     "why": "Recent US data has been mixed, with 3 of the last 6 releases beating forecasts, so growth gives the dollar no clear push.",
+     "why": "The US economy has been doing slightly worse than expected: of its last 6 releases, 2 beat forecasts and 3 missed. That weighs on the dollar a little.",
      "counted": true,
      "tested": false,
-     "points": 0
+     "points": -0.3
     },
     "risk": {
      "value": -0.04,
@@ -121,7 +214,7 @@
      "points": 0
     },
     "positioning": {
-     "value": 0.05,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the dollar are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -139,9 +232,9 @@
    }
   },
   "EUR": {
-   "points": -1.6,
-   "score": -17,
-   "tested_score": 9,
+   "points": -2.3,
+   "score": -22,
+   "tested_score": 3,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -153,20 +246,20 @@
      "points": -0.5
     },
     "inflation": {
-     "value": 0.66,
+     "value": 0.07,
      "measured": true,
-     "why": "Prices in the euro area are rising about 4.0% a year, faster than in most of the others, which keeps rates high and supports the euro.",
+     "why": "Prices in the euro area are rising about 3.7% a year, about as fast as in most of the others, so this gives the euro no edge. Inflation there is well above the European Central Bank's 2% goal.",
      "counted": true,
      "tested": true,
-     "points": 0.4
+     "points": 0
     },
     "growth": {
-     "value": -1,
+     "value": -1.33,
      "measured": true,
-     "why": "The euro-area economy has been weaker than expected: 4 of its last 6 releases missed forecasts. That weighs on the euro.",
+     "why": "The euro-area economy has been weaker than expected: 5 of its last 6 releases missed forecasts. That weighs on the euro.",
      "counted": true,
      "tested": false,
-     "points": -0.9
+     "points": -1.2
     },
     "risk": {
      "value": 0,
@@ -185,7 +278,7 @@
      "points": 0.6
     },
     "positioning": {
-     "value": -0.16,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the euro are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -203,9 +296,9 @@
    }
   },
   "GBP": {
-   "points": 1.6,
-   "score": 16,
-   "tested_score": 49,
+   "points": 1.9,
+   "score": 18,
+   "tested_score": 46,
    "measured_share": 76,
    "drivers": {
     "rates": {
@@ -217,7 +310,7 @@
      "points": 2.8
     },
     "inflation": {
-     "value": 0.15,
+     "value": -0.07,
      "measured": true,
      "why": "Prices in the UK are rising about 3.6% a year, about as fast as in most of the others, so this gives the pound no edge. Inflation there is well above the Bank of England's 2% goal.",
      "counted": true,
@@ -225,12 +318,12 @@
      "points": 0
     },
     "growth": {
-     "value": -1.33,
+     "value": -1,
      "measured": true,
-     "why": "The UK economy has been weaker than expected: 5 of its last 6 releases missed forecasts. That weighs on the pound.",
+     "why": "The UK economy has been weaker than expected: 4 of its last 6 releases missed forecasts. That weighs on the pound.",
      "counted": true,
      "tested": false,
-     "points": -1.2
+     "points": -0.9
     },
     "risk": {
      "value": 0.02,
@@ -249,7 +342,7 @@
      "points": 0
     },
     "positioning": {
-     "value": -0.1,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the pound are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -267,9 +360,9 @@
    }
   },
   "JPY": {
-   "points": -4,
-   "score": -40,
-   "tested_score": -54,
+   "points": -4.1,
+   "score": -41,
+   "tested_score": -50,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -281,20 +374,20 @@
      "points": -3.2
     },
     "inflation": {
-     "value": -1.92,
+     "value": -1.53,
      "measured": true,
-     "why": "Prices in Japan are rising about 2.1% a year, slower than in most of the others, so there is less need for high rates, which weighs on the yen. Inflation there is close to the Bank of Japan's 2% goal.",
+     "why": "Prices in Japan are rising about 2.5% a year, slower than in most of the others, so there is less need for high rates, which weighs on the yen. Inflation there is above the Bank of Japan's 2% goal.",
      "counted": true,
      "tested": true,
-     "points": -1.1
+     "points": -0.9
     },
     "growth": {
-     "value": -1,
+     "value": -1.33,
      "measured": true,
-     "why": "Japan's economy has been weaker than expected: 3 of its last 6 releases missed forecasts. That weighs on the yen.",
+     "why": "Japan's economy has been weaker than expected: 2 of its last 3 releases missed forecasts. That weighs on the yen.",
      "counted": true,
      "tested": false,
-     "points": -0.9
+     "points": -1.2
     },
     "risk": {
      "value": -0.09,
@@ -313,7 +406,7 @@
      "points": 1.2
     },
     "positioning": {
-     "value": 0.15,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the yen are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -331,10 +424,10 @@
    }
   },
   "CHF": {
-   "points": -5.2,
-   "score": -54,
-   "tested_score": -74,
-   "measured_share": 76,
+   "points": -4.5,
+   "score": -45,
+   "tested_score": -77,
+   "measured_share": 59,
    "drivers": {
     "rates": {
      "value": -2,
@@ -345,20 +438,20 @@
      "points": -3.5
     },
     "inflation": {
-     "value": -1.44,
+     "value": -1.67,
      "measured": true,
-     "why": "Prices in Switzerland are rising about 1.5% a year, slower than in most of the others, so there is less need for high rates, which weighs on the franc.",
+     "why": "Prices in Switzerland are rising about 1.4% a year, slower than in most of the others, so there is less need for high rates, which weighs on the franc.",
      "counted": true,
      "tested": true,
-     "points": -0.8
+     "points": -1
     },
     "growth": {
-     "value": -1,
-     "measured": true,
-     "why": "Switzerland's economy has been weaker than expected: 4 of its last 6 releases missed forecasts. That weighs on the franc.",
+     "value": 0,
+     "measured": false,
+     "why": "Too few recent data releases to judge, so this counts as neutral.",
      "counted": true,
      "tested": false,
-     "points": -0.9
+     "points": 0
     },
     "risk": {
      "value": -0.09,
@@ -377,7 +470,7 @@
      "points": 0
     },
     "positioning": {
-     "value": -0.22,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the franc are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -395,9 +488,9 @@
    }
   },
   "CAD": {
-   "points": -1.3,
-   "score": -14,
-   "tested_score": -28,
+   "points": -2.2,
+   "score": -23,
+   "tested_score": -39,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -409,20 +502,20 @@
      "points": 0
     },
     "inflation": {
-     "value": -0.6,
+     "value": -1.67,
      "measured": true,
-     "why": "Prices in Canada are rising about 3.1% a year, slower than in most of the others, so there is less need for high rates, which weighs on the Canadian dollar.",
+     "why": "Prices in Canada are rising about 2.4% a year, slower than in most of the others, so there is less need for high rates, which weighs on the Canadian dollar.",
      "counted": true,
      "tested": true,
-     "points": -0.4
+     "points": -1
     },
     "growth": {
-     "value": 0.33,
+     "value": 0,
      "measured": true,
      "why": "Recent Canadian data has been mixed, with 3 of the last 6 releases beating forecasts, so growth gives the Canadian dollar no clear push.",
      "counted": true,
      "tested": false,
-     "points": 0.3
+     "points": 0
     },
     "risk": {
      "value": 0.04,
@@ -441,7 +534,7 @@
      "points": -1.2
     },
     "positioning": {
-     "value": -0.1,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the Canadian dollar are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -461,7 +554,7 @@
   "AUD": {
    "points": 2.3,
    "score": 23,
-   "tested_score": 43,
+   "tested_score": 54,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -473,20 +566,20 @@
      "points": 3.2
     },
     "inflation": {
-     "value": -0.15,
+     "value": 1,
      "measured": true,
-     "why": "Prices in Australia are rising about 3.9% a year, about as fast as in most of the others, so this gives the Australian dollar no edge.",
+     "why": "Prices in Australia are rising about 4.9% a year, faster than in most of the others, which keeps rates high and supports the Australian dollar.",
      "counted": true,
      "tested": true,
-     "points": 0
+     "points": 0.6
     },
     "growth": {
-     "value": -0.33,
+     "value": -1,
      "measured": true,
-     "why": "Recent Australian data has been mixed, with 2 of the last 6 releases beating forecasts, so growth gives the Australian dollar no clear push.",
+     "why": "Australia's economy has been weaker than expected: 3 of its last 4 releases missed forecasts. That weighs on the Australian dollar.",
      "counted": true,
      "tested": false,
-     "points": -0.3
+     "points": -0.9
     },
     "risk": {
      "value": 0.09,
@@ -505,7 +598,7 @@
      "points": -0.6
     },
     "positioning": {
-     "value": 0.15,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the Australian dollar are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -523,9 +616,9 @@
    }
   },
   "NZD": {
-   "points": 0.9,
-   "score": 9,
-   "tested_score": 8,
+   "points": -0.1,
+   "score": 0,
+   "tested_score": 6,
    "measured_share": 76,
    "drivers": {
     "rates": {
@@ -537,7 +630,7 @@
      "points": 0.3
     },
     "inflation": {
-     "value": 0.24,
+     "value": 0.09,
      "measured": true,
      "why": "Prices in New Zealand are rising about 3.7% a year, about as fast as in most of the others, so this gives the New Zealand dollar no edge.",
      "counted": true,
@@ -545,12 +638,12 @@
      "points": 0
     },
     "growth": {
-     "value": 0.67,
+     "value": -0.4,
      "measured": true,
-     "why": "New Zealand's economy has been doing better than expected: 3 of its last 6 releases beat forecasts. That supports the New Zealand dollar.",
+     "why": "New Zealand's economy has been doing slightly worse than expected: of its last 5 releases, 2 beat forecasts and 3 missed. That weighs on the New Zealand dollar a little.",
      "counted": true,
      "tested": false,
-     "points": 0.6
+     "points": -0.4
     },
     "risk": {
      "value": 0.09,
@@ -569,7 +662,7 @@
      "points": 0
     },
     "positioning": {
-     "value": -0.29,
+     "value": 0,
      "measured": true,
      "why": "Hedge funds' bets on the New Zealand dollar are not unusually large either way, so there is no sign of a sharp reversal.",
      "counted": true,
@@ -1726,34 +1819,34 @@
   {
    "date": "2026-12-21",
    "points": {
-    "USD": 2.2,
-    "EUR": -1.6,
-    "GBP": 1.6,
-    "JPY": -4,
-    "CHF": -5.2,
-    "CAD": -1.3,
+    "USD": 1.9,
+    "EUR": -2.3,
+    "GBP": 1.9,
+    "JPY": -4.1,
+    "CHF": -4.5,
+    "CAD": -2.2,
     "AUD": 2.3,
-    "NZD": 0.9
+    "NZD": -0.1
    },
    "scores": {
-    "USD": 24,
-    "EUR": -17,
-    "GBP": 16,
-    "JPY": -40,
-    "CHF": -54,
-    "CAD": -14,
+    "USD": 20,
+    "EUR": -22,
+    "GBP": 18,
+    "JPY": -41,
+    "CHF": -45,
+    "CAD": -23,
     "AUD": 23,
-    "NZD": 9
+    "NZD": 0
    },
    "tested": {
-    "USD": 60,
-    "EUR": 9,
-    "GBP": 49,
-    "JPY": -54,
-    "CHF": -74,
-    "CAD": -28,
-    "AUD": 43,
-    "NZD": 8
+    "USD": 58,
+    "EUR": 3,
+    "GBP": 46,
+    "JPY": -50,
+    "CHF": -77,
+    "CAD": -39,
+    "AUD": 54,
+    "NZD": 6
    }
   }
  ]
