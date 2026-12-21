@@ -2680,7 +2680,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 /* Learn by topic (Rami, 2026-12-08): a plain title like the other tabs, topic
    chips, then calm sections with a one-line intro and a grid of tiles. */
 .learn-head { margin-bottom: 0; }
-.learn-sub { margin: 0; font-size: 0.98rem; color: var(--ink-2); }
 .learn-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .lt-chip { cursor: pointer; font: inherit; font-size: 0.84rem; }
 .lt-chip::after { content: none; }
@@ -2718,9 +2717,48 @@ html, body { overflow-x: clip; max-width: 100%; }
 .t-strip.t-lessons > li { width: 250px; }
 @media (max-width: 760px) { .t-strip.t-lessons > li { width: 220px; } }
 
-/* Learn drivers as currency-style tiles (Rami, 2026-12-11) */
-.drv-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.drv-grid > li > .ch-card { width: 100%; }
-@media (max-width: 640px) {
-  .lt-grid.drv-grid { grid-template-columns: minmax(0, 1fr); }
+/* Learn, one living page (Rami, 2026-12-21). Today's move: a serif
+   headline with the drivers under it, no label and no rule. Then the map,
+   drawn as SVG by app.js; tokens only, so light and dark both work. */
+.lm-move { min-width: 0; }
+.lm-headline { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.25; color: var(--ink); max-width: 36ch; text-wrap: balance; }
+.lm-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 68ch; }
+.lm-why-row { display: flex; align-items: flex-start; gap: 11px; padding: 8px 0; text-decoration: none; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+.lm-why-row b { color: var(--ink); font-weight: 650; }
+a.lm-why-row:hover b { color: var(--accent); }
+.lm-why-row .drv-badge { margin-top: 1px; }
+.lm-why-t { min-width: 0; }
+.lm-map-sec > .section-label { margin-bottom: 12px; }
+.lm-map { min-width: 0; }
+.lm-svg { display: block; overflow: visible; max-width: 100%; }
+.lm-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.lm-node.lm-step rect { fill: transparent; stroke: var(--ink-3); stroke-opacity: 0.55; stroke-dasharray: 4 3; }
+.lm-name { font-family: var(--sans); font-size: 14px; font-weight: 650; fill: var(--ink); }
+.lm-step .lm-name { fill: var(--ink-2); font-weight: 600; }
+.lm-count { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--accent); }
+.lm-drv { cursor: pointer; outline: none; }
+.lm-drv:hover rect, .lm-drv:focus-visible rect { stroke: var(--accent-2); stroke-width: 1.5; }
+.lm-drv:focus-visible rect { stroke-width: 2.5; }
+.lm-drv.open rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; }
+.lm-edge { fill: none; stroke-linecap: round; }
+.lm-edge.drv { stroke: var(--accent-2); opacity: 0.75; }
+.lm-edge.step { stroke: var(--ink-3); opacity: 0.6; }
+.lm-edge.dotted { stroke-dasharray: 1.5 5; opacity: 0.9; }
+.lm-edge.open { opacity: 1; stroke: var(--accent); }
+.lm-head.drv { fill: var(--accent-2); opacity: 0.75; }
+.lm-head.step { fill: var(--ink-3); opacity: 0.6; }
+.lm-head.dotted { opacity: 0.9; }
+.lm-head.open { opacity: 1; fill: var(--accent); }
+.lm-panel { margin: 12px 0; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); max-width: 62ch; animation: lm-in 0.22s ease-out; }
+.lm-panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.lm-panel-t { margin: 0; font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+.lm-how, .lm-today { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
+.lm-today b { color: var(--ink); font-weight: 650; }
+.lm-panel .more { font-size: 0.88rem; }
+@keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lm-panel { animation: none; } }
+@media (max-width: 760px) {
+  .lm-headline { font-size: 1.32rem; }
+  .lm-panel { margin: 8px 0 10px; }
+}
 }
