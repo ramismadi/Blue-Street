@@ -17,6 +17,8 @@
    When a meeting has ended that a series doesn't cover yet (the official
    series land a day after a decision, the BIS ones about a week), the rate is
    marked `pending` and the site keeps the rate in banks.json until it catches up.
+   The same goes for a change that has been announced but isn't in the series yet
+   (the ECB's takes effect about a week after the decision).
 
    Usage: node tools/policy-build.cjs [--dry] */
 'use strict';
@@ -46,6 +48,8 @@ function iso(s) {
   if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s))) return m[3] + '-' + p2(m[2]) + '-' + p2(m[1]);
   return null;
 }
+/* "4.00-4.25%" -> 4.25 (the site compares upper bounds), "-0.25%" -> -0.25 */
+function upper(v) { const m = String(v == null ? '' : v).replace(/[−–]/g, '-').match(/(-?\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/); return m ? parseFloat(m[2] || m[1]) : null; }
 const rows = (t, sep) => t.split(/\r?\n/).filter(Boolean).map(l => l.split(sep || ','));
 function series(pairs) {
   const o = {};
@@ -104,6 +108,12 @@ const SRC = {
          included): wait for the series to catch up. */
       const end = meet[c] && meet[c].next_meeting && meet[c].next_meeting.end;
       if (end && end > asOf && end <= today) row.pending = true;
+      /* banks.json has already moved on to the next meeting, but its last decision
+         changed the rate and the series doesn't show that yet (2026-12-21: the ECB
+         and Bank of Japan rises went missing from the site this way). */
+      const said = meet[c] && meet[c].last_move, told = meet[c] ? upper(meet[c].rate) : null;
+      if (said && said.bp && said.date <= today && (Date.parse(today) - Date.parse(said.date)) / 864e5 <= 21 &&
+          told != null && Math.abs(told - rate) > 1e-9 && (!lm || lm.date < said.date)) row.pending = true;
       rates[c] = row;
       console.log(c + ' ' + row.display + (lm ? '  last move ' + lm.date + ' ' + (lm.bp > 0 ? '+' : '') + lm.bp + 'bp' : '') + '  (' + asOf + (row.pending ? ', pending' : '') + ', ' + row.source + ')');
     } catch (e) {
