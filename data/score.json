@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-21T15:34:36.392Z",
+ "updated": "2026-12-21T15:53:17.824Z",
  "as_of": "2026-12-21",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -39,7 +39,7 @@
  ],
  "inputs": {
   "vix": true,
-  "brent": true,
+  "brent": false,
   "inflation": [
    "EUR",
    "CAD",
@@ -70,8 +70,8 @@
   "NZD",
   "CAD",
   "EUR",
-  "JPY",
-  "CHF"
+  "CHF",
+  "JPY"
  ],
  "currencies": {
   "USD": {
@@ -139,10 +139,10 @@
    }
   },
   "EUR": {
-   "points": -1.9,
-   "score": -20,
-   "tested_score": 3,
-   "measured_share": 88,
+   "points": -2.5,
+   "score": -25,
+   "tested_score": -7,
+   "measured_share": 76,
    "drivers": {
     "rates": {
      "value": -0.44,
@@ -177,12 +177,12 @@
      "points": 0
     },
     "tot": {
-     "value": 1,
-     "measured": true,
-     "why": "Oil has fallen over the past month. The euro area buys most of its oil abroad, so cheaper oil saves it money, which helps the euro.",
+     "value": 0,
+     "measured": false,
+     "why": "No price feed for what this country sells and buys, so this counts as neutral.",
      "counted": true,
      "tested": true,
-     "points": 0.6
+     "points": 0
     },
     "positioning": {
      "value": -0.16,
@@ -267,10 +267,10 @@
    }
   },
   "JPY": {
-   "points": -4.2,
-   "score": -41,
-   "tested_score": -57,
-   "measured_share": 88,
+   "points": -5.4,
+   "score": -53,
+   "tested_score": -77,
+   "measured_share": 76,
    "drivers": {
     "rates": {
      "value": -1.92,
@@ -305,12 +305,12 @@
      "points": 0
     },
     "tot": {
-     "value": 2,
-     "measured": true,
-     "why": "Oil has fallen over the past month. Japan buys most of its oil abroad, so cheaper oil saves it money, which helps the yen.",
+     "value": 0,
+     "measured": false,
+     "why": "No price feed for what this country sells and buys, so this counts as neutral.",
      "counted": true,
      "tested": true,
-     "points": 1.2
+     "points": 0
     },
     "positioning": {
      "value": 0.15,
@@ -395,10 +395,10 @@
    }
   },
   "CAD": {
-   "points": -1.3,
-   "score": -14,
-   "tested_score": -28,
-   "measured_share": 88,
+   "points": -0.1,
+   "score": -3,
+   "tested_score": -8,
+   "measured_share": 76,
    "drivers": {
     "rates": {
      "value": -0.08,
@@ -433,12 +433,12 @@
      "points": 0
     },
     "tot": {
-     "value": -2,
-     "measured": true,
-     "why": "Oil has fallen over the past month. Canada sells oil abroad, so cheaper oil brings less money in, which weighs on the Canadian dollar.",
+     "value": 0,
+     "measured": false,
+     "why": "No price feed for what this country sells and buys, so this counts as neutral.",
      "counted": true,
      "tested": true,
-     "points": -1.2
+     "points": 0
     },
     "positioning": {
      "value": -0.1,
@@ -1727,31 +1727,31 @@
    "date": "2026-12-21",
    "points": {
     "USD": 2.2,
-    "EUR": -1.9,
+    "EUR": -2.5,
     "GBP": 1.6,
-    "JPY": -4.2,
+    "JPY": -5.4,
     "CHF": -5.2,
-    "CAD": -1.3,
+    "CAD": -0.1,
     "AUD": 2.3,
     "NZD": 0.9
    },
    "scores": {
     "USD": 24,
-    "EUR": -20,
+    "EUR": -25,
     "GBP": 16,
-    "JPY": -41,
+    "JPY": -53,
     "CHF": -54,
-    "CAD": -14,
+    "CAD": -3,
     "AUD": 23,
     "NZD": 9
    },
    "tested": {
     "USD": 60,
-    "EUR": 3,
+    "EUR": -7,
     "GBP": 49,
-    "JPY": -57,
+    "JPY": -77,
     "CHF": -74,
-    "CAD": -28,
+    "CAD": -8,
     "AUD": 43,
     "NZD": 8
    }
