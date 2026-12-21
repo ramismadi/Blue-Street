@@ -3,7 +3,7 @@
 One set of steps for all four editions. Find your part first, then follow the steps.
 Read `ops/README.md` → "Rules for every run", `ops/sources.md`, `VISION.md`, and in
 `COLLAB.md`: "How Blue Street explains things", "Written for someone who's been away",
-"Today's read is one newspaper headline" and "Writing rules added after the site audit". Field shapes are in `DESIGN.md`.
+"Today's read is one newspaper headline", "The calendar's plain lines" and "Writing rules added after the site audit". Field shapes are in `DESIGN.md`.
 
 ## Your part
 | | `london` | `newyork` | `close` | `weekend` |
@@ -103,6 +103,11 @@ almost no numbers. Figures go in `figure`. Positioning comes from `cot.json`.
   months, dovish a cut, neutral neither. Change it only when the odds or the bank's own words did.
 - `currencies`, all eight: `summary` only, 1 or 2 sentences on why it sits where it does. It has to match
   its place in `score.json` → `ranking`. `as_of` is the score's `as_of`.
+- `calendar`: the Calendar page's plain lines, shape and rules in `COLLAB.md` → "The calendar's plain
+  lines". For each high and medium event in the next 7 days: `name`, `expected`, `why`, `up`, `down`. For
+  each one that came out since the last edition: `result`, `tag`, `tone`, `meaning`. Update this week's
+  sentence in `weeks`; on Sunday write the new week's. Drop ids no longer in `calendar.json`. Never leave
+  this section out when you rewrite the file.
 
 **`data/marks.json`**: change a mark only if something real changed since its date. Usually nothing did.
 
