@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-21T12:47:00Z",
+  "updated": "2026-12-21T15:02:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
       "lean": "bullish",
-      "ts": "2026-12-21T11:54:00Z",
-      "text": "The US dollar slipped a little on Monday, December 21 after eight weekly gains in a row, but it is still close to a 21-month high. Markets see about an 83% chance of another Federal Reserve rate rise on January 27, and November PCE inflation on Wednesday, December 23 could change that. President Trump's wish to fire Fed Governor Lisa Cook raises doubts about the Fed's independence."
+      "ts": "2026-12-21T15:02:00Z",
+      "text": "The US dollar slipped a little on Monday, December 21 after eight weekly gains in a row, as rising shares reduced demand for safety. It is still close to a 21-month high, because markets see about an 83% chance of another Federal Reserve rate rise on January 27. November PCE inflation on Wednesday, December 23 could change that."
     },
     "EUR": {
       "lean": "mixed",
@@ -34,8 +34,8 @@
     },
     "AUD": {
       "lean": "bearish",
-      "ts": "2026-12-21T12:47:00Z",
-      "text": "The Australian dollar edged up to about 64.7 US cents on Monday, December 21, after a 17-month low near 63.8 the week before. Full-time jobs fell in November and markets expect Australian rate cuts in 2027, while the Fed keeps raising. Minutes of the Reserve Bank of Australia's December meeting are due on Tuesday, December 22 in Australia."
+      "ts": "2026-12-21T15:02:00Z",
+      "text": "The Australian dollar rose for a third day on Monday, December 21, to about 64.8 US cents, after a 17-month low near 63.8 the week before. Rising shares and faster lending in Australia helped, but full-time jobs fell in November and markets expect rate cuts in 2027 while the Fed keeps raising. Minutes of the Reserve Bank of Australia's December meeting are due at 6:30 PM CT on Monday, December 21."
     },
     "NZD": {
       "lean": "bearish",
@@ -49,11 +49,77 @@
     },
     "OIL": {
       "lean": "mixed",
-      "ts": "2026-12-21T11:54:00Z",
-      "text": "Brent crude fell back below $90 a barrel on Monday, December 21, after rising about 6% the week before. Ships were hit in the Strait of Hormuz, loading was paused at Iraq's Basra ports and Iran threatened to break the US naval blockade. No large loss of supply is confirmed, and forecasts of too much oil in 2027 hold prices down."
+      "ts": "2026-12-21T15:02:00Z",
+      "text": "Brent crude moved around $90 a barrel on Monday, December 21, after rising about 6% the week before. Ships were hit in the Strait of Hormuz, loading was paused at Iraq's Basra ports and Iran threatened to break the US naval blockade. No large loss of supply is confirmed, and forecasts of too much oil in 2027 hold prices down."
     }
   },
   "items": [
+    {
+      "id": "cp24-ap-wall-street-fourth-gain-20261221",
+      "ts": "2026-12-21T14:39:00Z",
+      "source": "AP via CP24",
+      "url": "https://www.cp24.com/news/money/2026/12/21/wall-street-rises-toward-a-4th-straight-gain/",
+      "image": null,
+      "headline": "US shares head for a fourth straight gain, even as oil prices and US bond yields rise",
+      "story": "risk-mood",
+      "story_title": "Stock markets and the mood for risk",
+      "pillar": "risk",
+      "summary": "The S&P 500, the main US share index, was up about 0.8% in early trading on Monday, December 21, led by companies tied to artificial intelligence. Oil and US government bond yields rose too, which often holds shares back.",
+      "beats": {
+        "was": "US shares jumped 3.3% in the week to Friday, December 18, even though the Federal Reserve raised its rate to 4.00–4.25% on December 9 and ships were being attacked around the Gulf. US 10-year yields, the return on lending to the US government for ten years, began the week just under 5%.",
+        "happened": "The Dow Jones index gained about 246 points and the Nasdaq, which holds many technology firms, rose about 1%. A fourth daily gain in a row would be the S&P 500's longest run since its record high in early October.",
+        "means": "Investors are still willing to take risks, despite costlier oil and higher borrowing costs. Trading is thin before Christmas, so prices can move more than the news justifies.",
+        "fx": "When investors feel confident they have less need for the US dollar and the yen as safe places, and growth-linked currencies such as the Australian dollar tend to do better. Higher US yields pull the other way, by rewarding people for holding dollars. The question to keep asking is which of the two is stronger."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rising shares tend to help currencies tied to global growth."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A confident mood and higher US yields both reduce the pull of the low-yielding yen."
+        },
+        {
+          "ccy": "USD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Less demand for safety hurts the dollar, while higher US yields help it."
+        }
+      ],
+      "watch": "US consumer confidence at 9:00 AM CT on Tuesday, December 22, then November PCE inflation at 7:30 AM CT on Wednesday, December 23."
+    },
+    {
+      "id": "stockanalysis-chicago-fed-activity-minus015-20261221",
+      "ts": "2026-12-21T13:50:32Z",
+      "source": "Stock Analysis",
+      "url": "https://stockanalysis.com/news/chicago-fed-national-activity-index-november-2026/",
+      "image": null,
+      "headline": "US growth slipped slightly below its usual pace in November, a Chicago Fed index shows",
+      "story": "us-growth",
+      "story_title": "The US economy: how strong is growth?",
+      "pillar": "growth",
+      "summary": "The Chicago Fed's national activity index, which combines 85 US economic figures into one score, fell to -0.15 in November from 0.00 in October. Zero means the economy is growing at its normal long-run pace.",
+      "beats": {
+        "was": "Strong US demand is one reason the Federal Reserve raised its rate to 4.00–4.25% on December 9. John Williams, head of the New York Fed, said on December 18 that demand now drives inflation and calls for somewhat higher rates.",
+        "happened": "Factory output and incomes were the biggest drag on the November score. Jobs added a small drag after helping in October. The three-month average, which smooths out noisy months, eased to -0.05 from -0.02.",
+        "means": "Growth was a little below normal, not weak. One slightly soft month does not undo the picture of solid demand that worries the Fed.",
+        "fx": "Slower growth gives the Fed a little less reason to raise rates, which would take some support from the US dollar. This index rarely moves currencies by itself, and the inflation and growth figures on Wednesday, December 23 matter far more."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Growth just below its normal pace slightly weakens the case for more US rate rises."
+        }
+      ],
+      "watch": "The revised US growth figure for July to September and November PCE inflation, both at 7:30 AM CT on Wednesday, December 23."
+    },
     {
       "id": "yahoo-reuters-santos-pereira-second-round-contained-20261221",
       "ts": "2026-12-21T12:21:00Z",
@@ -647,6 +713,33 @@
         }
       ],
       "watch": "US PCE inflation on Wednesday, December 23. Economists expect core prices to be up 3.4% from a year earlier."
+    },
+    {
+      "id": "investinglive-australia-credit-8pct-november-20261221",
+      "ts": "2026-12-21T00:41:59Z",
+      "source": "investingLive",
+      "url": "https://investinglive.com/news/australian-credit-growth-hits-8-despite-five-rba-hikes-as-business-lending-surges/",
+      "image": "https://investinglive.com/cms/media/Processed/Categories/featured/australia-private-sector-credit-november-2026-featured-1797813646.jpg?width=960&format=webp",
+      "headline": "Australian borrowing keeps growing quickly in November despite five rate rises in 2026",
+      "story": "aud-rates",
+      "story_title": "Australia: will the next rate move be a cut?",
+      "pillar": "growth",
+      "summary": "Lending to Australian households and businesses rose 0.6% in November, more than the 0.4% expected, figures on Monday, December 21 showed. It is 8.0% higher than a year earlier, with business loans growing fastest.",
+      "beats": {
+        "was": "The Reserve Bank of Australia raised its rate five times in 2026, to 4.85%, to bring inflation back to its 2–3% target. Higher rates are meant to make people and firms borrow less. Even so, several large banks expect the first rate cut around August 2027.",
+        "happened": "Business loans grew 0.9% in the month and 11.0% over the year. Home loans grew more slowly, up 0.4% in the month and 6.4% over the year.",
+        "means": "Firms are still borrowing heavily, so high rates have not cooled the economy as much as the Reserve Bank might want. That is a reason to keep rates high for longer, although full-time jobs fell in November, which points the other way.",
+        "fx": "If rates stay high for longer, holding Australian dollars pays more, which supports the currency. The effect is small while US rates are still rising. The question to keep asking is whether the Reserve Bank worries more about borrowing and prices or about jobs."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Faster lending than expected gives the Reserve Bank a reason to delay rate cuts."
+        }
+      ],
+      "watch": "Minutes of the Reserve Bank's December meeting at 6:30 PM CT on Monday, December 21, which is Tuesday, December 22 in Australia."
     },
     {
       "id": "arabnews-ukmto-two-ships-struck-hormuz-20261220",
@@ -1297,39 +1390,6 @@
       "watch": "US inflation figures in January 2027 and the Fed's next decision, due January 28, 2027."
     },
     {
-      "id": "marketscreener-reuters-houthis-claim-saudi-energy-strikes-20261218",
-      "ts": "2026-12-18T14:45:36Z",
-      "source": "Reuters via MarketScreener",
-      "url": "https://www.marketscreener.com/news/yemen-s-houthis-say-they-targeted-energy-facilities-across-saudi-arabia-no-saudi-confirmation-ce7850d2db88f724",
-      "image": null,
-      "headline": "Yemen's Houthis say they attacked oil and gas sites across Saudi Arabia, with no Saudi confirmation",
-      "story": "hormuz",
-      "story_title": "Hormuz: Iran's mine claims and ship attacks",
-      "pillar": "risk",
-      "summary": "Yemen's Houthi movement, which is aligned with Iran, said on Friday, December 18 that it attacked a refinery and power stations in Riyadh, a refinery in Jizan and a gas site in Saudi Arabia's Eastern Province. Saudi Arabia had not confirmed any damage.",
-      "beats": {
-        "was": "Iran hit at least eight oil tankers on Thursday, December 17, the most in a day since the war began, and Brent crude is heading for a weekly gain of more than 5%.",
-        "happened": "Houthi spokesman Yahya Saree posted the claim online, naming energy sites in three regions of Saudi Arabia, the world's largest oil exporter. No damage or supply loss has been confirmed.",
-        "means": "If confirmed, attacks on Saudi refineries and gas sites would widen the conflict from shipping to production in the Gulf. For now it is an unconfirmed claim.",
-        "fx": "Brent traded around $89–90 a barrel, inside its range for the day, so markets are waiting for proof of damage."
-      },
-      "impact": [
-        {
-          "ccy": "OIL",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "An unconfirmed claim of strikes on Saudi energy sites adds to supply worries."
-        },
-        {
-          "ccy": "CAD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Higher oil prices help Canada's export earnings."
-        }
-      ],
-      "watch": "Any Saudi statement on damage, and further attacks on Gulf shipping."
-    },
-    {
       "id": "investing-reuters-carney-nearing-tariff-deal-20261218",
       "date": "2026-12-18",
       "source": "Investing.com (Reuters)",
@@ -1355,60 +1415,6 @@
         }
       ],
       "watch": "Any signed deal or delay before January 1, 2027, and whether Trump issues an order for the 50% car tariff."
-    },
-    {
-      "id": "investing-reuters-umich-sentiment-564-december-20261218",
-      "date": "2026-12-18",
-      "source": "Reuters via Investing.com",
-      "url": "https://www.investing.com/news/economic-indicators/us-consumer-sentiment-improves-in-december-5095300",
-      "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBH1IW_L.jpg",
-      "headline": "US consumer mood rises to a 10-month high in December, and expected inflation edges down from November",
-      "story": "fed-december",
-      "story_title": "The Fed's rate path after its December rise",
-      "pillar": "growth",
-      "summary": "The University of Michigan's survey of US consumers ended December at 56.4, above the 55.7 first reported and forecast, and up from 51.5 in November. Households still expect prices to rise 3.5% over the next year.",
-      "beats": {
-        "was": "US consumer mood fell hard after the US and Israel attacked Iran in February, as fuel and other prices jumped. The Fed has raised rates to 4.00–4.25% to fight inflation and expects more rises in 2027.",
-        "happened": "The final December reading, out on Friday, December 18, was the second monthly gain and the highest in about 10 months, helped by holiday discounts. Expected inflation for the next year held at 3.5% (3.7% in November) and for the next five years at 3.2% (3.3% in November).",
-        "means": "Spending looks steady enough that the Fed has no reason to stop raising rates, but the slight fall in expected inflation gives it a little less urgency. Survey director Joanne Hsu called the gain shaky, with people still most worried about prices.",
-        "fx": "A small beat that fits the Fed's plan for more rises in January 2027 or soon after, so it adds mild support to the dollar rather than changing the picture."
-      },
-      "impact": [
-        {
-          "ccy": "USD",
-          "dir": "bullish",
-          "strength": 1,
-          "why": "Firmer consumer mood keeps the case for more Fed rises intact."
-        }
-      ],
-      "watch": "US inflation figures for December, due in January 2027, and the Fed's decision on January 28, 2027."
-    },
-    {
-      "id": "investing-canada-retail-minus1-october-20261218",
-      "date": "2026-12-18",
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/economy-news/canada-retail-sales-fall-10-in-october-beating-consensus-as-volumes-slip-5095114",
-      "image": "https://content-media.investing.com/news/moved_LYNXMPEL5E04N_L.jpg",
-      "headline": "Canadian shop sales fall 1.0% in October, less than the 1.5% drop expected, and November looks soft too",
-      "story": "cad-rate-gap",
-      "story_title": "Canadian dollar: oil versus the rate gap",
-      "pillar": "growth",
-      "summary": "Statistics Canada said retail sales fell 1.0% in October to $74.4 billion, a smaller drop than the 1.5% forecast. An early estimate points to a further 0.2% dip in November.",
-      "beats": {
-        "was": "The Bank of Canada has raised its rate to 2.75% and is expected to pause, while the US Fed keeps raising. The Canadian dollar has been near its weakest in 21 months, at about 1.44 per US dollar.",
-        "happened": "Sales fell in seven of nine store types and in nine of ten provinces, led by a 2.5% drop at car dealers. Volumes fell 1.3%, and sales outside cars and fuel fell 0.7%. Only petrol stations grew, mostly because pump prices rose.",
-        "means": "Canadian shoppers are pulling back, and the early November figure suggests the weakness carried on. That backs the view that the Bank of Canada can stay on hold rather than keep pace with the Fed.",
-        "fx": "The drop was smaller than feared, which softens the blow, but softer spending keeps the rate gap with the US wide and gives the Canadian dollar little help beyond higher oil prices."
-      },
-      "impact": [
-        {
-          "ccy": "CAD",
-          "dir": "bearish",
-          "strength": 1,
-          "why": "Spending fell for a second month in a row, supporting a Bank of Canada pause while the Fed keeps raising."
-        }
-      ],
-      "watch": "Canada's November retail figures on January 22, 2027, and the Bank of Canada's next decision in late January."
     }
   ]
 }
