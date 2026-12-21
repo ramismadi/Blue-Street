@@ -107,6 +107,18 @@ if (d.learn) {
 }
 if (d.glossary) (d.glossary.terms || []).forEach(t => need(t.term && t.definition, 'glossary.json: a term is missing its name or definition'));
 
+/* No file may grow with every run (2026-12-21: price notes had reached 560 KB). Checked once
+   Claude gathers the data, see ops/README.md. */
+const big = [];
+let ops = ''; try { ops = fs.readFileSync(path.join(DIR, '..', 'ops', 'README.md'), 'utf8'); } catch (e) { /* not there yet */ }
+if (/right now: CLAUDE/.test(ops)) {
+  const LIMIT = { markets: 20, banks: 40, calendar: 140, story: 200, engine: 40, words: 60, news: 200, marks: 20 };
+  Object.entries(LIMIT).forEach(([n, kb]) => { try { const size = fs.statSync(path.join(DIR, n + '.json')).size / 1024; if (size > kb) big.push(n + '.json is ' + Math.round(size) + ' KB, over its ' + kb + ' KB limit: replace old notes, don\'t add to them'); } catch (e) { /* optional file */ } });
+  ((d.banks || {}).banks || []).forEach(b => ['priced', 'detail', 'summary'].forEach(k => { if (String(b[k] || '').length > 600) big.push('banks.json ' + b.id + '.' + k + ' is ' + String(b[k]).length + ' characters (600 at most)'); }));
+  ((d.calendar || {}).events || []).forEach(e => ['actual', 'forecast', 'outcome', 'why'].forEach(k => { if (String(e[k] || '').length > 400) big.push('calendar.json ' + e.id + '.' + k + ' is ' + String(e[k]).length + ' characters (400 at most)'); }));
+}
+
+big.forEach(w => console.log('too big: ' + w));
 warns.forEach(w => console.log('plain-words: ' + w));
 errors.forEach(e => console.error('BROKEN: ' + e));
 console.log('data-check: ' + errors.length + ' broken, ' + warns.length + ' plain-words warnings');
