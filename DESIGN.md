@@ -204,14 +204,16 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     (reading-market-pricing: news lands, the bar of chances shifts),
     `full-picture` (seven drivers pull, one comes into focus). No lesson
     is marked coming any more.
-  - **Wide screens (Rami, 2026-12-21).** At 1180px and up, a lesson
-    section with a picture is two columns: text at a reading width, the
-    picture beside it (`.has-pic`). At 1100px and up, the Learn page has a
-    sticky drawing beside the path (`#learn-stage`, `buildCourseRun`): one
-    ball runs through eight contraptions, one per unit in order, and each
-    reacts as it passes. Pointing at or focusing a unit dims the other
-    parts. It is built only when the column shows, plays only while on
-    screen, and is a still under reduced motion. No words.
+  - **Centred (Rami, 2026-12-21).** The whole of Learn runs down the
+    middle. Main page: title, start button, the winding path with each
+    unit's name under its stop (bigger stops at 900px and up), search. No
+    side drawings: a ball run beside the path was tried and dropped as
+    distracting and unclear to a first-time visitor. Lessons (`.lesson`,
+    `lessonHead`, `lessonSteps`) carry the path on: the unit's stop (the
+    driver's own icon in driver lessons), title, dots, lead, then each
+    step centred with its picture under it, joined by a dotted line that
+    turns blue as the step arrives. Driver lessons use the same head and
+    steps; their folded market detail stays left-aligned.
   - **Second pass on the pictures (2026-12-21).** Each picture should be
     one idea a reader would remember. Redrawn that way: `three-numbers` (a
     high-jump bar), `revision` (stacked blocks that drop), `rate-gap`

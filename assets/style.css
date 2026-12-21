@@ -2719,36 +2719,25 @@ html, body { overflow-x: clip; max-width: 100%; }
 
 /* Learn as a short course (Rami, 2026-12-21). One way in, the eight units
    as one path down a thin rail, lessons opening in place, one search. */
-.lc-start { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, background 0.15s ease; }
+.learn-head, .learn-head .view-title { text-align: center; }
+#learn-hub .view-title { font-size: clamp(2rem, 6vw, 2.8rem); }
+.lc-start { justify-self: center; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, background 0.15s ease; }
 .lc-start::after { content: "\2192"; margin-left: 10px; transition: transform 0.2s ease; }
 .lc-start:hover { background: var(--accent-2); }
 .lc-start:hover::after { transform: translateX(3px); }
 .lc-start:active { transform: scale(0.98); }
-.lc-stage { display: none; }
-.run-part { transition: opacity 0.25s ease; }
-.lc-run.pick .run-part:not(.on) { opacity: 0.3; }
-.run-wash, .run-sea { fill: var(--accent-wash); }
-.run-ball { fill: var(--ink); }
-.run-drop { opacity: 0.35; }
-@media (min-width: 1100px) {
-  #learn-hub { grid-template-columns: minmax(0, 640px) minmax(300px, 400px); column-gap: 64px; align-items: start; }
-  #learn-hub > * { grid-column: 1; }
-  #learn-hub > .lc-stage { display: block; grid-column: 2; grid-row: 1 / span 4; align-self: stretch; }
-  .lc-stage-in { position: sticky; top: 124px; height: min(760px, calc(100vh - 148px)); min-height: 420px; }
-  .lc-run { display: block; width: 100%; height: 100%; }
-}
-.lc-map { position: relative; max-width: 640px; --zz: clamp(14px, 6vw, 60px); }
+.lc-map { position: relative; width: 100%; max-width: 440px; margin: 0 auto; --zz: clamp(16px, 9vw, 64px); }
 .lc-line { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .lc-line-base { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 11; }
 .lc-line-on { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.25s ease-out; }
-.lc-path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; }
+.lc-path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 34px; }
 .lc-unit { position: relative; }
-.lc-unit.z1 { --off: var(--zz); }
-.lc-unit.z2 { --off: calc(var(--zz) * 2); }
-.lc-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 4px 4px 4px var(--off, 0px); border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; border-radius: 14px; }
+.lc-unit.z0 { --pr: calc(var(--zz) * 2); }
+.lc-unit.z2 { --pl: calc(var(--zz) * 2); }
+.lc-row { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; min-height: 72px; padding: 0 var(--pr, 0px) 0 var(--pl, 0px); border: 0; background: none; font: inherit; color: var(--ink); text-align: center; cursor: pointer; border-radius: 14px; }
 .lc-row:hover .lc-title { color: var(--accent); }
 .lc-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lc-disc { flex: none; position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--line); background: var(--surface); box-shadow: 0 4px 0 var(--line); transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, transform 0.15s ease; }
+.lc-disc { flex: none; position: relative; z-index: 1; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--line); background: var(--surface); box-shadow: 0 4px 0 var(--line); transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, transform 0.15s ease; }
 .lc-disc.lit { border-color: var(--accent); box-shadow: 0 4px 0 var(--accent-2); }
 .lc-row[aria-expanded="true"] .lc-disc { background: var(--accent-wash); }
 .lc-row:hover .lc-disc { transform: translateY(-2px); }
@@ -2760,12 +2749,12 @@ html, body { overflow-x: clip; max-width: 100%; }
 .ui-f2 { fill: var(--accent); opacity: 0.45; }
 .ui-o { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
 .ui-w { stroke: var(--surface); stroke-width: 2.5; }
-.lc-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lc-txt { position: relative; min-width: 0; display: grid; gap: 2px; padding: 14px 10px 4px; background: var(--bg); text-wrap: balance; }
 .lc-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .lc-title { font-family: var(--serif); font-size: 1.14rem; font-weight: 600; line-height: 1.28; transition: color 0.15s ease; }
-.lc-chev { flex: none; width: 10px; height: 10px; margin-right: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-3px); transition: transform 0.22s ease; }
+.lc-chev { display: inline-block; width: 8px; height: 8px; margin-left: 9px; vertical-align: 2px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-3px); transition: transform 0.22s ease; }
 .lc-row[aria-expanded="true"] .lc-chev { transform: rotate(225deg) translateY(-3px); }
-.lc-lessons { list-style: none; margin: 8px 0 6px calc(var(--off, 0px) + 82px); padding: 0; display: grid; gap: 8px; }
+.lc-lessons { position: relative; background: var(--bg); list-style: none; margin: 12px auto 6px; max-width: 400px; padding: 0; display: grid; gap: 8px; }
 .lc-lesson { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 0.98rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; box-shadow: 0 3px 0 var(--line); }
 a.lc-lesson { transition: border-color 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease; }
 a.lc-lesson:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 0 var(--accent-wash); }
@@ -2779,9 +2768,8 @@ a.lc-lesson:hover .lc-stone { transform: scale(1.1); }
 @media (max-width: 400px) {
   .lc-disc { width: 60px; height: 60px; }
   .lc-icon { width: 38px; height: 38px; }
-  .lc-lessons { margin-left: 0; }
 }
-.lc-search { max-width: 640px; }
+.lc-search { width: 100%; max-width: 440px; margin: 0 auto; }
 .lc-search .learn-search { width: 100%; max-width: none; min-height: 48px; margin: 0; }
 .lc-hits { list-style: none; margin: 6px 0 0; padding: 0; }
 .lc-hit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 2px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
@@ -2797,6 +2785,16 @@ a.lc-lesson:hover .lc-stone { transform: scale(1.1); }
 .lc-hit-t { min-width: 0; font-weight: 600; }
 .lc-hit-k { flex: none; font-size: 0.78rem; color: var(--ink-3); }
 .lc-none { padding: 10px 2px; font-size: 0.9rem; color: var(--ink-2); }
+
+@media (min-width: 900px) {   /* room to spare: bigger stops, a wider swing */
+  .lc-map { max-width: 560px; --zz: 96px; }
+  .lc-path { gap: 32px; }
+  .lc-txt { padding-top: 17px; }
+  .lc-disc { width: 104px; height: 104px; border-width: 4px; box-shadow: 0 6px 0 var(--line); }
+  .lc-disc.lit { box-shadow: 0 6px 0 var(--accent-2); }
+  .lc-icon { width: 68px; height: 68px; }
+  .lc-title { font-size: 1.3rem; }
+}
 
 /* Where you are in a unit: a dot per lesson, this one filled (2026-12-21). */
 .lc-strip { display: flex; align-items: center; gap: 2px; margin: 2px 0 10px; }
@@ -2844,6 +2842,36 @@ a.lc-dot:hover::before { transform: scale(1.25); }
 /* A lesson is one continuous scroll; each step fades and rises in. */
 .learn-flow { margin-top: 22px; display: grid; gap: 30px; max-width: 760px; }
 .learn-flow .section-label { margin-bottom: 6px; }
+/* A lesson carries the main page's path on inside: the unit's stop at the
+   top, everything down the middle, a line from each step to the next that
+   turns blue as the step arrives (Rami, 2026-12-21). */
+.lesson { display: grid; justify-items: center; gap: 0; min-width: 0; }
+.lesson > .learn-back { justify-self: start; }
+.lesson-head { display: grid; justify-items: center; width: 100%; max-width: 640px; text-align: center; }
+.lesson-head .lc-disc { width: 84px; height: 84px; margin: 4px 0 18px; }
+.lesson-head .lc-disc .lc-icon { width: 54px; height: 54px; }
+.lesson-head .lc-disc .drv-ico { width: 40px; height: 40px; color: var(--accent); }
+.lesson-head .lc-k { margin: 0 0 6px; }
+.lesson-head .view-title { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+.lesson-head .lc-strip { justify-content: center; margin: 4px 0 6px; }
+.lesson-head .learn-lead { margin: 0; text-wrap: balance; }
+.lesson > .learn-flow { width: 100%; max-width: 640px; margin: 0; gap: 0; }
+.lesson .ls-step { width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; }
+.lesson .learn-flow > .ls-step::before, .lesson > .ls-step::before { content: ""; display: block; width: 4px; height: 57px; margin: 22px auto 20px; background: radial-gradient(circle at 2px 2px, var(--line) 2px, transparent 2.4px) 0 0 / 4px 11px repeat-y; transition: background 0.5s ease 0.2s; }
+.lesson .ls-step.in::before { background: var(--accent); border-radius: 2px; }
+.lesson .learn-sec { text-align: center; }
+.lesson .learn-sec > .section-label { margin: 0 0 8px; color: var(--accent); }
+.lesson .learn-sec > .learn-p { max-width: 54ch; margin: 0 auto; font-size: 1.1rem; text-wrap: balance; }
+.lesson .scene.art { max-width: 480px; margin: 22px auto 0; }
+.lesson .scene-ctl { justify-content: center; }
+.lesson > .lesson-next { position: relative; max-width: 440px; margin-top: 78px; text-align: center; }
+.lesson > .lesson-next::before { position: absolute; left: 50%; bottom: 100%; margin: 0 0 10px -2px; }
+.lesson > .lesson-nav { justify-content: center; }
+.lesson > .drv-more { width: 100%; max-width: 100%; margin-top: 40px; }
+.lesson > .drv-today-sec { text-align: center; }
+.lesson > .drv-today-sec .hh-read { max-width: none; }
+.lesson > .hub-sec:not(.ls-step), .lesson > .drv-ex { width: 100%; margin-top: 44px; }
+.lesson > section > .section-label { text-align: center; color: var(--accent); }
 .ls-step { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .ls-reveal .ls-step:not(.in) { opacity: 0; transform: translateY(22px); }
 .drv-today-sec .hh-read { margin: 0; padding: 14px 16px; }
@@ -2947,14 +2975,6 @@ a.lc-dot:hover::before { transform: scale(1.25); }
 .scene.art .scene-ctl { margin-top: 12px; }
 /* Wide screens: a picture sits beside its paragraph, in the space that was
    empty, and the text keeps a reading width. */
-@media (min-width: 1180px) {
-  .learn-flow { max-width: 1060px; }
-  .learn-flow > .learn-sec { max-width: 62ch; }
-  .learn-flow > .learn-sec.has-pic { display: grid; grid-template-columns: minmax(0, 62ch) minmax(320px, 360px); grid-template-rows: 1fr auto auto 1fr; column-gap: 64px; max-width: none; }
-  .learn-flow > .has-pic > .section-label { grid-column: 1; grid-row: 2; }
-  .learn-flow > .has-pic > .learn-p { grid-column: 1; grid-row: 3; }
-  .learn-flow > .has-pic > .scene { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
-}
 .ar-ground { stroke: var(--ink-3); stroke-width: 1.5; opacity: 0.5; }
 .ar-basin { fill: var(--accent-wash); stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ar-name { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--ink); }
