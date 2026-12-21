@@ -30,8 +30,8 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 | About & help (not a tab) | `#about`, `#about/<page>`: about, method, guide, faq, schedule, sources, new, privacy (contact, feedback kept but not linked) | static pages in index.html (Claude's words); reached from the footer on every page, the ? help button in the masthead (computers and tablets, opens the guide) and, on phones, the settings sheet (Rami, 2026-11-09). **Grouped (Rami, 2026-12-12):** About Blue Street (what it is, how the scores work, what's new), Help (start here: the help page with search, task tiles, the five tabs and the marks; questions and answers in three groups with a filter; update schedule; sources), Fine print (privacy & disclaimer); the same three groups in the footer. On phones the list folds into a page picker (`#info-picker`) that closes after each pick. Contact and Feedback stay out of the menus until they work. Short first layer, full text behind a tap (see "Light and easy to scan"). `schedule` draws today's editions on a day line in CT with the reader's own time and the next edition (`drawSchedule`, uses `nextEdition`). Each page names its browser tab (`INFO_TITLES`). Keep `method` in step with how the score is computed, `schedule` and `guide` with the site, and add a line to `new` for notable site changes. |
 
 - **Today** (Rami, 2026-11-09, round 2). Top to bottom:
-  1. **Today's read**, the big centred serif headline, whole (1–2
-     sentences, nothing cut), no link, no divider. Words rise in on load;
+  1. **Today's read**, the big centred serif headline, whole (one
+     newspaper headline, nothing cut), no link, no divider. Words rise in on load;
      it blurs and lifts away as you scroll (`--p` on `#t-hero`, set in
      `updateScroll`). Shorter than a full screen so Top headlines peeks in.
   2. **Top headlines**, a side-scrolling row: up to 10 `news.json` items, by
@@ -387,7 +387,7 @@ work). Engine rows and story chapters may instead use `"source"` (string) +
  "chapters":[{"title","teaser","fx","meaning","numbers":[],
    "scenarios":{"base","bull","bear"},"sources":[]}]}
 ```
-- `headline` — **Today's read: 1–2 sentences, ~35 words max** (Rami, 2026-10-19). The page shows at most the first two sentences (one if two run past ~45 words), so anything longer is cut, not shown.
+- `headline` — **Today's read: one newspaper headline, 8–14 words** (Rami, 2026-12-21): present tense, no date, no parentheses, no full stop. Rules and examples in `COLLAB.md` → "Today's read is one newspaper headline"; `tools/data-check.cjs` lists any that break them.
 - `teaser` — **the currency card (Currencies → Today by currency): 1–3 sentences, ~50 words max**, the delta only (Rami, 2026-10-19). The card shows at most three sentences / ~60 words; "Read the chapter →" opens the full chapter for anyone who wants more.
 - `meaning` (+ `fx`) — the narrative. Section labels `The story so far:`,
   `What changed:`, `What it means:` (in `meaning`) and `What's next:` (in
