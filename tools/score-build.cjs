@@ -179,14 +179,20 @@ async function text(url) {
    International Settlements. Australia is quarterly; the rest monthly. */
 async function bisCpi() {
   const from = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 7);
-  const lines = (await text('https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M+Q.US+XM+GB+JP+CH+CA+AU+NZ.771?startPeriod=' + from + '&format=csv')).split(/\r?\n/).filter(Boolean);
+  return bisRows(await text('https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M+Q.US+XM+GB+JP+CH+CA+AU+NZ.771?startPeriod=' + from + '&format=csv'));
+}
+/* The BIS also lists New Zealand's and Australia's quarterly figures month by
+   month, so those two keep the longer quarterly age limit. */
+const QUARTERLY = { NZD: true, AUD: true };
+function bisRows(csv) {
+  const lines = csv.split(/\r?\n/).filter(Boolean);
   const h = lines[0].split(','), a = h.indexOf('REF_AREA'), d = h.indexOf('TIME_PERIOD'), v = h.indexOf('OBS_VALUE');
   const map = { US: 'USD', XM: 'EUR', GB: 'GBP', JP: 'JPY', CH: 'CHF', CA: 'CAD', AU: 'AUD', NZ: 'NZD' }, out = {};
   lines.slice(1).forEach(l => {
     const x = l.split(','), n = x.length, ccy = map[x[a]], per = x[n - (h.length - d)], val = parseFloat(x[n - (h.length - v)]);
     if (!ccy || !isFinite(val)) return;
     const key = per.replace(/-Q(\d)$/, (m, q) => '-' + String(q * 3).padStart(2, '0'));
-    if (!out[ccy] || key > out[ccy].period) out[ccy] = { period: key, rate: val, quarterly: /-Q\d$/.test(per), source: 'Bank for International Settlements' };
+    if (!out[ccy] || key > out[ccy].period) out[ccy] = { period: key, rate: val, quarterly: !!QUARTERLY[ccy] || /-Q\d$/.test(per), source: 'Bank for International Settlements' };
   });
   return out;
 }
@@ -404,5 +410,5 @@ async function main() {
   console.log('score-build: wrote data/score.json as of ' + asOf);
 }
 
-module.exports = { compute, calendarCpi, newestCpi, readings, withKept, positioningValue, CCYS, WEIGHTS, MAX_AGE };
+module.exports = { compute, bisRows, calendarCpi, newestCpi, readings, withKept, positioningValue, CCYS, WEIGHTS, MAX_AGE };
 if (require.main === module) main().catch(e => { console.error('score-build: ' + (e && e.stack || e)); process.exit(1); });

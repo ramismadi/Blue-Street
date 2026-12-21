@@ -77,6 +77,13 @@ const T = {
     [['USD', 'US core CPI (Nov) y/y', '2.9% y/y'], ['EUR', 'French flash CPI (Oct)', '+3.4% y/y'], ['EUR', 'Eurozone core flash CPI (Oct)', '2.5%'], ['JPY', 'Japan Tokyo core CPI (Nov) y/y', '+2.9% y/y'], ['CHF', 'Switzerland CPI (Nov) m/m', '-0.3%'], ['USD', 'US CPI (Oct)', '+0.4% m/m (core +0.3%); no y/y published'], ['AUD', 'China CPI (Sep)', '0.9% y/y'], ['AUD', 'Australia CPI (Q3 + Sep)', 'Trimmed +1.0% q/q; headline +1.3% q/q (vs 0.6% prior)'], ['NZD', 'New Zealand inflation expectations q/q (Q4)', '2.36%']]
       .forEach(([c, t, a]) => assert.strictEqual(f(c, t, a), null, t));
   },
+  "New Zealand's quarterly inflation figure lasts until the next one is out": () => {
+    const row = (f, area, per, v) => 'BIS,' + f + ',' + area + ',771,"Consumer prices, yearly",' + per + ',' + v;
+    const x = B.bisRows(['DATAFLOW,FREQ,REF_AREA,UNIT_MEASURE,TITLE,TIME_PERIOD,OBS_VALUE', row('M', 'NZ', '2026-09', 3.7), row('M', 'CA', '2026-10', 3.1)].join('\n'));
+    assert.deepStrictEqual([x.NZD.period, x.NZD.rate, x.NZD.quarterly, x.CAD.quarterly], ['2026-09', 3.7, true, false]);
+    const I = base(); I.now = Date.parse('2027-01-25T12:00:00Z'); I.cpi.NZD = x.NZD; I.rates.yields = {};
+    assert(!B.compute(I).currencies.NZD.drivers.inflation.missing);
+  },
   'inflation: the newest month wins, the BIS wins a tie, a wild number is refused': () => {
     const bis = { CAD: { period: '2026-10', rate: 3.1 } }, ev = (a, m) => [{ ccy: 'CAD', title: 'Canada CPI (' + m + ') y/y', actual: a + '% y/y', ts: '2026-12-14T13:30:00Z' }];
     assert.strictEqual(B.newestCpi(bis, ev(2.4, 'Nov'), {}).CAD.rate, 2.4);
