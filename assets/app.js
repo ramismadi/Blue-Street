@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '170';
+  var ASSET_VERSION = '171';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -5604,7 +5604,15 @@
     hubPath.raf = 0;
     var map = $('#learn-map');
     if (!map || !hubPath.len || !map.offsetParent) return;
-    var y = calm() ? 1e9 : window.innerHeight * 0.72 - map.getBoundingClientRect().top, L = 0;
+    var h = window.innerHeight, top = map.getBoundingClientRect().top, y = calm() ? 1e9 : h * 0.72 - top, L = 0;
+    // Full by the time the footer comes into view (Rami, 2026-12-21): the
+    // reading line runs a little further ahead the closer the reader gets.
+    var foot = document.querySelector('.site-foot');
+    if (foot && hubPath.pts && !calm()) {
+      var sy = window.pageYOffset, end = sy + foot.getBoundingClientRect().top - h;
+      var need = hubPath.pts[hubPath.pts.length - 1][1] - (h * 0.72 - (top + sy - end));
+      if (need > 0) y += need * (end > 0 ? Math.min(1, Math.max(0, sy / end)) : 1);
+    }
     hubPath.samples.forEach(function (s) { if (s[1] <= y) L = Math.max(L, s[0]); });
     if (y >= (hubPath.samples[hubPath.samples.length - 1] || [0, 0])[1]) L = hubPath.len;
     hubPath.on.style.strokeDashoffset = String(hubPath.len - L);
