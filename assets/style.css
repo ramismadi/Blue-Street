@@ -2725,13 +2725,17 @@ html, body { overflow-x: clip; max-width: 100%; }
 .lc-start:hover::after { transform: translateX(3px); }
 .lc-start:active { transform: scale(0.98); }
 .lc-stage { display: none; }
+.run-part { transition: opacity 0.25s ease; }
+.lc-run.pick .run-part:not(.on) { opacity: 0.3; }
+.run-wash, .run-sea { fill: var(--accent-wash); }
+.run-ball { fill: var(--ink); }
+.run-drop { opacity: 0.35; }
 @media (min-width: 1100px) {
   #learn-hub { grid-template-columns: minmax(0, 640px) minmax(300px, 400px); column-gap: 64px; align-items: start; }
   #learn-hub > * { grid-column: 1; }
   #learn-hub > .lc-stage { display: block; grid-column: 2; grid-row: 1 / span 4; align-self: stretch; }
-  .lc-stage-in { position: sticky; top: 140px; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 45%, var(--accent-wash) 0%, var(--accent-wash) 55%, transparent 56%); }
-  .lc-stage-pic { grid-area: 1 / 1; display: grid; place-items: center; width: 62%; aspect-ratio: 1; }
-  .lc-stage-pic .lc-icon { width: 100%; height: 100%; }
+  .lc-stage-in { position: sticky; top: 124px; height: min(760px, calc(100vh - 148px)); min-height: 420px; }
+  .lc-run { display: block; width: 100%; height: 100%; }
 }
 .lc-map { position: relative; max-width: 640px; --zz: clamp(14px, 6vw, 60px); }
 .lc-line { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
@@ -2946,9 +2950,10 @@ a.lc-dot:hover::before { transform: scale(1.25); }
 @media (min-width: 1180px) {
   .learn-flow { max-width: 1060px; }
   .learn-flow > .learn-sec { max-width: 62ch; }
-  .learn-flow > .learn-sec.has-pic { display: grid; grid-template-columns: minmax(0, 62ch) minmax(340px, 400px); grid-template-rows: auto 1fr; column-gap: 56px; max-width: none; align-items: start; }
-  .learn-flow > .has-pic > .section-label, .learn-flow > .has-pic > .learn-p { grid-column: 1; }
-  .learn-flow > .has-pic > .scene { grid-column: 2; grid-row: 1 / span 2; margin-top: 4px; }
+  .learn-flow > .learn-sec.has-pic { display: grid; grid-template-columns: minmax(0, 62ch) minmax(320px, 360px); grid-template-rows: 1fr auto auto 1fr; column-gap: 64px; max-width: none; }
+  .learn-flow > .has-pic > .section-label { grid-column: 1; grid-row: 2; }
+  .learn-flow > .has-pic > .learn-p { grid-column: 1; grid-row: 3; }
+  .learn-flow > .has-pic > .scene { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
 }
 .ar-ground { stroke: var(--ink-3); stroke-width: 1.5; opacity: 0.5; }
 .ar-basin { fill: var(--accent-wash); stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -3001,6 +3006,40 @@ a.lc-dot:hover::before { transform: scale(1.25); }
 .ar-cut { fill: var(--accent); }
 .ar-in { font-family: var(--sans); font-size: 15px; font-weight: 800; fill: #fff; }
 .ar-in.dark { fill: var(--ink); }
+.a2-ball, .a2-new, .a2-card, .a2-chip { fill: var(--accent); }
+.a2-old { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.5; }
+.a2-on { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: #fff; }
+.a2-post, .a2-notch { stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; }
+.a2-bar { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.a2-trail { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+.scene-gap g { stroke-width: 13; }
+.a2-mag, .a2-tip { fill: none; stroke: var(--ink-2); stroke-width: inherit; }
+.a2-tip { stroke: var(--accent); }
+.scene-gap .ar-coin, .scene-gap .ar-coin circle { stroke-width: 0; }
+.scene-gap .ar-coin .ar-coin-in { stroke-width: 1.5; }
+.a2-pond { fill: var(--accent-wash); }
+.a2-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; vector-effect: non-scaling-stroke; }
+.a2-wet { fill: var(--accent); opacity: 0.18; }
+.a2-float rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.a2-wire { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+.a2-dove { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
+.a2-hawk { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+.a2-eye { fill: var(--ink); }
+.a2-person { fill: var(--ink-3); }
+.a2-table { fill: var(--ink-2); }
+.a2-stick { stroke: var(--ink-3); stroke-width: 3; }
+.a2-cardarrow { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.a2-fac path { fill: var(--ink-3); opacity: 0.45; transition: fill 0.3s ease, opacity 0.3s ease; }
+.a2-fac.up path { fill: var(--accent); opacity: 1; }
+.a2-fac.dn path { fill: var(--bear); opacity: 1; }
+.a2-track { stroke-width: 8; stroke-linecap: round; opacity: 0.35; }
+.a2-track.up { stroke: var(--accent); }
+.a2-track.dn { stroke: var(--bear); }
+.a2-balloon { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; }
+.a2-string { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+.a2-weight { fill: var(--ink-2); }
+.a2-goldt { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: #3a2a06; }
+.a2-goldline { stroke: #c9962f; }
 .ar-arm { stroke: var(--accent); stroke-linecap: round; }
 .sc-end { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--ink-3); }
 .sc-dial { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }

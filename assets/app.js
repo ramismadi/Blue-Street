@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '172';
+  var ASSET_VERSION = '173';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -5599,6 +5599,7 @@
     for (var j = 0; j <= 60 && len; j++) hubPath.samples.push([len * j / 60, hubPath.on.getPointAtLength(len * j / 60).y]);
     hubPath.on.style.strokeDasharray = len + ' ' + len;
     scrollHubPath();
+    buildCourseRun();
   }
   function scrollHubPath() {
     hubPath.raf = 0;
@@ -5608,44 +5609,133 @@
     hubPath.samples.forEach(function (s) { if (s[1] <= y) L = Math.max(L, s[0]); });
     if (y >= (hubPath.samples[hubPath.samples.length - 1] || [0, 0])[1]) L = hubPath.len;
     hubPath.on.style.strokeDashoffset = String(hubPath.len - L);
-    var last = 0;
     hubPath.discs.forEach(function (dsc, i) {
       var on = !!hubPath.pts && hubPath.pts[i][1] <= y + 1;
       dsc.classList.toggle('lit', on);
-      if (on) last = i;
     });
-    stageShow(last);
   }
-  /* Wide screens (Rami, 2026-12-21): the empty side of the Learn page holds
-     a large drawing of the unit the line has reached, the same picture as
-     its stop, bigger. It changes as the line lights the next stop. No words. */
-  var stage = { i: -1, cur: null, loops: [] };
-  var stageIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { stage.loops.forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); }); });
-  }) : null;
-  function stageShow(i) {
+  /* Wide screens (Rami, 2026-12-21): the empty side of the Learn page is one
+     drawing, a ball that runs through all eight units in order: it tips the
+     seesaw, bounces off the dial, down the bars, slides off the umbrella,
+     rides the barrel, rolls along the curve, knocks the stack and drops into
+     the middle of the last picture. Pointing at a unit picks out its part.
+     It plays only while on screen; under reduced motion it is a still. */
+  var courseRun = { box: null, anims: [], seen: false };
+  function buildCourseRun() {
     var box = $('#learn-stage .lc-stage-in');
-    if (!box || i === stage.i || !box.offsetParent) return;
-    var u = courseUnits()[i];
-    if (!u) return;
-    stage.i = i;
-    stage.loops.forEach(function (a) { a.cancel(); });
-    var old = stage.cur;
-    var pic = el('div', 'lc-stage-pic');
-    var ic = unitIcon(u.n || i + 1);
-    pic.appendChild(ic.svg);
-    box.appendChild(pic);
-    stage.cur = pic;
-    stage.loops = ic.loops;
-    stage.loops.forEach(function (a) { a.play(); });
-    if (stageIO && !stageIO._on) { stageIO.observe(box); stageIO._on = true; }
-    if (calm() || !pic.animate) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
-    pic.animate([{ opacity: 0, transform: 'scale(0.82) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1.03)', offset: 0.7 }, { opacity: 1, transform: 'none' }],
-      { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-    if (old) {
-      var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.1) rotate(4deg)' }], { duration: 360, easing: 'ease-in' });
-      a.onfinish = function () { if (old.parentNode) old.parentNode.removeChild(old); };
+    if (!box || courseRun.box || !box.offsetParent) return;
+    courseRun.box = box;
+    var svg = svgEl('svg', { viewBox: '0 0 360 740', 'class': 'lc-run', focusable: 'false' });
+    var part = {};
+    function add(tag, at, p) { var n = svgEl(tag, at); (p || svg).appendChild(n); return n; }
+    function P(n) { return (part[n] = add('g', { 'class': 'run-part', 'data-u': n })); }
+    var g, i;
+    g = P(1);
+    add('path', { d: 'M88 132 L110 98 L132 132 Z', 'class': 'ui-f2' }, g);
+    var plank = add('rect', { x: 28, y: 91, width: 164, height: 9, rx: 4.5, 'class': 'ui-f' }, g);
+    g = P(2);
+    add('path', { d: 'M212 226 A58 58 0 0 1 328 226 Z', 'class': 'run-wash' }, g);
+    add('path', { d: 'M212 226 A58 58 0 0 1 328 226', 'class': 'ui-s' }, g);
+    [180, 150, 120, 90, 60, 30, 0].forEach(function (d) {
+      var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180);
+      add('line', { x1: 270 + 50 * c, y1: 226 - 50 * s, x2: 270 + 42 * c, y2: 226 - 42 * s, 'class': 'ui-t' }, g);
+    });
+    var needle = add('line', { x1: 270, y1: 226, x2: 270, y2: 190, 'class': 'ui-s' }, g);
+    add('circle', { cx: 270, cy: 226, r: 6, 'class': 'ui-f' }, g);
+    g = P(3);
+    var BAR = [[168, 258], [128, 282], [88, 306], [48, 330]], bars = [];
+    BAR.forEach(function (b, j) { bars.push(add('rect', { x: b[0] - 17, y: b[1], width: 34, height: 362 - b[1], rx: 5, 'class': j ? 'ui-f2' : 'ui-f' }, g)); });
+    add('line', { x1: 24, y1: 364, x2: 192, y2: 364, 'class': 'ui-t' }, g);
+    g = P(4);
+    var um = add('g', {}, g);
+    add('path', { d: 'M96 446 A54 54 0 0 1 204 446 Q190 436 177 446 Q163 436 150 446 Q137 436 123 446 Q110 436 96 446 Z', 'class': 'ui-f' }, um);
+    add('path', { d: 'M150 446 V478 a8 8 0 0 1 -16 0', 'class': 'ui-s' }, um);
+    var drops = [[232, 372], [262, 392], [292, 366], [320, 396]].map(function (d) { return add('line', { x1: d[0], y1: d[1], x2: d[0], y2: d[1] + 11, 'class': 'ui-s run-drop' }, g); });
+    g = P(5);
+    var barrel = add('g', {}, g);
+    add('rect', { x: 226, y: 498, width: 48, height: 40, rx: 8, 'class': 'ui-f' }, barrel);
+    add('path', { d: 'M238 498 V538 M262 498 V538', 'class': 'ui-w' }, barrel);
+    add('path', { d: 'M96 534 q14 -9 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V554 H96 Z', 'class': 'run-sea' }, g);
+    add('path', { d: 'M96 534 q14 -9 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0', 'class': 'ui-s' }, g);
+    g = P(6);
+    add('path', { d: 'M40 572 C110 576 120 628 190 632 C230 634 250 636 268 640', 'class': 'ui-s' }, g);
+    [[40, 572], [102, 594], [160, 627], [214, 634], [268, 640]].forEach(function (p) { add('circle', { cx: p[0], cy: p[1], r: 4.5, 'class': 'ui-o' }, g); });
+    g = P(7);
+    add('rect', { x: 284, y: 716, width: 64, height: 16, rx: 4, 'class': 'ui-f2' }, g);
+    add('rect', { x: 289, y: 698, width: 54, height: 16, rx: 4, 'class': 'ui-f2' }, g);
+    var top = add('rect', { x: 295, y: 680, width: 42, height: 16, rx: 4, 'class': 'ui-f' }, g);
+    g = P(8);
+    var bits = [[118, 672], [198, 672], [118, 724], [198, 724]].map(function (c) {
+      add('line', { x1: c[0], y1: c[1], x2: 158, y2: 698, 'class': 'ui-t' }, g);
+      return { n: add('circle', { cx: c[0], cy: c[1], r: 8, 'class': 'ui-f2' }, g), dx: (158 - c[0]) * 0.42, dy: (698 - c[1]) * 0.42 };
+    });
+    var hub = add('circle', { cx: 158, cy: 698, r: 15, 'class': 'ui-o' }, g);
+    var ball = add('circle', { cx: 0, cy: 0, r: 10, 'class': 'run-ball' });
+    ball.setAttribute('transform', 'translate(74 81)');
+    box.appendChild(svg);
+    Array.prototype.forEach.call(document.querySelectorAll('#learn-units .lc-unit'), function (li, j) {
+      function pick(on) { svg.classList.toggle('pick', on); if (part[j + 1]) part[j + 1].classList.toggle('on', on); }
+      li.addEventListener('mouseenter', function () { pick(true); });
+      li.addEventListener('mouseleave', function () { pick(false); });
+      li.addEventListener('focusin', function () { pick(true); });
+      li.addEventListener('focusout', function () { pick(false); });
+    });
+    if (calm() || !svg.animate) return;
+    ball.removeAttribute('transform');
+    // the ball's journey, as timed points
+    var t = 0, at = [74, -14], pts = [[0, at]], mark = {};
+    function arc(x, y, up, d) {   // thrown or dropped: rises `up` above its start, then falls
+      var a = at, peak = Math.min(a[1], y) - up, r1 = Math.sqrt(a[1] - peak), r2 = Math.sqrt(y - peak), k = r1 + r2;
+      for (var s = 1; s <= 12; s++) { var q = s / 12, v = q * k - r1; pts.push([t + d * q, [a[0] + (x - a[0]) * q, peak + v * v]]); }
+      t += d; at = [x, y];
     }
+    function roll(list, d) { list.forEach(function (p) { t += d / list.length; pts.push([t, p]); at = p; }); }
+    arc(74, 81, 0, 620); mark.land = t;
+    roll([[92, 82], [110, 81], [130, 86], [152, 95], [174, 106], [192, 114]], 900); mark.off = t;
+    arc(246, 161, 10, 480); mark.dial = t;
+    mark.bar = [];
+    [[168, 248, 26, 620], [128, 272, 22, 480], [88, 296, 22, 480], [48, 320, 22, 480]].forEach(function (b) { arc(b[0], b[1], b[2], b[3]); mark.bar.push(t); });
+    arc(140, 383, 34, 700); mark.um = t;
+    roll([[158, 384], [176, 390], [192, 402], [206, 420], [212, 436]], 560);
+    arc(250, 488, 4, 460); mark.barrel = t;
+    roll([[250, 493], [234, 487], [214, 490], [194, 486], [174, 490], [154, 487], [138, 489]], 1900); mark.shore = t;
+    arc(46, 562, 22, 640);
+    roll([[72, 568], [98, 582], [122, 600], [146, 614], [168, 621], [192, 622], [230, 625], [268, 630]], 1300);
+    arc(312, 670, 10, 420); mark.stack = t;
+    arc(158, 698, 46, 760); mark.home = t;
+    var T = t + 1900;
+    pts.push([T - 500, at]); 
+    function play(node, frames) {   // frames: [ms, style], repeated with the ball
+      var a = node.animate(frames.map(function (f) { var o = { offset: Math.min(1, f[0] / T) }; for (var k in f[1]) o[k] = f[1][k]; return o; }), { duration: T, iterations: Infinity });
+      a.pause();
+      courseRun.anims.push(a);
+    }
+    function R(node, x, y) { node.style.transformBox = 'view-box'; node.style.transformOrigin = x + 'px ' + y + 'px'; }
+    function tr(s) { return { transform: s }; }
+    var last = pts[pts.length - 1][1];
+    play(ball, pts.map(function (p) { return [p[0], { transform: 'translate(' + p[1][0].toFixed(1) + 'px,' + p[1][1].toFixed(1) + 'px)', opacity: 1 }]; })
+      .concat([[T - 200, { transform: 'translate(' + last[0] + 'px,' + last[1] + 'px)', opacity: 0 }], [T, { transform: 'translate(' + last[0] + 'px,' + last[1] + 'px)', opacity: 0 }]]));
+    R(plank, 110, 96);
+    play(plank, [[0, tr('rotate(0deg)')], [mark.land, tr('rotate(0deg)')], [mark.land + 160, tr('rotate(-3deg)')], [mark.land + 330, tr('rotate(0deg)')], [mark.off, tr('rotate(16deg)')], [mark.off + 260, tr('rotate(-7deg)')], [mark.off + 520, tr('rotate(3deg)')], [mark.off + 760, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
+    R(needle, 270, 226);
+    play(needle, [[0, tr('rotate(-55deg)')], [mark.dial, tr('rotate(-55deg)')], [mark.dial + 320, tr('rotate(52deg)')], [mark.dial + 620, tr('rotate(34deg)')], [mark.dial + 900, tr('rotate(42deg)')], [T - 900, tr('rotate(42deg)')], [T, tr('rotate(-55deg)')]]);
+    bars.forEach(function (b, j) { var m = mark.bar[j]; R(b, BAR[j][0], 362); play(b, [[0, tr('scaleY(1)')], [m - 20, tr('scaleY(1)')], [m + 90, tr('scaleY(.88)')], [m + 260, tr('scaleY(1.05)')], [m + 420, tr('scaleY(1)')], [T, tr('scaleY(1)')]]); });
+    R(um, 150, 480);
+    play(um, [[0, tr('rotate(0deg)')], [mark.um, tr('rotate(0deg)')], [mark.um + 560, tr('rotate(9deg)')], [mark.um + 900, tr('rotate(-4deg)')], [mark.um + 1200, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
+    play(barrel, [[0, tr('translate(0,0)')], [mark.barrel, tr('translate(0,0)')], [mark.barrel + 270, tr('translate(0,5px)')], [mark.barrel + 1100, tr('translate(-62px,-1px)')], [mark.shore, tr('translate(-112px,1px)')], [mark.shore + 200, tr('translate(-112px,-3px)')], [T - 300, tr('translate(0,0)')], [T, tr('translate(0,0)')]]);
+    R(top, 316, 696);
+    play(top, [[0, tr('rotate(0deg)')], [mark.stack, tr('rotate(0deg)')], [mark.stack + 150, tr('rotate(9deg)')], [mark.stack + 380, tr('rotate(-6deg)')], [mark.stack + 600, tr('rotate(3deg)')], [mark.stack + 800, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
+    bits.forEach(function (b) { var in2 = tr('translate(' + b.dx + 'px,' + b.dy + 'px)'), o = tr('translate(0px,0px)'); play(b.n, [[0, o], [mark.home, o], [mark.home + 340, in2], [T - 400, in2], [T, o]]); });
+    R(hub, 158, 698);
+    play(hub, [[0, tr('scale(1)')], [mark.home, tr('scale(1)')], [mark.home + 160, tr('scale(1.35)')], [mark.home + 420, tr('scale(1)')], [T, tr('scale(1)')]]);
+    drops.forEach(function (d, j) {
+      var a = d.animate([{ transform: 'translateY(-6px)', opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: 'translateY(46px)', opacity: 0 }], { duration: 1500, delay: -j * 390, iterations: Infinity, easing: 'ease-in' });
+      a.pause(); courseRun.anims.push(a);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { courseRun.anims.forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); }); });
+    }).observe(svg);
+    else courseRun.anims.forEach(function (a) { a.play(); });
   }
   function hubScroll() { if (!hubPath.raf) hubPath.raf = requestAnimationFrame(scrollHubPath); }
   var unitIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
@@ -6133,7 +6223,7 @@
     }
     for (i = 0; i < 18; i++) coin('A', i);
     for (i = 0; i < 18; i++) coin('B', i);
-    var movers = [17, 16, 15, 14, 13, 12, 11, 10].map(function (j) { return coins[j]; });   // A's top coins
+    var movers = [17, 16, 15, 14, 13, 12].map(function (j) { return coins[j]; });   // A's top coins
     // the price of B's money: a line in time, flat, then turning up
     var CY = 196, CX0 = 6, CX1 = 300, KINK = 196;
     artText(svg, CX0, 176, 'Price of B\u2019s money', 'ar-cap');
@@ -6146,7 +6236,7 @@
     var rise = 0;
     function drawLine(r) {
       rise = r;
-      var ex = CX1, ey = CY - 26 * r;
+      var ex = CX1, ey = CY - 22 * r;
       line.setAttribute('d', 'M' + CX0 + ' ' + CY + ' H' + KINK + ' C' + (KINK + 40) + ' ' + CY + ' ' + (KINK + 60) + ' ' + ey + ' ' + ex + ' ' + ey);
       dot.setAttribute('cx', ex);
       dot.setAttribute('cy', ey);
@@ -6195,7 +6285,7 @@
       var from = rise;
       if (raised) {
         setTag('B', 4, 0);   // 1. the cause
-        movers.forEach(function (o, j) { fly(o, slot('B', 18 + j), 520 + j * 150); });   // 2. the money moves
+        movers.forEach(function (o, j) { fly(o, slot('B', 18 + j), 520 + j * 180); });   // 2. the money moves
         lineTw = artTween(900, moving ? 1500 : 0, function (t) { drawLine(from + (1 - from) * t); }, function () {   // 3. what it means
           res.textContent = 'Rises';
           if (moving) res.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
@@ -6295,7 +6385,7 @@
         });
         n[k] = s[1];
       });
-      var x = MID + (b - a) * 50, sag = Math.max(2, 14 - (a + b) * 2);   // 2. the rope takes the strain
+      var x = MID + (b - a) * 38, sag = Math.max(2, 14 - (a + b) * 2);   // 2. the rope takes the strain
       var x0 = cur.x, s0 = cur.sag;
       var txt = a === b ? 'Even' : a > b ? 'A gains' : 'B gains';
       res.textContent = '';
@@ -6443,7 +6533,7 @@
   SCENES['priced-in'] = function () {
     var AFTER = {
       same: ['M176,62 C200,61 240,63 290,61', 'Little change', 54],
-      big: ['M176,62 C182,40 186,32 200,30 C230,27 260,29 290,28', 'Jumps', 20],
+      big: ['M176,62 C182,46 186,40 200,38 C230,35 260,37 290,36', 'Jumps', 28],
       small: ['M176,62 C182,82 186,90 200,92 C230,94 260,93 290,93', 'Drops', 84]
     };
     return sceneKit({
@@ -6474,117 +6564,8 @@
     });
   };
 
-  /* Unit 1. Three numbers: last time, the forecast, the result. The gap
-     between forecast and result is the surprise. */
-  SCENES['three-numbers'] = function () {
-    var BASE = 108, MAX = 86, F = 0.66;
-    return sceneKit({
-      id: 'three', vb: [300, 130], start: 0,
-      label: 'Three bars: the last reading, the forecast and the result. The difference between the forecast and the result is the surprise.',
-      options: [{ t: 'Beat', s: 0.92 }, { t: 'In line', s: 0.66 }, { t: 'Miss', s: 0.4 }],
-      build: function (k) {
-        k.last = k.bar(28, BASE, 64, MAX, 'muted');
-        k.fc = k.bar(118, BASE, 64, MAX, 'muted');
-        k.gap = k.add('rect', { x: 208, y: BASE - MAX, width: 64, height: MAX, rx: 4, 'class': 'sc-gap' });
-        k.res = k.bar(208, BASE, 64, MAX, 'main');
-        k.fline = k.add('line', { x1: 112, y1: BASE - MAX * F, x2: 278, y2: BASE - MAX * F, 'class': 'sc-tick' });
-        k.text(60, 125, 'Last time', 'sc-cap');
-        k.text(150, 125, 'Forecast', 'sc-cap');
-        k.text(240, 125, 'Result', 'sc-cap');
-        k.tag = k.text(240, 14, '', 'sc-res on');
-      },
-      intro: function (k) { k.grow(k.last, 0.55, 600, 0); k.grow(k.fc, F, 600, 150); k.grow(k.res, k.st.v, 700, 300); },
-      show: function (k, v) {
-        k.st.v = v;
-        if (k.instant) { k.last.style.transform = 'scaleY(0.55)'; k.fc.style.transform = 'scaleY(' + F + ')'; }
-        k.grow(k.res, v, 700, 0);
-        var top = BASE - MAX * Math.max(v, F), h = Math.abs(v - F) * MAX;
-        k.gap.setAttribute('y', top);
-        k.gap.setAttribute('height', Math.max(h, 0.01));
-        k.gap.setAttribute('class', 'sc-gap ' + (v > F ? 'up' : v < F ? 'dn' : ''));
-        k.set(k.gap, { opacity: h > 1 ? '1' : '0' }, 300, 500);
-        k.tag.setAttribute('y', BASE - MAX * Math.max(v, F) - 8);
-        k.set(k.tag, { opacity: '1' }, 0);
-        k.swap(k.tag, v > F ? 'Surprise: higher' : v < F ? 'Surprise: lower' : 'No surprise', 450);
-      },
-      end: function (k) { k.last.style.transform = 'scaleY(0.55)'; k.fc.style.transform = 'scaleY(' + F + ')'; }
-    });
-  };
 
-  /* Unit 1. Check the revisions: last month is revised down, and the two
-     months together look weaker than the headline. */
-  SCENES['revision'] = function () {
-    var BASE = 108, MAX = 86;
-    return sceneKit({
-      id: 'revision', vb: [300, 130], start: 0,
-      label: 'Last month, this month and both together. When last month is revised down, the two months together are weaker than they first looked.',
-      options: [{ t: 'First look', s: 0 }, { t: 'After the revision', s: 1 }],
-      build: function (k) {
-        k.ghost = k.add('rect', { x: 28, y: BASE - MAX * 0.6, width: 64, height: MAX * 0.6, rx: 4, 'class': 'sc-ghost' });
-        k.lastB = k.bar(28, BASE, 64, MAX, 'muted');
-        k.thisB = k.bar(118, BASE, 64, MAX, 'main');
-        k.sumB = k.bar(208, BASE, 64, MAX, 'main');
-        k.text(60, 125, 'Last month', 'sc-cap');
-        k.text(150, 125, 'This month', 'sc-cap');
-        k.text(240, 125, 'Both months', 'sc-cap');
-        k.note = k.text(60, 14, '', 'sc-res dn');
-        k.sumNote = k.text(240, 14, '', 'sc-res dn');
-      },
-      intro: function (k) { k.grow(k.lastB, k.st.l, 600); k.grow(k.thisB, 0.7, 600, 150); k.grow(k.sumB, k.st.sum, 700, 300); },
-      show: function (k, s) {
-        var l = s ? 0.22 : 0.6;
-        k.st.l = l; k.st.sum = (l + 0.7) / 1.35;
-        if (k.instant) { k.thisB.style.transform = 'scaleY(0.7)'; }
-        k.grow(k.lastB, l, 700);
-        k.grow(k.sumB, k.st.sum, 700, 650);
-        k.set(k.ghost, { opacity: s ? '1' : '0' }, 300, s ? 300 : 0);
-        k.swap(k.note, s ? 'Revised down' : '', 400);
-        k.swap(k.sumNote, s ? 'Weaker' : '', 1200);
-      },
-      end: function (k) { k.thisB.style.transform = 'scaleY(0.7)'; }
-    });
-  };
 
-  /* Unit 2. The rate gap: money flows toward the higher rate, and the wider
-     the gap, the stronger the flow. */
-  SCENES['rate-gap'] = function () {
-    var BASE = 124, PER = 17, TOP = 6.4;
-    return sceneKit({
-      id: 'gap', vb: [300, 144], start: 0,
-      label: 'Two interest rates side by side, for country A and country B. Money flows toward the higher one, more strongly when the gap is wider.',
-      options: [{ t: 'Same rates', s: [4, 4] }, { t: 'B raises rates', s: [4, 5.5] }, { t: 'A raises more', s: [6, 5] }],
-      build: function (k) {
-        k.aB = k.bar(30, BASE, 76, PER * TOP, 'main');
-        k.bB = k.bar(194, BASE, 76, PER * TOP, 'main');
-        k.aT = k.text(68, 140, '', 'sc-cap');
-        k.bT = k.text(232, 140, '', 'sc-cap');
-        k.lvA = k.add('line', { x1: 106, y1: 0, x2: 194, y2: 0, 'class': 'sc-tick' });
-        k.lvB = k.add('line', { x1: 106, y1: 0, x2: 194, y2: 0, 'class': 'sc-tick' });
-        var fy = BASE - 30;
-        k.flowR = k.add('path', { d: 'M114,' + fy + ' L176,' + fy, 'class': 'sc-flow' });
-        k.headR = k.add('polygon', { points: '188,' + fy + ' 176,' + (fy - 7) + ' 176,' + (fy + 7), 'class': 'sc-flowhead' });
-        k.flowL = k.add('path', { d: 'M186,' + fy + ' L124,' + fy, 'class': 'sc-flow' });
-        k.headL = k.add('polygon', { points: '112,' + fy + ' 124,' + (fy - 7) + ' 124,' + (fy + 7), 'class': 'sc-flowhead' });
-        k.gapT = k.text(150, 0, '', 'sc-res on');
-        [k.flowR, k.flowL].forEach(function (f, i) { k.loop(f, [{ strokeDashoffset: i ? 0 : 24 }, { strokeDashoffset: i ? 24 : 0 }], { duration: 700, easing: 'linear' }); });
-      },
-      show: function (k, s) {
-        var a = s[0], b = s[1], g = Math.abs(a - b);
-        k.grow(k.aB, a / TOP, 700);
-        k.grow(k.bB, b / TOP, 700, 120);
-        k.swap(k.aT, 'A pays ' + a + '%');
-        k.swap(k.bT, 'B pays ' + b + '%');
-        [[k.lvA, a], [k.lvB, b]].forEach(function (x) { k.set(x[0], { transform: 'translateY(' + (BASE - PER * x[1]) + 'px)' }, 700); });
-        var right = b > a;
-        k.set(k.flowR, { opacity: g && right ? '1' : '0', strokeWidth: String(2 + g * 2.5) }, 400, 500);
-        k.set(k.headR, { opacity: g && right ? '1' : '0' }, 400, 500);
-        k.set(k.flowL, { opacity: g && !right ? '1' : '0', strokeWidth: String(2 + g * 2.5) }, 400, 500);
-        k.set(k.headL, { opacity: g && !right ? '1' : '0' }, 400, 500);
-        k.gapT.setAttribute('y', BASE - PER * Math.max(a, b) - 8);
-        k.swap(k.gapT, g ? 'Gap: ' + g + (g === 1 ? ' point' : ' points') : 'No gap', 500);
-      }
-    });
-  };
 
   /* Unit 2. The goal: inflation is held near 2%. When prices run hot, the
      bank raises its rate and prices cool back toward the target. */
@@ -6624,114 +6605,8 @@
     });
   };
 
-  /* Unit 2. The main tool: the bank's rate ripples out into the rates on
-     mortgages, business loans and savings. */
-  SCENES['ripple'] = function () {
-    var C = [150, 74];
-    var NODES = [['Mortgages', 62, 24, 104], ['Business loans', 236, 24, 124], ['Savings', 150, 136, 92]];
-    return sceneKit({
-      id: 'ripple', vb: [300, 150], start: null,
-      label: 'The central bank\u2019s rate in the middle, linked to mortgages, business loans and savings. A change spreads out to all three.',
-      options: [{ t: 'Raise the bank rate', s: 1 }, { t: 'Cut the bank rate', s: -1 }],
-      build: function (k) {
-        k.links = NODES.map(function (n) { return k.add('line', { x1: C[0], y1: C[1], x2: n[1], y2: n[2], 'class': 'sc-link' }); });
-        k.rings = [0, 1, 2].map(function () { return k.add('circle', { cx: C[0], cy: C[1], r: 30, 'class': 'sc-ring' }); });
-        k.core = k.add('circle', { cx: C[0], cy: C[1], r: 30, 'class': 'sc-core' });
-        k.text(C[0], C[1] - 2, 'Bank', 'sc-core-t');
-        k.text(C[0], C[1] + 13, 'rate', 'sc-core-t');
-        k.coreTag = k.text(C[0] + 42, C[1] + 5, '', 'sc-res', 'start');
-        k.nodes = NODES.map(function (n) {
-          var g = k.add('g', { 'class': 'sc-node' });
-          k.add('rect', { x: n[1] - n[3] / 2, y: n[2] - 14, width: n[3], height: 28, rx: 14 }, g);
-          var t = k.text(n[1], n[2] + 5, n[0], 'sc-node-t', 'middle', g);
-          return { g: g, t: t, name: n[0] };
-        });
-      },
-      show: function (k, s) {
-        if (s == null) return;
-        k.swap(k.coreTag, s > 0 ? 'Up' : 'Down');
-        k.coreTag.setAttribute('class', 'sc-res on');
-        k.pop(k.core, 0, 1.12);
-        k.rings.forEach(function (r, i) {
-          k.anim(r, [{ transform: 'scale(1)', opacity: 0.55 }, { transform: 'scale(3.2)', opacity: 0 }],
-            { duration: 1100, delay: i * 220, easing: 'ease-out' });
-          r.style.transformBox = 'fill-box';
-          r.style.transformOrigin = 'center';
-        });
-        k.nodes.forEach(function (n, i) {
-          var d = 350 + i * 160;
-          k.anim(k.links[i], [{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], { duration: 500, delay: d - 300 });
-          n.g.setAttribute('class', 'sc-node ' + (s > 0 ? 'up' : 'dn'));
-          k.swap(n.t, n.name + (s > 0 ? ' \u2191' : ' \u2193'), d);
-          k.pop(n.g, d, 1.1);
-        });
-      }
-    });
-  };
 
-  /* Unit 2. The language: hawkish leans toward higher rates, dovish toward
-     lower ones. */
-  SCENES['hawk-dove'] = function () {
-    var cx = 150, cy = 96, r = 74;
-    function pt(deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
-    function arc(a1, a2) { var p = pt(a1), q = pt(a2); return 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + q[0].toFixed(1) + ',' + q[1].toFixed(1); }
-    return sceneKit({
-      id: 'hawk', vb: [300, 124], start: 1,
-      label: 'A dial from dovish, leaning toward lower rates, through neutral, to hawkish, leaning toward higher rates.',
-      options: [{ t: 'Dovish', s: -60 }, { t: 'Neutral', s: 0 }, { t: 'Hawkish', s: 60 }],
-      build: function (k) {
-        k.segs = [[178, 122, 'dove'], [118, 62, 'mid'], [58, 2, 'hawk']].map(function (x) { return k.add('path', { d: arc(x[0], x[1]), 'class': 'sc-seg ' + x[2] }); });
-        k.text(cx - r - 8, cy + 4, 'Dovish', 'sc-name', 'end');
-        k.text(cx, 13, 'Neutral', 'sc-name');
-        k.text(cx + r + 8, cy + 4, 'Hawkish', 'sc-name', 'start');
-        k.needle = k.add('g', { 'class': 'sc-needle' });
-        k.add('line', { x1: cx, y1: cy, x2: cx, y2: cy - r + 16 }, k.needle);
-        k.add('circle', { cx: cx, cy: cy, r: 5 }, k.needle);
-        k.needle.style.transformOrigin = cx + 'px ' + cy + 'px';
-        k.say = k.text(cx, 118, '', 'sc-res on');
-      },
-      show: function (k, s) {
-        k.set(k.needle, { transform: 'rotate(' + s + 'deg)' }, 900, 0, 'cubic-bezier(.3,1.45,.5,1)');
-        k.segs.forEach(function (p, i) { k.set(p, { opacity: i === (s < 0 ? 0 : s > 0 ? 2 : 1) ? '1' : '0.35' }, 400, 300); });
-        k.swap(k.say, s < 0 ? 'Leans toward lower rates' : s > 0 ? 'Leans toward higher rates' : 'No lean either way', 350);
-      }
-    });
-  };
 
-  /* Unit 2. Did anyone vote against? Nine people vote at the Bank of
-     England; a close split is news in itself. */
-  SCENES['vote'] = function () {
-    return sceneKit({
-      id: 'vote', vb: [300, 92], start: 0,
-      label: 'Nine people vote on the interest rate. All nine can agree, or the vote can be close.',
-      options: [{ t: 'All agree', s: 0 }, { t: 'A close vote', s: 4 }],
-      build: function (k) {
-        k.say = k.text(150, 14, '', 'sc-res on');
-        k.seats = [];
-        for (var i = 0; i < 9; i++) {
-          var c = k.add('circle', { cx: 22 + i * 32, cy: 44, r: 12, 'class': 'sc-seat' });
-          c.style.transformBox = 'fill-box';
-          c.style.transformOrigin = 'center';
-          k.seats.push(c);
-        }
-        k.add('circle', { cx: 60, cy: 79, r: 7, 'class': 'sc-seat' });
-        k.text(74, 84, 'Hold the rate', 'sc-cap', 'start');
-        k.add('circle', { cx: 186, cy: 79, r: 7, 'class': 'sc-seat up' });
-        k.text(200, 84, 'Raise it', 'sc-cap', 'start');
-      },
-      intro: function (k) { k.seats.forEach(function (c, i) { k.anim(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 380, delay: i * 60, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }); }); },
-      show: function (k, n) {
-        k.seats.forEach(function (c, i) {
-          var up = i >= 9 - n, was = c.getAttribute('class').indexOf('up') >= 0;
-          if (up !== was) {
-            k.anim(c, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 420, delay: (8 - i) * 90, easing: 'ease-in-out' });
-            setTimeout(function () { c.setAttribute('class', 'sc-seat' + (up ? ' up' : '')); }, k.motion() ? (8 - i) * 90 + 210 : 0);
-          }
-        });
-        k.swap(k.say, n ? 'Five to four: a close call is news' : 'Nine to zero: a clear decision', 300);
-      }
-    });
-  };
 
   /* Unit 2. The eight banks' inflation goals on one line: most aim at 2%,
      some allow a range. */
@@ -6785,12 +6660,12 @@
       label: 'A basket of what households buy, and two lines for how fast prices rise. Without food and energy, the core line is much smoother.',
       options: [{ t: 'Everything', s: 0 }, { t: 'Without food and energy', s: 1 }],
       build: function (k) {
-        var TW = [46, 60, 46, 54, 70], tx = 2;   // each tile as wide as its word
+        var TW = [44, 58, 42, 54, 68], tx = 2;   // each tile as wide as its word
         k.tiles = TILES.map(function (t, i) {
           var g = k.add('g', { 'class': 'sc-tile' + (i < 2 ? ' swing' : '') });
           k.add('rect', { x: tx, y: 2, width: TW[i], height: 30, rx: 8 }, g);
           k.text(tx + TW[i] / 2, 22, t, 'sc-tile-t', 'middle', g);
-          tx += TW[i] + 6.5;
+          tx += TW[i] + 7;
           return g;
         });
         k.add('line', { x1: 8, y1: 134, x2: 292, y2: 134, 'class': 'sc-axis' });
@@ -6876,35 +6751,6 @@
     });
   };
 
-  /* Unit 3. Business surveys: above 50 means business is growing, below 50
-     shrinking. */
-  SCENES['pmi'] = function () {
-    var cx = 150, cy = 100, r = 82;
-    function pt(deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
-    function arc(a1, a2) { var p = pt(a1), q = pt(a2); return 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + q[0].toFixed(1) + ',' + q[1].toFixed(1); }
-    return sceneKit({
-      id: 'pmi', vb: [300, 132], start: 1,
-      label: 'A dial for a business survey. Above 50 means business is growing; below 50, shrinking.',
-      options: [{ t: 'Fewer orders', s: 45 }, { t: 'About the same', s: 50 }, { t: 'More orders', s: 55 }],
-      build: function (k) {
-        k.add('path', { d: arc(180, 91), 'class': 'sc-seg shrink' });
-        k.add('path', { d: arc(89, 0), 'class': 'sc-seg grow' });
-        k.text(cx, 10, '50', 'sc-name');
-        k.text(cx - r + 4, cy + 22, 'Shrinking', 'sc-cap');
-        k.text(cx + r - 4, cy + 22, 'Growing', 'sc-cap');
-        k.needle = k.add('g', { 'class': 'sc-needle' });
-        k.add('line', { x1: cx, y1: cy, x2: cx, y2: cy - r + 18 }, k.needle);
-        k.add('circle', { cx: cx, cy: cy, r: 5 }, k.needle);
-        k.needle.style.transformOrigin = cx + 'px ' + cy + 'px';
-        k.val = k.text(cx, 128, '', 'sc-big');
-      },
-      show: function (k, v) {
-        k.set(k.needle, { transform: 'rotate(' + ((v - 50) * 9) + 'deg)' }, 900, 0, 'cubic-bezier(.3,1.45,.5,1)');
-        k.swap(k.val, String(v), 300);
-        k.val.setAttribute('class', 'sc-big' + (v > 50 ? ' up' : v < 50 ? ' dn' : ''));
-      }
-    });
-  };
 
   /* Unit 3. Growth numbers look backward: surveys and jobs arrive within
      days of each month; GDP arrives weeks after the quarter ends. */
@@ -6917,7 +6763,7 @@
       actions: [{ t: 'Play the quarter', run: function (k) { k.play(); } }],
       build: function (k) {
         k.add('rect', { x: X0, y: AX - 6, width: 3 * MW, height: 12, rx: 6, 'class': 'sc-quarter' });
-        k.text(X0 + 1.5 * MW, 16, 'One quarter', 'sc-cap');
+        k.text(X0, 13, 'One quarter', 'sc-cap', 'start');
         k.add('line', { x1: X0, y1: AX, x2: X0 + 5 * MW, y2: AX, 'class': 'sc-axis' });
         ['Jan', 'Feb', 'Mar', 'Apr', 'May'].forEach(function (m, i) { k.text(X0 + i * MW + MW / 2, 30, m, 'sc-lbl'); });
         k.text(X0, 69, 'Surveys', 'sc-lbl', 'start');
@@ -6930,7 +6776,7 @@
           return { c: c, x: p[1] };
         });
         k.lateT = k.text(220, 113, 'Weeks later', 'sc-res dn', 'end');
-        k.head = k.add('line', { x1: 0, y1: 22, x2: 0, y2: 116, 'class': 'sc-playhead' });
+        k.head = k.add('line', { x1: 0, y1: 34, x2: 0, y2: 116, 'class': 'sc-playhead' });
         k.head.style.transform = 'translateX(' + (X0 + 5 * MW) + 'px)';
         k.play = function () {
           if (!k.live) return;
@@ -6968,7 +6814,7 @@
           b.style.transformOrigin = 'bottom';
           return b;
         });
-        k.q = k.text(X0, BASE - STEP - 8, '0.5% in one quarter', 'sc-res on', 'start');
+        k.q = k.text(X0, 18, '0.5% in one quarter', 'sc-res on', 'start');
         k.y = k.text(300 - 4, 18, 'About 2% a year', 'sc-res on', 'end');
       },
       show: function (k, n) {
@@ -6991,40 +6837,385 @@
     g.style.transformOrigin = 'center';
     return g;
   }
-  /* Always a pair: one euro on the left; the dollars it buys stacked on the
-     right, one coin per ten cents. The price is the height of the stack. */
-  SCENES['pair-price'] = function () {
-    var BASE = 128, CH = 8.6;
+  function kPlace(k, node, p) { node._at = p; node.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')'); }
+  function kFly(k, node, to, lift, ms, delay) {   // a thing thrown: it arcs from where it is and stays where it lands
+    var a = node._at || to, kf = [], ay = Math.min(a[1], to[1]) - lift;
+    kPlace(k, node, to);
+    if (!k.motion() || (a[0] === to[0] && a[1] === to[1])) return;
+    if (node._fly) node._fly.cancel();
+    for (var i = 0; i <= 14; i++) {
+      var t = i / 14, u = 1 - t;
+      kf.push({ transform: 'translate(' + (a[0] * u + to[0] * t) + 'px,' + (lift ? u * u * a[1] + 2 * u * t * ay + t * t * to[1] : a[1] * u + to[1] * t) + 'px)' });
+    }
+    node._fly = node.animate(kf, { duration: ms, delay: delay || 0, easing: lift ? 'linear' : 'cubic-bezier(.3,1.2,.5,1)', fill: 'backwards' });
+  }
+  /* The forecast is a high-jump bar. The result jumps: over it, onto it or
+     under it. The last reading is a mark on the post. */
+  SCENES['three-numbers'] = function () {
+    var G = 124, BAR = 66, X = 124;
     return sceneKit({
-      id: 'pair', vb: [300, 146], start: 1,
-      label: 'One euro on the left. On the right, the dollars it costs, stacked in ten-cent coins.',
-      options: [{ t: 'Euro gains', s: 12 }, { t: 'As it is', s: 11 }, { t: 'Dollar gains', s: 10 }],
+      id: 'three', vb: [300, 132], start: 0,
+      label: 'A high-jump bar set at the forecast, with last time marked lower on the post. The result jumps and clears the bar, meets it or falls short.',
+      options: [{ t: 'Beat', s: 34 }, { t: 'In line', s: BAR - 11 }, { t: 'Miss', s: 98 }],
       build: function (k) {
-        k.add('line', { x1: 0, y1: BASE + 6, x2: 300, y2: BASE + 6, 'class': 'ar-ground' });
-        kCoin(k, 56, BASE - 34, 34);
-        k.text(56, BASE - 28, '\u20ac1', 'ar-big', 'middle');
-        k.text(130, BASE - 28, '=', 'ar-big ink', 'middle');
-        k.stack = [];
-        for (var i = 0; i < 12; i++) {
-          var g = k.add('g', { 'class': 'ar-chip' });
-          k.add('ellipse', { cx: 196, cy: BASE - i * CH, rx: 26, ry: 6 }, g);
-          k.stack.push(g);
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        [80, 222].forEach(function (x) { k.add('line', { x1: x, y1: 20, x2: x, y2: G, 'class': 'a2-post' }); });
+        k.barr = k.add('line', { x1: 74, y1: BAR, x2: 228, y2: BAR, 'class': 'a2-bar' });
+        k.text(234, BAR + 5, 'Forecast', 'sc-cap', 'start');
+        k.add('line', { x1: 215, y1: 88, x2: 229, y2: 88, 'class': 'a2-notch' });
+        k.text(234, 93, 'Last time', 'sc-cap', 'start');
+        k.trail = k.add('path', { d: '', 'class': 'a2-trail' });
+        k.ball = k.add('g', {});
+        k.add('circle', { cx: 0, cy: 0, r: 10, 'class': 'a2-ball' }, k.ball);
+        kPlace(k, k.ball, [20, G - 11]);
+        k.say = k.text(X + 14, 0, '', 'sc-res', 'start');
+        k.ball.parentNode.appendChild(k.ball);
+      },
+      intro: function (k) { kPlace(k, k.ball, [20, G - 11]); k.st.jump(); },
+      show: function (k, y) {
+        k.st.jump = function () {
+          if (k.motion()) kPlace(k, k.ball, [20, G - 11]);
+          kFly(k, k.ball, [X, y], 14, 760, 150);
+          k.trail.setAttribute('d', 'M20 ' + (G - 11) + ' Q' + ((20 + X) / 2) + ' ' + (y - 14) + ' ' + X + ' ' + y);
+          k.anim(k.trail, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 800, fill: 'backwards' });
+          if (y === BAR - 11) k.anim(k.barr, [{ transform: 'none' }, { transform: 'translateY(4px)' }, { transform: 'none' }], { duration: 300, delay: 890 });
+          k.say.setAttribute('y', y + 5);
+          k.say.setAttribute('class', 'sc-res' + (y < 50 ? ' on' : y > BAR ? ' dn' : ''));
+          k.swap(k.say, y < 50 ? 'A beat' : y > BAR ? 'A miss' : 'No surprise', 900);
+        };
+        k.st.jump();
+      }
+    });
+  };
+  /* Two months stacked. The bottom block is shaved down, the top one drops,
+     and the pair stands lower than the line it first reached. */
+  SCENES['revision'] = function () {
+    var G = 126, X = 92, W = 116, L = 50, T = 40, CUT = 26;
+    return sceneKit({
+      id: 'revision', vb: [300, 134], start: 0,
+      label: 'This month stacked on last month. When last month is revised down, the stack drops below the height it first reached.',
+      options: [{ t: 'First look', s: 0 }, { t: 'After the revision', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        k.lo = k.add('rect', { x: X, y: G - L, width: W, height: L, rx: 6, 'class': 'a2-old' });
+        k.lo.style.transformBox = 'fill-box'; k.lo.style.transformOrigin = 'bottom';
+        k.loT = k.text(X + W / 2, G - L / 2 + 5, 'Last month', 'sc-lbl strong');
+        k.hi = k.add('g', {});
+        k.add('rect', { x: X, y: G - L - T - 2, width: W, height: T, rx: 6, 'class': 'a2-new' }, k.hi);
+        k.text(X + W / 2, G - L - T / 2 + 3, 'This month', 'a2-on', 'middle', k.hi);
+        k.add('line', { x1: X - 16, y1: G - L - T - 5, x2: 300, y2: G - L - T - 5, 'class': 'sc-tick' });
+        k.text(300, G - L - T - 12, 'First look', 'sc-cap', 'end');
+        k.cut = k.text(X - 8, G - 8, '', 'sc-res dn', 'end');
+        k.weak = k.text(X + W + 12, G - L - T + 20, '', 'sc-res dn', 'start');
+      },
+      show: function (k, s) {
+        k.set(k.lo, { transform: 'scaleY(' + (s ? (L - CUT) / L : 1) + ')' }, 420);
+        k.set(k.loT, { transform: s ? 'translateY(' + CUT / 2 + 'px)' : 'none' }, 420);
+        k.set(k.hi, { transform: s ? 'translateY(' + CUT + 'px)' : 'none' }, 520, s ? 380 : 0, s ? 'cubic-bezier(.5,0,.6,1.35)' : undefined);
+        k.swap(k.cut, s ? 'Revised' : '', 200);
+        k.swap(k.weak, s ? 'Weaker' : '', 950);
+      }
+    });
+  };
+  /* Each rate is a magnet. The stronger one pulls the money over, and a
+     wider gap pulls more of it. */
+  SCENES['rate-gap'] = function () {
+    var CY = 74;
+    function mid(i) { return [141 + (i % 2) * 18, CY - 36 + Math.floor(i / 2) * 18]; }
+    function near(side, i) { var c = Math.floor(i / 4), r = i % 4; return [side ? 208 - c * 17 : 92 + c * 17, CY - 27 + r * 18]; }
+    return sceneKit({
+      id: 'gap', vb: [300, 134], start: 0,
+      label: 'Two magnets, country A and country B, as strong as the rate each pays, with money between them. The higher rate pulls the money, and a wider gap pulls more.',
+      options: [{ t: 'Same rates', s: [4, 4] }, { t: 'B raises rates', s: [4, 6] }, { t: 'A goes higher', s: [7, 6] }],
+      build: function (k) {
+        k.mag = [0, 1].map(function (s) {
+          var g = k.add('g', s ? { transform: 'translate(300 0) scale(-1 1)' } : {});
+          k.add('path', { d: 'M62 ' + (CY - 26) + ' H38 a26 26 0 0 0 0 52 H62', 'class': 'a2-mag' }, g);
+          k.add('path', { d: 'M62 ' + (CY - 26) + ' h14 M62 ' + (CY + 26) + ' h14', 'class': 'a2-tip' }, g);
+          return g;
+        });
+        k.t = [k.text(2, 128, '', 'ar-name', 'start'), k.text(298, 128, '', 'ar-name', 'end')];
+        k.say = k.text(150, 16, '', 'sc-res on');
+        k.coins = [];
+        for (var i = 0; i < 10; i++) { var c = kCoin(k, 0, 0, 7.5); kPlace(k, c, mid(i)); k.coins.push(c); }
+      },
+      show: function (k, s) {
+        var g = s[1] - s[0], n = Math.min(8, Math.abs(g) * 4), side = g > 0 ? 1 : 0;
+        s.forEach(function (v, i) {
+          k.set(k.mag[i], { strokeWidth: String(5 + v * 2) }, 500);
+          k.swap(k.t[i], (i ? 'B' : 'A') + ' pays ' + v + '%');
+        });
+        k.coins.forEach(function (c, i) { kFly(k, c, i < n ? near(side, i) : mid(i), 0, 620, 480 + i * 60); });
+        k.swap(k.say, !g ? 'No pull either way' : (side ? 'B' : 'A') + ' pulls' + (n > 4 ? ' hard' : ''), 1200);
+      }
+    });
+  };
+  /* A stone in a pond: the bank's rate drops in, the rings spread, and the
+     rates floating on it rise or sink in turn. */
+  SCENES['ripple'] = function () {
+    var N = [['Mortgages', 56, 84, 88], ['Business loans', 243, 84, 112], ['Savings', 150, 136, 70]];
+    return sceneKit({
+      id: 'ripple', vb: [300, 160], start: null,
+      label: 'A pond with the bank rate in the middle and mortgages, business loans and savings floating around it. A change in the bank rate ripples out and moves all three.',
+      options: [{ t: 'Raise the bank rate', s: 1 }, { t: 'Cut the bank rate', s: -1 }],
+      build: function (k) {
+        k.svg.setAttribute('viewBox', '0 36 300 124');
+        k.add('ellipse', { cx: 150, cy: 104, rx: 149, ry: 52, 'class': 'a2-pond' });
+        k.rings = [0, 1, 2].map(function () { var r = k.add('ellipse', { cx: 150, cy: 92, rx: 30, ry: 10, 'class': 'a2-ring' }); r.style.transformBox = 'fill-box'; r.style.transformOrigin = 'center'; return r; });
+        k.stone = k.add('g', {});
+        k.add('ellipse', { cx: 150, cy: 74, rx: 32, ry: 25, 'class': 'a2-ball' }, k.stone);
+        k.text(150, 71, 'Bank', 'a2-on', 'middle', k.stone);
+        k.text(150, 86, 'rate', 'a2-on', 'middle', k.stone);
+        k.nodes = N.map(function (n) {
+          k.add('ellipse', { cx: n[1], cy: n[2] + 9, rx: n[3] / 2 - 6, ry: 6, 'class': 'a2-wet' });
+          var g = k.add('g', { 'class': 'a2-float' });
+          k.add('rect', { x: n[1] - n[3] / 2, y: n[2] - 15, width: n[3], height: 25, rx: 12.5 }, g);
+          k.text(n[1], n[2] + 2, n[0], 'sc-lbl strong', 'middle', g);
+          var ar = n[2] > 100 ? k.text(n[1] + n[3] / 2 + 10, n[2] + 3, '', 'sc-res on') : k.text(n[1], n[2] - 21, '', 'sc-res on');
+          return { g: g, ar: ar };
+        });
+      },
+      show: function (k, s) {
+        if (s == null) return;
+        k.anim(k.stone, [{ transform: 'translateY(-46px)' }, { transform: 'translateY(6px)', offset: 0.7 }, { transform: 'none' }], { duration: 460, easing: 'ease-in' });
+        k.rings.forEach(function (r, i) { k.anim(r, [{ transform: 'scale(1)', opacity: 0.8 }, { transform: 'scale(4.6)', opacity: 0 }], { duration: 1500, delay: 330 + i * 230, easing: 'ease-out', fill: 'backwards' }); });
+        k.nodes.forEach(function (n, i) {
+          k.set(n.g, { transform: 'translateY(' + (s > 0 ? -9 : 7) + 'px)' }, 700, 700 + i * 170, 'cubic-bezier(.3,1.7,.5,1)');
+          k.set(n.ar, { transform: 'translateY(' + (s > 0 ? -9 : 7) + 'px)' }, 0);
+          k.swap(n.ar, s > 0 ? '\u2191' : '\u2193', 1000 + i * 170);
+        });
+      }
+    });
+  };
+  /* The words are birds, so the picture is too: the hawk climbs toward
+     higher rates, the dove glides toward lower ones. */
+  SCENES['hawk-dove'] = function () {
+    return sceneKit({
+      id: 'hawk', vb: [300, 150], start: 1,
+      label: 'A dove and a hawk on a wire marked neutral. The hawk climbs toward higher rates. The dove glides down toward lower rates.',
+      options: [{ t: 'Dovish', s: -1 }, { t: 'Neutral', s: 0 }, { t: 'Hawkish', s: 1 }],
+      build: function (k) {
+        k.add('path', { d: 'M0 84 Q150 94 300 84', 'class': 'a2-wire' });
+        k.text(150, 108, 'Neutral', 'sc-cap');
+        k.hi = k.text(298, 16, 'Higher rates', 'sc-cap', 'end');
+        k.lo = k.text(2, 146, 'Lower rates', 'sc-cap', 'start');
+        k.dove = k.add('g', {});
+        var d = k.add('g', { transform: 'translate(78 70)' }, k.dove);
+        k.add('path', { d: 'M-34 2 C-28 -7 -18 -10 -8 -8 C6 -8 18 -4 26 4 L46 6 L38 12 L45 18 L24 14 C10 20 -12 18 -20 8 C-26 8 -30 6 -34 2 Z', 'class': 'a2-dove' }, d);
+        k.dw = k.add('path', { d: 'M-8 0 C0 -20 18 -34 36 -36 C34 -20 26 -4 12 8 C4 10 -4 8 -8 0 Z', 'class': 'a2-dove' }, d);
+        k.add('circle', { cx: -24, cy: 0, r: 1.8, 'class': 'a2-eye' }, d);
+        k.hawk = k.add('g', {});
+        var h = k.add('g', { transform: 'translate(222 70)' }, k.hawk);
+        k.add('path', { d: 'M40 0 C38 -9 28 -13 18 -10 C4 -12 -14 -6 -26 4 L-50 4 L-44 9 L-50 14 L-24 16 C-6 22 16 18 26 6 C32 7 36 7 34 10 C39 9 41 5 40 0 Z', 'class': 'a2-hawk' }, h);
+        k.hw = k.add('path', { d: 'M12 0 C4 -22 -12 -40 -40 -48 L-34 -39 L-46 -39 L-37 -30 L-48 -27 L-36 -20 L-44 -14 C-30 -6 -20 6 -6 10 C4 10 10 8 12 0 Z', 'class': 'a2-hawk wing' }, h);
+        k.add('circle', { cx: 28, cy: -4, r: 1.8, 'class': 'a2-eye' }, h);
+        [k.dw, k.hw].forEach(function (w) { w.style.transformBox = 'fill-box'; });
+        k.dw.style.transformOrigin = '10% 95%'; k.hw.style.transformOrigin = '85% 95%';
+      },
+      show: function (k, s) {
+        [[k.dove, k.dw, -1, 'translate(-8px,42px) rotate(-7deg)', 'scaleY(.55)'], [k.hawk, k.hw, 1, 'translate(4px,-14px) rotate(-9deg)', 'none']].forEach(function (b) {
+          var on = s === b[2];
+          b[0].style.transformBox = 'fill-box'; b[0].style.transformOrigin = 'center';
+          k.set(b[0], { transform: on ? b[3] : 'none', opacity: s && !on ? '0.3' : '1' }, 1000, on ? 380 : 0);
+          b[1].style.transform = on ? b[4] : 'scaleY(.3)';
+          k.anim(b[1], on ? [{ transform: 'scaleY(.3)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(.35)' }, { transform: 'scaleY(1)' }, { transform: b[4] }] : [{ transform: 'scaleY(.8)' }, { transform: 'scaleY(.3)' }], { duration: on ? 1200 : 400, easing: 'ease-in-out' });
+        });
+        k.hi.setAttribute('class', s > 0 ? 'sc-res on' : 'sc-cap');
+        k.lo.setAttribute('class', s < 0 ? 'sc-res on' : 'sc-cap');
+      }
+    });
+  };
+  /* Nine people at a table. Whoever wants to raise the rate puts up a card. */
+  SCENES['vote'] = function () {
+    return sceneKit({
+      id: 'vote', vb: [300, 122], start: 0,
+      label: 'Nine people at a table vote on the interest rate. All nine can agree, or four can vote against.',
+      options: [{ t: 'All agree', s: 0 }, { t: 'A close vote', s: 4 }],
+      build: function (k) {
+        k.cards = [];
+        for (var i = 0; i < 9; i++) {
+          var x = 14 + i * 32.6;
+          var c = k.add('g', {});
+          k.add('line', { x1: x + 9, y1: 86, x2: x + 9, y2: 52, 'class': 'a2-stick' }, c);
+          k.add('rect', { x: x - 2, y: 32, width: 22, height: 22, rx: 5, 'class': 'a2-card' }, c);
+          k.add('path', { d: 'M' + (x + 9) + ' 49 V38 m-4.5 4.5 l4.5 -4.5 l4.5 4.5', 'class': 'a2-cardarrow' }, c);
+          k.cards.push(c);
+          k.add('path', { d: 'M' + (x - 13) + ' 104 c0 -26 26 -26 26 0 z', 'class': 'a2-person' });
+          k.add('circle', { cx: x, cy: 73, r: 8, 'class': 'a2-person' });
         }
-        k.price = k.text(234, 22, '', 'ar-res', 'start');
-        k.text(234, 40, 'dollars', 'sc-cap', 'start');
-        k.text(234, 58, 'per euro', 'sc-cap', 'start');
-        k.pair = k.text(4, 20, 'EUR/USD', 'ar-name', 'start');
+        k.add('rect', { x: 0, y: 98, width: 300, height: 20, rx: 6, 'class': 'a2-table' });
+        k.hold = k.text(2, 20, '', 'ar-name', 'start');
+        k.up = k.text(298, 20, '', 'sc-res on', 'end');
+      },
+      show: function (k, n) {
+        k.cards.forEach(function (c, i) {
+          var on = i >= 9 - n;
+          k.set(c, { transform: on ? 'none' : 'translateY(62px)', opacity: on ? '1' : '0' }, 420, on ? (i - (9 - n)) * 170 : 0, 'cubic-bezier(.3,1.5,.5,1)');
+        });
+        k.swap(k.hold, n ? 'Five say hold' : 'All nine say hold', 200);
+        k.swap(k.up, n ? 'Four say raise' : '', 800);
+      }
+    });
+  };
+  /* Where the number comes from: ten firms answer better, the same or
+     worse. The share saying better, plus half of those saying the same. */
+  SCENES['pmi'] = function () {
+    var X0 = 20, X1 = 280;
+    function px(v) { return X0 + (v - 40) / 20 * (X1 - X0); }
+    return sceneKit({
+      id: 'pmi', vb: [300, 146], start: 1,
+      label: 'Ten factories say whether business is better, the same or worse. Their answers become one number on a line with 50 in the middle.',
+      options: [{ t: 'More say worse', s: [2, 3, 45] }, { t: 'Balanced', s: [2, 2, 50] }, { t: 'More say better', s: [3, 2, 55] }],
+      build: function (k) {
+        k.f = [];
+        for (var i = 0; i < 10; i++) {
+          var x = 2 + i * 30;
+          var g = k.add('g', { 'class': 'a2-fac' });
+          k.add('path', { d: 'M' + x + ' 66 V44 l8 -7 v7 l8 -7 v7 l3 -3 V28 h6 V66 Z' }, g);
+          var a = k.text(x + 12, 21, '', 'sc-res');
+          k.f.push({ g: g, a: a });
+        }
+        k.add('line', { x1: 0, y1: 66, x2: 300, y2: 66, 'class': 'ar-ground' });
+        k.add('line', { x1: X0, y1: 112, x2: 150, y2: 112, 'class': 'a2-track dn' });
+        k.add('line', { x1: 150, y1: 112, x2: X1, y2: 112, 'class': 'a2-track up' });
+        k.add('line', { x1: 150, y1: 102, x2: 150, y2: 122, 'class': 'a2-notch' });
+        k.text(X0 - 6, 138, 'Shrinking', 'sc-cap', 'start');
+        k.text(150, 138, '50', 'sc-cap');
+        k.text(X1 + 6, 138, 'Growing', 'sc-cap', 'end');
+        k.m = k.add('g', {});
+        k.add('circle', { cx: 0, cy: 112, r: 9, 'class': 'a2-ball' }, k.m);
+        k.v = k.text(0, 96, '', 'ar-res', 'middle', k.m);
+      },
+      show: function (k, s) {
+        k.f.forEach(function (f, i) {
+          var c = i < s[1] ? 'dn' : i >= 10 - s[0] ? 'up' : '';
+          f.g.setAttribute('class', 'a2-fac ' + c);
+          f.a.setAttribute('class', 'sc-res ' + (c === 'up' ? 'on' : 'dn'));
+          k.swap(f.a, c === 'up' ? '\u2191' : c ? '\u2193' : '', i * 50);
+        });
+        k.set(k.m, { transform: 'translateX(' + px(s[2]) + 'px)' }, 900, 650, 'cubic-bezier(.3,1.35,.5,1)');
+        k.swap(k.v, String(s[2]), 900);
+      }
+    });
+  };
+  /* One euro against a stack of ten-cent coins. A dashed line keeps the
+     starting height, so a taller or shorter stack shows at once. */
+  SCENES['pair-price'] = function () {
+    var G = 134, H = 8.4;
+    return sceneKit({
+      id: 'pair', vb: [300, 142], start: 1,
+      label: 'One euro on the left and the dollars it costs on the right, stacked in ten-cent coins. A dashed line marks the starting price of 1.10.',
+      options: [{ t: 'Euro gains', s: 13 }, { t: 'Start', s: 11 }, { t: 'Dollar gains', s: 9 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        k.eu = k.add('g', {});
+        k.add('circle', { cx: 50, cy: G - 38, r: 37, 'class': 'a2-ball' }, k.eu);
+        k.text(50, G - 29, '\u20ac1', 'ar-big', 'middle', k.eu);
+        k.text(118, G - 32, 'costs', 'sc-cap');
+        k.stack = [];
+        for (var i = 0; i < 13; i++) k.stack.push(k.add('rect', { x: 152, y: G - (i + 1) * H, width: 58, height: H - 1.4, rx: 3.4, 'class': 'a2-chip' }));
+        k.add('line', { x1: 142, y1: G - 11 * H - 1, x2: 298, y2: G - 11 * H - 1, 'class': 'sc-tick' });
+        k.tag = k.text(218, 0, '', 'ar-res', 'start');
+        k.say = k.text(2, 16, '', 'sc-res', 'start');
       },
       show: function (k, n) {
         var had = k.st.n || 0;
-        k.stack.forEach(function (g, i) {
-          var on = i < n;
-          var wasOn = i < had;
-          k.set(g, { opacity: on ? '1' : '0', transform: on ? 'none' : 'translateY(-26px)' }, 380, on && !wasOn ? (i - had) * 160 : 0, 'cubic-bezier(.5,0,.6,1.4)');
-        });
         k.st.n = n;
-        k.swap(k.price, (n / 10).toFixed(2), k.instant ? 0 : 520);
-        k.price.setAttribute('class', 'ar-res' + (n > 11 ? '' : n < 11 ? ' dn' : ' even'));
+        k.stack.forEach(function (c, i) {
+          var on = i < n;
+          k.set(c, { opacity: on ? '1' : '0', transform: on ? 'none' : 'translateY(-22px)' }, 360, on ? Math.max(0, i - had) * 170 : (12 - i) * 90, on ? 'cubic-bezier(.5,0,.6,1.3)' : 'ease-in');
+        });
+        k.tag.setAttribute('y', G - n * H + (n === 11 ? 18 : 7));
+        k.tag.setAttribute('class', 'ar-res even');
+        k.swap(k.tag, '$' + (n / 10).toFixed(2), 380);
+        k.say.setAttribute('class', 'sc-res on');
+        k.swap(k.say, n > 11 ? 'Euro up, dollar down' : n < 11 ? 'Dollar up, euro down' : '', 600);
+      }
+    });
+  };
+  /* Oil. Buyers pay into the world oil market and sellers are paid out of
+     it. The price rises first, then more money goes in and comes out. */
+  SCENES['oil'] = function () {
+    var G = 138, T = [150, 48];
+    function pile(x, i) { return [x + (i % 3) * 18, G - 50 - Math.floor(i / 3) * 17]; }
+    return sceneKit({
+      id: 'oil', vb: [300, 146], start: 0,
+      label: 'An oil barrel for the world market, with Japan, which buys oil, on one side and Canada, which sells it, on the other. When oil costs more, Japan pays more in and Canada is paid more.',
+      options: [{ t: 'Oil cheaper', s: 0 }, { t: 'Oil dearer', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        [[2, 'Japan buys'], [206, 'Canada sells']].forEach(function (p) {
+          k.add('rect', { x: p[0], y: G - 40, width: 92, height: 40, rx: 8, 'class': 'ar-post' });
+          k.text(p[0] + 46, G - 15, p[1], 'sc-lbl strong');
+        });
+        k.jp = []; k.ca = [];
+        for (var i = 0; i < 6; i++) {
+          var a = kCoin(k, 0, 0, 7.5), b = kCoin(k, 0, 0, 7.5);
+          kPlace(k, a, pile(30, i)); kPlace(k, b, pile(234, i));
+          k.jp.push(a); k.ca.push(b);
+        }
+        k.add('rect', { x: 122, y: 56, width: 56, height: G - 56, rx: 9, 'class': 'ar-barrel' });
+        k.fill = k.add('rect', { x: 126, y: 60, width: 48, height: G - 64, rx: 6, 'class': 'ar-oil' });
+        k.fill.style.transformBox = 'fill-box'; k.fill.style.transformOrigin = 'bottom';
+        k.add('path', { d: 'M122 82 H178 M122 112 H178', 'class': 'ar-hoop' });
+        k.price = k.text(150, 16, '', 'ar-name');
+        k.jt = k.text(48, 16, '', 'sc-res dn');
+        k.ct = k.text(252, 16, '', 'sc-res on');
+      },
+      show: function (k, s) {
+        k.set(k.fill, { transform: 'scaleY(' + (s ? 1 : 0.4) + ')' }, 700, 0, 'cubic-bezier(.3,1.2,.5,1)');
+        k.swap(k.price, s ? 'Oil up' : 'Oil down', 150);
+        k.jp.forEach(function (c, i) {
+          var out = s && i > 1, w = 700 + (5 - i) * 120;
+          c._fly && c._fly.cancel();
+          kPlace(k, c, pile(30, i));
+          c.style.opacity = out ? '0' : '1';
+          if (out && k.motion()) { var h = pile(30, i); c.animate([{ opacity: 1, transform: 'translate(' + h[0] + 'px,' + h[1] + 'px)' }, { opacity: 1, transform: 'translate(98px,30px)', offset: 0.55 }, { opacity: 1, transform: 'translate(150px,' + T[1] + 'px)', offset: 0.95 }, { opacity: 0, transform: 'translate(150px,58px)' }], { duration: 620, delay: w, fill: 'backwards' }); }
+        });
+        k.ca.forEach(function (c, i) {
+          var on = s ? true : i < 2, was = c.style.opacity === '1';
+          c.style.opacity = on ? '1' : '0';
+          if (on && !was && k.motion()) { var h = pile(234, i); c.animate([{ opacity: 0, transform: 'translate(150px,58px)' }, { opacity: 1, transform: 'translate(150px,' + T[1] + 'px)', offset: 0.05 }, { opacity: 1, transform: 'translate(202px,30px)', offset: 0.45 }, { opacity: 1, transform: 'translate(' + h[0] + 'px,' + h[1] + 'px)' }], { duration: 620, delay: 1300 + (i - 2) * 120, fill: 'backwards' }); }
+        });
+        k.swap(k.jt, s ? 'Pays more' : '', 1500);
+        k.swap(k.ct, s ? 'Earns more' : '', 2200);
+      }
+    });
+  };
+  /* Gold hangs from a balloon. The interest you give up to hold it is the
+     ballast. Less ballast, and gold floats up, pulling its price line. */
+  SCENES['gold'] = function () {
+    return sceneKit({
+      id: 'gold', vb: [300, 176], start: 0,
+      label: 'A gold bar hanging from a balloon, weighed down by the interest given up to hold it. When rates fall the weight shrinks and gold floats up. When rates rise it sinks.',
+      options: [{ t: 'Start', s: 0 }, { t: 'Rates fall', s: -1 }, { t: 'Rates rise', s: 1 }],
+      build: function (k) {
+        k.text(0, 60, 'Price of gold', 'sc-cap', 'start');
+        k.line = k.add('path', { d: '', 'class': 'ar-line a2-goldline' });
+        k.g = k.add('g', {});
+        k.add('path', { d: 'M196 58 L186 76 M224 58 L234 76', 'class': 'a2-string' }, k.g);
+        k.add('path', { d: 'M210 6 a28 28 0 0 1 28 28 c0 14 -12 20 -16 27 h-24 c-4 -7 -16 -13 -16 -27 a28 28 0 0 1 28 -28 z', 'class': 'a2-balloon' }, k.g);
+        k.add('path', { d: 'M210 6 c-16 12 -14 40 -6 55 M210 6 c16 12 14 40 6 55', 'class': 'a2-string' }, k.g);
+        k.add('path', { d: 'M180 98 L187 76 H233 L240 98 Z', 'class': 'ar-gold' }, k.g);
+        k.text(210, 92, 'Gold', 'a2-goldt', 'middle', k.g);
+        k.add('line', { x1: 210, y1: 98, x2: 210, y2: 110, 'class': 'a2-string' }, k.g);
+        k.w = k.add('rect', { x: 193, y: 109, width: 34, height: 30, rx: 5, 'class': 'a2-weight' }, k.g);
+        k.w.style.transformBox = 'fill-box'; k.w.style.transformOrigin = 'top';
+        k.text(242, 120, 'Interest', 'sc-cap', 'start', k.g);
+        k.text(242, 136, 'given up', 'sc-cap', 'start', k.g);
+        k.dy = 16;
+        k.draw2 = function (dy) {
+          k.dy = dy;
+          k.g.setAttribute('transform', 'translate(0 ' + dy + ')');
+          var y = 88 + dy;
+          k.line.setAttribute('d', 'M2 104 C40 98 60 110 96 104 C130 98 140 ' + y + ' 180 ' + y);
+        };
+      },
+      show: function (k, s) {
+        k.set(k.w, { transform: s < 0 ? 'scale(.6,.5)' : s > 0 ? 'scale(1.5,1.2)' : 'none' }, 520, 0, 'cubic-bezier(.3,1.4,.5,1)');
+        var a = k.dy, b = s < 0 ? 0 : s > 0 ? 32 : 16;
+        if (k.tw) k.tw.cancel();
+        k.tw = artTween(k.motion() ? 1300 : 0, 480, function (t) { k.draw2(a + (b - a) * t); }, null, function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -7 * t) * Math.cos(t * 6); });
       }
     });
   };
@@ -7039,15 +7230,15 @@
       options: [{ t: 'Calm markets', s: 0 }, { t: 'Nervous markets', s: 1 }],
       build: function (k) {
         k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
-        k.text(L[0], 74, 'Australian, NZ,', 'sc-lbl strong', 'start');
-        k.text(L[0], 90, 'Canadian dollars', 'sc-lbl strong', 'start');
+        k.text(L[0], 66, 'Australian, NZ,', 'sc-lbl strong', 'start');
+        k.text(L[0], 82, 'Canadian dollars', 'sc-lbl strong', 'start');
         k.add('path', { d: 'M' + R[0] + ' ' + (G) + ' V96 L' + ((R[0] + R[1]) / 2) + ' 66 L' + R[1] + ' 96 V' + G, 'class': 'ar-house' });
         k.text((R[0] + R[1]) / 2, 56, 'Yen, franc, dollar', 'sc-lbl strong', 'middle');
-        k.sun = k.add('circle', { cx: 96, cy: 26, r: 14, 'class': 'ar-sun' });
+        k.sun = k.add('circle', { cx: 128, cy: 26, r: 14, 'class': 'ar-sun' });
         k.cloud = k.add('path', { d: 'M196 40 a14 14 0 0 1 24 -12 a18 18 0 0 1 34 4 a12 12 0 0 1 2 24 h-56 a10 10 0 0 1 -4 -16 z', 'class': 'ar-cloud' });
         k.cloud.style.transformBox = 'fill-box';
         k.coins = [];
-        for (var i = 0; i < 12; i++) {
+        for (var i = 0; i < 10; i++) {
           var p = slot(0, i), g = kCoin(k, 0, 0, 7.5);
           g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
           k.coins.push({ g: g, at: p, i: i });
@@ -7057,7 +7248,7 @@
         k.rres = k.text(R[1], 30, '', 'sc-res on', 'end');
       },
       show: function (k, s) {
-        k.set(k.cloud, { transform: s ? 'translateX(-130px)' : 'none', opacity: s ? '1' : '0' }, 700);   // 1. the mood turns
+        k.set(k.cloud, { transform: s ? 'translate(-98px,-4px)' : 'none', opacity: s ? '1' : '0' }, 700);   // 1. the mood turns
         k.set(k.sun, { opacity: s ? '0.25' : '1' }, 500);
         var movers = k.coins.slice(4);
         movers.forEach(function (c, j) {   // 2. money moves
@@ -7070,8 +7261,8 @@
           for (var q = 0; q <= 10; q++) { var t = q / 10; kf.push({ transform: 'translate(' + (from[0] + (to[0] - from[0]) * t) + 'px,' + ((1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * apex + t * t * to[1]) + 'px)' }); }
           c.g.animate(kf, { duration: 760, delay: 650 + j * 110, easing: 'linear', fill: 'backwards' });
         });
-        k.swap(k.lres, s ? 'Fall' : '', k.motion() ? 1700 : 0);   // 3. what it means
-        k.swap(k.rres, s ? 'Rise' : '', k.motion() ? 1700 : 0);
+        k.swap(k.lres, s ? 'Tend to fall' : '', k.motion() ? 1700 : 0);   // 3. what it means
+        k.swap(k.rres, s ? 'Tend to rise' : '', k.motion() ? 1700 : 0);
       }
     });
   };
@@ -7112,81 +7303,6 @@
         if (s) k.draw(k.line, 700, 250 + N * 95);
         k.res.setAttribute('y', s ? 80 : 122);
         k.swap(k.res, s ? 'Jumps' : 'Drifts', k.motion() ? (s ? 400 + N * 95 + 500 : 200) : 0);
-      }
-    });
-  };
-  /* Oil: the barrel fills as the price rises (the cause); money runs from
-     the buyer to the seller (the effect). */
-  SCENES['oil'] = function () {
-    var G = 130;
-    return sceneKit({
-      id: 'oil', vb: [300, 150], start: 0,
-      label: 'An oil barrel between Japan, which buys oil, and Canada, which sells it. When the price rises, more money flows from Japan to Canada.',
-      options: [{ t: 'Oil cheaper', s: 0 }, { t: 'Oil dearer', s: 1 }],
-      build: function (k) {
-        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
-        k.add('rect', { x: 4, y: G - 48, width: 96, height: 48, rx: 8, 'class': 'ar-post' });
-        k.text(52, G - 28, 'Japan buys', 'sc-lbl strong', 'middle');
-        k.add('rect', { x: 200, y: G - 48, width: 96, height: 48, rx: 8, 'class': 'ar-post' });
-        k.text(248, G - 28, 'Canada sells', 'sc-lbl strong', 'middle');
-        k.add('rect', { x: 124, y: 46, width: 52, height: 84, rx: 10, 'class': 'ar-barrel' });
-        k.fill = k.add('rect', { x: 128, y: 50, width: 44, height: 76, rx: 7, 'class': 'ar-oil' });
-        k.fill.style.transformBox = 'fill-box';
-        k.fill.style.transformOrigin = 'bottom';
-        k.add('line', { x1: 124, y1: 74, x2: 176, y2: 74, 'class': 'ar-hoop' });
-        k.add('line', { x1: 124, y1: 104, x2: 176, y2: 104, 'class': 'ar-hoop' });
-        k.price = k.text(150, 40, '', 'ar-res', 'middle');
-        k.flow = k.add('path', { d: 'M52 ' + (G - 54) + ' C84 0 216 0 248 ' + (G - 54), 'class': 'ar-arc' });
-        k.coins = [0, 1, 2, 3].map(function () { var g = kCoin(k, 0, 0, 6.5); g.style.opacity = '0'; return g; });
-        k.jT = k.text(52, G - 10, '', 'sc-res dn', 'middle');
-        k.cT = k.text(248, G - 10, '', 'sc-res on', 'middle');
-      },
-      show: function (k, s) {
-        k.set(k.fill, { transform: 'scaleY(' + (s ? 1 : 0.45) + ')' }, 800, 0, 'cubic-bezier(.3,1.2,.5,1)');   // 1. the price
-        k.swap(k.price, s ? 'Price up' : 'Price down', 200);
-        k.flow.setAttribute('class', 'ar-arc' + (s ? ' on' : ''));
-        var n = s ? 4 : 1, len = k.flow.getTotalLength ? k.flow.getTotalLength() : 0;
-        k.coins.forEach(function (c, i) {   // 2. the money
-          c.style.opacity = i < n ? '1' : '0';
-          var p = len ? k.flow.getPointAtLength(len * (0.62 + i * 0.1)) : { x: 200, y: 40 };
-          c.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ')');
-          if (i >= n || !k.motion() || !len) return;
-          var kf = [];
-          for (var q = 0; q <= 10; q++) { var pt = k.flow.getPointAtLength(len * (0.62 + i * 0.1) * q / 10); kf.push({ transform: 'translate(' + pt.x + 'px,' + pt.y + 'px)' }); }
-          c.animate(kf, { duration: 900, delay: 700 + i * 140, easing: 'ease-in-out', fill: 'backwards' });
-        });
-        k.swap(k.jT, s ? 'Pays more' : '', k.motion() ? 1500 : 0);   // 3. what it means
-        k.swap(k.cT, s ? 'Earns more' : '', k.motion() ? 1500 : 0);
-      }
-    });
-  };
-  /* Gold: a seesaw with rates after inflation on one end and gold on the
-     other. The rate weight changes first, then the beam tips. */
-  SCENES['gold'] = function () {
-    var cx = 150, cy = 96;
-    return sceneKit({
-      id: 'gold', vb: [300, 140], start: 0,
-      label: 'A seesaw with interest rates after inflation on one end and gold on the other. When rates fall, gold rises.',
-      options: [{ t: 'Rates fall', s: -1 }, { t: 'Rates rise', s: 1 }],
-      build: function (k) {
-        k.add('line', { x1: 0, y1: 132, x2: 300, y2: 132, 'class': 'ar-ground' });
-        k.add('path', { d: 'M' + (cx - 16) + ' 132 L' + cx + ' ' + (cy + 4) + ' L' + (cx + 16) + ' 132 Z', 'class': 'ar-fulcrum' });
-        k.beam = k.add('g', {});
-        k.add('rect', { x: 14, y: cy - 4, width: 272, height: 8, rx: 4, 'class': 'ar-beam' }, k.beam);
-        k.rate = k.add('rect', { x: 30, y: cy - 52, width: 70, height: 48, rx: 8, 'class': 'ar-weight' }, k.beam);
-        k.rate.style.transformBox = 'fill-box';
-        k.rate.style.transformOrigin = 'bottom';
-        k.text(65, cy - 64, 'Rates', 'sc-lbl strong', 'middle', k.beam);
-        k.add('path', { d: 'M206 ' + (cy - 4) + ' L216 ' + (cy - 30) + ' H262 L272 ' + (cy - 4) + ' Z', 'class': 'ar-gold' }, k.beam);
-        k.text(239, cy - 40, 'Gold', 'sc-lbl strong', 'middle', k.beam);
-        k.beam.style.transformOrigin = cx + 'px ' + cy + 'px';
-        k.res = k.text(296, 18, '', 'sc-res', 'end');
-      },
-      show: function (k, s) {
-        k.set(k.rate, { transform: 'scaleY(' + (s < 0 ? 0.45 : 1.2) + ')' }, 600, 0, 'cubic-bezier(.3,1.4,.5,1)');   // 1. the weight
-        k.set(k.beam, { transform: 'rotate(' + (s < 0 ? -9 : 9) + 'deg)' }, 1000, 450, 'cubic-bezier(.3,1.35,.5,1)');   // 2. the tip
-        k.swap(k.res, s < 0 ? 'Gold tends to rise' : 'Gold tends to fall', k.motion() ? 1300 : 0);   // 3. the meaning
-        k.res.setAttribute('class', 'sc-res ' + (s < 0 ? 'on' : 'dn'));
       }
     });
   };

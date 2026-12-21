@@ -196,8 +196,9 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     euro against a stack of ten-cent coins), `shelter` (safe-havens: a
     cloud rolls in, money hops into the shelter), `unwind`
     (when-bets-unwind: bets fall like dominoes, the price jumps), `oil`
-    (what-moves-oil: the barrel fills, money runs from buyer to seller),
-    `gold` (what-moves-gold: a seesaw of rates and gold), `futures`
+    (what-moves-oil: money goes into and out of one world-market barrel),
+    `gold` (what-moves-gold: a balloon, with the interest given up as its
+    ballast), `futures`
     (futures-basics: a price agreed today against where the market ends),
     `curve` (the-futures-curve: contracts reprice into a shape), `odds`
     (reading-market-pricing: news lands, the bar of chances shifts),
@@ -206,9 +207,18 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   - **Wide screens (Rami, 2026-12-21).** At 1180px and up, a lesson
     section with a picture is two columns: text at a reading width, the
     picture beside it (`.has-pic`). At 1100px and up, the Learn page has a
-    sticky round stage beside the path (`#learn-stage`, `stageShow`) with a
-    large drawing of the unit the line last lit (`unitIcon`, looping only
-    while on screen); it swaps as the line reaches the next stop. No words.
+    sticky drawing beside the path (`#learn-stage`, `buildCourseRun`): one
+    ball runs through eight contraptions, one per unit in order, and each
+    reacts as it passes. Pointing at or focusing a unit dims the other
+    parts. It is built only when the column shows, plays only while on
+    screen, and is a still under reduced motion. No words.
+  - **Second pass on the pictures (2026-12-21).** Each picture should be
+    one idea a reader would remember. Redrawn that way: `three-numbers` (a
+    high-jump bar), `revision` (stacked blocks that drop), `rate-gap`
+    (magnets), `ripple` (a stone in a pond), `hawk-dove` (birds on a wire),
+    `vote` (nine people with cards), `pmi` (ten factories and a number
+    line). Only lost their frame: `priced-in`, `thermostat`, `targets`,
+    `core`, `base-effect`, `jobs-mixed`, `timeline`.
   - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
     screen, swipe left for the next lesson in course order and right for the
     one before (`initLessonSwipe`; the page follows the finger, then slides
