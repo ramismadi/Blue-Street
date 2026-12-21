@@ -1,86 +1,94 @@
 {
- "updated": "2026-12-20T07:56:00-06:00",
+ "updated": "2026-12-21T01:38:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "BoJ 1.50% (+25bp); ECB deposit 2.75%, March ~60%; BoE 4.00% (5-4 hold), Feb ~83%; Fed Jan hike ~85% (CME)",
-   "read": "This week Europe and Japan raised rates while the Bank of England held. The Fed still looks set to hike again in January, so the dollar kept its rate edge and won the week.",
+   "figure": "Fed Jan hike 83.8% (CME via Reuters); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~83%; BoJ 1.50%, next move Mar/Apr; China 1Y 3.00% held",
+   "read": "The Fed looks likely to hike again in January, while Europe and Japan have just hiked and are in no hurry to go again. That keeps US rates well above most others and supports the dollar.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 19 weekend read)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 21)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 14-18): outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18-19): Williams, oil settle, Gulf tanker claims",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters via Business Recorder (Dec 21): dollar retreats from highs as traders prepare for holidays",
+     "url": "https://www.brecorder.com/news/40454581/dollar-retreats-from-highs-as-traders-prepare-to-stand-down-for-holidays"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "Flash composite PMIs: euro area 51.3, UK 50.5, Australia 42.4; NZ Q3 GDP 0.3%; US retail control +0.7% Nov",
-   "read": "Business surveys in Europe, Britain and Australia came in weak, and New Zealand's growth disappointed, while US shoppers kept spending. That gap favours the dollar over currencies whose central banks may soon stop hiking.",
+   "figure": "US Q3 GDP third estimate fcst +4.3%; UK final Q3 fcst +0.7%; euro-area confidence fcst −17.0; Australia credit Nov +0.6% vs +0.4% fcst",
+   "read": "US shoppers keep spending while business surveys in Europe, Britain and Australia look weak, which favours the dollar. In Australia, borrowing is still growing quickly despite high rates, which gives its central bank a reason to stay firm.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 14-18): outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18-19): Williams, oil settle, Gulf tanker claims",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street market levels (Hercules, Dec 21, 12:40 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE Nov fcst +0.2% m/m, 3.3% y/y; ECB 2027 inflation 3.1%; UK CPI Nov 3.6%; Tokyo core CPI Dec fcst 3.2%",
-   "read": "US inflation (PCE) for November comes on Wednesday, and a firm reading would back a January Fed hike. Central banks in Europe and Germany raised their inflation forecasts last week, while UK inflation came in softer.",
+   "figure": "US core PCE Nov fcst +0.2% m/m, 3.3% y/y; headline fcst 0.0% m/m, 3.7% y/y; Tokyo core CPI Dec fcst 3.2%",
+   "read": "US inflation (PCE) for November comes on Wednesday, December 23. A firm reading would back a January Fed hike and help the dollar, and a soft one would ease that pressure.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 21-25): times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 19-20): Hormuz tanker claims, Houthi threats, Jeddah drone strike",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street central banks and pricing (Hercules, Dec 21)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Iran claims 4 tankers hit Dec 19 (unconfirmed); Houthi drone on Jeddah gas site Dec 20; Hormuz traffic ~80% of normal (Rubio)",
-   "read": "Iran claimed more tanker fires near Hormuz over the weekend, and a Houthi drone hit a gas site in Saudi Arabia. Fear like this tends to help the dollar and hurt the Aussie and kiwi, and thin Christmas trading can make moves bigger.",
+   "figure": "Two ships hit in Hormuz Dec 20 (UK maritime agency); Basra loading paused (company source); Nikkei +1.5% early Dec 21",
+   "read": "More ships were hit near the Strait of Hormuz, yet Asian shares rose and currencies barely moved. Markets are waiting for proof of lost oil supply, so the dollar, yen and franc got little demand for safety.",
    "sources": [
     {
-     "label": "Blue Street news read (Dec 19-20): Gulf attacks, Rubio on the Iran war, week ahead",
+     "label": "Blue Street breaking watch (Hercules, Dec 19-21): Gulf attacks, China rates, oil reopening",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street news read (Dec 20-21): ship attacks, Asian shares, dollar",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 19-20): Hormuz tanker claims, Houthi threats, Jeddah drone strike",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters via Business Recorder (Dec 21): dollar retreats from highs as traders prepare for holidays",
+     "url": "https://www.brecorder.com/news/40454581/dollar-retreats-from-highs-as-traders-prepare-to-stand-down-for-holidays"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.02 (+6.2% w/w), WTI $81.25 (+5.2% w/w); gold ~$3,657",
-   "read": "Oil had its biggest weekly gain in about two months, which helped the Canadian dollar and hurt oil buyers like Japan and the euro area. Gold fell as US yields rose.",
+   "figure": "Brent $90.66 (+0.7%), WTI Feb $81.26 (+0.7%); gold $3,674 (+0.5%); China 5Y 3.50% held",
+   "read": "Oil is holding most of last week's jump, which helps the Canadian dollar and hurts oil buyers like Japan and the euro area. China kept its lending rates unchanged, so exporters like Australia and New Zealand got no fresh help.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, weekend read of Friday Dec 18 closes; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 21, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 18-19): Williams, oil settle, Gulf tanker claims",
+     "label": "Reuters via Business Recorder (Dec 21): oil prices up as Middle East attacks stoke supply uncertainty",
+     "url": "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 19-21): Gulf attacks, China rates, oil reopening",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -100,15 +108,15 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US current account Q3 −$361.4B, 4.4% of GDP",
-   "read": "The US deficit with the rest of the world widened to about 4% of GDP, on top of large budget deficits. That is a slow weight on the dollar that matters more over months than weeks.",
+   "figure": "US current account Q3 −$361.4B, 4.4% of GDP; US 10-year 4.98%",
+   "read": "The US borrows heavily from the rest of the world on top of large budget deficits, and France's debts worry investors in Europe. Both are slow weights on the dollar and the euro that matter more over months than weeks.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 14-18): outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 21): times, forecasts and results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, weekend read of Friday Dec 18 closes; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 21, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
