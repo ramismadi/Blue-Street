@@ -2928,6 +2928,32 @@ a.lc-dot:hover::before { transform: scale(1.25); }
 .sc-block-t { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: #fff; }
 .scene-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .scene-btn[aria-pressed="true"]:active { transform: none; }
+/* Pictures as part of the lesson (Rami, 2026-12-21): no frame, on the
+   text's left edge, labels on the things they name. */
+.scene.art, .learn-card .scene.art { margin: 18px 0 2px; padding: 0; border: 0; background: none; max-width: 520px; }
+.scene.art .scene-ctl { margin-top: 12px; }
+.ar-ground { stroke: var(--ink-3); stroke-width: 1.5; opacity: 0.5; }
+.ar-basin { fill: var(--accent-wash); stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ar-name { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--ink); }
+.ar-cap { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--ink-2); }
+.ar-tag rect { fill: var(--bg); stroke: var(--ink-3); stroke-width: 1.5; transition: fill 0.3s ease, stroke 0.3s ease; }
+.ar-tag text { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--ink-2); transition: fill 0.3s ease; }
+.ar-tag.on rect { fill: var(--accent); stroke: var(--accent); }
+.ar-tag.on text { fill: #fff; }
+.ar-coin circle { fill: var(--accent); }
+.ar-coin .ar-coin-in { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
+.ar-base { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.ar-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ar-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.ar-res { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--accent); }
+.ar-res.even { fill: var(--ink-2); }
+.ar-post { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.ar-card rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.5; }
+.ar-card text { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--accent); }
+.ar-rope { fill: none; stroke: var(--ink-2); stroke-width: 3.5; stroke-linecap: round; }
+.ar-mid { stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; }
+.ar-flag path { fill: var(--accent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.ar-flag circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
 .sc-end { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--ink-3); }
 .sc-dial { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
 .sc-dial-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100 200; }

@@ -178,6 +178,15 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     reaches. Nothing is stored. Reduced motion: no loops, the line fully
     drawn, every stop lit. Lesson stills as thumbnails were tried and read as
     clutter, so lessons are numbered stones.
+  - **Art direction for pictures (Rami, 2026-12-21; pilot: `money-flow`,
+    `tug`).** A picture is part of the lesson, not a figure in a box
+    (`.scene.art`: no frame, on the text's left edge). Labels sit on the
+    thing they name. Motion tells the story in order: the cause first, then
+    the effect, then what it means, one beat at a time; nothing moves for
+    decoration; things have weight (coins arc and land, the rope strains and
+    settles); the last frame holds. One button works both ways (tap again
+    to undo). Pinned for later: touching the picture itself (dragging a
+    rate, tapping a side) needs its own design work first.
   - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
     screen, swipe left for the next lesson in course order and right for the
     one before (`initLessonSwipe`; the page follows the finger, then slides

@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '170';
+  var ASSET_VERSION = '171';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -6026,165 +6026,276 @@
     fig._scene = api;
     if (sceneIO && !calm()) sceneIO.observe(fig);
   }
-  /* Two pools of money joined by a channel. "Raise rates in B" sends money
-     from A to B and swings the needle for B's currency up; tapping it again puts it
-     back. An illustration, no real prices. The picture is drawn tight to its
-     parts: B's pool is exactly full once the money has moved. */
+  /* Art direction for pictures (Rami, 2026-12-21). A picture is part of the
+     lesson, not a figure in a box: no frame, set on the text's left edge.
+     Labels sit on the thing they name. Motion tells the story in order,
+     cause first, then the effect, one beat at a time; nothing moves for
+     decoration; things have weight (coins arc and land, the rope strains
+     and settles); the last frame holds so it can be read. One button works
+     both ways (tap again to undo). Pilot: money-flow and tug. */
+  function artTween(ms, delay, step, done, ease) {   // a small rAF tween for things CSS cannot morph (a rope's curve)
+    var t0 = null, e = ease || function (t) { return 1 - Math.pow(1 - t, 3); }, id = 0, stop = false;
+    if (calm() || !ms) { step(1); if (done) done(); return { cancel: function () {} }; }
+    function f(ts) {
+      if (stop) return;
+      if (t0 === null) t0 = ts + (delay || 0);
+      var t = Math.max(0, Math.min(1, (ts - t0) / ms));
+      step(e(t));
+      if (t < 1) id = requestAnimationFrame(f); else if (done) done();
+    }
+    id = requestAnimationFrame(f);
+    return { cancel: function () { stop = true; cancelAnimationFrame(id); } };
+  }
+  function artText(svg, x, y, t, cls, anchor) {
+    var n = svgEl('text', { x: x, y: y, 'class': cls, 'text-anchor': anchor || 'start' });
+    n.textContent = t;
+    svg.appendChild(n);
+    return n;
+  }
+  /* Money goes where it is paid. Two basins of coins. Raising B's rate (the
+     cause) lifts B's tag to 4%; then coins arc from A into B (the effect);
+     then the line for the price of B's money turns up (what it means). Tap
+     again and it all runs back. */
   SCENES['money-flow'] = function () {
-    var fig = el('figure', 'scene scene-flow');
-    var svg = svgEl('svg', { viewBox: '0 2 300 146', 'class': 'scene-svg', role: 'img' });
-    var desc = 'Two countries, A and B, each holding money, joined by a channel. Both pay the same interest rate.';
+    var fig = el('figure', 'scene art art-flow');
+    var W = 320, H = 214;
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'scene-svg', role: 'img' });
+    var desc = 'Two countries, A and B, each holding money in a basin. Both pay 2%. Below, the price of B\u2019s money runs flat.';
     svg.setAttribute('aria-label', desc);
-    function txt(x, y, t, cls) {
-      var n = svgEl('text', { x: x, y: y, 'class': cls, 'text-anchor': 'middle' });
-      n.textContent = t;
-      svg.appendChild(n);
-      return n;
-    }
-    var pools = { A: { x: 0 }, B: { x: 198 } }, PW = 102, PY = 34, PH = 84, BOT = PY + PH;
-    svg.appendChild(svgEl('rect', { x: 100, y: 95, width: 100, height: 16, 'class': 'sc-channel' }));
+    var moving = !calm() && !!svg.animate;
+    var GROUND = 152, BX = { A: 6, B: 194 }, BW = 120, TOP = 70;
+    svg.appendChild(svgEl('line', { x1: 0, y1: GROUND, x2: W, y2: GROUND, 'class': 'ar-ground' }));
+    var tags = {};
     ['A', 'B'].forEach(function (k) {
-      var p = pools[k];
-      p.rect = svgEl('rect', { x: p.x + 1, y: PY, width: PW - 2, height: PH, rx: 12, 'class': 'sc-pool' });
-      svg.appendChild(p.rect);
-      txt(p.x + PW / 2, 24, 'Country ' + k, 'sc-name');
-      p.rate = txt(p.x + PW / 2, 138, 'Interest rate 2%', 'sc-rate');
+      var x = BX[k];
+      svg.appendChild(svgEl('path', { d: 'M' + x + ' ' + TOP + ' V' + (GROUND - 12) + ' q0 12 12 12 H' + (x + BW - 12) + ' q12 0 12 -12 V' + TOP, 'class': 'ar-basin' }));
+      artText(svg, x, 22, 'Country ' + k, 'ar-name');
+      var g = svgEl('g', { 'class': 'ar-tag' });
+      g.appendChild(svgEl('rect', { x: x, y: 32, width: 76, height: 24, rx: 12 }));
+      var t = svgEl('text', { x: x + 38, y: 49, 'text-anchor': 'middle' });
+      t.textContent = 'Pays 2%';
+      g.appendChild(t);
+      g.style.transformBox = 'fill-box';
+      g.style.transformOrigin = 'center bottom';
+      svg.appendChild(g);
+      tags[k] = { g: g, t: t };
     });
-    svg.appendChild(svgEl('rect', { x: 99, y: 96, width: 6, height: 14, 'class': 'sc-mouth' }));
-    svg.appendChild(svgEl('rect', { x: 195, y: 96, width: 6, height: 14, 'class': 'sc-mouth' }));
-    // B's currency: a needle on a dial between the pools; the arc fills
-    // behind the needle
-    var gx = 150, gy = 72, gr = 30;
-    var arc = 'M' + (gx - gr) + ',' + gy + ' A' + gr + ',' + gr + ' 0 0 1 ' + (gx + gr) + ',' + gy;
-    svg.appendChild(svgEl('path', { d: arc, 'class': 'sc-dial' }));
-    var fill = svgEl('path', { d: arc, 'class': 'sc-dial-fill', pathLength: 100 });
-    svg.appendChild(fill);
-    txt(gx, 13, 'Price of', 'sc-cap');
-    txt(gx, 27, 'B\u2019s money', 'sc-cap');
-    txt(gx - gr, gy + 17, '\u2212', 'sc-end');
-    txt(gx + gr, gy + 17, '+', 'sc-end');
-    var needle = svgEl('g', { 'class': 'sc-needle' });
-    needle.appendChild(svgEl('line', { x1: gx, y1: gy, x2: gx, y2: gy - gr + 7 }));
-    needle.appendChild(svgEl('circle', { cx: gx, cy: gy, r: 4 }));
-    svg.appendChild(needle);
-    needle.style.transformOrigin = gx + 'px ' + gy + 'px';
-    var ANG = { low: 0, high: 60 };
-    function setNeedle(a) {
-      needle.style.transform = 'rotate(' + a + 'deg)';
-      fill.style.strokeDashoffset = String(100 - (50 + a / 180 * 100));
-    }
-    setNeedle(ANG.low);
-    // money: 20 places per pool (5 across, 4 high), filled from the bottom
-    function slot(k, i) {
-      return [pools[k].x + 15 + (i % 5) * 18, BOT - 15 - Math.floor(i / 5) * 18];
-    }
-    var dots = [], i;
-    function addDot(k, j) {
-      var g = svgEl('g', { 'class': 'sc-dot' });
-      var c = svgEl('circle', { r: 6.5 });
+    // coins: 6 across, from the bottom up, inside each basin
+    function slot(k, i) { return [BX[k] + 15 + (i % 6) * 18, GROUND - 13 - Math.floor(i / 6) * 17]; }
+    var coins = [], i;
+    function coin(k, j) {
+      var p = slot(k, j), g = svgEl('g', { 'class': 'ar-coin' });
+      var c = svgEl('circle', { r: 7.5 });
       g.appendChild(c);
-      var p = slot(k, j);
+      g.appendChild(svgEl('circle', { r: 4, 'class': 'ar-coin-in' }));
       g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
       svg.appendChild(g);
-      dots.push({ g: g, c: c, home: [k, j], at: p });
+      var o = { g: g, at: p, k: k, j: j };
+      coins.push(o);
+      return o;
     }
-    for (i = 0; i < 14; i++) addDot('A', i);
-    for (i = 0; i < 14; i++) addDot('B', i);
-    var movers = [13, 12, 11, 10, 9, 8].map(function (j) { return dots[j]; });   // A's top six
-    var moving = !calm() && !!svg.animate;
-    var idle = dots.map(function (d, j) {   // the money shimmers while on screen
-      if (!moving) return null;
-      var a = d.c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-2.5px)' }, { transform: 'translateY(0)' }],
-        { duration: 1800 + (j % 5) * 220, iterations: Infinity, delay: -j * 170, easing: 'ease-in-out' });
-      a.pause();
-      return a;
-    });
-    var state = 'start', running = [], intro = false;
-    function track(a) { running.push(a); a.addEventListener('finish', function () { running = running.filter(function (x) { return x !== a; }); }); return a; }
-    function splash(p, delay) {   // a ring where a coin lands
-      if (!moving) return;
-      var r = svgEl('circle', { cx: p[0], cy: p[1], r: 7, 'class': 'sc-splash' });
-      svg.appendChild(r);
-      var a = r.animate([{ transform: 'scale(1)', opacity: 0.7 }, { transform: 'scale(2.3)', opacity: 0 }],
-        { duration: 520, delay: delay, easing: 'ease-out' });
-      a.onfinish = a.oncancel = function () { if (r.parentNode) r.parentNode.removeChild(r); };
+    for (i = 0; i < 18; i++) coin('A', i);
+    for (i = 0; i < 18; i++) coin('B', i);
+    var movers = [17, 16, 15, 14, 13, 12, 11, 10].map(function (j) { return coins[j]; });   // A's top coins
+    // the price of B's money: a line in time, flat, then turning up
+    var CY = 196, CX0 = 6, CX1 = 300, KINK = 196;
+    artText(svg, CX0, 176, 'Price of B\u2019s money', 'ar-cap');
+    svg.appendChild(svgEl('line', { x1: CX0, y1: CY, x2: CX1, y2: CY, 'class': 'ar-base' }));
+    var line = svgEl('path', { 'class': 'ar-line' });
+    svg.appendChild(line);
+    var dot = svgEl('circle', { r: 4.5, 'class': 'ar-dot' });
+    svg.appendChild(dot);
+    var res = artText(svg, CX1 + 2, CY - 30, '', 'ar-res', 'end');
+    var rise = 0;
+    function drawLine(r) {
+      rise = r;
+      var ex = CX1, ey = CY - 26 * r;
+      line.setAttribute('d', 'M' + CX0 + ' ' + CY + ' H' + KINK + ' C' + (KINK + 40) + ' ' + CY + ' ' + (KINK + 60) + ' ' + ey + ' ' + ex + ' ' + ey);
+      dot.setAttribute('cx', ex);
+      dot.setAttribute('cy', ey);
     }
-    function pulse(node, delay) {
-      if (!moving) return;
-      node.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
-        { duration: 520, delay: delay || 0, easing: 'ease-out' });
-    }
-    function moveDot(d, to, delay, back) {
-      var from = d.at, mid = back ? [[196, 103], [104, 103]] : [[104, 103], [196, 103]];
-      var path = [from, mid[0], mid[1], to];
-      d.at = to;
+    drawLine(0);
+    var running = [], lineTw = null;
+    function track(a) { if (a) running.push(a); return a; }
+    function settle() { running.forEach(function (a) { try { a.finish(); } catch (e) { /* done */ } }); running = []; if (lineTw) lineTw.cancel(); }
+    function fly(o, to, delay) {   // a coin arcs over and lands with a little give
+      var from = o.at;
+      o.at = to;
       var end = 'translate(' + to[0] + ',' + to[1] + ')';
-      if (!moving) { d.g.setAttribute('transform', end); return; }
-      var a = track(d.g.animate(path.map(function (p, k) {
-        return { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)', offset: [0, 0.3, 0.7, 1][k] };
-      }), { duration: 1300, delay: delay, easing: 'ease-in-out', fill: 'forwards' }));
-      a.onfinish = function () { d.g.setAttribute('transform', end); a.cancel(); };
-      splash(to, delay + 1250);
+      if (!moving) { o.g.setAttribute('transform', end); return; }
+      var apex = Math.min(from[1], to[1]) - 70, kf = [];
+      for (var s = 0; s <= 12; s++) {
+        var t = s / 12, x = from[0] + (to[0] - from[0]) * t;
+        var y = (1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * apex + t * t * to[1];
+        kf.push({ transform: 'translate(' + x + 'px,' + y + 'px)' });
+      }
+      var a = track(o.g.animate(kf, { duration: 820, delay: delay, easing: 'linear', fill: 'backwards' }));
+      o.g.setAttribute('transform', end);
+      o.g.style.transform = '';
+      var inner = o.g.firstChild;
+      inner.style.transformBox = 'fill-box';
+      inner.style.transformOrigin = 'center bottom';
+      track(inner.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.18,0.78)' }, { transform: 'scale(1,1)' }],
+        { duration: 260, delay: delay + 800, easing: 'ease-out' }));
+      if (a) a.onfinish = function () { running = running.filter(function (x) { return x !== a; }); };
     }
-    function swing(to) {
-      if (!moving) { setNeedle(to); return; }
-      var now = getComputedStyle(needle).transform;
-      fill.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.3,1.35,.5,1) 0.5s';
-      var a = track(needle.animate([{ transform: now === 'none' ? 'rotate(0deg)' : now }, { transform: 'rotate(' + to + 'deg)' }],
-        { duration: 1500, delay: 500, easing: 'cubic-bezier(.3,1.35,.5,1)', fill: 'forwards' }));
-      fill.style.strokeDashoffset = String(100 - (50 + to / 180 * 100));
-      a.onfinish = function () { setNeedle(to); a.cancel(); };
+    function setTag(k, v, delay) {
+      tags[k].t.textContent = 'Pays ' + v + '%';
+      tags[k].g.classList.toggle('on', v > 2);
+      if (moving) track(tags[k].g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-9px)' }, { transform: 'translateY(0)' }],
+        { duration: 520, delay: delay || 0, easing: 'cubic-bezier(.3,1.5,.5,1)' }));
     }
-    function finishRunning() { running.slice().forEach(function (a) { try { a.finish(); } catch (e) { /* done */ } }); running = []; }
+    var raised = false;
     var bar = el('div', 'scene-ctl');
     var go = el('button', 'scene-btn', 'Raise rates in B');
     go.type = 'button';
-    go.setAttribute('aria-pressed', 'false');   // tap again to put it back (Rami, 2026-12-21)
+    go.setAttribute('aria-pressed', 'false');
     bar.appendChild(go);
-    function rate(k, v, delay) {
-      pools[k].rate.textContent = 'Interest rate ' + v + '%';
-      pools[k].rate.classList.toggle('up', v > 2);
-      pulse(pools[k].rate, delay);
-    }
     go.addEventListener('click', function () {
-      finishRunning();
-      if (state === 'start') {
-        state = 'raised';
-        rate('B', 4);
-        pulse(pools.B.rect, 0);
-        movers.forEach(function (d, j) { moveDot(d, slot('B', 14 + j), 250 + j * 160); });
-        swing(ANG.high);
-        go.setAttribute('aria-pressed', 'true');
-        svg.setAttribute('aria-label', 'B now pays 4% while A pays 2%. Money flows from A to B, and the price of B\u2019s money rises.');
+      settle();
+      raised = !raised;
+      go.setAttribute('aria-pressed', raised ? 'true' : 'false');
+      var from = rise;
+      if (raised) {
+        setTag('B', 4, 0);   // 1. the cause
+        movers.forEach(function (o, j) { fly(o, slot('B', 18 + j), 520 + j * 150); });   // 2. the money moves
+        lineTw = artTween(900, moving ? 1500 : 0, function (t) { drawLine(from + (1 - from) * t); }, function () {   // 3. what it means
+          res.textContent = 'Rises';
+          if (moving) res.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+        });
+        svg.setAttribute('aria-label', 'B now pays 4% while A pays 2%. Money moves from A to B, and the price of B\u2019s money rises.');
       } else {
-        state = 'start';
-        rate('B', 2);
-        movers.slice().reverse().forEach(function (d, j) { moveDot(d, slot('A', d.home[1]), j * 120, true); });
-        swing(ANG.low);
-        go.setAttribute('aria-pressed', 'false');
+        setTag('B', 2, 0);
+        res.textContent = '';
+        movers.slice().reverse().forEach(function (o, j) { fly(o, slot('A', o.j), 420 + j * 120); });
+        lineTw = artTween(800, moving ? 1200 : 0, function (t) { drawLine(from * (1 - t)); });
         svg.setAttribute('aria-label', desc);
       }
     });
     fig.appendChild(svg);
     fig.appendChild(bar);
+    var intro = false;
     mountScene(fig, {
       play: function () {
-        if (!intro && moving) {   // first time on screen: the money drops in
+        if (!intro && moving) {   // first time on screen: the coins settle into their basins
           intro = true;
-          dots.forEach(function (d, j) {
-            var p = d.at;
-            track(d.g.animate([{ transform: 'translate(' + p[0] + 'px,' + (p[1] - 34) + 'px)', opacity: 0 },
+          coins.forEach(function (o, j) {
+            var p = o.at, n = j % 18;
+            o.g.animate([{ transform: 'translate(' + p[0] + 'px,' + (p[1] - 40) + 'px)', opacity: 0 },
               { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)', opacity: 1 }],
-              { duration: 420, delay: (j % 14) * 45 + (j >= 14 ? 90 : 0), easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' }));
+              { duration: 460, delay: n * 28 + (j >= 18 ? 120 : 0), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'backwards' });
           });
         }
-        idle.forEach(function (a) { if (a) a.play(); });
         running.forEach(function (a) { if (a.playState === 'paused') a.play(); });
       },
-      pause: function () {
-        idle.forEach(function (a) { if (a) a.pause(); });
-        running.forEach(function (a) { if (a.playState === 'running') a.pause(); });
+      pause: function () { running.forEach(function (a) { if (a.playState === 'running') a.pause(); }); }
+    });
+    return fig;
+  };
+  /* It is always a comparison. Good news lands on each side as weight; the
+     rope takes the strain and its marker slides toward the side with more. */
+  SCENES['tug'] = function () {
+    var fig = el('figure', 'scene art art-tug');
+    var W = 320, H = 158;
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'scene-svg', role: 'img' });
+    var label = 'A rope between country A and country B. Good news on each side pulls the marker toward that side.';
+    var moving = !calm() && !!svg.animate;
+    var GROUND = 140, AX = 4, BXp = 236, PW = 80, PH = 34, HOOK = GROUND - 22, MID = 160;
+    svg.appendChild(svgEl('line', { x1: 0, y1: GROUND, x2: W, y2: GROUND, 'class': 'ar-ground' }));
+    svg.appendChild(svgEl('line', { x1: MID, y1: GROUND - 6, x2: MID, y2: GROUND + 6, 'class': 'ar-mid' }));
+    var rope = svgEl('path', { 'class': 'ar-rope' });
+    svg.appendChild(rope);
+    var cards = { A: [], B: [] };
+    [['A', AX], ['B', BXp]].forEach(function (s) {
+      var k = s[0], x = s[1];
+      svg.appendChild(svgEl('rect', { x: x, y: GROUND - PH, width: PW, height: PH, rx: 8, 'class': 'ar-post' }));
+      artText(svg, x + PW / 2, GROUND - 12, 'Country ' + k, 'ar-name', 'middle');
+      for (var i = 0; i < 3; i++) {
+        var g = svgEl('g', { 'class': 'ar-card' });
+        var y = GROUND - PH - 4 - (i + 1) * 26;
+        g.appendChild(svgEl('rect', { x: x + 2, y: y, width: PW - 4, height: 23, rx: 7 }));
+        var t = svgEl('text', { x: x + PW / 2, y: y + 16, 'text-anchor': 'middle' });
+        t.textContent = 'Good news';
+        g.appendChild(t);
+        g.style.opacity = '0';
+        svg.appendChild(g);
+        cards[k].push(g);
       }
+    });
+    var flag = svgEl('g', { 'class': 'ar-flag' });
+    flag.appendChild(svgEl('path', { d: 'M0 0 V-22 L14 -16 L0 -10' }));
+    flag.appendChild(svgEl('circle', { r: 5 }));
+    svg.appendChild(flag);
+    var res = artText(svg, MID, 32, '', 'ar-res', 'middle');
+    var cur = { x: MID, sag: 12 };
+    function drawRope(x, sag) {
+      cur.x = x; cur.sag = sag;
+      var y = HOOK + sag * 0.6;
+      rope.setAttribute('d', 'M' + (AX + PW) + ' ' + HOOK + ' Q' + ((AX + PW + x) / 2) + ' ' + (HOOK + sag) + ' ' + x + ' ' + y +
+        ' Q' + ((x + BXp) / 2) + ' ' + (HOOK + sag) + ' ' + BXp + ' ' + HOOK);
+      flag.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+      res.setAttribute('x', Math.max(50, Math.min(W - 50, x)));
+      res.setAttribute('y', y - 30);
+    }
+    drawRope(MID, 12);
+    var n = { A: 0, B: 0 }, tw = null, anims = [];
+    function show(a, b, instant) {
+      if (tw) tw.cancel();
+      anims.forEach(function (x) { try { x.finish(); } catch (e) { /* done */ } });
+      anims = [];
+      var live = moving && !instant, landed = 0;
+      [['A', a], ['B', b]].forEach(function (s) {   // 1. the news lands
+        var k = s[0];
+        cards[k].forEach(function (g, i) {
+          var on = i < s[1], was = i < n[k];
+          g.style.opacity = on ? '1' : '0';
+          if (!live || on === was) return;
+          if (on) {
+            anims.push(g.animate([{ transform: 'translateY(-46px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: 0.7 }, { transform: 'translateY(-4px)', offset: 0.85 }, { transform: 'translateY(0)', opacity: 1 }],
+              { duration: 520, delay: landed * 140, easing: 'ease-in' }));
+            landed++;
+          } else anims.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 }));
+        });
+        n[k] = s[1];
+      });
+      var x = MID + (b - a) * 50, sag = Math.max(2, 14 - (a + b) * 2);   // 2. the rope takes the strain
+      var x0 = cur.x, s0 = cur.sag;
+      var txt = a === b ? 'Even' : a > b ? 'A gains' : 'B gains';
+      res.textContent = '';
+      tw = artTween(live ? 900 : 0, live ? 260 + landed * 140 : 0, function (t) { drawRope(x0 + (x - x0) * t, s0 + (sag - s0) * t); }, function () {
+        res.textContent = txt;   // 3. what it means
+        res.setAttribute('class', 'ar-res' + (a === b ? ' even' : ''));
+        if (live) res.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+      }, function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -9 * t) * Math.cos(t * 7); });
+      svg.setAttribute('aria-label', label + ' Showing: ' + (a === b ? 'even news, the marker in the middle.' : (a > b ? 'better news for A, the marker pulled toward A.' : 'better news for B, the marker pulled toward B.')));
+    }
+    var opts = [{ t: 'Even news', s: [2, 2] }, { t: 'Good news for A', s: [3, 2] }, { t: 'Better news for B', s: [2, 3] }];
+    var bar = el('div', 'scene-ctl'), btns = [];
+    opts.forEach(function (o, i) {
+      var b = el('button', 'scene-btn', o.t);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        show(o.s[0], o.s[1]);
+      });
+      btns.push(b);
+      bar.appendChild(b);
+    });
+    show(2, 2, true);
+    fig.appendChild(svg);
+    fig.appendChild(bar);
+    var intro = false;
+    mountScene(fig, {
+      play: function () {
+        if (intro || !moving) return;
+        intro = true;
+        n = { A: 0, B: 0 };
+        drawRope(MID, 12);
+        show(2, 2);
+      },
+      pause: function () {}
     });
     return fig;
   };
@@ -6289,55 +6400,6 @@
     if (!k.live && o.end) o.end(k);   // reduced motion: the finished picture
     return fig;
   }
-
-  /* Unit 1. It is always a comparison: news on each side pulls the rope;
-     the knot moves toward the side with the better news. */
-  SCENES['tug'] = function () {
-    return sceneKit({
-      id: 'tug', vb: [300, 112], start: 0,
-      label: 'A rope between country A and country B. Good news on each side pulls the knot toward that side.',
-      options: [{ t: 'Even news', s: [1, 1] }, { t: 'Good news for A', s: [2, 1] }, { t: 'Better news for B', s: [2, 3] }],
-      build: function (k) {
-        k.text(46, 15, 'Country A', 'sc-name');
-        k.text(254, 15, 'Country B', 'sc-name');
-        k.blocks = { A: [], B: [] };
-        for (var i = 0; i < 3; i++) {
-          ['A', 'B'].forEach(function (s) {
-            var x = s === 'A' ? 4 + i * 31 : 268 - i * 31;
-            var g = k.add('g', { 'class': 'sc-news' });
-            k.add('rect', { x: x, y: 24, width: 28, height: 22, rx: 6 }, g);
-            k.text(x + 14, 40, '+', 'sc-plus', 'middle', g);
-            g.style.transformBox = 'fill-box';
-            g.style.transformOrigin = 'center';
-            k.blocks[s].push(g);
-          });
-        }
-        k.ropeA = k.add('line', { x1: 4, y1: 70, x2: 150, y2: 70, 'class': 'sc-rope' });
-        k.ropeB = k.add('line', { x1: 150, y1: 70, x2: 296, y2: 70, 'class': 'sc-rope' });
-        k.add('line', { x1: 150, y1: 58, x2: 150, y2: 82, 'class': 'sc-tick' });
-        k.knot = k.add('g', { 'class': 'sc-knot' });
-        k.add('circle', { cx: 0, cy: 0, r: 10 }, k.knot);
-        k.res = k.text(0, 32, 'Even', 'sc-res', 'middle', k.knot);
-        k.knot.style.transform = 'translate(150px,70px)';
-      },
-      show: function (k, s) {
-        var a = s[0], b = s[1];
-        ['A', 'B'].forEach(function (side) {
-          var n = side === 'A' ? a : b;
-          k.blocks[side].forEach(function (g, i) {
-            var on = i < n, was = g.style.opacity === '1';
-            k.set(g, { opacity: on ? '1' : '0', transform: on ? 'scale(1)' : 'scale(0.4)' }, 380, on && !was ? 120 * i : 0, 'cubic-bezier(.3,1.5,.5,1)');
-          });
-        });
-        k.set(k.ropeA, { strokeWidth: String(2 + a * 2) }, 500);
-        k.set(k.ropeB, { strokeWidth: String(2 + b * 2) }, 500);
-        var x = 150 + (b - a) * 42;
-        k.set(k.knot, { transform: 'translate(' + x + 'px,70px)' }, 900, 250, 'cubic-bezier(.3,1.3,.5,1)');
-        k.swap(k.res, a === b ? 'Even' : a > b ? 'A gains' : 'B gains', 600);
-        k.res.setAttribute('class', 'sc-res' + (a === b ? '' : ' on'));
-      }
-    });
-  };
 
   /* Unit 1. Expectations move first: the price climbs before an expected
      rate rise; on the day, only the surprise moves it. */
