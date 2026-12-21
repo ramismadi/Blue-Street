@@ -69,6 +69,18 @@ function series(pairs) {
 /* ---- sources: each returns [[YYYY-MM-DD, percent], ...] oldest first ---- */
 const SRC = {
   fred: id => async () => series(rows(await get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + id)).slice(1)),
+  /* The Treasury's own daily table: up the same afternoon, a day or more ahead of FRED. */
+  treasury: async () => {
+    const year = async y => {
+      const r = rows((await get('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/' + y + '/all?type=daily_treasury_yield_curve&field_tdr_date_value=' + y + '&page&_format=csv')).replace(/"/g, ''));
+      const c = r[0].findIndex(x => /^2 Yr$/i.test(x.trim()));
+      if (c < 0) throw new Error('no 2 Yr column');
+      return r.slice(1).map(x => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec((x[0] || '').trim()); return [m ? m[3] + '-' + m[1] + '-' + m[2] : '', x[c]]; });
+    };
+    const y = new Date().getUTCFullYear();
+    let now = []; try { now = await year(y); } catch (e) { console.log('  (treasury ' + y + ': ' + e.message + ')'); }   // empty in the first days of January
+    return series((await year(y - 1)).concat(now)).slice(-200);
+  },
   ecb: async () => {
     const r = rows(await get('https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?lastNObservations=120&format=csvdata'));
     const d = r[0].indexOf('TIME_PERIOD'), v = r[0].indexOf('OBS_VALUE');
@@ -115,14 +127,20 @@ const SRC = {
     return series(r.filter(x => x[1] === '"CHF"' && x[2] === '"2J"').map(x => [x[0], x[3]]));
   }
 };
+/* A reading older than this many days is dropped. The Bank of England stops its curves over
+   Christmas (last one December 18, back January 4 in 2026-27), so its last reading is kept
+   through the break. Dropping it would move the middle of the eight, and with it every score. */
+const MAX_AGE = 9;
+function boeMaxAge() { const md = new Date().toISOString().slice(5, 10); return md >= '12-20' || md <= '01-08' ? 22 : MAX_AGE; }
 /* `keep`: store recent readings in the file (the source only has this month). */
 const PLAN = {
-  USD: [['US Treasury 2-year, constant maturity (Federal Reserve, via FRED)', SRC.fred('DGS2')]],
+  USD: [['US Treasury 2-year, constant maturity (US Treasury)', SRC.treasury],
+    ['US Treasury 2-year, constant maturity (Federal Reserve, via FRED)', SRC.fred('DGS2')]],
   EUR: [['Euro-area AAA government 2-year spot rate (ECB)', SRC.ecb]],
   JPY: [['Japanese government bond 2-year yield (Ministry of Finance)', SRC.mof]],
   CAD: [['Government of Canada 2-year benchmark yield (Bank of Canada)', SRC.boc]],
   AUD: [['Australian government 2-year yield (Reserve Bank of Australia)', SRC.rba]],
-  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true }]]
+  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true, maxAge: boeMaxAge() }]]
 };
 /* Published once a month: shown apart, never as this month's direction. */
 const MONTHLY = {
@@ -150,7 +168,7 @@ async function collect(plan, maxAge, history) {
         const sum = summarise(s);
         if (!(sum.y2 > -2 && sum.y2 < 15)) throw new Error('yield out of range: ' + sum.y2);
         const age = Math.round((today - Date.parse(sum.as_of)) / 864e5);
-        if (age > maxAge) throw new Error('stale: latest is ' + sum.as_of);
+        if (age > ((opt && opt.maxAge) || maxAge)) throw new Error('stale: latest is ' + sum.as_of);
         got[ccy] = Object.assign(sum, { source: label });
         if (opt && opt.keep && history) history[ccy] = s.slice(-130).map(([d, v]) => [d, +v.toFixed(4)]);
         console.log(ccy + ' ok  ' + sum.y2 + '%  1w ' + sum.chg_1w + '  1m ' + sum.chg_1m + '  3m ' + sum.chg_3m + '  (' + sum.as_of + ', ' + label + ')');
@@ -166,7 +184,7 @@ async function collect(plan, maxAge, history) {
 
 (async () => {
   const history = {};
-  const yields = await collect(PLAN, 9, history);
+  const yields = await collect(PLAN, MAX_AGE, history);
   const fresh = Object.keys(yields).length;
   const monthly = await collect(MONTHLY, 50);
   /* A source that fails once must not drop its currency: that moves the
@@ -176,7 +194,7 @@ async function collect(plan, maxAge, history) {
   for (const ccy of Object.keys(PLAN)) {
     const p = PREV && PREV.yields && PREV.yields[ccy];
     if (yields[ccy] || !p || !p.as_of) continue;
-    if ((Date.now() - Date.parse(p.as_of)) / 864e5 > 9) continue;
+    if ((Date.now() - Date.parse(p.as_of)) / 864e5 > ((PLAN[ccy][0][2] || {}).maxAge || MAX_AGE)) continue;
     yields[ccy] = p;
     console.log(ccy + ' kept the last good reading (' + p.as_of + ')');
   }
