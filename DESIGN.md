@@ -23,7 +23,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 |---|---|---|
 | Today | `/` (also `#today`) | story (headline), news, currencies |
 | Currencies | `#fx`, `#fx/AUD` = currency page, `#fx/OIL` / `#fx/XAU` = gold and oil (header + full read). Old `#story/N` links redirect to chapter N's page (Story view retired 2026-11-09) | `data/score.json` (+ banks, policy, calendar, story joins) |
-| Learn (hub) | `#learn` = one living page (Rami, 2026-12-21): the title, today's biggest move and the drivers behind it, then the map of how the drivers connect. No progress tracking; `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/markets.json`, `data/score.json`, `data/news.json`, `data/engine.json`, `data/cot.json`, `data/learn.json`, `data/glossary.json` |
+| Learn (hub) | `#learn` = a short course (Rami, 2026-12-21): the title, "Start with lesson 1", the eight units as one path (tap a unit to open its lessons in place), one search over lessons and the glossary. Nothing is stored about the reader; `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/learn.json`, `data/glossary.json` (driver lessons also `data/engine.json`, `data/score.json`, `data/news.json`, `data/cot.json`, `data/calendar.json`) |
 | Learn: Positioning board | `#positioning`, `#positioning/EUR` = open that market | `data/cot.json` (Claude's weekly job) |
 | Calendar | `#calendar` | `data/calendar.json` (+ banks.json join; the row of upcoming central bank decisions) |
 | News | `#news`, `#news/JPY` = filtered to a market, `#article/<id>` = one story's own page (old `#flash` / `#wire` links redirect here) | `data/news.json` (Claude's job; the News read gathers its own headlines). The Developing strip was removed 2026-10-18; `data/latest.json` now only feeds the editions' "What changed". |
@@ -139,57 +139,67 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   nine drawings: central banks, growth, prices, oil, gold, world, trade,
   government, markets) on a pale wash with the topic named small. On the
   story's own page there is no figure at all.
-- **Learn** (`#learn`, one living page; Rami approved 2026-12-21, built in
-  steps). Nothing tracks what a reader has opened. No subtitle, blurb or
-  caption under any heading. Top to bottom:
-  1. **Learn**, the title alone.
-  2. **Today's move, explained** (`renderLearnMove`): a serif headline naming
-     the biggest absolute move among the ten markets in `markets.json`
-     `levels` (`MOVE_MARKETS`: DXY for the dollar, the seven pairs read as the
-     currency against the dollar, so USD-first pairs flip sign, `XAUUSD` for
-     gold, `BRENT` for oil), e.g. "Gold fell 1% on Friday, December 18". The
-     day is the snapshot's Chicago date; a weekend snapshot is Friday's move
-     until 4 PM CT Sunday (`moveDay`). Under it, with no label or rule, the
-     drivers that pushed it, one sentence each, each linking to
-     `#learn/driver-<id>`: for a currency, the first sentence of its two
-     largest `score.json` driver `why` lines (by absolute points, non-zero
-     only) and the headline of its top `news.json` item; for gold and oil,
-     the top two news headlines. News is that market's items from the day of
-     the move (up to 4 PM CT, never after the snapshot; else the two days
-     before), by its impact strength then newest (`moveNews`). Hidden when
-     there is no move.
-  3. **The map** (`renderLearnMap`, SVG drawn by app.js into `#engine-rows`;
-     replaced the driver tiles). Main line: Growth + Inflation → Policy →
-     Rate gap → Money flows → Price. Side drivers: Fiscal into Rate gap, Risk
-     and Terms of trade into Money flows, Positioning into Price. A driver's
-     arrow is as thick as its weight in `score.json` `weights` (Risk is 0, so
-     dotted); the steps between drivers (dashed boxes) have thin grey arrows.
-     Each driver node shows "Moving N of 8" (`driverCount`; Risk says "Not in
-     the score"). Tap (or Enter) a driver: it opens in place (`mapPanel`)
-     with the first sentence of its driver lesson `lead`, today's read (the
-     `engine.json` row `read`, two sentences) and "More on … →". Tap again or
-     Esc closes. 760px and up: one horizontal map with the panel under it; below
-     760px the main line runs down the left with the side drivers joining from
-     the right, one row per step, and the panel opens right under its row.
-     Laid out in real pixels from the box width (redrawn on resize), so text
-     never scales below 12px. The panel's fade-in is off under reduced
-     motion.
-  Later steps (own branches): market cards (`learn.json` `markets`), moves
-  worth remembering, What if, one search at the bottom.
+- **Learn** (`#learn`, a short course; Rami, 2026-12-21, built in steps).
+  Strictly learning: the hub reads nothing from today's market. Bite-size
+  lessons, pictures that teach by moving. **No progress tracking, streaks,
+  points or stored answers:** nothing about the reader is kept (no
+  localStorage, cookies or anything else; which units are open lives in
+  memory only). No subtitle, blurb, caption or status line under any heading
+  or box. Labels must make sense to a first-time visitor.
+  - **Hub** (`renderLearnHub`): "Learn" alone; "Start with lesson 1"
+    (`#learn-start`, the first written lesson in course order); the eight
+    units as one path down a thin rail (`#learn-units`: number + title, a
+    button that opens the unit's lessons in place, each by title; lessons
+    not written yet are dimmed and not links); one search box at the bottom
+    (`#learn-q`, `initLearnSearch`) over the written lessons' text and the
+    glossary, up to 10 hits tagged Lesson or Word.
+  - **Units** live in `learn.json` `units`: `{n, title, lessons: [{id} |
+    {id, title, coming: true}]}`. Course order (`courseOrder`) is every
+    written lesson in unit order; `paths` stay for the driver pages' "other
+    drivers" row.
+  - **Lessons** (`renderLesson`) read as one continuous scroll: kicker
+    "Unit N · unit title · M min read", the title, the lead, then each section
+    as a step (`.ls-step`) that fades and rises in as it scrolls into view
+    (`revealSteps`, IntersectionObserver, once). At the end, "Next lesson"
+    with the next title in course order (`nextLessonCard`); tapping it slides
+    the next lesson in from the right (`slideLessonIn`). Lesson text is
+    word for word. Driver lessons keep their hub layout, but How it works
+    (the sections, as steps) now sits right under the header, above Today
+    (the `engine.json` read), and they end with Next lesson too.
+  - **Scenes** (`SCENES`, mounted by `mountScene`): small SVG pictures that
+    teach by moving; a section with `"scene": "<id>"` shows one under its
+    text. Each plays while on screen and pauses off it. First one:
+    `money-flow` in what-moves-a-currency (two pools of money, A and B,
+    joined by a channel; "Raise rates in B" sends money A → B, lifts B's
+    rate label and swings the needle for the price of B's money; "Reset"
+    puts it back). Illustration only, no real prices.
+  - **Motion:** CSS transitions and the Web Animations API only, no
+    libraries. Under `prefers-reduced-motion` nothing moves: steps are
+    simply there and a scene's buttons jump straight to the end state.
+    Touch targets at least 44px; works at 320px.
+  - **The map** (`renderLearnMap` and its helpers, built 2026-12-21) is off
+    the hub and not called; kept, without its score labels, for Unit 8.
+  - Later steps (own branches, each after Rami's yes): a library of about
+    ten scenes and the pictures for units 1-3, two one-tap questions per
+    lesson (explained at once; missed ones come back at the end of that
+    lesson) and a five-question check at the end of each unit, nothing
+    saved; then the new lessons for units 4-7; then Unit 8 (the map drawn
+    one driver at a time, past-move stories).
   Lessons live in `data/learn.json` (Claude's words): `paths` (The seven
   drivers, The basics, The releases that matter, Central banks, Reading Blue
   Street; each with `title`, optional `short`, `blurb`) list lesson ids; each
-  lesson has `title`, `minutes`, `lead`, `sections` (`h`, `p`), optional
+  lesson has `title`, `minutes`, `lead`, `sections` (`h`, `p`, optional
+  `scene`), optional
   `live` (`{"type":"driver","key":"policy"}` makes it a driver hub;
   `{"type":"calendar","match":"CPI"}` shows the next and last matching
   release) and `see` links. `#learn/<lesson-id>` opens a lesson; the glossary
   still feeds the dotted underlines. **Driver hubs (2026-12-08):** a lesson with a
   `driver` live spec opens as a hub laid out like a currency hub: header
-  (meaning + today's read), At a glance (weight in the score, helps most,
-  hurts most, tally across the eight, next big event), its news, By currency
-  (eight tiles into `#fx/<CCY>`), Examples, How it works (the lesson
-  sections), Coming up (calendar categories per driver), the other drivers,
-  Keep learning. Driver lessons add `examples` (`when`, `ccys`, `title`,
+  (meaning), How it works (the lesson sections, as steps), Today (today's
+  read), At a glance (weight in the score, helps most, hurts most, tally
+  across the eight, next big event), its news, By currency (eight tiles into
+  `#fx/<CCY>`), Examples, Coming up (calendar categories per driver), the
+  other drivers, Keep learning, Next lesson. Driver lessons add `examples` (`when`, `ccys`, `title`,
   `text`, `lesson`: recent or major cases only, each a dated past event),
   `related` (lesson ids) and `terms` (glossary terms).
   Mechanics only, never direction; no figures that go

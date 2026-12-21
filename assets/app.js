@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '165';
+  var ASSET_VERSION = '166';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1833,128 +1833,15 @@
     items.sort(function (a, b) { return (newsTime(b) - newsTime(a)) || (newsImpact(b) - newsImpact(a)); });
     return items.slice(0, n);
   }
-  /* Learn, one living page (Rami, 2026-12-21, step 1). Under the title:
-     today's biggest move among the ten markets and the drivers that pushed
-     it, then the map of how the drivers connect. Mechanics only, never
-     direction. */
-  function driverCount(id) {   // the short form on a map node
-    if (!fx.data) return '';
-    var w = (fx.data.weights || {})[DRIVER_SCORE_KEY[id] || id];
-    if (w != null && !+w) return 'Not in the score';
-    var n = fxList().filter(function (c) { var d = (c.drivers || {})[id]; return d && +d.score; }).length;
-    return 'Moving ' + n + ' of ' + fxList().length;
-  }
   var MAP_NAMES = { policy: 'Policy', growth: 'Growth', inflation: 'Inflation', risk: 'Risk', tot: 'Terms of trade',
     positioning: 'Positioning', fiscal: 'Fiscal', gap: 'Rate gap', flows: 'Money flows', price: 'Price' };
 
-  /* ---- Today's move, explained ---- */
-  // Each market as markets.json quotes it; `inv` flips a USD-first pair so the
-  // move reads as the currency against the dollar.
-  var MOVE_MARKETS = [
-    { c: 'USD', id: 'DXY', name: 'The US dollar' },
-    { c: 'EUR', id: 'EURUSD', name: 'The euro', vs: true },
-    { c: 'GBP', id: 'GBPUSD', name: 'The pound', vs: true },
-    { c: 'JPY', id: 'USDJPY', inv: true, name: 'The yen', vs: true },
-    { c: 'CHF', id: 'USDCHF', inv: true, name: 'The Swiss franc', vs: true },
-    { c: 'CAD', id: 'USDCAD', inv: true, name: 'The Canadian dollar', vs: true },
-    { c: 'AUD', id: 'AUDUSD', name: 'The Australian dollar', vs: true },
-    { c: 'NZD', id: 'NZDUSD', name: 'The New Zealand dollar', vs: true },
-    { c: 'XAU', id: 'XAUUSD', name: 'Gold' },
-    { c: 'OIL', id: 'BRENT', name: 'Oil' }
-  ];
-  function biggestMove() {
-    var lv = (mkt.data && mkt.data.levels) || [], best = null;
-    MOVE_MARKETS.forEach(function (m) {
-      var l = lv.filter(function (x) { return x && x.id === m.id; })[0];
-      var v = l ? parseFloat(l.chg_pct) : NaN;
-      if (!isFinite(v) || !v) return;
-      if (m.inv) v = -v;
-      if (!best || Math.abs(v) > Math.abs(best.v)) best = { m: m, v: v, as_of: l.as_of || mkt.data.updated };
-    });
-    return best;
-  }
-  // The trading day a snapshot belongs to, in Chicago time: a weekend
-  // snapshot is Friday's move until the market reopens Sunday afternoon.
-  function moveDay(ts) {
-    var d = new Date(ts);
-    if (!isFinite(d)) return null;
-    var p = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour12: false, year: 'numeric', month: 'numeric',
-      day: 'numeric', hour: 'numeric', weekday: 'short' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-    var day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
-    var back = p.weekday === 'Sat' ? 1 : p.weekday === 'Sun' ? (+p.hour >= 16 ? -1 : 2) : 0;
-    day.setUTCDate(day.getUTCDate() - back);
-    return day;
-  }
-  function movePct(v) {
-    var a = Math.abs(v);
-    var s = (a < 1 ? a.toFixed(1) : (Math.round(a * 10) / 10).toFixed(1)).replace(/\.0$/, '');
-    return s + '%';
-  }
-  // The news for that market on the day of the move (to about 4 PM CT that
-  // day, never later than the snapshot), then the two days before it.
-  function moveNews(c, asOf, day, n) {
-    var end = Math.min(new Date(asOf).getTime() + 3600000, day.getTime() + 11 * 3600000);
-    var items = ((news.data && news.data.items) || []).filter(function (it) {
-      return it && it.headline && (it.impact || []).some(function (x) { return x && x.ccy === c; });
-    });
-    function str(it) {
-      var s = 0;
-      (it.impact || []).forEach(function (x) { if (x && x.ccy === c) s = Math.max(s, +x.strength || 1); });
-      return s;
-    }
-    function pick(from) {
-      return items.filter(function (it) { var t = newsTime(it); return t <= end && t > from; })
-        .sort(function (a, b) { return (str(b) - str(a)) || (newsTime(b) - newsTime(a)); });
-    }
-    var got = pick(end - 26 * 3600000);
-    if (!got.length) got = pick(end - 72 * 3600000);
-    return got.slice(0, n);
-  }
-  function renderLearnMove() {
-    var sec = $('#learn-move'), h = $('#learn-move-h'), ul = $('#learn-move-why');
-    if (!sec || !h || !ul) return;
-    if (!mkt.data) { loadMarkets(); return; }
-    var mv = biggestMove(), day = mv && moveDay(mv.as_of);
-    if (!mv || !day) { sec.hidden = true; return; }
-    var dayTxt = day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
-    h.textContent = mv.m.name + ' ' + (mv.v > 0 ? 'rose' : 'fell') + ' ' + movePct(mv.v) +
-      (mv.m.vs ? ' against the dollar' : '') + ' on ' + dayTxt;
-    var lines = [];
-    var c = fxGet(mv.m.c);
-    if (c) {   // the currency's own score drivers, biggest push first
-      var ds = Object.keys(c.drivers || {}).map(function (k) { return { id: k, d: c.drivers[k] }; })
-        .filter(function (x) { return x.d && +x.d.score && x.d.note; })
-        .sort(function (a, b) { return Math.abs(b.d.score) - Math.abs(a.d.score); });
-      ds.slice(0, 2).forEach(function (x) { lines.push({ id: x.id, text: firstSentences(x.d.note, 1, 60) }); });
-    }
-    moveNews(mv.m.c, mv.as_of, day, c ? 1 : 2).forEach(function (it) {
-      lines.push({ id: NEWS_PILLAR[it.pillar] || it.pillar, text: firstSentences(it.headline, 1, 60) });
-    });
-    ul.textContent = '';
-    lines.forEach(function (x) {
-      var li = el('li');
-      var lesson = learn.byId['driver-' + x.id];
-      var a = el(lesson ? 'a' : 'span', 'lm-why-row');
-      if (lesson) a.href = driverHref(x.id);
-      var ic = el('span', 'drv-badge');
-      ic.appendChild(driverIcon(DRIVER_ICO[x.id] ? x.id : 'risk'));
-      a.appendChild(ic);
-      var t = el('span', 'lm-why-t');
-      if (MAP_NAMES[x.id]) t.appendChild(el('b', null, MAP_NAMES[x.id] + '. '));
-      t.appendChild(document.createTextNode(x.text));
-      a.appendChild(t);
-      li.appendChild(a);
-      ul.appendChild(li);
-    });
-    sec.hidden = false;
-  }
-
-  /* ---- The map: Growth + Inflation → Policy → Rate gap → Money flows →
-     Price, with Risk, Terms of trade, Positioning and Fiscal feeding in from
-     the sides. Arrow thickness is the driver's weight in the score (Risk
-     counts for nothing, so it is dotted). Tap a driver to open it in place.
-     Stacks top to bottom under 760px. ---- */
+  /* ---- The map (built 2026-12-21; off the hub since the course, kept for
+     Unit 8): Growth + Inflation → Policy → Rate gap → Money flows → Price,
+     with Risk, Terms of trade, Positioning and Fiscal feeding in from the
+     sides. Arrow thickness is the driver's weight in the score (Risk counts
+     for nothing, so it is dotted). Tap a driver to open it in place. Stacks
+     top to bottom under 760px. Not called anywhere yet. ---- */
   var lmap = { open: '', width: 0, bound: false };
   var SVGNS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, attrs) {
@@ -1977,20 +1864,9 @@
       g.setAttribute('aria-controls', 'lm-panel');
     }
     g.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: 10 }));
-    var cnt = drv ? driverCount(id) : '';
-    var name = svgEl('text', { x: x + w / 2, y: y + h / 2 + (cnt ? -3 : 5), 'class': 'lm-name', 'text-anchor': 'middle' });
+    var name = svgEl('text', { x: x + w / 2, y: y + h / 2 + 5, 'class': 'lm-name', 'text-anchor': 'middle' });
     name.textContent = MAP_NAMES[id];
     g.appendChild(name);
-    if (cnt) {
-      var ct = svgEl('text', { x: x + w / 2, y: y + h / 2 + 15, 'class': 'lm-count', 'text-anchor': 'middle' });
-      ct.textContent = cnt;
-      g.appendChild(ct);
-    }
-    if (drv) {
-      var tt = svgEl('title');
-      tt.textContent = MAP_NAMES[id] + (cnt ? ', ' + cnt.toLowerCase() : '');
-      g.appendChild(tt);
-    }
     svg.appendChild(g);
   }
   // An arrow from (x1,y1) to (x2,y2), leaving and arriving along the given
@@ -2164,8 +2040,6 @@
     d = d || engineData;
     if (!d) return;
     engineData = d;
-    renderLearnMove();
-    renderLearnMap();
     if (/^#learn\/driver-/.test(location.hash)) renderLearn();   // its page picks up late data
   }
 
@@ -4214,7 +4088,6 @@
     fetchJSON('data/markets.json').then(function (d) {
       mkt.data = d || { levels: [] };
       if (location.hash.indexOf('#fx/') === 0) renderFx();
-      renderLearnMove();
     }).catch(function () { mkt.data = { levels: [] }; });
   }
   function pairLevel(base, quote) {
@@ -5546,16 +5419,352 @@
   function learnPath(id) {
     return ((learn.data || {}).paths || []).filter(function (p) { return p.id === id; })[0] || null;
   }
-  /* Rami, 2026-12-08: Learn is browsed by topic, not walked as a course. The
-     drivers sit first (static in index.html); then one section per path with a
-     one-line intro and a grid of lesson tiles; then the glossary. Topic chips
-     under the title jump to each section. */
-  function renderLearnHub() {
-    /* Rami, 2026-12-21: one living page. Today's move and the map; lessons
-       and terms still open from their own links. */
-    renderLearnMove();
-    renderLearnMap();   // drawn now that the hub is visible and has a width
+  /* ---- Learn as a short course (Rami, 2026-12-21). Eight units in
+     learn.json `units`, each a list of lessons ({id}, or {id, title,
+     coming: true} for one not written yet). The hub is the title, one way
+     in, the units as one path and a search. Strictly learning: nothing here
+     reads today's market, and nothing remembers the reader (open units live
+     in memory only). Motion is CSS transitions and the Web Animations API;
+     under reduced motion nothing moves and every scene shows its end. ---- */
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function calm() { return !!(RM && RM.matches); }
+  var course = { open: {}, built: null, slide: false };
+  function courseUnits() { return ((learn.data || {}).units || []).filter(function (u) { return u && u.lessons; }); }
+  function courseOrder() {   // every written lesson, in course order
+    var out = [];
+    courseUnits().forEach(function (u) {
+      u.lessons.forEach(function (x) { if (!x.coming && learn.byId[x.id] && out.indexOf(x.id) < 0) out.push(x.id); });
+    });
+    return out;
   }
+  function courseUnitOf(id) {
+    var us = courseUnits();
+    for (var i = 0; i < us.length; i++) {
+      if (us[i].lessons.some(function (x) { return x.id === id; })) return us[i];
+    }
+    return null;
+  }
+  function courseNext(id) {
+    var o = courseOrder(), i = o.indexOf(id);
+    return i >= 0 && i < o.length - 1 ? learn.byId[o[i + 1]] : null;
+  }
+  function renderLearnHub() {
+    var ol = $('#learn-units');
+    if (!ol) return;
+    var start = $('#learn-start'), first = courseOrder()[0];
+    if (start && first) start.href = '#learn/' + encodeURIComponent(first);
+    if (course.built !== learn.data) {
+      course.built = learn.data;
+      ol.textContent = '';
+      courseUnits().forEach(function (u, i) {
+        var n = u.n || i + 1;
+        var li = el('li', 'lc-unit');
+        var btn = el('button', 'lc-row');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', course.open[n] ? 'true' : 'false');
+        btn.setAttribute('aria-controls', 'lc-u' + n);
+        btn.appendChild(el('span', 'lc-num', String(n)));
+        btn.appendChild(el('span', 'lc-title', u.title));
+        var chev = el('span', 'lc-chev');
+        chev.setAttribute('aria-hidden', 'true');
+        btn.appendChild(chev);
+        li.appendChild(btn);
+        var ls = el('ol', 'lc-lessons');
+        ls.id = 'lc-u' + n;
+        ls.hidden = !course.open[n];
+        u.lessons.forEach(function (x) {
+          var l = learn.byId[x.id], li2 = el('li');
+          if (x.coming || !l) {
+            var sp = el('span', 'lc-lesson coming', x.title || (l && l.title) || x.id);
+            sp.setAttribute('aria-disabled', 'true');
+            sp.appendChild(el('span', 'sr-only', ' (coming soon)'));
+            li2.appendChild(sp);
+          } else {
+            var a = el('a', 'lc-lesson', l.title);
+            a.href = '#learn/' + encodeURIComponent(x.id);
+            li2.appendChild(a);
+          }
+          ls.appendChild(li2);
+        });
+        li.appendChild(ls);
+        btn.addEventListener('click', function () { toggleUnit(n, btn, ls); });
+        ol.appendChild(li);
+      });
+    }
+    initLearnSearch();
+  }
+  function toggleUnit(n, btn, ls) {
+    var open = !course.open[n];
+    course.open[n] = open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (calm() || !ls.animate) { ls.hidden = !open; return; }
+    if (ls._anim) ls._anim.cancel();
+    ls.hidden = false;
+    var h = ls.scrollHeight;
+    var kf = [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }];
+    ls.style.overflow = 'hidden';
+    var an = ls.animate(open ? kf : kf.slice().reverse(), { duration: open ? 260 : 200, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    ls._anim = an;
+    an.onfinish = function () { ls.style.overflow = ''; ls.hidden = !open; ls._anim = null; };
+    var num = btn.querySelector('.lc-num');
+    if (num && open) num.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+    if (open) {
+      Array.prototype.forEach.call(ls.children, function (c, i) {
+        c.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 240, delay: 40 + i * 40, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
+  }
+  function initLearnSearch() {
+    var q = $('#learn-q'), out = $('#learn-hits');
+    if (!q || !out || q._bound) return;
+    q._bound = true;
+    function text(l) {
+      return [l.title, l.lead].concat((l.sections || []).map(function (s) { return s.h + ' ' + s.p; })).join(' ').toLowerCase();
+    }
+    function paint() {
+      var v = q.value.trim().toLowerCase();
+      out.textContent = '';
+      if (!v) return;
+      var hits = [];
+      courseOrder().forEach(function (id) {
+        var l = learn.byId[id];
+        if (text(l).indexOf(v) >= 0) hits.push({ t: l.title, href: '#learn/' + encodeURIComponent(id), k: 'Lesson', top: l.title.toLowerCase().indexOf(v) >= 0 });
+      });
+      gloss.list.filter(Boolean).forEach(function (t) {
+        var hay = [t.term, t.definition].concat(t.aliases || []).join(' ').toLowerCase();
+        if (hay.indexOf(v) >= 0) hits.push({ t: t.term, href: '#learn/' + encodeURIComponent(t.id), k: 'Word', top: t.term.toLowerCase().indexOf(v) >= 0 });
+      });
+      hits.sort(function (a, b) { return (b.top - a.top); });
+      if (!hits.length) { out.appendChild(el('li', 'lc-none', 'No lessons or words match that.')); return; }
+      hits.slice(0, 10).forEach(function (h, i) {
+        var li = el('li');
+        if (!calm() && li.animate) li.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 220, delay: i * 30, easing: 'ease-out', fill: 'backwards' });
+        var a = el('a', 'lc-hit');
+        a.href = h.href;
+        a.appendChild(el('span', 'lc-hit-t', h.t));
+        a.appendChild(el('span', 'lc-hit-k', h.k));
+        li.appendChild(a);
+        out.appendChild(li);
+      });
+    }
+    q.addEventListener('input', paint);
+  }
+
+  /* Steps fade and rise in as they scroll into view (once). Without
+     IntersectionObserver, or under reduced motion, they are simply there. */
+  function revealSteps(root) {
+    var steps = root.querySelectorAll('.ls-step');
+    if (calm() || !('IntersectionObserver' in window)) return;
+    root.classList.add('ls-reveal');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    Array.prototype.forEach.call(steps, function (s) { io.observe(s); });
+  }
+  function nextLessonCard(l) {
+    var nx = courseNext(l.id);
+    if (!nx) return null;
+    var n = el('a', 'lesson-next card ls-step');
+    n.href = '#learn/' + encodeURIComponent(nx.id);
+    n.appendChild(el('span', 'section-label', 'Next lesson'));
+    n.appendChild(el('span', 'lh-name', nx.title + ' \u2192'));
+    n.addEventListener('click', function () { course.slide = true; });
+    return n;
+  }
+  function slideLessonIn(root) {
+    if (!course.slide) return;
+    course.slide = false;
+    if (calm() || !root.animate) return;
+    root.animate([{ transform: 'translateX(56px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+
+  /* ---- Scenes: small SVG pictures that teach by moving. Each plays while
+     on screen and pauses off it (IntersectionObserver). ---- */
+  var SCENES = {};
+  var sceneIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var s = e.target._scene; if (s) (e.isIntersecting ? s.play : s.pause)(); });
+  }, { threshold: 0.2 }) : null;
+  function mountScene(fig, api) {
+    fig._scene = api;
+    if (sceneIO && !calm()) sceneIO.observe(fig);
+  }
+  /* Two pools of money joined by a channel. "Raise rates in B" sends money
+     from A to B and swings the needle for B's currency up; "Reset" puts it
+     back. An illustration, no real prices. The picture is drawn tight to its
+     parts: B's pool is exactly full once the money has moved. */
+  SCENES['money-flow'] = function () {
+    var fig = el('figure', 'scene scene-flow');
+    var svg = svgEl('svg', { viewBox: '0 2 300 146', 'class': 'scene-svg', role: 'img' });
+    var desc = 'Two countries, A and B, each holding money, joined by a channel. Both pay the same interest rate.';
+    svg.setAttribute('aria-label', desc);
+    function txt(x, y, t, cls) {
+      var n = svgEl('text', { x: x, y: y, 'class': cls, 'text-anchor': 'middle' });
+      n.textContent = t;
+      svg.appendChild(n);
+      return n;
+    }
+    var pools = { A: { x: 0 }, B: { x: 198 } }, PW = 102, PY = 34, PH = 84, BOT = PY + PH;
+    svg.appendChild(svgEl('rect', { x: 100, y: 95, width: 100, height: 16, 'class': 'sc-channel' }));
+    ['A', 'B'].forEach(function (k) {
+      var p = pools[k];
+      p.rect = svgEl('rect', { x: p.x + 1, y: PY, width: PW - 2, height: PH, rx: 12, 'class': 'sc-pool' });
+      svg.appendChild(p.rect);
+      txt(p.x + PW / 2, 24, 'Country ' + k, 'sc-name');
+      p.rate = txt(p.x + PW / 2, 138, 'Interest rate 2%', 'sc-rate');
+    });
+    svg.appendChild(svgEl('rect', { x: 99, y: 96, width: 6, height: 14, 'class': 'sc-mouth' }));
+    svg.appendChild(svgEl('rect', { x: 195, y: 96, width: 6, height: 14, 'class': 'sc-mouth' }));
+    // B's currency: a needle on a dial between the pools; the arc fills
+    // behind the needle
+    var gx = 150, gy = 72, gr = 30;
+    var arc = 'M' + (gx - gr) + ',' + gy + ' A' + gr + ',' + gr + ' 0 0 1 ' + (gx + gr) + ',' + gy;
+    svg.appendChild(svgEl('path', { d: arc, 'class': 'sc-dial' }));
+    var fill = svgEl('path', { d: arc, 'class': 'sc-dial-fill', pathLength: 100 });
+    svg.appendChild(fill);
+    txt(gx, 13, 'Price of', 'sc-cap');
+    txt(gx, 27, 'B\u2019s money', 'sc-cap');
+    txt(gx - gr, gy + 17, '\u2212', 'sc-end');
+    txt(gx + gr, gy + 17, '+', 'sc-end');
+    var needle = svgEl('g', { 'class': 'sc-needle' });
+    needle.appendChild(svgEl('line', { x1: gx, y1: gy, x2: gx, y2: gy - gr + 7 }));
+    needle.appendChild(svgEl('circle', { cx: gx, cy: gy, r: 4 }));
+    svg.appendChild(needle);
+    needle.style.transformOrigin = gx + 'px ' + gy + 'px';
+    var ANG = { low: 0, high: 60 };
+    function setNeedle(a) {
+      needle.style.transform = 'rotate(' + a + 'deg)';
+      fill.style.strokeDashoffset = String(100 - (50 + a / 180 * 100));
+    }
+    setNeedle(ANG.low);
+    // money: 20 places per pool (5 across, 4 high), filled from the bottom
+    function slot(k, i) {
+      return [pools[k].x + 15 + (i % 5) * 18, BOT - 15 - Math.floor(i / 5) * 18];
+    }
+    var dots = [], i;
+    function addDot(k, j) {
+      var g = svgEl('g', { 'class': 'sc-dot' });
+      var c = svgEl('circle', { r: 6.5 });
+      g.appendChild(c);
+      var p = slot(k, j);
+      g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
+      svg.appendChild(g);
+      dots.push({ g: g, c: c, home: [k, j], at: p });
+    }
+    for (i = 0; i < 14; i++) addDot('A', i);
+    for (i = 0; i < 14; i++) addDot('B', i);
+    var movers = [13, 12, 11, 10, 9, 8].map(function (j) { return dots[j]; });   // A's top six
+    var moving = !calm() && !!svg.animate;
+    var idle = dots.map(function (d, j) {   // the money shimmers while on screen
+      if (!moving) return null;
+      var a = d.c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-2.5px)' }, { transform: 'translateY(0)' }],
+        { duration: 1800 + (j % 5) * 220, iterations: Infinity, delay: -j * 170, easing: 'ease-in-out' });
+      a.pause();
+      return a;
+    });
+    var state = 'start', running = [], intro = false;
+    function track(a) { running.push(a); a.addEventListener('finish', function () { running = running.filter(function (x) { return x !== a; }); }); return a; }
+    function splash(p, delay) {   // a ring where a coin lands
+      if (!moving) return;
+      var r = svgEl('circle', { cx: p[0], cy: p[1], r: 7, 'class': 'sc-splash' });
+      svg.appendChild(r);
+      var a = r.animate([{ transform: 'scale(1)', opacity: 0.7 }, { transform: 'scale(2.3)', opacity: 0 }],
+        { duration: 520, delay: delay, easing: 'ease-out' });
+      a.onfinish = a.oncancel = function () { if (r.parentNode) r.parentNode.removeChild(r); };
+    }
+    function pulse(node, delay) {
+      if (!moving) return;
+      node.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
+        { duration: 520, delay: delay || 0, easing: 'ease-out' });
+    }
+    function moveDot(d, to, delay, back) {
+      var from = d.at, mid = back ? [[196, 103], [104, 103]] : [[104, 103], [196, 103]];
+      var path = [from, mid[0], mid[1], to];
+      d.at = to;
+      var end = 'translate(' + to[0] + ',' + to[1] + ')';
+      if (!moving) { d.g.setAttribute('transform', end); return; }
+      var a = track(d.g.animate(path.map(function (p, k) {
+        return { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)', offset: [0, 0.3, 0.7, 1][k] };
+      }), { duration: 1300, delay: delay, easing: 'ease-in-out', fill: 'forwards' }));
+      a.onfinish = function () { d.g.setAttribute('transform', end); a.cancel(); };
+      splash(to, delay + 1250);
+    }
+    function swing(to) {
+      if (!moving) { setNeedle(to); return; }
+      var now = getComputedStyle(needle).transform;
+      fill.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.3,1.35,.5,1) 0.5s';
+      var a = track(needle.animate([{ transform: now === 'none' ? 'rotate(0deg)' : now }, { transform: 'rotate(' + to + 'deg)' }],
+        { duration: 1500, delay: 500, easing: 'cubic-bezier(.3,1.35,.5,1)', fill: 'forwards' }));
+      fill.style.strokeDashoffset = String(100 - (50 + to / 180 * 100));
+      a.onfinish = function () { setNeedle(to); a.cancel(); };
+    }
+    function finishRunning() { running.slice().forEach(function (a) { try { a.finish(); } catch (e) { /* done */ } }); running = []; }
+    var bar = el('div', 'scene-ctl');
+    var go = el('button', 'scene-btn primary', 'Raise rates in B');
+    var reset = el('button', 'scene-btn', 'Reset');
+    go.type = reset.type = 'button';
+    reset.disabled = true;
+    bar.appendChild(go);
+    bar.appendChild(reset);
+    function rate(k, v, delay) {
+      pools[k].rate.textContent = 'Interest rate ' + v + '%';
+      pools[k].rate.classList.toggle('up', v > 2);
+      pulse(pools[k].rate, delay);
+    }
+    go.addEventListener('click', function () {
+      if (state !== 'start') return;
+      finishRunning();
+      state = 'raised';
+      rate('B', 4);
+      pulse(pools.B.rect, 0);
+      movers.forEach(function (d, j) { moveDot(d, slot('B', 14 + j), 250 + j * 160); });
+      swing(ANG.high);
+      go.disabled = true;
+      reset.disabled = false;
+      svg.setAttribute('aria-label', 'B now pays 4% while A pays 2%. Money flows from A to B, and the price of B\u2019s money rises.');
+      reset.focus();
+    });
+    reset.addEventListener('click', function () {
+      if (state !== 'raised') return;
+      finishRunning();
+      state = 'start';
+      rate('B', 2);
+      movers.slice().reverse().forEach(function (d, j) { moveDot(d, slot('A', d.home[1]), j * 120, true); });
+      swing(ANG.low);
+      go.disabled = false;
+      reset.disabled = true;
+      svg.setAttribute('aria-label', desc);
+      go.focus();
+    });
+    fig.appendChild(svg);
+    fig.appendChild(bar);
+    mountScene(fig, {
+      play: function () {
+        if (!intro && moving) {   // first time on screen: the money drops in
+          intro = true;
+          dots.forEach(function (d, j) {
+            var p = d.at;
+            track(d.g.animate([{ transform: 'translate(' + p[0] + 'px,' + (p[1] - 34) + 'px)', opacity: 0 },
+              { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)', opacity: 1 }],
+              { duration: 420, delay: (j % 14) * 45 + (j >= 14 ? 90 : 0), easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' }));
+          });
+        }
+        idle.forEach(function (a) { if (a) a.play(); });
+        running.forEach(function (a) { if (a.playState === 'paused') a.play(); });
+      },
+      pause: function () {
+        idle.forEach(function (a) { if (a) a.pause(); });
+        running.forEach(function (a) { if (a.playState === 'running') a.pause(); });
+      }
+    });
+    return fig;
+  };
   function lessonLive(l) {
     var spec = l.live;
     if (!spec) return null;
@@ -5655,14 +5864,24 @@
     top.appendChild(el('h1', 'display', name));
     idb.appendChild(top);
     idb.appendChild(el('p', 'drv-means', l.lead));
-    if (row.read) {
-      var today = el('p', 'hh-read');
-      today.appendChild(el('b', 'drv-today-lbl', 'Today: '));
-      today.appendChild(document.createTextNode(firstSentences(row.read, 2, 50)));
-      idb.appendChild(today);
-    }
     head.appendChild(idb);
     box.appendChild(head);
+
+    // 1b. How it works, the lesson itself, step by step (course, 2026-12-21:
+    // above today's read).
+    var how = hubSection('How it works', 'drv-how-sec');
+    var card = el('div', 'card learn-card gl-scope');
+    lessonSteps(card, l, 'h3');
+    how.appendChild(card);
+    box.appendChild(how);
+
+    // 1c. Today's read.
+    if (row.read) {
+      var ts = hubSection('Today', 'drv-today-sec');
+      ts.classList.add('ls-step');
+      ts.appendChild(el('p', 'hh-read card', firstSentences(row.read, 2, 50)));
+      box.appendChild(ts);
+    }
 
     // 2. At a glance.
     var list = fx.data ? driverCcys(key) : [];
@@ -5786,18 +6005,6 @@
       box.appendChild(ex);
     }
 
-    // 6. How it works: the lesson itself.
-    var how = hubSection('How it works', 'drv-how-sec');
-    var card = el('div', 'card learn-card gl-scope');
-    (l.sections || []).forEach(function (sx) {
-      var sec = el('section', 'learn-sec');
-      sec.appendChild(el('h3', 'section-label', sx.h));
-      sec.appendChild(el('p', 'learn-p', sx.p));
-      card.appendChild(sec);
-    });
-    how.appendChild(card);
-    box.appendChild(how);
-
     // 7. Coming up on the calendar.
     if (evs.length) {
       var cu = hubSection('Coming up', 'drv-events');
@@ -5868,52 +6075,49 @@
       ks.appendChild(nav);
       box.appendChild(ks);
     }
+    var nxc = nextLessonCard(l);
+    if (nxc) box.appendChild(nxc);
     initStrips();
     setTimeout(updateStripNav, 0);
   }
+  function lessonSteps(box, l, hTag) {   // each section is one step of the scroll
+    (l.sections || []).forEach(function (sx) {
+      var sec = el('section', 'learn-sec ls-step');
+      sec.appendChild(el(hTag, 'section-label', sx.h));
+      sec.appendChild(el('p', 'learn-p', sx.p));
+      if (sx.scene && SCENES[sx.scene]) sec.appendChild(SCENES[sx.scene]());
+      box.appendChild(sec);
+    });
+  }
+  /* A lesson reads as one continuous scroll: the title and lead, then each
+     section as a step that rises in, then "Next lesson" in course order. */
   function renderLesson(root, l) {
-    if (l.live && l.live.type === 'driver') return renderDriverHub(root, l);
-    var path = ((learn.data || {}).paths || []).filter(function (p) { return (p.lessons || []).indexOf(l.id) >= 0; })[0];
-    var back = el('a', 'more learn-back', '← Learn');
+    if (l.live && l.live.type === 'driver') { renderDriverHub(root, l); revealSteps(root); slideLessonIn(root); return; }
+    var unit = courseUnitOf(l.id);
+    var back = el('a', 'more learn-back', '\u2190 Learn');
     back.href = '#learn';
     root.appendChild(back);
     var head = el('div', 'view-head');
-    head.appendChild(el('p', 'kicker', (path ? path.title + ' · ' : '') + (l.minutes || 3) + ' min read'));
+    head.appendChild(el('p', 'kicker', (unit ? 'Unit ' + unit.n + ' \u00b7 ' + unit.title + ' \u00b7 ' : '') + (l.minutes || 3) + ' min read'));
     head.appendChild(el('h1', 'view-title', l.title));
     root.appendChild(head);
-    var live = lessonLive(l);
-    var isDriver = live && l.live && l.live.type === 'driver';
-    if (isDriver) {   // today first, then how it works
-      root.appendChild(live);
-      root.appendChild(el('h2', 'section-label drv-how', 'How it works'));
-    }
     root.appendChild(el('p', 'learn-lead', l.lead));
-    var card = el('div', 'card learn-card gl-scope');
-    (l.sections || []).forEach(function (sx) {
-      var sec = el('section', 'learn-sec');
-      sec.appendChild(el('h2', 'section-label', sx.h));
-      sec.appendChild(el('p', 'learn-p', sx.p));
-      card.appendChild(sec);
-    });
-    if (live && !isDriver) card.appendChild(live);
+    var card = el('div', 'learn-flow gl-scope');
+    lessonSteps(card, l, 'h2');
+    var live = lessonLive(l);
+    if (live) { live.classList.add('ls-step'); card.appendChild(live); }
     root.appendChild(card);
+    var nx = nextLessonCard(l);
+    if (nx) root.appendChild(nx);
     var nav = el('div', 'lesson-nav');
     (l.see || []).forEach(function (x) {
       var a = el('a', 'chip', x.label);
       a.href = x.href;
       nav.appendChild(a);
     });
-    if (path) {
-      var i = path.lessons.indexOf(l.id), nx = learn.byId[path.lessons[i + 1]];
-      if (nx) {
-        var n = el('a', 'lesson-next card');
-        n.href = '#learn/' + encodeURIComponent(nx.id);
-        n.appendChild(el('span', 'section-label', 'Next lesson'));
-        n.appendChild(el('span', 'lh-name', nx.title + ' →'));
-        root.appendChild(n);
-      }
-    }
     if (nav.childNodes.length) root.appendChild(nav);
+    revealSteps(root);
+    slideLessonIn(root);
   }
 
   /* The glossary (Rami, 2026-12-08): filter chips by kind (Central banks,

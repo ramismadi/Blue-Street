@@ -2717,48 +2717,85 @@ html, body { overflow-x: clip; max-width: 100%; }
 .t-strip.t-lessons > li { width: 250px; }
 @media (max-width: 760px) { .t-strip.t-lessons > li { width: 220px; } }
 
-/* Learn, one living page (Rami, 2026-12-21). Today's move: a serif
-   headline with the drivers under it, no label and no rule. Then the map,
-   drawn as SVG by app.js; tokens only, so light and dark both work. */
-.lm-move { min-width: 0; }
-.lm-headline { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.25; color: var(--ink); max-width: 36ch; text-wrap: balance; }
-.lm-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 68ch; }
-.lm-why-row { display: flex; align-items: flex-start; gap: 11px; padding: 8px 0; text-decoration: none; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
-.lm-why-row b { color: var(--ink); font-weight: 650; }
-a.lm-why-row:hover b { color: var(--accent); }
-.lm-why-row .drv-badge { margin-top: 1px; }
-.lm-why-t { min-width: 0; }
-.lm-map-sec > .section-label { margin-bottom: 12px; }
-.lm-map { min-width: 0; }
-.lm-svg { display: block; overflow: visible; max-width: 100%; }
-.lm-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
-.lm-node.lm-step rect { fill: transparent; stroke: var(--ink-3); stroke-opacity: 0.55; stroke-dasharray: 4 3; }
-.lm-name { font-family: var(--sans); font-size: 14px; font-weight: 650; fill: var(--ink); }
-.lm-step .lm-name { fill: var(--ink-2); font-weight: 600; }
-.lm-count { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--accent); }
-.lm-drv { cursor: pointer; outline: none; }
-.lm-drv:hover rect, .lm-drv:focus-visible rect { stroke: var(--accent-2); stroke-width: 1.5; }
-.lm-drv:focus-visible rect { stroke-width: 2.5; }
-.lm-drv.open rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; }
-.lm-edge { fill: none; stroke-linecap: round; }
-.lm-edge.drv { stroke: var(--accent-2); opacity: 0.75; }
-.lm-edge.step { stroke: var(--ink-3); opacity: 0.6; }
-.lm-edge.dotted { stroke-dasharray: 1.5 5; opacity: 0.9; }
-.lm-edge.open { opacity: 1; stroke: var(--accent); }
-.lm-head.drv { fill: var(--accent-2); opacity: 0.75; }
-.lm-head.step { fill: var(--ink-3); opacity: 0.6; }
-.lm-head.dotted { opacity: 0.9; }
-.lm-head.open { opacity: 1; fill: var(--accent); }
-.lm-panel { margin: 12px 0; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); max-width: 62ch; animation: lm-in 0.22s ease-out; }
-.lm-panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.lm-panel-t { margin: 0; font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--ink); }
-.lm-how, .lm-today { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
-.lm-today b { color: var(--ink); font-weight: 650; }
-.lm-panel .more { font-size: 0.88rem; }
-@keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lm-panel { animation: none; } }
-@media (max-width: 760px) {
-  .lm-headline { font-size: 1.32rem; }
-  .lm-panel { margin: 8px 0 10px; }
+/* Learn as a short course (Rami, 2026-12-21). One way in, the eight units
+   as one path down a thin rail, lessons opening in place, one search. */
+.lc-start { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow); transition: transform 0.15s ease, background 0.15s ease; }
+.lc-start::after { content: "\2192"; margin-left: 10px; transition: transform 0.2s ease; }
+.lc-start:hover { background: var(--accent-2); }
+.lc-start:hover::after { transform: translateX(3px); }
+.lc-start:active { transform: scale(0.98); }
+.lc-path { list-style: none; margin: 0; padding: 0; position: relative; max-width: 640px; }
+.lc-path::before { content: ""; position: absolute; left: 21px; top: 28px; bottom: 28px; width: 2px; background: var(--line); }
+.lc-unit { position: relative; }
+.lc-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; border-radius: 12px; }
+.lc-row:hover .lc-title { color: var(--accent); }
+.lc-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lc-num { flex: none; position: relative; display: grid; place-items: center; width: 36px; height: 36px; margin-left: 2px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); color: var(--accent); font-weight: 700; font-size: 0.95rem; transition: background 0.2s ease, color 0.2s ease; }
+.lc-row[aria-expanded="true"] .lc-num { background: var(--accent); color: #fff; }
+.lc-title { flex: 1; min-width: 0; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
+.lc-chev { flex: none; width: 10px; height: 10px; margin-right: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-3px); transition: transform 0.22s ease; }
+.lc-row[aria-expanded="true"] .lc-chev { transform: rotate(225deg) translateY(-3px); }
+.lc-lessons { list-style: none; margin: 0 0 8px 54px; padding: 0; }
+.lc-lesson { display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: 0.98rem; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
+.lc-lessons > li:first-child .lc-lesson { border-top: 0; }
+a.lc-lesson { transition: color 0.15s ease, transform 0.2s ease; }
+a.lc-lesson:hover { color: var(--accent); transform: translateX(4px); }
+a.lc-lesson:active { transform: translateX(6px) scale(0.99); }
+.lc-row:active .lc-num { transform: scale(0.92); }
+.lc-num { transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+.lc-lesson.coming { color: var(--ink-3); opacity: 0.6; cursor: default; }
+.lc-search { max-width: 640px; }
+.lc-search .learn-search { width: 100%; max-width: none; min-height: 48px; margin: 0; }
+.lc-hits { list-style: none; margin: 6px 0 0; padding: 0; }
+.lc-hit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 2px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lc-hits > li:first-child .lc-hit { border-top: 0; }
+.lc-hit { transition: transform 0.2s ease; }
+.lc-hit:hover { transform: translateX(4px); }
+.lc-hit:hover .lc-hit-t { color: var(--accent); }
+.learn-search { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.lc-search .learn-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+.lesson-next { transition: transform 0.2s ease, border-color 0.2s ease; }
+.lesson-next:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+.lesson-next:active { transform: scale(0.99); }
+.lc-hit-t { min-width: 0; font-weight: 600; }
+.lc-hit-k { flex: none; font-size: 0.78rem; color: var(--ink-3); }
+.lc-none { padding: 10px 2px; font-size: 0.9rem; color: var(--ink-2); }
+
+/* A lesson is one continuous scroll; each step fades and rises in. */
+.learn-flow { margin-top: 22px; display: grid; gap: 30px; max-width: 760px; }
+.learn-flow .section-label { margin-bottom: 6px; }
+.ls-step { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ls-reveal .ls-step:not(.in) { opacity: 0; transform: translateY(22px); }
+.drv-today-sec .hh-read { margin: 0; padding: 14px 16px; }
+
+/* Scenes: small SVG pictures that teach by moving. Tokens only. */
+.scene { margin: 16px 0 0; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-width: 460px; }
+.scene-svg { display: block; width: 100%; height: auto; }
+.scene-ctl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.scene-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease, transform 0.12s ease; }
+.scene-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.scene-btn:active:not(:disabled) { transform: scale(0.97); }
+.scene-btn:disabled { opacity: 0.4; cursor: default; }
+.scene-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-pool { fill: var(--accent-wash); stroke: var(--accent-2); stroke-width: 1.5; }
+.sc-channel, .sc-mouth { fill: var(--accent-wash); }
+.sc-channel { stroke: var(--accent-2); stroke-width: 1.5; }
+.sc-dot circle { fill: var(--accent); }
+.sc-name { font-family: var(--sans); font-size: 13px; font-weight: 650; fill: var(--ink); }
+.sc-rate { font-family: var(--sans); font-size: 12px; fill: var(--ink-2); transition: fill 0.3s ease; }
+.sc-rate.up { fill: var(--accent); font-weight: 700; }
+.sc-cap { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.sc-end { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--ink-3); }
+.sc-dial { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
+.sc-dial-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100 200; }
+.sc-splash { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+.sc-rate, .sc-pool, .sc-splash { transform-box: fill-box; transform-origin: center; }
+.sc-needle line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.sc-needle circle { fill: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-step, .lc-start, .lc-start::after, .lc-num, .lc-chev, .scene-btn, .sc-rate, .sc-dial-fill, a.lc-lesson, .lc-hit, .lesson-next, .learn-search { transition: none !important; }
+  a.lc-lesson:hover, .lc-hit:hover, .lesson-next:hover { transform: none; }
+  .ls-reveal .ls-step:not(.in) { opacity: 1; transform: none; }
 }
 }
