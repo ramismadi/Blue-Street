@@ -148,9 +148,10 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   or box. Labels must make sense to a first-time visitor.
   - **Hub** (`renderLearnHub`): "Learn" alone; "Start with lesson 1"
     (`#learn-start`, the first written lesson in course order); the eight
-    units as one path down a thin rail (`#learn-units`: number + title, a
-    button that opens the unit's lessons in place, each by title; lessons
-    not written yet are dimmed and not links); one search box at the bottom
+    units as stops on one winding path (`#learn-map` > `#learn-units`, see
+    "Alive hub" below), each a button that opens the unit's lessons in
+    place as numbered stones (lessons not written yet are dashed and not
+    links); one search box at the bottom
     (`#learn-q`, `initLearnSearch`) over the written lessons' text and the
     glossary, up to 10 hits tagged Lesson or Word.
   - **Units** live in `learn.json` `units`: `{n, title, lessons: [{id} |
@@ -166,6 +167,19 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     word for word. Driver lessons keep their hub layout, but How it works
     (the sections, as steps) now sits right under the header, above Today
     (the `engine.json` read), and they end with Next lesson too.
+  - **Alive hub (Rami, 2026-12-21).** Ideas from Brilliant (try a picture
+    before reading: the money-flow scene sits above "Start with lesson 1" in
+    `#learn-hero`), Duolingo (a winding path of round stops) and Khan (a
+    picture per unit). Stops zigzag by `--zz` (classes `z0/z1/z2`, pattern
+    0,1,2,1). `unitIcon(n)` draws each unit's small picture (seesaw, dial,
+    bars, umbrella, barrel, curve, stack, pieces); its WAAPI loops play only
+    while the stop is on screen (`unitIO`), and each stop pops in the first
+    time it appears. `drawHubPath` lays an SVG curve (`.lc-line`) through the
+    stop centres (redrawn by a ResizeObserver as units open); the blue line
+    draws itself as the reader scrolls and lights (`.lit`) each stop it
+    reaches. Nothing is stored. Reduced motion: no loops, the line fully
+    drawn, every stop lit. Lesson stills as thumbnails were tried and read as
+    clutter, so lessons are numbered stones.
   - **Never a dead end, never lost (Rami, 2026-12-21, step 2).** Every
     lesson ends in a card: "Next lesson" (or "Next: Unit N, title" when the
     unit changes), and the last written lesson's card leads "Back to the

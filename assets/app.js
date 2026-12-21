@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '167';
+  var ASSET_VERSION = '168';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -5451,23 +5451,208 @@
     var o = courseOrder(), i = o.indexOf(id);
     return i >= 0 && i < o.length - 1 ? learn.byId[o[i + 1]] : null;
   }
+  /* The hub's path (Rami, 2026-12-21): the units are stops on one winding
+     line, each with a small picture that moves while it is on screen. The
+     line draws itself as the reader scrolls and lights each stop it reaches.
+     Opening a stop shows its lessons as numbered stones. */
+  function unitIcon(n, still) {
+    var svg = svgEl('svg', { viewBox: '0 0 56 56', 'class': 'lc-icon', 'aria-hidden': 'true', focusable: 'false' });
+    var loops = [];
+    function add(tag, at, parent) { var x = svgEl(tag, at); (parent || svg).appendChild(x); return x; }
+    function loop(node, frames, opts, origin) {
+      node.style.transformBox = 'view-box';
+      if (origin) node.style.transformOrigin = origin;
+      if (still || calm() || !node.animate) return;
+      opts.iterations = Infinity;
+      opts.easing = opts.easing || 'ease-in-out';
+      var an = node.animate(frames, opts);
+      an.pause();
+      loops.push(an);
+    }
+    var g, i;
+    switch (n) {
+      case 1:   // a seesaw: one side's news tips the balance
+        add('path', { d: 'M22 48 L28 36 L34 48 Z', 'class': 'ui-f2' });
+        g = add('g', {});
+        add('line', { x1: 8, y1: 34, x2: 48, y2: 34, 'class': 'ui-s' }, g);
+        add('circle', { cx: 12, cy: 26, r: 6, 'class': 'ui-f' }, g);
+        add('circle', { cx: 44, cy: 26, r: 6, 'class': 'ui-o' }, g);
+        loop(g, [{ transform: 'rotate(-10deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(-10deg)' }], { duration: 3200 }, '28px 34px');
+        break;
+      case 2:   // a dial and its needle
+        add('path', { d: 'M8 40 A20 20 0 0 1 48 40', 'class': 'ui-s' });
+        [[8, 40, 13, 40], [14, 26, 18, 29], [28, 20, 28, 25], [42, 26, 38, 29], [48, 40, 43, 40]].forEach(function (t) {
+          add('line', { x1: t[0], y1: t[1], x2: t[2], y2: t[3], 'class': 'ui-t' });
+        });
+        g = add('line', { x1: 28, y1: 40, x2: 28, y2: 24, 'class': 'ui-s ui-needle' });
+        add('circle', { cx: 28, cy: 40, r: 4, 'class': 'ui-f' });
+        loop(g, [{ transform: 'rotate(-55deg)' }, { transform: 'rotate(40deg)' }, { transform: 'rotate(-55deg)' }], { duration: 3600 }, '28px 40px');
+        break;
+      case 3:   // bars that rise and fall
+        add('line', { x1: 8, y1: 46, x2: 48, y2: 46, 'class': 'ui-t' });
+        [[11, 18], [23, 26], [35, 34]].forEach(function (b, j) {
+          var r = add('rect', { x: b[0], y: 46 - b[1], width: 10, height: b[1], rx: 2.5, 'class': j === 2 ? 'ui-f' : 'ui-f2' });
+          loop(r, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.55)' }, { transform: 'scaleY(1)' }], { duration: 2400, delay: -j * 600 }, '50% 46px');
+        });
+        break;
+      case 4:   // an umbrella in the rain
+        add('path', { d: 'M8 32 A20 20 0 0 1 48 32 Q42 28 38 32 Q33 28 28 32 Q23 28 18 32 Q14 28 8 32 Z', 'class': 'ui-f' });
+        add('path', { d: 'M28 32 V44 a3.5 3.5 0 0 1 -7 0', 'class': 'ui-s' });
+        [[14, 2], [28, 0], [42, 3]].forEach(function (d, j) {
+          var dr = add('line', { x1: d[0], y1: 4 + d[1], x2: d[0], y2: 9 + d[1], 'class': 'ui-s ui-drop' });
+          loop(dr, [{ transform: 'translateY(-2px)', opacity: 0 }, { transform: 'translateY(2px)', opacity: 1, offset: 0.3 }, { transform: 'translateY(8px)', opacity: 0 }], { duration: 1300, delay: -j * 430, easing: 'ease-in' });
+        });
+        break;
+      case 5:   // a barrel riding the waves
+        g = add('g', {});
+        add('rect', { x: 18, y: 12, width: 20, height: 26, rx: 4, 'class': 'ui-f' }, g);
+        add('line', { x1: 18, y1: 20, x2: 38, y2: 20, 'class': 'ui-w' }, g);
+        add('line', { x1: 18, y1: 30, x2: 38, y2: 30, 'class': 'ui-w' }, g);
+        loop(g, [{ transform: 'translateY(0) rotate(-4deg)' }, { transform: 'translateY(-3px) rotate(4deg)' }, { transform: 'translateY(0) rotate(-4deg)' }], { duration: 2600 }, '28px 38px');
+        var wv = add('path', { d: 'M-12 44 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0', 'class': 'ui-s' });
+        loop(wv, [{ transform: 'translateX(0)' }, { transform: 'translateX(10px)' }], { duration: 1400, easing: 'linear' });
+        break;
+      case 6:   // a curve, and a dot riding along it
+        add('path', { d: 'M8 8 V48 H50', 'class': 'ui-t' });
+        add('path', { d: 'M10 42 C22 40 30 22 48 14', 'class': 'ui-s' });
+        var pts = [];
+        for (i = 0; i <= 8; i++) {
+          var t = i / 8, u = 1 - t;
+          pts.push([u*u*u*10 + 3*u*u*t*22 + 3*u*t*t*30 + t*t*t*48, u*u*u*42 + 3*u*u*t*40 + 3*u*t*t*22 + t*t*t*14]);
+        }
+        g = add('circle', { cx: 0, cy: 0, r: 5, 'class': 'ui-f ui-ring' });
+        g.setAttribute('transform', 'translate(48 14)');
+        if (!still && !calm()) g.removeAttribute('transform');
+        loop(g, pts.concat(pts.slice(0, -1).reverse()).map(function (q) { return { transform: 'translate(' + q[0] + 'px,' + q[1] + 'px)' }; }), { duration: 4200, easing: 'linear' });
+        break;
+      case 7:   // a stack, the top block teetering
+        add('rect', { x: 10, y: 38, width: 36, height: 10, rx: 2.5, 'class': 'ui-f2' });
+        add('rect', { x: 14, y: 27, width: 28, height: 10, rx: 2.5, 'class': 'ui-f2' });
+        add('rect', { x: 18, y: 16, width: 20, height: 10, rx: 2.5, 'class': 'ui-f2' });
+        g = add('rect', { x: 21, y: 5, width: 14, height: 10, rx: 2.5, 'class': 'ui-f' });
+        loop(g, [{ transform: 'rotate(-7deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(-7deg)' }], { duration: 2000 }, '28px 15px');
+        break;
+      default:   // the pieces come together
+        [[10, 10], [46, 10], [10, 46], [46, 46]].forEach(function (c, j) {
+          add('line', { x1: c[0], y1: c[1], x2: 28, y2: 28, 'class': 'ui-t' });
+          var d = add('circle', { cx: c[0], cy: c[1], r: 5, 'class': 'ui-f2' });
+          var dx = (28 - c[0]) * 0.22, dy = (28 - c[1]) * 0.22;
+          loop(d, [{ transform: 'translate(0,0)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'translate(0,0)' }], { duration: 2800, delay: -j * 350 });
+        });
+        g = add('circle', { cx: 28, cy: 28, r: 8, 'class': 'ui-f' });
+        loop(g, [{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 2800 }, '28px 28px');
+    }
+    return { svg: svg, loops: loops };
+  }
+  function lessonStone(i, coming) {
+    var st = el('span', 'lc-stone' + (coming ? ' coming' : ''), String(i));
+    st.setAttribute('aria-hidden', 'true');
+    return st;
+  }
+  function fillLessons(ls, u) {
+    if (ls._filled) return;
+    ls._filled = true;
+    u.lessons.forEach(function (x, i) {
+      var l = learn.byId[x.id], li2 = el('li');
+      if (x.coming || !l) {
+        var sp = el('span', 'lc-lesson coming');
+        sp.setAttribute('aria-disabled', 'true');
+        sp.appendChild(lessonStone(i + 1, true));
+        sp.appendChild(el('span', 'lc-lt', x.title || (l && l.title) || x.id));
+        sp.appendChild(el('span', 'sr-only', ' (coming soon)'));
+        li2.appendChild(sp);
+      } else {
+        var a = el('a', 'lc-lesson');
+        a.href = '#learn/' + encodeURIComponent(x.id);
+        a.appendChild(lessonStone(i + 1));
+        a.appendChild(el('span', 'lc-lt', l.title));
+        li2.appendChild(a);
+      }
+      ls.appendChild(li2);
+    });
+  }
+  var hubPath = { svg: null, base: null, on: null, len: 0, samples: [], discs: [], raf: 0 };
+  function drawHubPath() {
+    var map = $('#learn-map'), ol = $('#learn-units');
+    if (!map || !ol || !hubPath.svg || !map.offsetParent) return;
+    var mr = map.getBoundingClientRect();
+    var pts = hubPath.discs.map(function (d) {
+      var r = d.getBoundingClientRect();
+      return [r.left - mr.left + r.width / 2, r.top - mr.top + r.height / 2];
+    });
+    if (pts.length < 2) return;
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i], m = (q[1] - p[1]) * 0.5;
+      d += ' C' + p[0] + ' ' + (p[1] + m) + ' ' + q[0] + ' ' + (q[1] - m) + ' ' + q[0] + ' ' + q[1];
+    }
+    hubPath.svg.setAttribute('viewBox', '0 0 ' + mr.width + ' ' + mr.height);
+    hubPath.svg.setAttribute('width', mr.width);
+    hubPath.svg.setAttribute('height', mr.height);
+    hubPath.base.setAttribute('d', d);
+    hubPath.on.setAttribute('d', d);
+    hubPath.pts = pts;
+    var len = hubPath.on.getTotalLength ? hubPath.on.getTotalLength() : 0;
+    hubPath.len = len;
+    hubPath.samples = [];
+    for (var j = 0; j <= 60 && len; j++) hubPath.samples.push([len * j / 60, hubPath.on.getPointAtLength(len * j / 60).y]);
+    hubPath.on.style.strokeDasharray = len + ' ' + len;
+    scrollHubPath();
+  }
+  function scrollHubPath() {
+    hubPath.raf = 0;
+    var map = $('#learn-map');
+    if (!map || !hubPath.len || !map.offsetParent) return;
+    var y = calm() ? 1e9 : window.innerHeight * 0.72 - map.getBoundingClientRect().top, L = 0;
+    hubPath.samples.forEach(function (s) { if (s[1] <= y) L = Math.max(L, s[0]); });
+    if (y >= (hubPath.samples[hubPath.samples.length - 1] || [0, 0])[1]) L = hubPath.len;
+    hubPath.on.style.strokeDashoffset = String(hubPath.len - L);
+    hubPath.discs.forEach(function (dsc, i) { dsc.classList.toggle('lit', !!hubPath.pts && hubPath.pts[i][1] <= y + 1); });
+  }
+  function hubScroll() { if (!hubPath.raf) hubPath.raf = requestAnimationFrame(scrollHubPath); }
+  var unitIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var li = e.target;
+      (li._loops || []).forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); });
+      if (e.isIntersecting && !li._shown) {
+        li._shown = true;
+        if (calm()) return;
+        var disc = li.querySelector('.lc-disc'), txt = li.querySelector('.lc-txt');
+        if (disc && disc.animate) disc.animate([{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }],
+          { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        if (txt && txt.animate) txt.animate([{ transform: 'translateX(-10px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      }
+    });
+  }, { threshold: 0.3 }) : null;
   function renderLearnHub() {
     var ol = $('#learn-units');
     if (!ol) return;
     var start = $('#learn-start'), first = courseOrder()[0];
     if (start && first) start.href = '#learn/' + encodeURIComponent(first);
+    var hero = $('#learn-hero');
+    if (hero && !hero.firstChild && SCENES['money-flow']) hero.appendChild(SCENES['money-flow']());
     if (course.built !== learn.data) {
       course.built = learn.data;
       ol.textContent = '';
+      hubPath.discs = [];
       courseUnits().forEach(function (u, i) {
         var n = u.n || i + 1;
-        var li = el('li', 'lc-unit');
+        var li = el('li', 'lc-unit z' + [0, 1, 2, 1][i % 4]);
         var btn = el('button', 'lc-row');
         btn.type = 'button';
         btn.setAttribute('aria-expanded', course.open[n] ? 'true' : 'false');
         btn.setAttribute('aria-controls', 'lc-u' + n);
-        btn.appendChild(el('span', 'lc-num', String(n)));
-        btn.appendChild(el('span', 'lc-title', u.title));
+        var disc = el('span', 'lc-disc');
+        var ic = unitIcon(n);
+        disc.appendChild(ic.svg);
+        li._loops = ic.loops;
+        btn.appendChild(disc);
+        hubPath.discs.push(disc);
+        var tx = el('span', 'lc-txt');
+        tx.appendChild(el('span', 'lc-k', 'Unit ' + n));
+        tx.appendChild(el('span', 'lc-title', u.title));
+        btn.appendChild(tx);
         var chev = el('span', 'lc-chev');
         chev.setAttribute('aria-hidden', 'true');
         btn.appendChild(chev);
@@ -5475,36 +5660,40 @@
         var ls = el('ol', 'lc-lessons');
         ls.id = 'lc-u' + n;
         ls.hidden = !course.open[n];
-        u.lessons.forEach(function (x) {
-          var l = learn.byId[x.id], li2 = el('li');
-          if (x.coming || !l) {
-            var sp = el('span', 'lc-lesson coming', x.title || (l && l.title) || x.id);
-            sp.setAttribute('aria-disabled', 'true');
-            sp.appendChild(el('span', 'sr-only', ' (coming soon)'));
-            li2.appendChild(sp);
-          } else {
-            var a = el('a', 'lc-lesson', l.title);
-            a.href = '#learn/' + encodeURIComponent(x.id);
-            li2.appendChild(a);
-          }
-          ls.appendChild(li2);
-        });
+        ls._unit = u;
+        if (course.open[n]) fillLessons(ls, u);
         li.appendChild(ls);
         btn.addEventListener('click', function () { toggleUnit(n, btn, ls); });
         ol.appendChild(li);
+        if (unitIO) unitIO.observe(li);
       });
+      var map = $('#learn-map');
+      if (map && !hubPath.svg) {
+        hubPath.svg = svgEl('svg', { 'class': 'lc-line', 'aria-hidden': 'true', focusable: 'false' });
+        hubPath.base = svgEl('path', { 'class': 'lc-line-base' });
+        hubPath.on = svgEl('path', { 'class': 'lc-line-on' });
+        hubPath.svg.appendChild(hubPath.base);
+        hubPath.svg.appendChild(hubPath.on);
+        map.insertBefore(hubPath.svg, map.firstChild);
+        if ('ResizeObserver' in window) new ResizeObserver(drawHubPath).observe(ol);
+        window.addEventListener('scroll', hubScroll, { passive: true });
+        window.addEventListener('resize', hubScroll);
+      }
     }
     Array.prototype.forEach.call(ol.querySelectorAll('.lc-row'), function (b) {   // reopen what was open
       var n = +b.getAttribute('aria-controls').slice(4), ls = document.getElementById('lc-u' + n);
       b.setAttribute('aria-expanded', course.open[n] ? 'true' : 'false');
+      if (ls && course.open[n]) fillLessons(ls, ls._unit);
       if (ls && !ls._anim) ls.hidden = !course.open[n];
     });
     initLearnSearch();
+    requestAnimationFrame(drawHubPath);
   }
   function toggleUnit(n, btn, ls) {
     var open = !course.open[n];
     course.open[n] = open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) fillLessons(ls, ls._unit);
     if (calm() || !ls.animate) { ls.hidden = !open; return; }
     if (ls._anim) ls._anim.cancel();
     ls.hidden = false;
@@ -5514,12 +5703,12 @@
     var an = ls.animate(open ? kf : kf.slice().reverse(), { duration: open ? 260 : 200, easing: 'cubic-bezier(.2,.7,.2,1)' });
     ls._anim = an;
     an.onfinish = function () { ls.style.overflow = ''; ls.hidden = !open; ls._anim = null; };
-    var num = btn.querySelector('.lc-num');
-    if (num && open) num.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+    var num = btn.querySelector('.lc-disc');
+    if (num) num.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + (open ? 1.14 : 0.92) + ')' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
     if (open) {
       Array.prototype.forEach.call(ls.children, function (c, i) {
-        c.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 240, delay: 40 + i * 40, easing: 'ease-out', fill: 'backwards' });
+        c.animate([{ opacity: 0, transform: 'translateX(-12px) scale(0.96)' }, { opacity: 1, transform: 'none' }],
+          { duration: 300, delay: 60 + i * 60, easing: 'ease-out', fill: 'backwards' });
       });
     }
   }
