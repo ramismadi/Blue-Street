@@ -41,7 +41,24 @@ const T = [
   ['News: Bank of Japan', 'https://www.boj.or.jp/en/rss/whatsnew.xml', titles],
   ['News index (GDELT)', 'https://api.gdeltproject.org/api/v2/doc/doc?query=%22central%20bank%22%20rate%20sourcelang:english&mode=artlist&maxrecords=3&timespan=12h&format=json', s => s.slice(0, 400)]
 ];
+/* The Atlanta Fed's file of market odds for the Fed: list its sheets and show its last rows. */
+async function atlanta() {
+  try {
+    const fs = require('fs'), cp = require('child_process'), x = require('./xlsx.cjs');
+    const r = await fetch('https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/market-probability-tracker/mpt_histdata.xlsx', { headers: UA });
+    fs.writeFileSync('/tmp/mpt.xlsx', Buffer.from(await r.arrayBuffer()));
+    console.log('Atlanta Fed file: ' + r.status + ', ' + fs.statSync('/tmp/mpt.xlsx').size + ' bytes, modified ' + r.headers.get('last-modified'));
+    const wb = cp.execSync('unzip -p /tmp/mpt.xlsx xl/workbook.xml').toString();
+    const names = [...wb.matchAll(/<sheet [^>]*name="([^"]*)"/g)].map(m => m[1]);
+    console.log('sheets: ' + names.join(' | '));
+    for (const n of names) {
+      const rows = x.sheet('/tmp/mpt.xlsx', n); console.log('== ' + n + ': ' + rows.length + ' rows');
+      rows.slice(0, 4).concat(rows.slice(-70)).forEach(q => console.log(JSON.stringify(q).slice(0, 260)));
+    }
+  } catch (e) { console.log('atlanta: ' + e.message); }
+}
 (async () => {
+  if (process.argv.includes('--atlanta')) return atlanta();
   await Promise.all(T.map(async t => {
     const [name, url, show, opt] = t; const at = Date.now();
     try {
