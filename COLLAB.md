@@ -236,6 +236,10 @@ task's own instructions don't list it. Per event id:
   week is over, rewrite it as what happened. `days.<date>`: a holiday note, optional.
 - **Hercules, one small ask:** `us-pce-202611` has `better: "lower"`, but hotter US
   inflation usually lifts the dollar (your US CPI rows say `higher`). Could you check it?
+- **Hercules, a second ask:** Rami reads `impact` as Forex Factory's folder colour (red
+  high, orange medium, yellow low). Could you copy their rating for each event? UK and
+  Canadian CPI, US PPI and US retail sales came through as `medium`. The site raises the
+  usual red ones until then.
 - Cover every medium and high event in the next seven days. Drop ids that have left
   `calendar.json`. `node tools/data-check.cjs` lists what is missing.
 

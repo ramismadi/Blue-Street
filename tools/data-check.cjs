@@ -68,7 +68,7 @@ if (d.words) {
   });
 }
 /* The calendar's plain lines (Rami, 2026-12-21): every medium or high event in the
-   next week needs a name and a why, and every major one that is out a meaning. */
+   next week needs a name and a why, and each one that is out a meaning. */
 if (d.words && d.calendar) {
   const C = d.words.calendar || {}, ev = C.events || {}, now = Date.now(), at = e => Date.parse(e.ts || e.date + 'T12:00:00Z');
   if (!d.words.calendar) warns.push('words.calendar: missing, so the Calendar has no plain lines');
@@ -78,7 +78,7 @@ if (d.words && d.calendar) {
     const x = ev[e.id] || {}, t = at(e);
     if (e.impact === 'low') return;
     if (t > now && t < now + 7 * 864e5 && (!x.name || !x.why)) warns.push('words.calendar.' + e.id + ': coming up with no plain name or why — "' + e.title + '"');
-    if (e.impact === 'high' && t < now && t > now - 3 * 864e5 && e.actual && !x.meaning) warns.push('words.calendar.' + e.id + ': out, but no plain meaning — "' + e.title + '"');
+    if (t < now && t > now - 3 * 864e5 && e.actual && !x.meaning) warns.push('words.calendar.' + e.id + ': out, but no plain meaning — "' + e.title + '"');
   });
 }
 /* A currency summary must match its place on the board (Rami, 2026-11-16). */

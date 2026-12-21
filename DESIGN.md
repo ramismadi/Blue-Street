@@ -889,13 +889,16 @@ How it renders (Rami, 2026-12-21; replaces the clocks, bank tiles, Up next card 
 two ranges): one week at a time (**Last week / This week**, plus **Next week** once
 it has events; Saturday and Sunday show **Week ahead**). Weeks run Sunday to Saturday.
 Top to bottom: the week's sentence (`words.json` → `calendar.weeks`), a day strip
-(big dot = major event, small = medium; tap a day to see only that day), the currency
+(a red and an orange folder with how many; tap a day to see only that day), the currency
 button and time zone, then the days, with events grouped under their time (`calDay`).
 This week opens at today; earlier days wait behind "Show earlier this week". Each
 event (`calEvent`) is a `<details>` that opens in place: name, what's expected or a
 tag and the result, why it matters, what tends to lift or weigh on the currency, and
-links. Major (high) events show their reason without a tap; low ones wait behind
-"Show N smaller events". The red Now line stays on today. "Next rate decisions" closes
+links. **Impact (Rami, 2026-12-21):** a folder before each name, as on Forex Factory: red
+high, orange medium, yellow low, with a key beside the filters. `evImpact` starts from
+`calendar.json` → `impact` and raises the releases that are normally a red folder (the
+`RED` lists in app.js); it never lowers one. High events show their reason without a tap; low ones wait behind
+"Show N low-impact events". The red Now line stays on today. "Next rate decisions" closes
 the page in one row of links (`renderBanks`). `#event/<id>` still opens the event's own
 page, with sources. The plain words are Claude's, in `words.json` → `calendar`
 (shape in `COLLAB.md` → "The calendar's plain lines"); without them the title is
