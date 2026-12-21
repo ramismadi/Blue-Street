@@ -25,7 +25,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 | Currencies | `#fx`, `#fx/AUD` = currency page, `#fx/OIL` / `#fx/XAU` = gold and oil (header + full read). Old `#story/N` links redirect to chapter N's page (Story view retired 2026-11-09) | `data/score.json` (+ banks, policy, calendar, story joins) |
 | Learn (hub) | `#learn` = a short course (Rami, 2026-12-21): the title, "Start with lesson 1", the eight units as one path (tap a unit to open its lessons in place), one search over lessons and the glossary. Nothing is stored about the reader; `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/learn.json`, `data/glossary.json` (driver lessons also `data/engine.json`, `data/score.json`, `data/news.json`, `data/cot.json`, `data/calendar.json`) |
 | Learn: Positioning board | `#positioning`, `#positioning/EUR` = open that market | `data/cot.json` (Claude's weekly job) |
-| Calendar | `#calendar` | `data/calendar.json` (+ banks.json join; the row of upcoming central bank decisions) |
+| Calendar | `#calendar` | `data/calendar.json` (+ banks.json join for the next rate decisions; plain lines from `words.json` → `calendar`) |
 | News | `#news`, `#news/JPY` = filtered to a market, `#article/<id>` = one story's own page (old `#flash` / `#wire` links redirect here) | `data/news.json` (Claude's job; the News read gathers its own headlines). The Developing strip was removed 2026-10-18; `data/latest.json` now only feeds the editions' "What changed". |
 | About & help (not a tab) | `#about`, `#about/<page>`: about, method, guide, faq, schedule, sources, new, privacy (contact, feedback kept but not linked) | static pages in index.html (Claude's words); reached from the footer on every page, the ? help button in the masthead (computers and tablets, opens the guide) and, on phones, the settings sheet (Rami, 2026-11-09). **Grouped (Rami, 2026-12-12):** About Blue Street (what it is, how the scores work, what's new), Help (start here: the help page with search, task tiles, the five tabs and the marks; questions and answers in three groups with a filter; update schedule; sources), Fine print (privacy & disclaimer); the same three groups in the footer. On phones the list folds into a page picker (`#info-picker`) that closes after each pick. Contact and Feedback stay out of the menus until they work. Short first layer, full text behind a tap (see "Light and easy to scan"). `schedule` draws today's editions on a day line in CT with the reader's own time and the next edition (`drawSchedule`, uses `nextEdition`). Each page names its browser tab (`INFO_TITLES`). Keep `method` in step with how the score is computed, `schedule` and `guide` with the site, and add a line to `new` for notable site changes. |
 
@@ -124,7 +124,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   page (`pageTitle`); the News source filter lists one entry per publisher
   (`srcKey`: wire stories carried elsewhere file under the wire); a Learn term
   with no explainer shows just its definition (plain words or nothing); the
-  Calendar's Up next line runs through `plainFig`.
+  Calendar's fallback figures run through `plainFig`.
 - **Loose ends, round 2 (Rami, 2026-11-16):** Today's read shows when the
   next edition is due (`nextEdition`, the Chicago schedule turned into the
   reader's local time). An edition lands before its time, so a slot the
@@ -298,7 +298,6 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 - **No subtitle lines under page titles** (Rami, 2026-10-19): Currencies, Drivers' three sections, News, Calendar and Learn show just the title. (The positioning "as of / next report" line went with it.)
 - **Pair picker** (Rami, 2026-11-09): black and white only, no red or green. A small "Pick a direction and a currency" line, then the sentence "I'm [Bullish] / [Bearish] on ____": the two direction buttons sit inside the sentence (outlined; the picked one fills solid ink, the other fades and dashes), and the currency blank is underlined and fills with the flag and code. The currency buttons (with flags) sit under it, outlined until picked, then solid ink (light on dark at night). It starts blank every visit (no remembered pick); the pairs appear only once a side and a currency are chosen (Rami, 2026-10-27).
 
-- **Calendar session clocks** (Rami, 2026-10-19): four analog clocks (SYD, TYO, LDN, NYC) beside the Calendar title, each on its city's local time (same session rules as the masthead chips). Out of session = greyed out; in session = lit by a warm light from the top down. On phones they sit in a row under the title.
 - **No overflow, ever** (Rami, 2026-10-19): nothing may run past the screen edge or the page scroll sideways. The overflow guard at the end of style.css wraps long values and lets grid/flex children shrink; `html, body` clip as a last resort. **Run `tools/overflow-check.py` before shipping any layout change** — it loads every page at 320–768px (calendar fully expanded) and lists anything that spills.
 
 ## AI link (Rami, 2026-11-16)
@@ -857,7 +856,7 @@ shows a one-line "Positioning" link under Trend.
 ```
 **Meaning, not data** (Rami, 2026-10-19): `summary` = 1–3 plain sentences on where the bank stands and what it means for its currency (shown first); `priced` = ONE short line on what markets expect, in words ("December: hike likely"); `detail` (optional) = the numbers, odds, prints and dates — no longer shown on the site.
 Where it renders (2026-11-09): the Central bank section on its currency's
-page (`bankSection`), and the Calendar's "Central bank decisions" row
+page (`bankSection`), and the Calendar's "Next rate decisions" line
 (every bank with a date, soonest first; tap = that currency's page). Use the headline policy rate (Fed: the
 target range; ECB: deposit facility) and say which in `rate_label`. Source
 the rate from the bank's own site (Fed target range: FRED `DFEDTARU` /
@@ -886,20 +885,22 @@ an `outcome`, the briefing drops the `if_beat`/`if_miss` boxes — the outcome
 supersedes them (speeches/minutes included, which never get an `actual`). Render-only: keep writing all fields. The feed keeps a
 7-day lookback; the "Last 7 days" range shows it.
 
-How it renders (Rami, 2026-11-09; header, clocks, central bank row and Up
-next unchanged): times in the reader's zone (local by default), two ranges —
-**Coming up** (today + 6 days) and **Past week** (newest first) — and one
-"All currencies" button that opens the flag chips. No impact filter: each day
-shows high and medium events, with "Show N smaller events" for the low ones.
-Each row (`eventRow`): time, flag + code + impact pips, the event, and one
-plain line — "Expected <lead figure>" before, or **Beat / Missed / In line**
-(via `better`) + the actual after — and a live countdown. `plainFig` keeps only
-the lead figure and writes m/m, y/y, q/q as words. A tap opens the event's own
-page, `#event/<id>` (`renderEvent`): when, the title, Starts in / Result /
-Expected / Last time, then "What it meant", "Why it matters", "If it beats /
-misses" — each only when it reads as plain words (`plainText` rejects
-number-heavy text and trader shorthand) — the currency page link, Add to my
-calendar, and Sources behind a tap.
+How it renders (Rami, 2026-12-21; replaces the clocks, bank tiles, Up next card and
+two ranges): one week at a time (**Last week / This week**, plus **Next week** once
+it has events; Saturday and Sunday show **Week ahead**). Weeks run Sunday to Saturday.
+Top to bottom: the week's sentence (`words.json` → `calendar.weeks`), a day strip
+(big dot = major event, small = medium; tap a day to see only that day), the currency
+button and time zone, then the days, with events grouped under their time (`calDay`).
+This week opens at today; earlier days wait behind "Show earlier this week". Each
+event (`calEvent`) is a `<details>` that opens in place: name, what's expected or a
+tag and the result, why it matters, what tends to lift or weigh on the currency, and
+links. Major (high) events show their reason without a tap; low ones wait behind
+"Show N smaller events". The red Now line stays on today. "Next rate decisions" closes
+the page in one row of links (`renderBanks`). `#event/<id>` still opens the event's own
+page, with sources. The plain words are Claude's, in `words.json` → `calendar`
+(shape in `COLLAB.md` → "The calendar's plain lines"); without them the title is
+tidied (`evName`), the figures go through `plainFig`, and text only shows if it reads
+plainly (`plainText`). `evTag` never says beat or missed.
 
 **Keeping it fresh (Hercules):** the seed covers only the events the site
 already listed plus central-bank decisions at each bank's standard
@@ -914,7 +915,7 @@ FF doesn't have: `why`, `if_beat`/`if_miss`, `better`, `chapter`, `bank`.
 
 ## Plain-words layer: data/words.json (Rami, 2026-10-19)
 Claude owns `data/words.json`; Hercules never edits it. Sections: `story.headline`,
-`engine.reads.<row id>`, `banks.banks.<bank id>.{summary, priced, why, watch, bias}`, each with
+`engine.reads.<row id>`, `banks.banks.<bank id>.{summary, priced, why, watch, bias}`, `calendar` (see `COLLAB.md`), each with
 `as_of` (YYYY-MM-DD). `applyWords()` in app.js merges them over story/engine/banks
 on load, but only when the data file isn't from a later day than `as_of`; otherwise
 Herc's text shows, still trimmed by the render clamps. A bank's original `priced`

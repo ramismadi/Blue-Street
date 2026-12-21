@@ -30,8 +30,8 @@ async def m():
             for h in pages:
                 await pg.goto(f'http://localhost:{PORT}/#'+h); await pg.wait_for_timeout(2600)
                 if h=='calendar':
-                    await pg.evaluate("document.querySelector('#cal-range [data-range=all]') && document.querySelector('#cal-range [data-range=all]').click()"); await pg.wait_for_timeout(300)
-                    await pg.evaluate("document.querySelectorAll('.ev-row').forEach(r=>r.click())"); await pg.wait_for_timeout(400)
+                    await pg.evaluate("document.querySelectorAll('[data-early],[data-small]').forEach(b=>b.click())"); await pg.wait_for_timeout(300)
+                    await pg.evaluate("document.querySelectorAll('#cal-list details').forEach(d=>{d.open=true})"); await pg.wait_for_timeout(400)
                 res=await pg.evaluate(JS)
                 if res['pageScroll'] or res['items']: print(w,h,json.dumps(res,indent=0)[:1500])
                 else: print(w,h,'ok')

@@ -53,6 +53,8 @@ It was renamed on 2026-10-19; the project used to have a different name.
   `summary` in `words.json` (no `notes`), matched to `data/score.json` →
   `ranking`. Keep `data/marks.json` current. Details: `COLLAB.md` → "Handover,
   round 3".
+- **Calendar lines:** every edition also updates `words.json` → `calendar`
+  (`COLLAB.md` → "The calendar's plain lines").
 - **Editions** are live by 2:00 AM, 8:30 AM and 4:00 PM CT (London open daily,
   New York open weekdays, New York close daily). Claude writes at 1:19 AM,
   7:54 AM and 3:14 PM, after Hercules' data runs (12:40 AM, 7:15 AM, 2:35 PM,

@@ -67,6 +67,20 @@ if (d.words) {
     Object.entries(c.notes || {}).forEach(([p, v]) => words('words.currencies.' + k + '.' + p, v));
   });
 }
+/* The calendar's plain lines (Rami, 2026-12-21): every medium or high event in the
+   next week needs a name and a why, and every major one that is out a meaning. */
+if (d.words && d.calendar) {
+  const C = d.words.calendar || {}, ev = C.events || {}, now = Date.now(), at = e => Date.parse(e.ts || e.date + 'T12:00:00Z');
+  if (!d.words.calendar) warns.push('words.calendar: missing, so the Calendar has no plain lines');
+  Object.entries(ev).forEach(([id, x]) => ['name', 'expected', 'result', 'tag', 'why', 'up', 'down', 'meaning'].forEach(f => words('words.calendar.' + id + '.' + f, x[f])));
+  Object.entries(C.weeks || {}).forEach(([k, v]) => { words('words.calendar.weeks.' + k, v); if (new Date(k + 'T12:00:00Z').getUTCDay() !== 1) warns.push('words.calendar.weeks.' + k + ': the key must be a Monday'); });
+  (d.calendar.events || []).forEach(e => {
+    const x = ev[e.id] || {}, t = at(e);
+    if (e.impact === 'low') return;
+    if (t > now && t < now + 7 * 864e5 && (!x.name || !x.why)) warns.push('words.calendar.' + e.id + ': coming up with no plain name or why — "' + e.title + '"');
+    if (e.impact === 'high' && t < now && t > now - 3 * 864e5 && e.actual && !x.meaning) warns.push('words.calendar.' + e.id + ': out, but no plain meaning — "' + e.title + '"');
+  });
+}
 /* A currency summary must match its place on the board (Rami, 2026-11-16). */
 if (d.words && d.score && d.score.currencies) {
   const sc = {}; Object.entries(d.score.currencies).forEach(([c, x]) => { sc[c] = +x.points || 0; });
