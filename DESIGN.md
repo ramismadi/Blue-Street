@@ -23,7 +23,7 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
 |---|---|---|
 | Today | `/` (also `#today`) | story (headline), news, currencies |
 | Currencies | `#fx`, `#fx/AUD` = currency page, `#fx/OIL` / `#fx/XAU` = gold and oil (header + full read). Old `#story/N` links redirect to chapter N's page (Story view retired 2026-11-09) | `data/score.json` (+ banks, policy, calendar, story joins) |
-| Learn (hub) | `#learn` = plain title + topic chips, then one section per topic: the seven drivers (small tiles), the basics, releases, central banks, reading Blue Street, glossary (search + grid). No progress tracking (Rami, 2026-12-08); `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/engine.json`, `data/cot.json`, `data/learn.json`, `data/glossary.json` |
+| Learn (hub) | `#learn` = one living page (Rami, 2026-12-21): the title, today's biggest move and the drivers behind it, then the map of how the drivers connect. No progress tracking; `#learn/<lesson-id>` or `#learn/<term-id>` = its own page | `data/markets.json`, `data/score.json`, `data/news.json`, `data/engine.json`, `data/cot.json`, `data/learn.json`, `data/glossary.json` |
 | Learn: Positioning board | `#positioning`, `#positioning/EUR` = open that market | `data/cot.json` (Claude's weekly job) |
 | Calendar | `#calendar` | `data/calendar.json` (+ banks.json join; the row of upcoming central bank decisions) |
 | News | `#news`, `#news/JPY` = filtered to a market, `#article/<id>` = one story's own page (old `#flash` / `#wire` links redirect here) | `data/news.json` (Claude's job; the News read gathers its own headlines). The Developing strip was removed 2026-10-18; `data/latest.json` now only feeds the editions' "What changed". |
@@ -139,16 +139,46 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
   nine drawings: central banks, growth, prices, oil, gold, world, trade,
   government, markets) on a pale wash with the topic named small. On the
   story's own page there is no figure at all.
-- **Learn** (`#learn`, Rami 2026-12-08): browsed by topic, never walked as a
-  course, and nothing tracks what a reader has opened. A plain title like the
-  other tabs, one grey line, topic chips that scroll to each section. Then:
-  **The seven drivers** (small tiles: icon, name, what it means in a line, and
-  "Moving N of 8 currencies"; each opens `#learn/driver-<id>`), then one
-  section per path with its `blurb` and a grid of lesson tiles, then the
-  **Glossary** (search box, first 8 terms in a grid, "Show all"). Lessons live
-  in `data/learn.json` (Claude's words): `paths` (The seven drivers, The
-  basics, The releases that matter, Central banks, Reading Blue Street; each
-  with `title`, optional `short` for its chip, `blurb`) list lesson ids; each
+- **Learn** (`#learn`, one living page; Rami approved 2026-12-21, built in
+  steps). Nothing tracks what a reader has opened. No subtitle, blurb or
+  caption under any heading. Top to bottom:
+  1. **Learn**, the title alone.
+  2. **Today's move, explained** (`renderLearnMove`): a serif headline naming
+     the biggest absolute move among the ten markets in `markets.json`
+     `levels` (`MOVE_MARKETS`: DXY for the dollar, the seven pairs read as the
+     currency against the dollar, so USD-first pairs flip sign, `XAUUSD` for
+     gold, `BRENT` for oil), e.g. "Gold fell 1% on Friday, December 18". The
+     day is the snapshot's Chicago date; a weekend snapshot is Friday's move
+     until 4 PM CT Sunday (`moveDay`). Under it, with no label or rule, the
+     drivers that pushed it, one sentence each, each linking to
+     `#learn/driver-<id>`: for a currency, the first sentence of its two
+     largest `score.json` driver `why` lines (by absolute points, non-zero
+     only) and the headline of its top `news.json` item; for gold and oil,
+     the top two news headlines. News is that market's items from the day of
+     the move (up to 4 PM CT, never after the snapshot; else the two days
+     before), by its impact strength then newest (`moveNews`). Hidden when
+     there is no move.
+  3. **The map** (`renderLearnMap`, SVG drawn by app.js into `#engine-rows`;
+     replaced the driver tiles). Main line: Growth + Inflation → Policy →
+     Rate gap → Money flows → Price. Side drivers: Fiscal into Rate gap, Risk
+     and Terms of trade into Money flows, Positioning into Price. A driver's
+     arrow is as thick as its weight in `score.json` `weights` (Risk is 0, so
+     dotted); the steps between drivers (dashed boxes) have thin grey arrows.
+     Each driver node shows "Moving N of 8" (`driverCount`; Risk says "Not in
+     the score"). Tap (or Enter) a driver: it opens in place (`mapPanel`)
+     with the first sentence of its driver lesson `lead`, today's read (the
+     `engine.json` row `read`, two sentences) and "More on … →". Tap again or
+     Esc closes. 760px and up: one horizontal map with the panel under it; below
+     760px the main line runs down the left with the side drivers joining from
+     the right, one row per step, and the panel opens right under its row.
+     Laid out in real pixels from the box width (redrawn on resize), so text
+     never scales below 12px. The panel's fade-in is off under reduced
+     motion.
+  Later steps (own branches): market cards (`learn.json` `markets`), moves
+  worth remembering, What if, one search at the bottom.
+  Lessons live in `data/learn.json` (Claude's words): `paths` (The seven
+  drivers, The basics, The releases that matter, Central banks, Reading Blue
+  Street; each with `title`, optional `short`, `blurb`) list lesson ids; each
   lesson has `title`, `minutes`, `lead`, `sections` (`h`, `p`), optional
   `live` (`{"type":"driver","key":"policy"}` makes it a driver hub;
   `{"type":"calendar","match":"CPI"}` shows the next and last matching

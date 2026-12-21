@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '164';
+  var ASSET_VERSION = '165';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1833,71 +1833,339 @@
     items.sort(function (a, b) { return (newsTime(b) - newsTime(a)) || (newsImpact(b) - newsImpact(a)); });
     return items.slice(0, n);
   }
-  /* Learn's driver tiles (Rami, 2026-12-08): small and calm. Icon and name,
-     what it means in a line, and how many currencies it moves right now; the
-     read, news and detail live on each driver's own page. */
-  function driverStatus(id) {
+  /* Learn, one living page (Rami, 2026-12-21, step 1). Under the title:
+     today's biggest move among the ten markets and the drivers that pushed
+     it, then the map of how the drivers connect. Mechanics only, never
+     direction. */
+  function driverCount(id) {   // the short form on a map node
     if (!fx.data) return '';
     var w = (fx.data.weights || {})[DRIVER_SCORE_KEY[id] || id];
-    if (w != null && !+w) return 'Shown, not counted in the score';
+    if (w != null && !+w) return 'Not in the score';
     var n = fxList().filter(function (c) { var d = (c.drivers || {})[id]; return d && +d.score; }).length;
-    return n ? 'Moving ' + n + ' of ' + fxList().length + ' currencies' : 'Not moving any currency right now';
+    return 'Moving ' + n + ' of ' + fxList().length;
+  }
+  var MAP_NAMES = { policy: 'Policy', growth: 'Growth', inflation: 'Inflation', risk: 'Risk', tot: 'Terms of trade',
+    positioning: 'Positioning', fiscal: 'Fiscal', gap: 'Rate gap', flows: 'Money flows', price: 'Price' };
+
+  /* ---- Today's move, explained ---- */
+  // Each market as markets.json quotes it; `inv` flips a USD-first pair so the
+  // move reads as the currency against the dollar.
+  var MOVE_MARKETS = [
+    { c: 'USD', id: 'DXY', name: 'The US dollar' },
+    { c: 'EUR', id: 'EURUSD', name: 'The euro', vs: true },
+    { c: 'GBP', id: 'GBPUSD', name: 'The pound', vs: true },
+    { c: 'JPY', id: 'USDJPY', inv: true, name: 'The yen', vs: true },
+    { c: 'CHF', id: 'USDCHF', inv: true, name: 'The Swiss franc', vs: true },
+    { c: 'CAD', id: 'USDCAD', inv: true, name: 'The Canadian dollar', vs: true },
+    { c: 'AUD', id: 'AUDUSD', name: 'The Australian dollar', vs: true },
+    { c: 'NZD', id: 'NZDUSD', name: 'The New Zealand dollar', vs: true },
+    { c: 'XAU', id: 'XAUUSD', name: 'Gold' },
+    { c: 'OIL', id: 'BRENT', name: 'Oil' }
+  ];
+  function biggestMove() {
+    var lv = (mkt.data && mkt.data.levels) || [], best = null;
+    MOVE_MARKETS.forEach(function (m) {
+      var l = lv.filter(function (x) { return x && x.id === m.id; })[0];
+      var v = l ? parseFloat(l.chg_pct) : NaN;
+      if (!isFinite(v) || !v) return;
+      if (m.inv) v = -v;
+      if (!best || Math.abs(v) > Math.abs(best.v)) best = { m: m, v: v, as_of: l.as_of || mkt.data.updated };
+    });
+    return best;
+  }
+  // The trading day a snapshot belongs to, in Chicago time: a weekend
+  // snapshot is Friday's move until the market reopens Sunday afternoon.
+  function moveDay(ts) {
+    var d = new Date(ts);
+    if (!isFinite(d)) return null;
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour12: false, year: 'numeric', month: 'numeric',
+      day: 'numeric', hour: 'numeric', weekday: 'short' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    var day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
+    var back = p.weekday === 'Sat' ? 1 : p.weekday === 'Sun' ? (+p.hour >= 16 ? -1 : 2) : 0;
+    day.setUTCDate(day.getUTCDate() - back);
+    return day;
+  }
+  function movePct(v) {
+    var a = Math.abs(v);
+    var s = (a < 1 ? a.toFixed(1) : (Math.round(a * 10) / 10).toFixed(1)).replace(/\.0$/, '');
+    return s + '%';
+  }
+  // The news for that market on the day of the move (to about 4 PM CT that
+  // day, never later than the snapshot), then the two days before it.
+  function moveNews(c, asOf, day, n) {
+    var end = Math.min(new Date(asOf).getTime() + 3600000, day.getTime() + 11 * 3600000);
+    var items = ((news.data && news.data.items) || []).filter(function (it) {
+      return it && it.headline && (it.impact || []).some(function (x) { return x && x.ccy === c; });
+    });
+    function str(it) {
+      var s = 0;
+      (it.impact || []).forEach(function (x) { if (x && x.ccy === c) s = Math.max(s, +x.strength || 1); });
+      return s;
+    }
+    function pick(from) {
+      return items.filter(function (it) { var t = newsTime(it); return t <= end && t > from; })
+        .sort(function (a, b) { return (str(b) - str(a)) || (newsTime(b) - newsTime(a)); });
+    }
+    var got = pick(end - 26 * 3600000);
+    if (!got.length) got = pick(end - 72 * 3600000);
+    return got.slice(0, n);
+  }
+  function renderLearnMove() {
+    var sec = $('#learn-move'), h = $('#learn-move-h'), ul = $('#learn-move-why');
+    if (!sec || !h || !ul) return;
+    if (!mkt.data) { loadMarkets(); return; }
+    var mv = biggestMove(), day = mv && moveDay(mv.as_of);
+    if (!mv || !day) { sec.hidden = true; return; }
+    var dayTxt = day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    h.textContent = mv.m.name + ' ' + (mv.v > 0 ? 'rose' : 'fell') + ' ' + movePct(mv.v) +
+      (mv.m.vs ? ' against the dollar' : '') + ' on ' + dayTxt;
+    var lines = [];
+    var c = fxGet(mv.m.c);
+    if (c) {   // the currency's own score drivers, biggest push first
+      var ds = Object.keys(c.drivers || {}).map(function (k) { return { id: k, d: c.drivers[k] }; })
+        .filter(function (x) { return x.d && +x.d.score && x.d.note; })
+        .sort(function (a, b) { return Math.abs(b.d.score) - Math.abs(a.d.score); });
+      ds.slice(0, 2).forEach(function (x) { lines.push({ id: x.id, text: firstSentences(x.d.note, 1, 60) }); });
+    }
+    moveNews(mv.m.c, mv.as_of, day, c ? 1 : 2).forEach(function (it) {
+      lines.push({ id: NEWS_PILLAR[it.pillar] || it.pillar, text: firstSentences(it.headline, 1, 60) });
+    });
+    ul.textContent = '';
+    lines.forEach(function (x) {
+      var li = el('li');
+      var lesson = learn.byId['driver-' + x.id];
+      var a = el(lesson ? 'a' : 'span', 'lm-why-row');
+      if (lesson) a.href = driverHref(x.id);
+      var ic = el('span', 'drv-badge');
+      ic.appendChild(driverIcon(DRIVER_ICO[x.id] ? x.id : 'risk'));
+      a.appendChild(ic);
+      var t = el('span', 'lm-why-t');
+      if (MAP_NAMES[x.id]) t.appendChild(el('b', null, MAP_NAMES[x.id] + '. '));
+      t.appendChild(document.createTextNode(x.text));
+      a.appendChild(t);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    sec.hidden = false;
+  }
+
+  /* ---- The map: Growth + Inflation → Policy → Rate gap → Money flows →
+     Price, with Risk, Terms of trade, Positioning and Fiscal feeding in from
+     the sides. Arrow thickness is the driver's weight in the score (Risk
+     counts for nothing, so it is dotted). Tap a driver to open it in place.
+     Stacks top to bottom under 760px. ---- */
+  var lmap = { open: '', width: 0, bound: false };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+  function mapWeight(id) {
+    var w = fx.data && (fx.data.weights || {})[DRIVER_SCORE_KEY[id] || id];
+    return w == null ? null : +w || 0;
+  }
+  function mapIsDriver(id) { return !!DRIVER_ICO[id]; }
+  function mapNode(svg, id, x, y, w, h) {
+    var drv = mapIsDriver(id);
+    var g = svgEl('g', { 'class': 'lm-node ' + (drv ? 'lm-drv' : 'lm-step') + (lmap.open === id ? ' open' : ''), 'data-id': id });
+    if (drv) {
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-expanded', lmap.open === id ? 'true' : 'false');
+      g.setAttribute('aria-controls', 'lm-panel');
+    }
+    g.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: 10 }));
+    var cnt = drv ? driverCount(id) : '';
+    var name = svgEl('text', { x: x + w / 2, y: y + h / 2 + (cnt ? -3 : 5), 'class': 'lm-name', 'text-anchor': 'middle' });
+    name.textContent = MAP_NAMES[id];
+    g.appendChild(name);
+    if (cnt) {
+      var ct = svgEl('text', { x: x + w / 2, y: y + h / 2 + 15, 'class': 'lm-count', 'text-anchor': 'middle' });
+      ct.textContent = cnt;
+      g.appendChild(ct);
+    }
+    if (drv) {
+      var tt = svgEl('title');
+      tt.textContent = MAP_NAMES[id] + (cnt ? ', ' + cnt.toLowerCase() : '');
+      g.appendChild(tt);
+    }
+    svg.appendChild(g);
+  }
+  // An arrow from (x1,y1) to (x2,y2), leaving and arriving along the given
+  // directions ('h' or 'v'); `id` names the driver whose weight sets its width.
+  function mapEdge(svg, x1, y1, x2, y2, dir1, dir2, id) {
+    var w = id ? mapWeight(id) : null, dotted = id && w === 0;
+    var sw = !id ? 2 : dotted ? 1.6 : 1.5 + (w || 0) / 30 * 4.5;
+    var head = 7 + Math.min(sw, 4);
+    // arrive along the end direction; stop short so the head ends on the node
+    var ux = dir2 === 'h' ? (x2 >= x1 ? 1 : -1) : 0, uy = dir2 === 'v' ? (y2 >= y1 ? 1 : -1) : 0;
+    var ex = x2 - ux * head, ey = y2 - uy * head;
+    var c1 = dir1 === 'h' ? [(x1 + ex) / 2, y1] : [x1, (y1 + ey) / 2];
+    var c2 = dir2 === 'h' ? [(x1 + ex) / 2, ey] : [ex, (y1 + ey) / 2];
+    var on = id && lmap.open === id ? ' open' : '';
+    var kind = (id ? ' drv' : ' step') + (dotted ? ' dotted' : '') + on;
+    svg.appendChild(svgEl('path', { d: 'M' + x1 + ',' + y1 + ' C' + c1.join(',') + ' ' + c2.join(',') + ' ' + ex + ',' + ey,
+      'class': 'lm-edge' + kind, 'stroke-width': sw.toFixed(2) }));
+    var hw = head * 0.55;
+    var pts = ux ? [[x2, y2], [ex, ey - hw], [ex, ey + hw]] : [[x2, y2], [ex - hw, ey], [ex + hw, ey]];
+    svg.appendChild(svgEl('polygon', { 'class': 'lm-head' + kind,
+      points: pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') }));
+  }
+  function mapSvg(w, h, label) {
+    var svg = svgEl('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, 'class': 'lm-svg' });
+    if (label) { svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', label); }
+    return svg;
+  }
+  function mapPanel(id) {
+    var row = ((engineData || {}).rows || []).filter(function (r) { return r.id === id; })[0] || {};
+    var lesson = learn.byId['driver-' + id];
+    var p = el('div', 'lm-panel');
+    p.id = 'lm-panel';
+    var hd = el('div', 'lm-panel-head');
+    var ic = el('span', 'drv-badge');
+    ic.appendChild(driverIcon(id));
+    hd.appendChild(ic);
+    hd.appendChild(el('h3', 'lm-panel-t', row.title || MAP_NAMES[id]));
+    p.appendChild(hd);
+    if (lesson && lesson.lead) p.appendChild(el('p', 'lm-how', firstSentences(lesson.lead, 1, 40)));
+    if (row.read) {
+      var t = el('p', 'lm-today');
+      t.appendChild(el('b', null, 'Today. '));
+      t.appendChild(document.createTextNode(firstSentences(row.read, 2, 45)));
+      p.appendChild(t);
+    }
+    if (lesson) {
+      var a = el('a', 'more', 'More on ' + MAP_NAMES[id] + ' \u2192');
+      a.href = driverHref(id);
+      p.appendChild(a);
+    }
+    return p;
+  }
+  function drawMapWide(box, W) {
+    var H = 296, nw = Math.min(160, Math.floor((W - 4 * 40) / 5)), nh = 60, fh = 56;
+    var gap = (W - 5 * nw) / 4;
+    function cx(i) { return i * (nw + gap); }
+    var my = H / 2 - nh / 2;
+    var svg = mapSvg(W, H, 'How the drivers connect');
+    var top = 4, bot = H - fh - 4;
+    // edges first, so nodes sit on top
+    mapEdge(svg, cx(0) + nw, top + fh / 2 + 18, cx(1), my + nh / 2 - 8, 'h', 'h', 'growth');
+    mapEdge(svg, cx(0) + nw, bot + fh / 2 - 18, cx(1), my + nh / 2 + 8, 'h', 'h', 'inflation');
+    mapEdge(svg, cx(1) + nw, my + nh / 2, cx(2), my + nh / 2, 'h', 'h', 'policy');
+    mapEdge(svg, cx(2) + nw, my + nh / 2, cx(3), my + nh / 2, 'h', 'h', null);
+    mapEdge(svg, cx(3) + nw, my + nh / 2, cx(4), my + nh / 2, 'h', 'h', null);
+    mapEdge(svg, cx(2) + nw / 2, top + fh, cx(2) + nw / 2, my, 'v', 'v', 'fiscal');
+    mapEdge(svg, cx(3) + nw / 2, top + fh, cx(3) + nw / 2, my, 'v', 'v', 'risk');
+    mapEdge(svg, cx(3) + nw / 2, bot, cx(3) + nw / 2, my + nh, 'v', 'v', 'tot');
+    mapEdge(svg, cx(4) + nw / 2, bot, cx(4) + nw / 2, my + nh, 'v', 'v', 'positioning');
+    mapNode(svg, 'growth', cx(0), top + 18, nw, fh);
+    mapNode(svg, 'inflation', cx(0), bot - 18, nw, fh);
+    mapNode(svg, 'policy', cx(1), my, nw, nh);
+    mapNode(svg, 'gap', cx(2), my, nw, nh);
+    mapNode(svg, 'flows', cx(3), my, nw, nh);
+    mapNode(svg, 'price', cx(4), my, nw, nh);
+    mapNode(svg, 'fiscal', cx(2), top, nw, fh);
+    mapNode(svg, 'risk', cx(3), top, nw, fh);
+    mapNode(svg, 'tot', cx(3), bot, nw, fh);
+    mapNode(svg, 'positioning', cx(4), bot, nw, fh);
+    box.appendChild(svg);
+    if (lmap.open) box.appendChild(mapPanel(lmap.open));
+  }
+  // Phones: the main line runs down the left, the side drivers join from the
+  // right. Each step is its own row so an opened driver unfolds right under it.
+  function drawMapNarrow(box, W) {
+    var mw = Math.round(W * 0.47), fw = W - mw - 44, nh = 56, fh = 50, link = 34;
+    var mx = 0, fx0 = W - fw;
+    var rows = [
+      { main: null, pair: ['growth', 'inflation'] },
+      { main: 'policy', from: 'policy' },
+      { main: 'gap', feed: ['fiscal'], from: null },
+      { main: 'flows', feed: ['risk', 'tot'], from: null },
+      { main: 'price', feed: ['positioning'] }
+    ];
+    rows.forEach(function (r, i) {
+      var svg, h;
+      if (r.pair) {   // Growth and Inflation side by side, both into Policy
+        var pw = Math.floor((W - 12) / 2);
+        h = fh + link + 14;
+        svg = mapSvg(W, h);
+        mapEdge(svg, pw / 2, fh, mw / 2 - 12, h, 'v', 'v', 'growth');
+        mapEdge(svg, W - pw / 2, fh, mw / 2 + 12, h, 'v', 'v', 'inflation');
+        mapNode(svg, 'growth', 0, 0, pw, fh);
+        mapNode(svg, 'inflation', W - pw, 0, pw, fh);
+        box.appendChild(svg);
+        r.pair.forEach(function (id) { if (lmap.open === id) box.appendChild(mapPanel(id)); });
+        return;
+      }
+      var feed = r.feed || [];
+      h = Math.max(nh, feed.length * fh + (feed.length - 1) * 8);
+      svg = mapSvg(W, h);
+      var my = 0;   // a step fed by two drivers grows to meet both
+      feed.forEach(function (id, j) {
+        var fy = j * (fh + 8);
+        var ty = feed.length > 1 ? fy + fh / 2 : h / 2;
+        mapEdge(svg, fx0, fy + fh / 2, mx + mw, ty, 'h', 'h', id);
+        mapNode(svg, id, fx0, fy, fw, fh);
+      });
+      mapNode(svg, r.main, mx, my, mw, h);
+      box.appendChild(svg);
+      if (lmap.open === r.main || feed.indexOf(lmap.open) >= 0) box.appendChild(mapPanel(lmap.open));
+      if (i < rows.length - 1) {
+        var lk = mapSvg(W, link);
+        lk.setAttribute('class', 'lm-svg lm-link');
+        mapEdge(lk, mw / 2, 0, mw / 2, link, 'v', 'v', r.from || null);
+        box.appendChild(lk);
+      }
+    });
+  }
+  function renderLearnMap() {
+    var box = $('#engine-rows');
+    if (!box) return;
+    var W = Math.floor(box.clientWidth);
+    if (!W) return;   // hidden: drawn when Learn opens
+    lmap.width = W;
+    box.textContent = '';
+    if (W >= 700 && window.innerWidth >= 760) drawMapWide(box, W);
+    else drawMapNarrow(box, W);
+    if (!lmap.bound) {
+      lmap.bound = true;
+      var toggle = function (g) {
+        var id = g.getAttribute('data-id');
+        lmap.open = lmap.open === id ? '' : id;
+        renderLearnMap();
+        var again = box.querySelector('.lm-node[data-id="' + id + '"]');
+        if (again) again.focus({ preventScroll: true });
+      };
+      box.addEventListener('click', function (e) {
+        var g = e.target.closest && e.target.closest('.lm-drv');
+        if (g) toggle(g);
+      });
+      box.addEventListener('keydown', function (e) {
+        var g = e.target.closest && e.target.closest('.lm-drv');
+        if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(g); }
+        if (e.key === 'Escape' && lmap.open) {
+          var id = lmap.open;
+          lmap.open = '';
+          renderLearnMap();
+          var n = box.querySelector('.lm-node[data-id="' + id + '"]');
+          if (n) n.focus({ preventScroll: true });
+        }
+      });
+      var t = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(t);
+        t = setTimeout(function () { if (box.clientWidth && Math.floor(box.clientWidth) !== lmap.width) renderLearnMap(); }, 120);
+      });
+    }
   }
   function renderEngine(d) {
     d = d || engineData;
     if (!d) return;
     engineData = d;
-    var box = $('#engine-rows');
-    if (!box) return;
-    box.textContent = '';
-    (d.rows || []).forEach(function (row) {
-      var lesson = learn.byId['driver-' + row.id];
-      var li = el('li');
-      var card = el('article', 'card ch-card drv-tile gl-scope');
-      var head = el('header', 'chc-head');
-      var ic = el('span', 'drv-badge');
-      ic.appendChild(driverIcon(row.id));
-      head.appendChild(ic);
-      var h = el('h2', 'chc-title');
-      var ha = el('a', null, row.title);
-      ha.href = driverHref(row.id);
-      h.appendChild(ha);
-      head.appendChild(h);
-      card.appendChild(head);
-      var readTxt = row.read ? firstSentences(row.read, 2, 45) : (lesson && lesson.lead ? firstSentences(lesson.lead, 2, 45) : '');
-      if (readTxt) {
-        var read = el('p', 'chc-read');
-        withFigures(read, readTxt);
-        card.appendChild(read);
-      }
-      var items = driverNews(row.id, 2);
-      if (items.length) {
-        var nw = el('div', 'chc-news');
-        nw.appendChild(el('h3', 'section-label', 'In the news'));
-        var ul = el('ul');
-        items.forEach(function (it) {
-          var nli = el('li');
-          var a2 = el('a', 'chc-hl');
-          a2.href = newsHref(it);
-          a2.appendChild(el('span', 'chc-hl-t', it.headline));
-          nli.appendChild(a2);
-          var m = el('span', 'chc-src meta');
-          m.appendChild(document.createTextNode((it.source || '') + ' \u00b7 '));
-          m.appendChild(newsWhenEl(it));
-          nli.appendChild(m);
-          ul.appendChild(nli);
-        });
-        nw.appendChild(ul);
-        card.appendChild(nw);
-      }
-      var more = el('a', 'chc-more', 'More on ' + row.title + ' \u2192');
-      more.href = driverHref(row.id);
-      card.appendChild(more);
-      li.appendChild(card);
-      box.appendChild(li);
-    });
-    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
-    if (bl && dp) bl.textContent = dp.blurb || '';
+    renderLearnMove();
+    renderLearnMap();
     if (/^#learn\/driver-/.test(location.hash)) renderLearn();   // its page picks up late data
   }
 
@@ -3946,6 +4214,7 @@
     fetchJSON('data/markets.json').then(function (d) {
       mkt.data = d || { levels: [] };
       if (location.hash.indexOf('#fx/') === 0) renderFx();
+      renderLearnMove();
     }).catch(function () { mkt.data = { levels: [] }; });
   }
   function pairLevel(base, quote) {
@@ -5282,11 +5551,10 @@
      one-line intro and a grid of lesson tiles; then the glossary. Topic chips
      under the title jump to each section. */
   function renderLearnHub() {
-    /* Rami, 2026-12-11: the hub is just the driver tiles (like the currency
-       cards). No topic pills, no lesson grids, no glossary list on this page;
-       lessons and terms still open from their own links. */
-    var bl = $('#learn-drivers-blurb'), dp = learnPath('drivers');
-    if (bl && dp) bl.textContent = dp.blurb || '';
+    /* Rami, 2026-12-21: one living page. Today's move and the map; lessons
+       and terms still open from their own links. */
+    renderLearnMove();
+    renderLearnMap();   // drawn now that the hub is visible and has a width
   }
   function lessonLive(l) {
     var spec = l.live;
