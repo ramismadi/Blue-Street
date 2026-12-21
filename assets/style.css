@@ -2761,6 +2761,34 @@ a.lc-lesson:active { transform: translateX(6px) scale(0.99); }
 .lc-hit-k { flex: none; font-size: 0.78rem; color: var(--ink-3); }
 .lc-none { padding: 10px 2px; font-size: 0.9rem; color: var(--ink-2); }
 
+/* Where you are in a unit: a dot per lesson, this one filled (2026-12-21). */
+.lc-strip { display: flex; align-items: center; gap: 2px; margin: 2px 0 10px; }
+.lc-dot { display: grid; place-items: center; width: 26px; height: 44px; text-decoration: none; }
+.lc-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; transition: transform 0.2s ease, background 0.2s ease; }
+.lc-dot.on::before { background: var(--accent); width: 22px; border-radius: 6px; }
+a.lc-dot:hover::before { transform: scale(1.25); }
+.lc-dot.coming::before { border-color: var(--line); border-style: dashed; }
+.lc-strip-t { margin-left: 8px; font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+.drv-hub .lc-strip { margin: -6px 0 -8px; }
+/* The end of the written lessons leads back to the course. */
+.lesson-end .lh-name { color: var(--accent); }
+/* A driver lesson's market detail, folded under Next lesson. */
+.drv-more { border-top: 1px solid var(--line); padding-top: 4px; }
+.drv-more > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font-weight: 650; color: var(--ink); }
+.drv-more > summary::-webkit-details-marker { display: none; }
+.drv-more > summary::after { content: ""; width: 9px; height: 9px; margin-left: auto; margin-right: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-3px); transition: transform 0.22s ease; }
+.drv-more[open] > summary::after { transform: rotate(225deg) translateY(-3px); }
+.drv-more[open] { display: grid; gap: 30px; }
+/* "Back to your lesson": shown after leaving a lesson for another page. */
+.learn-return-wrap { position: fixed; z-index: 58; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px); padding: 4px 4px 4px 6px; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
+.learn-return-wrap[hidden] { display: none; }
+.learn-return { display: flex; flex-direction: column; justify-content: center; min-height: 44px; min-width: 0; padding: 2px 12px; color: inherit; text-decoration: none; }
+.lr-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.lr-t { font-size: 0.92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+.learn-return-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; opacity: 0.7; }
+.learn-return-x:hover { opacity: 1; }
+@media (max-width: 640px) { .learn-return-wrap { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } }
+
 /* A lesson is one continuous scroll; each step fades and rises in. */
 .learn-flow { margin-top: 22px; display: grid; gap: 30px; max-width: 760px; }
 .learn-flow .section-label { margin-bottom: 6px; }
@@ -2782,9 +2810,85 @@ a.lc-lesson:active { transform: translateX(6px) scale(0.99); }
 .sc-channel { stroke: var(--accent-2); stroke-width: 1.5; }
 .sc-dot circle { fill: var(--accent); }
 .sc-name { font-family: var(--sans); font-size: 13px; font-weight: 650; fill: var(--ink); }
-.sc-rate { font-family: var(--sans); font-size: 12px; fill: var(--ink-2); transition: fill 0.3s ease; }
+.sc-rate { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); transition: fill 0.3s ease; }
 .sc-rate.up { fill: var(--accent); font-weight: 700; }
-.sc-cap { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.sc-cap { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--ink-2); }
+/* Scene kit pieces (step 2). Text is 13px or more in the drawing, so it
+   stays at 11px or more on a 320px phone. */
+.sc-lbl { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); transition: fill 0.3s ease; }
+.sc-lbl.strong { fill: var(--ink); font-weight: 700; }
+.sc-res { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--ink-2); }
+.sc-res.on { fill: var(--accent); }
+.sc-res.dn { fill: var(--bear); }
+.sc-big { font-family: var(--sans); font-size: 22px; font-weight: 750; fill: var(--ink); transition: fill 0.3s ease; }
+.sc-big.up { fill: var(--accent); }
+.sc-big.dn { fill: var(--bear); }
+.sc-axis { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
+.sc-tick { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.7; }
+.sc-bar { transform-box: fill-box; transform-origin: 50% 100%; fill: var(--accent); }
+.sc-bar.muted { fill: var(--line); }
+.sc-bar.spike { fill: var(--mixed); }
+.sc-bar.out { opacity: 0.25; }
+.sc-gap { fill: none; opacity: 0; stroke-width: 2; stroke-dasharray: 4 3; }
+.sc-gap.up { fill: var(--accent-wash); stroke: var(--accent); }
+.sc-gap.dn { fill: var(--bear-wash); stroke: var(--bear); }
+.sc-ghost { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0; }
+.sc-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.4s ease, stroke-width 0.4s ease; }
+.sc-line.on { stroke-width: 3.5; }
+.sc-line.faint { opacity: 0.2; stroke-width: 2; }
+.sc-dotend { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+.sc-news rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.5; }
+.sc-news { opacity: 0; }
+.sc-plus { font-family: var(--sans); font-size: 17px; font-weight: 800; fill: var(--accent); }
+.sc-rope { stroke: var(--ink-3); stroke-linecap: round; }
+.sc-knot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.sc-flow { fill: none; stroke: var(--accent); stroke-dasharray: 10 14; stroke-linecap: round; opacity: 0; }
+.sc-flowhead { fill: var(--accent); opacity: 0; }
+.sc-tube { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+.sc-band { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.sc-merc { fill: var(--accent); transition: fill 0.4s ease; }
+.sc-merc.hot { fill: var(--bear); }
+.sc-link { stroke: var(--line); stroke-width: 3; stroke-dasharray: 60; }
+.sc-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+.sc-core { fill: var(--accent); }
+.sc-core-t { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: #fff; }
+.sc-node rect { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; transition: fill 0.3s ease, stroke 0.3s ease; }
+.sc-node.up rect { fill: var(--accent-wash); stroke: var(--accent); }
+.sc-node.dn rect { fill: var(--bear-wash); stroke: var(--bear); }
+.sc-node-t { font-family: var(--sans); font-size: 13px; font-weight: 650; fill: var(--ink); }
+.sc-seg { fill: none; stroke-width: 14; stroke-linecap: round; }
+.sc-seg.dove { stroke: var(--accent-wash); }
+.sc-seg.mid { stroke: var(--line); }
+.sc-seg.hawk, .sc-seg.grow { stroke: var(--accent); }
+.sc-seg.shrink { stroke: var(--bear); opacity: 0.75; }
+.sc-seg.dove { stroke: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.sc-seat { fill: var(--line); stroke: var(--ink-3); stroke-width: 1.5; transition: fill 0.2s ease; }
+.sc-seat.up { fill: var(--accent); stroke: var(--accent); }
+.sc-row { transition: opacity 0.35s ease; }
+.sc-band2 { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.2; }
+.sc-pt { fill: var(--accent); }
+.sc-tile rect { fill: var(--accent-wash); stroke: var(--accent-2); stroke-width: 1.2; }
+.sc-tile.swing rect { fill: color-mix(in srgb, var(--mixed) 22%, var(--surface)); stroke: var(--mixed); }
+.sc-tile-t { font-family: var(--sans); font-size: 13px; font-weight: 650; fill: var(--ink); }
+.sc-window { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; }
+.sc-tilecol rect { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; transition: fill 0.4s ease, stroke 0.4s ease; }
+.sc-tilecol.good rect { fill: var(--accent-wash); stroke: var(--accent); }
+.sc-tilecol.bad rect { fill: var(--bear-wash); stroke: var(--bear); }
+.sc-tilecol .sc-arrow path { fill: var(--ink-3); transition: fill 0.4s ease; }
+.sc-tilecol.good .sc-arrow path { fill: var(--accent); }
+.sc-tilecol.bad .sc-arrow path { fill: var(--bear); }
+.sc-tilecol.good .sc-res { fill: var(--accent); }
+.sc-tilecol.bad .sc-res { fill: var(--bear); }
+.sc-quarter { fill: var(--accent-wash); }
+.sc-pin { fill: var(--accent); }
+.sc-pin.j { fill: var(--accent-2); }
+.sc-pin.g { fill: var(--bear); }
+.sc-playhead { stroke: var(--ink); stroke-width: 2; opacity: 0.5; }
+.sc-slot { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.sc-block { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+.sc-block-t { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: #fff; }
+.scene-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.scene-btn[aria-pressed="true"]:active { transform: none; }
 .sc-end { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--ink-3); }
 .sc-dial { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
 .sc-dial-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100 200; }
@@ -2793,7 +2897,12 @@ a.lc-lesson:active { transform: translateX(6px) scale(0.99); }
 .sc-needle line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .sc-needle circle { fill: var(--ink); }
 
+@media (max-width: 400px) {
+  .scene { padding: 10px 8px 8px; }
+  .learn-card .scene { margin-left: -8px; margin-right: -8px; padding: 8px 0 0; border: 0; background: none; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { transition: none !important; }
   .ls-step, .lc-start, .lc-start::after, .lc-num, .lc-chev, .scene-btn, .sc-rate, .sc-dial-fill, a.lc-lesson, .lc-hit, .lesson-next, .learn-search { transition: none !important; }
   a.lc-lesson:hover, .lc-hit:hover, .lesson-next:hover { transform: none; }
   .ls-reveal .ls-step:not(.in) { opacity: 1; transform: none; }

@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '166';
+  var ASSET_VERSION = '167';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -152,6 +152,7 @@
       note('#latest-items', 'Nothing developing right now.');
     });
     initNews();
+    initCourseNav();
     fetchJSON('data/news.json').then(function (d) {
       news.data = d;
       renderNews();
@@ -738,6 +739,8 @@
     var backY = tab === 'news' && news.listHash === location.hash && news.listY ? news.listY : 0;
     window.scrollTo(0, backY);
     if (backY) setTimeout(function () { window.scrollTo(0, backY); }, 60);
+    if (tab === 'learn') learnScrollBack();
+    syncReturnPill();
     // Returning to a view at scroll 0 fires no scroll event: reveal now.
     measureScenes();
     queueScroll();
@@ -5428,7 +5431,7 @@
      under reduced motion nothing moves and every scene shows its end. ---- */
   var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function calm() { return !!(RM && RM.matches); }
-  var course = { open: {}, built: null, slide: false };
+  var course = { open: {}, built: null, slide: false, ret: null, restoreY: null, focusUnit: null };
   function courseUnits() { return ((learn.data || {}).units || []).filter(function (u) { return u && u.lessons; }); }
   function courseOrder() {   // every written lesson, in course order
     var out = [];
@@ -5491,6 +5494,11 @@
         ol.appendChild(li);
       });
     }
+    Array.prototype.forEach.call(ol.querySelectorAll('.lc-row'), function (b) {   // reopen what was open
+      var n = +b.getAttribute('aria-controls').slice(4), ls = document.getElementById('lc-u' + n);
+      b.setAttribute('aria-expanded', course.open[n] ? 'true' : 'false');
+      if (ls && !ls._anim) ls.hidden = !course.open[n];
+    });
     initLearnSearch();
   }
   function toggleUnit(n, btn, ls) {
@@ -5569,13 +5577,122 @@
   }
   function nextLessonCard(l) {
     var nx = courseNext(l.id);
-    if (!nx) return null;
+    if (!nx) {   // the last written lesson: never a dead end
+      var end = el('a', 'lesson-next lesson-end card ls-step');
+      end.href = '#learn';
+      end.appendChild(el('span', 'section-label', 'You have reached the last lesson written so far'));
+      end.appendChild(el('span', 'lh-name', 'Back to the course \u2192'));
+      end.addEventListener('click', function () { var u = courseUnitOf(l.id); if (u) { course.open[u.n] = true; course.focusUnit = u.n; } });
+      return end;
+    }
+    var u1 = courseUnitOf(l.id), u2 = courseUnitOf(nx.id);
     var n = el('a', 'lesson-next card ls-step');
     n.href = '#learn/' + encodeURIComponent(nx.id);
-    n.appendChild(el('span', 'section-label', 'Next lesson'));
+    n.appendChild(el('span', 'section-label', u2 && u1 !== u2 ? 'Next: Unit ' + u2.n + ', ' + u2.title : 'Next lesson'));
     n.appendChild(el('span', 'lh-name', nx.title + ' \u2192'));
     n.addEventListener('click', function () { course.slide = true; });
     return n;
+  }
+  /* Where you are in the unit: one dot per lesson, this one filled. Each
+     written lesson's dot is a link; ones not written yet are faint. Worked
+     out from the page, nothing remembered. */
+  function courseStrip(l) {
+    var u = courseUnitOf(l.id);
+    if (!u) return null;
+    var nav = el('nav', 'lc-strip');
+    nav.setAttribute('aria-label', 'Lessons in unit ' + u.n);
+    var written = u.lessons.filter(function (x) { return !x.coming && learn.byId[x.id]; });
+    var at = written.map(function (x) { return x.id; }).indexOf(l.id);
+    u.lessons.forEach(function (x) {
+      var o = learn.byId[x.id];
+      var t = (o && o.title) || x.title || x.id;
+      var d;
+      if (x.coming || !o) {
+        d = el('span', 'lc-dot coming');
+        d.setAttribute('title', t + ' (coming soon)');
+      } else {
+        d = el('a', 'lc-dot' + (x.id === l.id ? ' on' : ''));
+        d.href = '#learn/' + encodeURIComponent(x.id);
+        d.setAttribute('aria-label', t);
+        if (x.id === l.id) d.setAttribute('aria-current', 'page');
+      }
+      nav.appendChild(d);
+    });
+    nav.appendChild(el('span', 'lc-strip-t', 'Lesson ' + (at + 1) + ' of ' + written.length));
+    return nav;
+  }
+  /* Leaving a lesson for another page (a currency, a story, the calendar,
+     another lesson out of order) shows "Back to your lesson" until you go
+     back or close it. Held in memory only: a reload forgets it. */
+  function courseLessonId() {
+    var h = (location.hash || '').split('/');
+    if (h[0] !== '#learn' || !h[1]) return '';
+    var id = '';
+    try { id = decodeURIComponent(h[1]); } catch (e) { id = h[1]; }
+    return courseUnitOf(id) && learn.byId[id] ? id : '';
+  }
+  function initCourseNav() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var cur = courseLessonId();
+      if (a.matches('.learn-return')) { if (course.ret) course.restoreY = course.ret.y; course.ret = null; return; }
+      if (a.matches('.lesson-next, #learn-start, .lc-lesson, .lc-dot')) { course.ret = null; return; }
+      if (a.classList.contains('learn-back')) {
+        var u = cur && courseUnitOf(cur);
+        if (u) { course.open[u.n] = true; course.focusUnit = u.n; }
+        course.ret = null;
+        return;
+      }
+      if (!cur || !a.closest('#view-learn, .gl-pop')) return;
+      var href = a.getAttribute('href');
+      if (href === '#learn/' + encodeURIComponent(cur) || href.charAt(0) !== '#') return;
+      course.ret = { id: cur, y: window.scrollY };
+    }, true);
+  }
+  var retPill = null;
+  function syncReturnPill() {
+    var r = course.ret, here = courseLessonId();
+    if (r && here === r.id) { course.ret = null; r = null; }
+    if (!r) { if (retPill) retPill.hidden = true; return; }
+    var l = learn.byId[r.id];
+    if (!l) return;
+    if (!retPill) {
+      retPill = el('div', 'learn-return-wrap');
+      var a = el('a', 'learn-return');
+      a.appendChild(el('span', 'lr-k', 'Back to your lesson'));
+      a.appendChild(el('span', 'lr-t'));
+      var x = el('button', 'learn-return-x');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Close');
+      x.textContent = '\u00d7';
+      x.addEventListener('click', function () { course.ret = null; syncReturnPill(); });
+      retPill.appendChild(a);
+      retPill.appendChild(x);
+      document.body.appendChild(retPill);
+    }
+    var link = retPill.querySelector('.learn-return');
+    link.href = '#learn/' + encodeURIComponent(r.id);
+    retPill.querySelector('.lr-t').textContent = l.title;
+    var was = retPill.hidden !== false;
+    retPill.hidden = false;
+    if (was && !calm() && retPill.animate) retPill.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  function learnScrollBack() {
+    if (course.restoreY != null) {
+      var y = course.restoreY;
+      course.restoreY = null;
+      setTimeout(function () { window.scrollTo(0, y); }, 40);
+      return;
+    }
+    if (course.focusUnit && !courseLessonId()) {
+      var n = course.focusUnit;
+      course.focusUnit = null;
+      setTimeout(function () {
+        var b = document.querySelector('.lc-row[aria-controls="lc-u' + n + '"]');
+        if (b) { b.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); }
+      }, 40);
+    }
   }
   function slideLessonIn(root) {
     if (!course.slide) return;
@@ -5765,6 +5882,698 @@
     });
     return fig;
   };
+  /* ---- Scene kit (2026-12-21, step 2). A scene is a small SVG drawn tight
+     to its parts, a row of buttons, and motion: an intro the first time it
+     scrolls into view, and a change you can see on every tap. Motion is CSS
+     transitions and the Web Animations API; under reduced motion every
+     change lands at once. o = { id, vb: [w, h], label, build(k), show(k, s),
+     options: [{ t, s }], start, actions: [{ t, run(k) }], intro(k) }. ---- */
+  function cssProp(p) { return p.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }); }
+  function sceneKit(o) {
+    var fig = el('figure', 'scene scene-' + o.id);
+    var svg = svgEl('svg', { viewBox: '0 0 ' + o.vb[0] + ' ' + o.vb[1], 'class': 'scene-svg', role: 'img' });
+    var k = { svg: svg, fig: fig, live: !calm() && !!svg.animate, instant: true, idle: [], st: {} };
+    k.add = function (tag, attrs, parent) { var n = svgEl(tag, attrs || {}); (parent || svg).appendChild(n); return n; };
+    k.text = function (x, y, t, cls, anchor, parent) {
+      var n = k.add('text', { x: x, y: y, 'class': cls || 'sc-cap', 'text-anchor': anchor || 'middle' }, parent);
+      n.textContent = t;
+      return n;
+    };
+    k.motion = function () { return k.live && !k.instant; };
+    // move by CSS transition: k.set(node, {transform: ..., opacity: ...}, ms, delay)
+    k.set = function (node, style, ms, delay, ease) {
+      var keys = Object.keys(style);
+      node.style.transition = k.motion() && ms ? keys.map(function (p) {
+        return cssProp(p) + ' ' + ms + 'ms ' + (ease || 'cubic-bezier(.2,.7,.2,1)') + ' ' + (delay || 0) + 'ms';
+      }).join(', ') : 'none';
+      keys.forEach(function (p) { node.style[p] = style[p]; });
+    };
+    k.anim = function (node, frames, opts) { return k.motion() && node.animate ? node.animate(frames, opts) : null; };
+    k.pop = function (node, delay, size) {
+      node.style.transformBox = 'fill-box';
+      node.style.transformOrigin = 'center';
+      return k.anim(node, [{ transform: 'scale(1)' }, { transform: 'scale(' + (size || 1.18) + ')' }, { transform: 'scale(1)' }],
+        { duration: 460, delay: delay || 0, easing: 'ease-out' });
+    };
+    k.swap = function (node, t, delay) {   // new words fade in
+      if (node.textContent === t) return;
+      node.textContent = t;
+      k.anim(node, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: delay || 0, fill: 'backwards' });
+    };
+    k.draw = function (path, ms, delay) {   // a line draws itself
+      if (!k.motion() || !path.getTotalLength) return;
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len + ' ' + len;
+      var a = path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms || 700, delay: delay || 0, easing: 'ease-out', fill: 'backwards' });
+      a.onfinish = function () { path.style.strokeDasharray = ''; };
+    };
+    k.loop = function (node, frames, opts) {   // idle motion, only while on screen
+      if (!k.live) return null;
+      opts.iterations = Infinity;
+      var a = node.animate(frames, opts);
+      a.pause();
+      k.idle.push(a);
+      return a;
+    };
+    k.bar = function (x, base, w, h, cls) {   // a bar that grows up from its base
+      var r = k.add('rect', { x: x, y: base - h, width: w, height: h, rx: 4, 'class': 'sc-bar ' + (cls || '') });
+      r.style.transform = 'scaleY(0)';
+      return r;
+    };
+    k.grow = function (r, f, ms, delay) { k.set(r, { transform: 'scaleY(' + Math.max(0, f) + ')' }, ms || 600, delay); };
+    o.build(k);
+    var label = o.label;
+    svg.setAttribute('aria-label', label);
+    fig.appendChild(svg);
+    var bar = el('div', 'scene-ctl');
+    var btns = [];
+    function choose(i, first) {
+      k.instant = !!first;
+      btns.forEach(function (b, j) { if (b._opt) b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      var opt = (o.options || [])[i];
+      if (opt) svg.setAttribute('aria-label', label + ' Showing: ' + opt.t + '.');
+      o.show(k, opt ? opt.s : null);
+      k.instant = false;
+    }
+    (o.options || []).forEach(function (op, i) {
+      var b = el('button', 'scene-btn', op.t);
+      b.type = 'button';
+      b._opt = true;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') choose(i); else k.pop(svg, 0, 1.015); });
+      btns.push(b);
+      bar.appendChild(b);
+    });
+    (o.actions || []).forEach(function (ac) {
+      var b = el('button', 'scene-btn primary', ac.t);
+      b.type = 'button';
+      b.addEventListener('click', function () { k.instant = false; ac.run(k); });
+      bar.appendChild(b);
+    });
+    if (bar.children.length) fig.appendChild(bar);
+    choose(o.start == null ? -1 : o.start, true);
+    var introDone = false;
+    mountScene(fig, {
+      play: function () {
+        if (!introDone) { introDone = true; if (o.intro) { k.instant = false; o.intro(k); } }
+        k.idle.forEach(function (a) { a.play(); });
+      },
+      pause: function () { k.idle.forEach(function (a) { a.pause(); }); }
+    });
+    if (!k.live && o.end) o.end(k);   // reduced motion: the finished picture
+    return fig;
+  }
+
+  /* Unit 1. It is always a comparison: news on each side pulls the rope;
+     the knot moves toward the side with the better news. */
+  SCENES['tug'] = function () {
+    return sceneKit({
+      id: 'tug', vb: [300, 112], start: 0,
+      label: 'A rope between country A and country B. Good news on each side pulls the knot toward that side.',
+      options: [{ t: 'Even news', s: [1, 1] }, { t: 'Good news for A', s: [2, 1] }, { t: 'Better news for B', s: [2, 3] }],
+      build: function (k) {
+        k.text(46, 15, 'Country A', 'sc-name');
+        k.text(254, 15, 'Country B', 'sc-name');
+        k.blocks = { A: [], B: [] };
+        for (var i = 0; i < 3; i++) {
+          ['A', 'B'].forEach(function (s) {
+            var x = s === 'A' ? 4 + i * 31 : 268 - i * 31;
+            var g = k.add('g', { 'class': 'sc-news' });
+            k.add('rect', { x: x, y: 24, width: 28, height: 22, rx: 6 }, g);
+            k.text(x + 14, 40, '+', 'sc-plus', 'middle', g);
+            g.style.transformBox = 'fill-box';
+            g.style.transformOrigin = 'center';
+            k.blocks[s].push(g);
+          });
+        }
+        k.ropeA = k.add('line', { x1: 4, y1: 70, x2: 150, y2: 70, 'class': 'sc-rope' });
+        k.ropeB = k.add('line', { x1: 150, y1: 70, x2: 296, y2: 70, 'class': 'sc-rope' });
+        k.add('line', { x1: 150, y1: 58, x2: 150, y2: 82, 'class': 'sc-tick' });
+        k.knot = k.add('g', { 'class': 'sc-knot' });
+        k.add('circle', { cx: 0, cy: 0, r: 10 }, k.knot);
+        k.res = k.text(0, 32, 'Even', 'sc-res', 'middle', k.knot);
+        k.knot.style.transform = 'translate(150px,70px)';
+      },
+      show: function (k, s) {
+        var a = s[0], b = s[1];
+        ['A', 'B'].forEach(function (side) {
+          var n = side === 'A' ? a : b;
+          k.blocks[side].forEach(function (g, i) {
+            var on = i < n, was = g.style.opacity === '1';
+            k.set(g, { opacity: on ? '1' : '0', transform: on ? 'scale(1)' : 'scale(0.4)' }, 380, on && !was ? 120 * i : 0, 'cubic-bezier(.3,1.5,.5,1)');
+          });
+        });
+        k.set(k.ropeA, { strokeWidth: String(2 + a * 2) }, 500);
+        k.set(k.ropeB, { strokeWidth: String(2 + b * 2) }, 500);
+        var x = 150 + (b - a) * 42;
+        k.set(k.knot, { transform: 'translate(' + x + 'px,70px)' }, 900, 250, 'cubic-bezier(.3,1.3,.5,1)');
+        k.swap(k.res, a === b ? 'Even' : a > b ? 'A gains' : 'B gains', 600);
+        k.res.setAttribute('class', 'sc-res' + (a === b ? '' : ' on'));
+      }
+    });
+  };
+
+  /* Unit 1. Expectations move first: the price climbs before an expected
+     rate rise; on the day, only the surprise moves it. */
+  SCENES['priced-in'] = function () {
+    var AFTER = {
+      same: ['M176,62 C200,61 240,63 290,61', 'Little change', 54],
+      big: ['M176,62 C182,40 186,32 200,30 C230,27 260,29 290,28', 'Jumps', 20],
+      small: ['M176,62 C182,82 186,90 200,92 C230,94 260,93 290,93', 'Drops', 84]
+    };
+    return sceneKit({
+      id: 'priced', vb: [300, 132], start: 0,
+      label: 'A line for the price of a currency. It rises in the weeks before an expected rate rise. On the day, it moves only if the rise is bigger or smaller than expected.',
+      options: [{ t: 'As expected', s: 'same' }, { t: 'Bigger than expected', s: 'big' }, { t: 'Smaller than expected', s: 'small' }],
+      build: function (k) {
+        k.text(16, 13, 'Price of the currency', 'sc-cap', 'start');
+        k.add('line', { x1: 16, y1: 110, x2: 290, y2: 110, 'class': 'sc-axis' });
+        k.add('line', { x1: 176, y1: 22, x2: 176, y2: 110, 'class': 'sc-tick' });
+        k.text(176, 127, 'The day of the rate rise', 'sc-cap');
+        k.early = k.add('path', { d: 'M16,100 C70,99 120,74 176,62', 'class': 'sc-line' });
+        k.text(20, 40, 'Rises early, as', 'sc-lbl', 'start');
+        k.text(20, 55, 'people expect it', 'sc-lbl', 'start');
+        k.after = k.add('path', { d: AFTER.same[0], 'class': 'sc-line on' });
+        k.dot = k.add('circle', { cx: 290, cy: 61, r: 5, 'class': 'sc-dotend' });
+        k.end = k.text(286, 50, '', 'sc-res on', 'end');
+      },
+      intro: function (k) { k.draw(k.early, 900); k.draw(k.after, 600, 850); k.pop(k.dot, 1400); },
+      show: function (k, s) {
+        var a = AFTER[s];
+        k.after.setAttribute('d', a[0]);
+        k.draw(k.after, 700);
+        k.set(k.dot, { transform: 'translateY(' + (a[2] + 7 - 61) + 'px)' }, 700, 0, 'ease-out');
+        k.end.setAttribute('y', a[2] - 10);
+        k.swap(k.end, a[1], 500);
+      }
+    });
+  };
+
+  /* Unit 1. Three numbers: last time, the forecast, the result. The gap
+     between forecast and result is the surprise. */
+  SCENES['three-numbers'] = function () {
+    var BASE = 108, MAX = 86, F = 0.66;
+    return sceneKit({
+      id: 'three', vb: [300, 130], start: 0,
+      label: 'Three bars: the last reading, the forecast and the result. The difference between the forecast and the result is the surprise.',
+      options: [{ t: 'Beat', s: 0.92 }, { t: 'In line', s: 0.66 }, { t: 'Miss', s: 0.4 }],
+      build: function (k) {
+        k.last = k.bar(28, BASE, 64, MAX, 'muted');
+        k.fc = k.bar(118, BASE, 64, MAX, 'muted');
+        k.gap = k.add('rect', { x: 208, y: BASE - MAX, width: 64, height: MAX, rx: 4, 'class': 'sc-gap' });
+        k.res = k.bar(208, BASE, 64, MAX, 'main');
+        k.fline = k.add('line', { x1: 112, y1: BASE - MAX * F, x2: 278, y2: BASE - MAX * F, 'class': 'sc-tick' });
+        k.text(60, 125, 'Last time', 'sc-cap');
+        k.text(150, 125, 'Forecast', 'sc-cap');
+        k.text(240, 125, 'Result', 'sc-cap');
+        k.tag = k.text(240, 14, '', 'sc-res on');
+      },
+      intro: function (k) { k.grow(k.last, 0.55, 600, 0); k.grow(k.fc, F, 600, 150); k.grow(k.res, k.st.v, 700, 300); },
+      show: function (k, v) {
+        k.st.v = v;
+        if (k.instant) { k.last.style.transform = 'scaleY(0.55)'; k.fc.style.transform = 'scaleY(' + F + ')'; }
+        k.grow(k.res, v, 700, 0);
+        var top = BASE - MAX * Math.max(v, F), h = Math.abs(v - F) * MAX;
+        k.gap.setAttribute('y', top);
+        k.gap.setAttribute('height', Math.max(h, 0.01));
+        k.gap.setAttribute('class', 'sc-gap ' + (v > F ? 'up' : v < F ? 'dn' : ''));
+        k.set(k.gap, { opacity: h > 1 ? '1' : '0' }, 300, 500);
+        k.tag.setAttribute('y', BASE - MAX * Math.max(v, F) - 8);
+        k.set(k.tag, { opacity: '1' }, 0);
+        k.swap(k.tag, v > F ? 'Surprise: higher' : v < F ? 'Surprise: lower' : 'No surprise', 450);
+      },
+      end: function (k) { k.last.style.transform = 'scaleY(0.55)'; k.fc.style.transform = 'scaleY(' + F + ')'; }
+    });
+  };
+
+  /* Unit 1. Check the revisions: last month is revised down, and the two
+     months together look weaker than the headline. */
+  SCENES['revision'] = function () {
+    var BASE = 108, MAX = 86;
+    return sceneKit({
+      id: 'revision', vb: [300, 130], start: 0,
+      label: 'Last month, this month and both together. When last month is revised down, the two months together are weaker than they first looked.',
+      options: [{ t: 'First look', s: 0 }, { t: 'After the revision', s: 1 }],
+      build: function (k) {
+        k.ghost = k.add('rect', { x: 28, y: BASE - MAX * 0.6, width: 64, height: MAX * 0.6, rx: 4, 'class': 'sc-ghost' });
+        k.lastB = k.bar(28, BASE, 64, MAX, 'muted');
+        k.thisB = k.bar(118, BASE, 64, MAX, 'main');
+        k.sumB = k.bar(208, BASE, 64, MAX, 'main');
+        k.text(60, 125, 'Last month', 'sc-cap');
+        k.text(150, 125, 'This month', 'sc-cap');
+        k.text(240, 125, 'Both months', 'sc-cap');
+        k.note = k.text(60, 14, '', 'sc-res dn');
+        k.sumNote = k.text(240, 14, '', 'sc-res dn');
+      },
+      intro: function (k) { k.grow(k.lastB, k.st.l, 600); k.grow(k.thisB, 0.7, 600, 150); k.grow(k.sumB, k.st.sum, 700, 300); },
+      show: function (k, s) {
+        var l = s ? 0.22 : 0.6;
+        k.st.l = l; k.st.sum = (l + 0.7) / 1.35;
+        if (k.instant) { k.thisB.style.transform = 'scaleY(0.7)'; }
+        k.grow(k.lastB, l, 700);
+        k.grow(k.sumB, k.st.sum, 700, 250);
+        k.set(k.ghost, { opacity: s ? '1' : '0' }, 300, s ? 300 : 0);
+        k.swap(k.note, s ? 'Revised down' : '', 400);
+        k.swap(k.sumNote, s ? 'Weaker' : '', 800);
+      },
+      end: function (k) { k.thisB.style.transform = 'scaleY(0.7)'; }
+    });
+  };
+
+  /* Unit 2. The rate gap: money flows toward the higher rate, and the wider
+     the gap, the stronger the flow. */
+  SCENES['rate-gap'] = function () {
+    var BASE = 124, PER = 17, TOP = 6.4;
+    return sceneKit({
+      id: 'gap', vb: [300, 144], start: 0,
+      label: 'Two interest rates side by side, for country A and country B. Money flows toward the higher one, more strongly when the gap is wider.',
+      options: [{ t: 'Same rates', s: [4, 4] }, { t: 'B raises rates', s: [4, 5.5] }, { t: 'A raises more', s: [6, 5] }],
+      build: function (k) {
+        k.aB = k.bar(30, BASE, 76, PER * TOP, 'main');
+        k.bB = k.bar(194, BASE, 76, PER * TOP, 'main');
+        k.aT = k.text(68, 140, '', 'sc-cap');
+        k.bT = k.text(232, 140, '', 'sc-cap');
+        k.lvA = k.add('line', { x1: 106, y1: 0, x2: 194, y2: 0, 'class': 'sc-tick' });
+        k.lvB = k.add('line', { x1: 106, y1: 0, x2: 194, y2: 0, 'class': 'sc-tick' });
+        var fy = BASE - 30;
+        k.flowR = k.add('path', { d: 'M114,' + fy + ' L176,' + fy, 'class': 'sc-flow' });
+        k.headR = k.add('polygon', { points: '188,' + fy + ' 176,' + (fy - 7) + ' 176,' + (fy + 7), 'class': 'sc-flowhead' });
+        k.flowL = k.add('path', { d: 'M186,' + fy + ' L124,' + fy, 'class': 'sc-flow' });
+        k.headL = k.add('polygon', { points: '112,' + fy + ' 124,' + (fy - 7) + ' 124,' + (fy + 7), 'class': 'sc-flowhead' });
+        k.gapT = k.text(150, 0, '', 'sc-res on');
+        [k.flowR, k.flowL].forEach(function (f, i) { k.loop(f, [{ strokeDashoffset: i ? 0 : 24 }, { strokeDashoffset: i ? 24 : 0 }], { duration: 700, easing: 'linear' }); });
+      },
+      show: function (k, s) {
+        var a = s[0], b = s[1], g = Math.abs(a - b);
+        k.grow(k.aB, a / TOP, 700);
+        k.grow(k.bB, b / TOP, 700, 120);
+        k.swap(k.aT, 'A pays ' + a + '%');
+        k.swap(k.bT, 'B pays ' + b + '%');
+        [[k.lvA, a], [k.lvB, b]].forEach(function (x) { k.set(x[0], { transform: 'translateY(' + (BASE - PER * x[1]) + 'px)' }, 700); });
+        var right = b > a;
+        k.set(k.flowR, { opacity: g && right ? '1' : '0', strokeWidth: String(2 + g * 2.5) }, 400, 500);
+        k.set(k.headR, { opacity: g && right ? '1' : '0' }, 400, 500);
+        k.set(k.flowL, { opacity: g && !right ? '1' : '0', strokeWidth: String(2 + g * 2.5) }, 400, 500);
+        k.set(k.headL, { opacity: g && !right ? '1' : '0' }, 400, 500);
+        k.gapT.setAttribute('y', BASE - PER * Math.max(a, b) - 8);
+        k.swap(k.gapT, g ? 'Gap: ' + g + (g === 1 ? ' point' : ' points') : 'No gap', 500);
+      }
+    });
+  };
+
+  /* Unit 2. The goal: inflation is held near 2%. When prices run hot, the
+     bank raises its rate and prices cool back toward the target. */
+  SCENES['thermostat'] = function () {
+    var BOT = 118, PER = 16;
+    return sceneKit({
+      id: 'thermo', vb: [300, 140], start: 0,
+      label: 'A thermometer for inflation with a band at the 2% goal, and a dial for the central bank\u2019s interest rate.',
+      options: [{ t: 'On target', s: [2, -40] }, { t: 'Prices run hot', s: [5, -40] }, { t: 'Rates go up', s: [2.3, 45] }],
+      build: function (k) {
+        k.add('rect', { x: 36, y: 8, width: 26, height: 116, rx: 13, 'class': 'sc-tube' });
+        k.add('rect', { x: 28, y: BOT - PER * 2.5, width: 42, height: PER, rx: 4, 'class': 'sc-band' });
+        k.merc = k.add('rect', { x: 42, y: 14, width: 14, height: BOT - 14 + 4, rx: 7, 'class': 'sc-merc sc-bar' });
+        k.add('circle', { cx: 49, cy: 124, r: 14, 'class': 'sc-merc bulb' });
+        k.text(78, BOT - PER * 2 + 5, 'Goal: 2%', 'sc-cap', 'start');
+        k.text(78, 24, 'Inflation', 'sc-name', 'start');
+        k.val = k.text(78, 44, '', 'sc-res', 'start');
+        var cx = 224, cy = 92, r = 50;
+        k.add('path', { d: 'M' + (cx - r) + ',' + cy + ' A' + r + ',' + r + ' 0 0 1 ' + (cx + r) + ',' + cy, 'class': 'sc-dial' });
+        k.text(cx, 24, 'Interest rate', 'sc-name');
+        k.text(cx - r, cy + 20, 'Low', 'sc-cap');
+        k.text(cx + r, cy + 20, 'High', 'sc-cap');
+        k.knob = k.add('g', { 'class': 'sc-needle' });
+        k.add('line', { x1: cx, y1: cy, x2: cx, y2: cy - r + 10 }, k.knob);
+        k.add('circle', { cx: cx, cy: cy, r: 5 }, k.knob);
+        k.knob.style.transformOrigin = cx + 'px ' + cy + 'px';
+      },
+      show: function (k, s) {
+        var v = s[0];
+        k.set(k.merc, { transform: 'scaleY(' + ((PER * v + 10) / (BOT - 10)) + ')' }, 900, s[1] > 0 ? 500 : 0);
+        k.merc.setAttribute('class', 'sc-merc sc-bar' + (v > 3 ? ' hot' : ''));
+        k.svg.querySelector('.bulb').setAttribute('class', 'sc-merc bulb' + (v > 3 ? ' hot' : ''));
+        k.set(k.knob, { transform: 'rotate(' + s[1] + 'deg)' }, 800, 0, 'cubic-bezier(.3,1.4,.5,1)');
+        k.swap(k.val, v > 3 ? 'Too hot' : v > 2.1 ? 'Cooling' : 'On goal', 400);
+        k.val.setAttribute('class', 'sc-res' + (v > 3 ? ' dn' : ' on'));
+      }
+    });
+  };
+
+  /* Unit 2. The main tool: the bank's rate ripples out into the rates on
+     mortgages, business loans and savings. */
+  SCENES['ripple'] = function () {
+    var C = [150, 74];
+    var NODES = [['Mortgages', 62, 24, 104], ['Business loans', 236, 24, 124], ['Savings', 150, 136, 92]];
+    return sceneKit({
+      id: 'ripple', vb: [300, 150], start: null,
+      label: 'The central bank\u2019s rate in the middle, linked to mortgages, business loans and savings. A change spreads out to all three.',
+      options: [{ t: 'Raise the bank rate', s: 1 }, { t: 'Cut the bank rate', s: -1 }],
+      build: function (k) {
+        k.links = NODES.map(function (n) { return k.add('line', { x1: C[0], y1: C[1], x2: n[1], y2: n[2], 'class': 'sc-link' }); });
+        k.rings = [0, 1, 2].map(function () { return k.add('circle', { cx: C[0], cy: C[1], r: 30, 'class': 'sc-ring' }); });
+        k.core = k.add('circle', { cx: C[0], cy: C[1], r: 30, 'class': 'sc-core' });
+        k.text(C[0], C[1] - 2, 'Bank', 'sc-core-t');
+        k.text(C[0], C[1] + 13, 'rate', 'sc-core-t');
+        k.coreTag = k.text(C[0] + 42, C[1] + 5, '', 'sc-res', 'start');
+        k.nodes = NODES.map(function (n) {
+          var g = k.add('g', { 'class': 'sc-node' });
+          k.add('rect', { x: n[1] - n[3] / 2, y: n[2] - 14, width: n[3], height: 28, rx: 14 }, g);
+          var t = k.text(n[1], n[2] + 5, n[0], 'sc-node-t', 'middle', g);
+          return { g: g, t: t, name: n[0] };
+        });
+      },
+      show: function (k, s) {
+        if (s == null) return;
+        k.swap(k.coreTag, s > 0 ? 'Up' : 'Down');
+        k.coreTag.setAttribute('class', 'sc-res on');
+        k.pop(k.core, 0, 1.12);
+        k.rings.forEach(function (r, i) {
+          k.anim(r, [{ transform: 'scale(1)', opacity: 0.55 }, { transform: 'scale(3.2)', opacity: 0 }],
+            { duration: 1100, delay: i * 220, easing: 'ease-out' });
+          r.style.transformBox = 'fill-box';
+          r.style.transformOrigin = 'center';
+        });
+        k.nodes.forEach(function (n, i) {
+          var d = 350 + i * 160;
+          k.anim(k.links[i], [{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], { duration: 500, delay: d - 300 });
+          n.g.setAttribute('class', 'sc-node ' + (s > 0 ? 'up' : 'dn'));
+          k.swap(n.t, n.name + (s > 0 ? ' \u2191' : ' \u2193'), d);
+          k.pop(n.g, d, 1.1);
+        });
+      }
+    });
+  };
+
+  /* Unit 2. The language: hawkish leans toward higher rates, dovish toward
+     lower ones. */
+  SCENES['hawk-dove'] = function () {
+    var cx = 150, cy = 96, r = 74;
+    function pt(deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+    function arc(a1, a2) { var p = pt(a1), q = pt(a2); return 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + q[0].toFixed(1) + ',' + q[1].toFixed(1); }
+    return sceneKit({
+      id: 'hawk', vb: [300, 124], start: 1,
+      label: 'A dial from dovish, leaning toward lower rates, through neutral, to hawkish, leaning toward higher rates.',
+      options: [{ t: 'Dovish', s: -60 }, { t: 'Neutral', s: 0 }, { t: 'Hawkish', s: 60 }],
+      build: function (k) {
+        k.segs = [[178, 122, 'dove'], [118, 62, 'mid'], [58, 2, 'hawk']].map(function (x) { return k.add('path', { d: arc(x[0], x[1]), 'class': 'sc-seg ' + x[2] }); });
+        k.text(cx - r - 8, cy + 4, 'Dovish', 'sc-name', 'end');
+        k.text(cx, 13, 'Neutral', 'sc-name');
+        k.text(cx + r + 8, cy + 4, 'Hawkish', 'sc-name', 'start');
+        k.needle = k.add('g', { 'class': 'sc-needle' });
+        k.add('line', { x1: cx, y1: cy, x2: cx, y2: cy - r + 16 }, k.needle);
+        k.add('circle', { cx: cx, cy: cy, r: 5 }, k.needle);
+        k.needle.style.transformOrigin = cx + 'px ' + cy + 'px';
+        k.say = k.text(cx, 118, '', 'sc-res on');
+      },
+      show: function (k, s) {
+        k.set(k.needle, { transform: 'rotate(' + s + 'deg)' }, 900, 0, 'cubic-bezier(.3,1.45,.5,1)');
+        k.segs.forEach(function (p, i) { k.set(p, { opacity: i === (s < 0 ? 0 : s > 0 ? 2 : 1) ? '1' : '0.35' }, 400, 300); });
+        k.swap(k.say, s < 0 ? 'Leans toward lower rates' : s > 0 ? 'Leans toward higher rates' : 'No lean either way', 350);
+      }
+    });
+  };
+
+  /* Unit 2. Did anyone vote against? Nine people vote at the Bank of
+     England; a close split is news in itself. */
+  SCENES['vote'] = function () {
+    return sceneKit({
+      id: 'vote', vb: [300, 92], start: 0,
+      label: 'Nine people vote on the interest rate. All nine can agree, or the vote can be close.',
+      options: [{ t: 'All agree', s: 0 }, { t: 'A close vote', s: 4 }],
+      build: function (k) {
+        k.say = k.text(150, 14, '', 'sc-res on');
+        k.seats = [];
+        for (var i = 0; i < 9; i++) {
+          var c = k.add('circle', { cx: 22 + i * 32, cy: 44, r: 12, 'class': 'sc-seat' });
+          c.style.transformBox = 'fill-box';
+          c.style.transformOrigin = 'center';
+          k.seats.push(c);
+        }
+        k.add('circle', { cx: 60, cy: 79, r: 7, 'class': 'sc-seat' });
+        k.text(74, 84, 'Hold the rate', 'sc-cap', 'start');
+        k.add('circle', { cx: 186, cy: 79, r: 7, 'class': 'sc-seat up' });
+        k.text(200, 84, 'Raise it', 'sc-cap', 'start');
+      },
+      intro: function (k) { k.seats.forEach(function (c, i) { k.anim(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 380, delay: i * 60, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }); }); },
+      show: function (k, n) {
+        k.seats.forEach(function (c, i) {
+          var up = i >= 9 - n, was = c.getAttribute('class').indexOf('up') >= 0;
+          if (up !== was) {
+            k.anim(c, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 420, delay: (8 - i) * 90, easing: 'ease-in-out' });
+            setTimeout(function () { c.setAttribute('class', 'sc-seat' + (up ? ' up' : '')); }, k.motion() ? (8 - i) * 90 + 210 : 0);
+          }
+        });
+        k.swap(k.say, n ? 'Five to four: a close call is news' : 'Nine to zero: a clear decision', 300);
+      }
+    });
+  };
+
+  /* Unit 2. The eight banks' inflation goals on one line: most aim at 2%,
+     some allow a range. */
+  SCENES['targets'] = function () {
+    var X0 = 118, PX = 56, ROWS = [['United States', 2, 2, 1], ['Euro area', 2, 2, 1], ['United Kingdom', 2, 2, 1], ['Japan', 2, 2, 1],
+      ['Switzerland', 0, 2, 0], ['Canada', 1, 3, 1], ['Australia', 2, 3, 0], ['New Zealand', 1, 3, 1]];
+    function x(v) { return X0 + v * PX; }
+    return sceneKit({
+      id: 'targets', vb: [300, 200], start: null,
+      label: 'The inflation goals of the eight central banks on a line from 0% to 3%. Most aim at 2%; some aim for a range.',
+      options: [{ t: 'Aim at 2%', s: 'pt' }, { t: 'Allow a range', s: 'band' }],
+      build: function (k) {
+        k.add('line', { x1: x(2), y1: 6, x2: x(2), y2: 172, 'class': 'sc-tick' });
+        k.add('line', { x1: X0, y1: 174, x2: x(3), y2: 174, 'class': 'sc-axis' });
+        [0, 1, 2, 3].forEach(function (v) { k.text(x(v), 194, v + '%', 'sc-cap'); });
+        k.rows = ROWS.map(function (r, i) {
+          var y = 18 + i * 20;
+          var g = k.add('g', { 'class': 'sc-row' });
+          k.text(X0 - 10, y + 5, r[0], 'sc-lbl', 'end', g);
+          var band = r[1] < r[2] ? k.add('rect', { x: x(r[1]), y: y - 6, width: (r[2] - r[1]) * PX, height: 12, rx: 6, 'class': 'sc-band2' }, g) : null;
+          if (band) { band.style.transformBox = 'fill-box'; band.style.transformOrigin = 'left'; }
+          var dot = r[3] ? k.add('circle', { cx: x(2), cy: y, r: 6, 'class': 'sc-pt' }, g) : null;
+          if (dot) { dot.style.transformBox = 'fill-box'; dot.style.transformOrigin = 'center'; }
+          return { g: g, band: band, dot: dot };
+        });
+      },
+      intro: function (k) {
+        k.rows.forEach(function (r, i) {
+          if (r.band) k.anim(r.band, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 600, delay: 100 + i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+          if (r.dot) k.anim(r.dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 420, delay: 250 + i * 90, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'backwards' });
+        });
+      },
+      show: function (k, s) {
+        k.rows.forEach(function (r, i) {
+          var on = !s || (s === 'pt' ? !!r.dot : !!r.band);
+          k.set(r.g, { opacity: on ? '1' : '0.25' }, 350, i * 40);
+          if (on && s) k.pop(r.dot || r.band, 200 + i * 50, 1.25);
+        });
+      }
+    });
+  };
+
+  /* Unit 3. Headline and core: take food and energy out of the basket and
+     the line underneath runs much smoother. */
+  SCENES['core'] = function () {
+    var HEAD = 'M8,120 L36,96 L64,128 L92,86 L120,112 L148,74 L176,104 L204,70 L232,96 L260,82 L292,90';
+    var CORE = 'M8,112 C60,108 110,100 150,96 C200,92 250,90 292,88';
+    var TILES = ['Food', 'Energy', 'Rent', 'Goods', 'Services'];
+    return sceneKit({
+      id: 'core', vb: [300, 140], start: 0,
+      label: 'A basket of what households buy, and two lines for how fast prices rise. Without food and energy, the core line is much smoother.',
+      options: [{ t: 'Everything', s: 0 }, { t: 'Without food and energy', s: 1 }],
+      build: function (k) {
+        k.tiles = TILES.map(function (t, i) {
+          var g = k.add('g', { 'class': 'sc-tile' + (i < 2 ? ' swing' : '') });
+          k.add('rect', { x: 2 + i * 60, y: 2, width: 56, height: 30, rx: 8 }, g);
+          k.text(30 + i * 60, 22, t, 'sc-tile-t', 'middle', g);
+          return g;
+        });
+        k.add('line', { x1: 8, y1: 134, x2: 292, y2: 134, 'class': 'sc-axis' });
+        k.head = k.add('path', { d: HEAD, 'class': 'sc-line' });
+        k.core = k.add('path', { d: CORE, 'class': 'sc-line' });
+        k.headT = k.text(292, 62, 'Headline', 'sc-lbl', 'end');
+        k.coreT = k.text(292, 80, 'Core', 'sc-lbl', 'end');
+      },
+      intro: function (k) { k.draw(k.head, 1100); },
+      show: function (k, s) {
+        [0, 1].forEach(function (i) {
+          k.set(k.tiles[i], { transform: s ? 'translateY(26px) rotate(' + (i ? 8 : -8) + 'deg)' : 'none', opacity: s ? '0.12' : '1' }, 600, i * 120, 'cubic-bezier(.4,1.3,.5,1)');
+          k.tiles[i].style.transformBox = 'fill-box';
+          k.tiles[i].style.transformOrigin = 'center';
+        });
+        k.head.setAttribute('class', 'sc-line' + (s ? ' faint' : ' on'));
+        k.core.setAttribute('class', 'sc-line' + (s ? ' on' : ' faint'));
+        k.headT.setAttribute('class', 'sc-lbl' + (s ? '' : ' strong'));
+        k.coreT.setAttribute('class', 'sc-lbl' + (s ? ' strong' : ''));
+        k.draw(s ? k.core : k.head, 900, 250);
+      }
+    });
+  };
+
+  /* Unit 3. The yearly figure adds up the last twelve months, so it can
+     fall just because a big month from a year ago drops out. */
+  SCENES['base-effect'] = function () {
+    var V = [7, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 3], W = 22, X0 = 6, BASE = 98, PU = 8;
+    return sceneKit({
+      id: 'base', vb: [300, 132], start: 0,
+      label: 'Thirteen months of price rises. The yearly figure adds up the last twelve, so when a big month from a year ago drops out, the yearly figure falls even though this month was normal.',
+      options: [{ t: 'This month', s: 0 }, { t: 'One month later', s: 1 }],
+      build: function (k) {
+        k.bars = V.map(function (v, i) { return k.bar(X0 + i * W + 3, BASE, W - 6, v * PU, i ? '' : 'spike'); });
+        k.win = k.add('rect', { x: X0 - 1, y: 20, width: 12 * W + 2, height: BASE - 16, rx: 8, 'class': 'sc-window' });
+        k.text(X0 + 2, 13, 'One big month a year ago', 'sc-cap', 'start');
+        k.add('line', { x1: X0, y1: BASE + 1, x2: X0 + 13 * W, y2: BASE + 1, 'class': 'sc-axis' });
+        k.tot = k.text(150, 124, '', 'sc-res on');
+      },
+      intro: function (k) { k.bars.forEach(function (b, i) { k.grow(b, k.st.show[i], 500, i * 55); }); },
+      show: function (k, s) {
+        k.st.show = V.map(function (v, i) { return i === 12 && !s ? 0 : 1; });
+        k.bars.forEach(function (b, i) {
+          k.grow(b, k.st.show[i], 500, i === 12 ? 450 : 0);
+          b.setAttribute('class', 'sc-bar ' + (i === 0 ? 'spike' : '') + ((s ? i >= 1 : i <= 11) ? '' : ' out'));
+        });
+        k.set(k.win, { transform: 'translateX(' + (s ? W : 0) + 'px)' }, 800, 0, 'cubic-bezier(.3,1.2,.5,1)');
+        var sum = V.slice(s, 12 + s).reduce(function (a, b) { return a + b; }, 0) / 10;
+        k.swap(k.tot, 'Yearly figure: ' + sum.toFixed(1) + '%', 500);
+      }
+    });
+  };
+
+  /* Unit 3. Read the whole jobs report: a strong headline can sit beside
+     weaker parts. */
+  SCENES['jobs-mixed'] = function () {
+    var COLS = [['New jobs', 'up'], ['Jobless rate', 'dn'], ['Pay growth', 'up']];
+    return sceneKit({
+      id: 'jobs', vb: [300, 112], start: 0,
+      label: 'Three parts of a jobs report: new jobs, the jobless rate and pay growth. In a mixed report, a strong headline sits beside weaker parts.',
+      options: [{ t: 'Strong report', s: ['up', 'dn', 'up'] }, { t: 'Mixed report', s: ['up', 'up', 'dn'] }],
+      build: function (k) {
+        k.cols = COLS.map(function (c, i) {
+          var x = 2 + i * 100, g = k.add('g', { 'class': 'sc-tilecol' });
+          k.add('rect', { x: x, y: 2, width: 96, height: 108, rx: 12 }, g);
+          k.text(x + 48, 24, c[0], 'sc-name', 'middle', g);
+          var ar = k.add('g', { 'class': 'sc-arrow' }, g);
+          k.add('path', { d: 'M' + (x + 48) + ',44 L' + (x + 62) + ',62 L' + (x + 53) + ',62 L' + (x + 53) + ',78 L' + (x + 43) + ',78 L' + (x + 43) + ',62 L' + (x + 34) + ',62 Z' }, ar);
+          ar.style.transformBox = 'fill-box';
+          ar.style.transformOrigin = 'center';
+          var t = k.text(x + 48, 100, '', 'sc-res', 'middle', g);
+          return { g: g, ar: ar, t: t, good: c[1] };
+        });
+      },
+      show: function (k, s) {
+        k.cols.forEach(function (c, i) {
+          var good = s[i] === c.good;
+          k.set(c.ar, { transform: s[i] === 'up' ? 'rotate(0deg)' : 'rotate(180deg)' }, 700, i * 150, 'cubic-bezier(.3,1.4,.5,1)');
+          c.g.setAttribute('class', 'sc-tilecol ' + (good ? 'good' : 'bad'));
+          k.swap(c.t, good ? 'Strong' : 'Weak', 300 + i * 150);
+        });
+      }
+    });
+  };
+
+  /* Unit 3. Business surveys: above 50 means business is growing, below 50
+     shrinking. */
+  SCENES['pmi'] = function () {
+    var cx = 150, cy = 100, r = 82;
+    function pt(deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+    function arc(a1, a2) { var p = pt(a1), q = pt(a2); return 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + q[0].toFixed(1) + ',' + q[1].toFixed(1); }
+    return sceneKit({
+      id: 'pmi', vb: [300, 132], start: 1,
+      label: 'A dial for a business survey. Above 50 means business is growing; below 50, shrinking.',
+      options: [{ t: 'Fewer orders', s: 45 }, { t: 'About the same', s: 50 }, { t: 'More orders', s: 55 }],
+      build: function (k) {
+        k.add('path', { d: arc(180, 91), 'class': 'sc-seg shrink' });
+        k.add('path', { d: arc(89, 0), 'class': 'sc-seg grow' });
+        k.text(cx, 10, '50', 'sc-name');
+        k.text(cx - r + 4, cy + 22, 'Shrinking', 'sc-cap');
+        k.text(cx + r - 4, cy + 22, 'Growing', 'sc-cap');
+        k.needle = k.add('g', { 'class': 'sc-needle' });
+        k.add('line', { x1: cx, y1: cy, x2: cx, y2: cy - r + 18 }, k.needle);
+        k.add('circle', { cx: cx, cy: cy, r: 5 }, k.needle);
+        k.needle.style.transformOrigin = cx + 'px ' + cy + 'px';
+        k.val = k.text(cx, 128, '', 'sc-big');
+      },
+      show: function (k, v) {
+        k.set(k.needle, { transform: 'rotate(' + ((v - 50) * 9) + 'deg)' }, 900, 0, 'cubic-bezier(.3,1.45,.5,1)');
+        k.swap(k.val, String(v), 300);
+        k.val.setAttribute('class', 'sc-big' + (v > 50 ? ' up' : v < 50 ? ' dn' : ''));
+      }
+    });
+  };
+
+  /* Unit 3. Growth numbers look backward: surveys and jobs arrive within
+     days of each month; GDP arrives weeks after the quarter ends. */
+  SCENES['timeline'] = function () {
+    var X0 = 8, MW = 56, AX = 42;
+    var PINS = [['s', 68, 64], ['s', 124, 64], ['s', 180, 64], ['j', 74, 86], ['j', 130, 86], ['j', 186, 86], ['g', 232, 108]];
+    return sceneKit({
+      id: 'time', vb: [300, 120], start: null,
+      label: 'Five months on a line. Business surveys and jobs reports arrive soon after each month. GDP for the quarter arrives weeks after it ends.',
+      actions: [{ t: 'Play the quarter', run: function (k) { k.play(); } }],
+      build: function (k) {
+        k.add('rect', { x: X0, y: AX - 6, width: 3 * MW, height: 12, rx: 6, 'class': 'sc-quarter' });
+        k.text(X0 + 1.5 * MW, 16, 'One quarter', 'sc-cap');
+        k.add('line', { x1: X0, y1: AX, x2: X0 + 5 * MW, y2: AX, 'class': 'sc-axis' });
+        ['Jan', 'Feb', 'Mar', 'Apr', 'May'].forEach(function (m, i) { k.text(X0 + i * MW + MW / 2, 30, m, 'sc-lbl'); });
+        k.text(X0, 69, 'Surveys', 'sc-lbl', 'start');
+        k.text(X0, 91, 'Jobs', 'sc-lbl', 'start');
+        k.text(X0, 113, 'GDP', 'sc-lbl', 'start');
+        k.pins = PINS.map(function (p) {
+          var c = k.add('circle', { cx: p[1], cy: p[2], r: p[0] === 'g' ? 8 : 6, 'class': 'sc-pin ' + p[0] });
+          c.style.transformBox = 'fill-box';
+          c.style.transformOrigin = 'center';
+          return { c: c, x: p[1] };
+        });
+        k.lateT = k.text(220, 113, 'Weeks later', 'sc-res dn', 'end');
+        k.head = k.add('line', { x1: 0, y1: 22, x2: 0, y2: 116, 'class': 'sc-playhead' });
+        k.head.style.transform = 'translateX(' + (X0 + 5 * MW) + 'px)';
+        k.play = function () {
+          if (!k.live) return;
+          var T = 3600, span = 5 * MW;
+          k.head.animate([{ transform: 'translateX(' + X0 + 'px)' }, { transform: 'translateX(' + (X0 + span) + 'px)' }], { duration: T, easing: 'linear', fill: 'both' });
+          k.pins.forEach(function (p) {
+            var d = (p.x - X0) / span * T;
+            p.c.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.5)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }],
+              { duration: 420, delay: d, easing: 'ease-out', fill: 'backwards' });
+          });
+          k.lateT.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: (232 - X0) / span * T + 200, fill: 'backwards' });
+        };
+      },
+      intro: function (k) { k.play(); },
+      show: function () {}
+    });
+  };
+
+  /* Unit 3. A quarter's growth and the same thing as a yearly pace: about
+     four quarters' worth. */
+  SCENES['yearly-pace'] = function () {
+    var BASE = 118, BH = 24, X = 112, BW = 76;
+    return sceneKit({
+      id: 'pace', vb: [300, 126], start: 0,
+      label: 'Growth of 0.5% in one quarter, and the same growth as a yearly pace: about four quarters\u2019 worth, near 2%.',
+      options: [{ t: 'On the quarter', s: 1 }, { t: 'As a yearly pace', s: 4 }],
+      build: function (k) {
+        k.blocks = [0, 1, 2, 3].map(function (i) {
+          k.add('rect', { x: X, y: BASE - (i + 1) * BH + 2, width: BW, height: BH - 4, rx: 6, 'class': 'sc-slot' });
+          var b = k.add('rect', { x: X, y: BASE - (i + 1) * BH + 2, width: BW, height: BH - 4, rx: 6, 'class': 'sc-block' });
+          return b;
+        });
+        k.blockT = k.blocks.map(function (b, i) { return k.text(X + BW / 2, BASE - i * BH - 8, 'Q' + (i + 1), 'sc-block-t'); });
+        k.lbl = k.text(X + BW + 14, 0, '', 'sc-res on', 'start');
+        k.lbl2 = k.text(X + BW + 14, 0, '', 'sc-lbl', 'start');
+      },
+      show: function (k, n) {
+        k.blocks.forEach(function (b, i) {
+          var on = i < n;
+          k.set(b, { transform: on ? 'none' : 'translateY(-30px)', opacity: on ? '1' : '0' }, 500, on && i ? 120 + (i - 1) * 160 : 0, 'cubic-bezier(.3,1.5,.5,1)');
+          k.set(k.blockT[i], { opacity: on ? '1' : '0' }, 300, on && i ? 300 + (i - 1) * 160 : 0);
+        });
+        var top = BASE - n * BH;
+        k.set(k.lbl, { transform: 'translateY(' + (top + 14) + 'px)' }, 600, 0);
+        k.set(k.lbl2, { transform: 'translateY(' + (top + 31) + 'px)' }, 600, 0);
+        k.swap(k.lbl, n > 1 ? 'About 2%' : '0.5%', 350);
+        k.swap(k.lbl2, n > 1 ? 'yearly pace' : 'in one quarter', 350);
+      }
+    });
+  };
   function lessonLive(l) {
     var spec = l.live;
     if (!spec) return null;
@@ -5850,9 +6659,11 @@
     var name = row.title || driverName(key);
     var box = el('div', 'drv-hub');
     root.appendChild(box);
-    var back = el('a', 'more hub-back', '← Learn');
+    var back = el('a', 'more hub-back learn-back', '← Learn');
     back.href = '#learn';
     box.appendChild(back);
+    var strip = courseStrip(l);
+    if (strip) box.appendChild(strip);
 
     // 1. Header: icon and name, what it means, today's read.
     var head = el('header', 'hub-head card drv-head gl-scope');
@@ -5861,7 +6672,7 @@
     var ic = el('span', 'drv-badge drv-badge-lg');
     ic.appendChild(driverIcon(key));
     top.appendChild(ic);
-    top.appendChild(el('h1', 'display', name));
+    top.appendChild(el('h1', 'display', l.title || name));   // the course title, as Next lesson names it
     idb.appendChild(top);
     idb.appendChild(el('p', 'drv-means', l.lead));
     head.appendChild(idb);
@@ -5882,6 +6693,13 @@
       ts.appendChild(el('p', 'hh-read card', firstSentences(row.read, 2, 50)));
       box.appendChild(ts);
     }
+
+    // The rest is about today's markets, not the lesson: it sits folded
+    // under Next lesson so the course reads straight through (2026-12-21).
+    var more = el('details', 'drv-more');
+    var msum = el('summary', 'drv-more-sum', name + ' in today\u2019s markets');
+    more.appendChild(msum);
+    more.addEventListener('toggle', function () { if (more.open) { initStrips(); setTimeout(updateStripNav, 0); } });
 
     // 2. At a glance.
     var list = fx.data ? driverCcys(key) : [];
@@ -5922,7 +6740,7 @@
     } else if (key === 'positioning') {
       mol.appendChild(metricTile('Next report', 'Friday', 'The weekly positioning report, as of Tuesday', '#positioning'));
     }
-    if (mol.children.length) box.appendChild(mrow);
+    if (mol.children.length) more.appendChild(mrow);
 
     // 3. In the news.
     var items = driverNews(key, 10);
@@ -5931,7 +6749,7 @@
       var nol = nr.querySelector('ol');
       nol.classList.add('t-news');
       items.forEach(function (it) { nol.appendChild(newsTile(it)); });
-      box.appendChild(nr);
+      more.appendChild(nr);
     }
 
     // 4. By currency: all eight, strongest help first, each into its hub.
@@ -5965,7 +6783,7 @@
       bc.appendChild(grid);
       bc.classList.add('gl-scope');
       if (sourceList(row.sources || row.source, row.source_url).length) bc.appendChild(sourceChips(row.sources || row.source, row.source_url));
-      box.appendChild(bc);
+      more.appendChild(bc);
     }
 
     // 4b. Positioning: this week's takeaways from the weekly report.
@@ -5982,7 +6800,7 @@
         pa.href = '#positioning';
         pc.appendChild(pa);
         ps.appendChild(pc);
-        box.appendChild(ps);
+        more.appendChild(ps);
       }
     }
 
@@ -6023,7 +6841,7 @@
       var ca = el('a', 'more', 'Open the calendar →');
       ca.href = '#calendar';
       cu.appendChild(ca);
-      box.appendChild(cu);
+      more.appendChild(cu);
     }
 
     // 8. Keep learning: the other drivers, then related lessons and terms.
@@ -6048,7 +6866,7 @@
       li.appendChild(a);
       kol.appendChild(li);
     });
-    if (kol.children.length) box.appendChild(kr);
+    if (kol.children.length) more.appendChild(kr);
     var nav = el('div', 'lesson-nav');
     (l.related || []).forEach(function (id) {
       var o = learn.byId[id];
@@ -6073,10 +6891,10 @@
     if (nav.childNodes.length) {
       var ks = hubSection('Keep learning', 'drv-keep');
       ks.appendChild(nav);
-      box.appendChild(ks);
+      more.appendChild(ks);
     }
-    var nxc = nextLessonCard(l);
-    if (nxc) box.appendChild(nxc);
+    box.appendChild(nextLessonCard(l));
+    if (more.children.length > 1) box.appendChild(more);
     initStrips();
     setTimeout(updateStripNav, 0);
   }
@@ -6098,6 +6916,8 @@
     back.href = '#learn';
     root.appendChild(back);
     var head = el('div', 'view-head');
+    var strip = courseStrip(l);
+    if (strip) root.appendChild(strip);
     head.appendChild(el('p', 'kicker', (unit ? 'Unit ' + unit.n + ' \u00b7 ' + unit.title + ' \u00b7 ' : '') + (l.minutes || 3) + ' min read'));
     head.appendChild(el('h1', 'view-title', l.title));
     root.appendChild(head);
@@ -6107,8 +6927,7 @@
     var live = lessonLive(l);
     if (live) { live.classList.add('ls-step'); card.appendChild(live); }
     root.appendChild(card);
-    var nx = nextLessonCard(l);
-    if (nx) root.appendChild(nx);
+    root.appendChild(nextLessonCard(l));
     var nav = el('div', 'lesson-nav');
     (l.see || []).forEach(function (x) {
       var a = el('a', 'chip', x.label);
