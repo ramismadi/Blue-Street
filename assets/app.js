@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '169';
+  var ASSET_VERSION = '170';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -6027,7 +6027,7 @@
     if (sceneIO && !calm()) sceneIO.observe(fig);
   }
   /* Two pools of money joined by a channel. "Raise rates in B" sends money
-     from A to B and swings the needle for B's currency up; "Reset" puts it
+     from A to B and swings the needle for B's currency up; tapping it again puts it
      back. An illustration, no real prices. The picture is drawn tight to its
      parts: B's pool is exactly full once the money has moved. */
   SCENES['money-flow'] = function () {
@@ -6137,41 +6137,33 @@
     }
     function finishRunning() { running.slice().forEach(function (a) { try { a.finish(); } catch (e) { /* done */ } }); running = []; }
     var bar = el('div', 'scene-ctl');
-    var go = el('button', 'scene-btn primary', 'Raise rates in B');
-    var reset = el('button', 'scene-btn', 'Reset');
-    go.type = reset.type = 'button';
-    reset.disabled = true;
+    var go = el('button', 'scene-btn', 'Raise rates in B');
+    go.type = 'button';
+    go.setAttribute('aria-pressed', 'false');   // tap again to put it back (Rami, 2026-12-21)
     bar.appendChild(go);
-    bar.appendChild(reset);
     function rate(k, v, delay) {
       pools[k].rate.textContent = 'Interest rate ' + v + '%';
       pools[k].rate.classList.toggle('up', v > 2);
       pulse(pools[k].rate, delay);
     }
     go.addEventListener('click', function () {
-      if (state !== 'start') return;
       finishRunning();
-      state = 'raised';
-      rate('B', 4);
-      pulse(pools.B.rect, 0);
-      movers.forEach(function (d, j) { moveDot(d, slot('B', 14 + j), 250 + j * 160); });
-      swing(ANG.high);
-      go.disabled = true;
-      reset.disabled = false;
-      svg.setAttribute('aria-label', 'B now pays 4% while A pays 2%. Money flows from A to B, and the price of B\u2019s money rises.');
-      reset.focus();
-    });
-    reset.addEventListener('click', function () {
-      if (state !== 'raised') return;
-      finishRunning();
-      state = 'start';
-      rate('B', 2);
-      movers.slice().reverse().forEach(function (d, j) { moveDot(d, slot('A', d.home[1]), j * 120, true); });
-      swing(ANG.low);
-      go.disabled = false;
-      reset.disabled = true;
-      svg.setAttribute('aria-label', desc);
-      go.focus();
+      if (state === 'start') {
+        state = 'raised';
+        rate('B', 4);
+        pulse(pools.B.rect, 0);
+        movers.forEach(function (d, j) { moveDot(d, slot('B', 14 + j), 250 + j * 160); });
+        swing(ANG.high);
+        go.setAttribute('aria-pressed', 'true');
+        svg.setAttribute('aria-label', 'B now pays 4% while A pays 2%. Money flows from A to B, and the price of B\u2019s money rises.');
+      } else {
+        state = 'start';
+        rate('B', 2);
+        movers.slice().reverse().forEach(function (d, j) { moveDot(d, slot('A', d.home[1]), j * 120, true); });
+        swing(ANG.low);
+        go.setAttribute('aria-pressed', 'false');
+        svg.setAttribute('aria-label', desc);
+      }
     });
     fig.appendChild(svg);
     fig.appendChild(bar);
