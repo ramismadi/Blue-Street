@@ -178,6 +178,51 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     reaches. Nothing is stored. Reduced motion: no loops, the line fully
     drawn, every stop lit. Lesson stills as thumbnails were tried and read as
     clutter, so lessons are numbered stones.
+  - **Art direction for pictures (Rami, 2026-12-21; pilot: `money-flow`,
+    `tug`).** A picture is part of the lesson, not a figure in a box
+    (`.scene.art`: no frame, on the text's left edge). Labels sit on the
+    thing they name. Motion tells the story in order: the cause first, then
+    the effect, then what it means, one beat at a time; nothing moves for
+    decoration; things have weight (coins arc and land, the rope strains and
+    settles); the last frame holds. One button works both ways (tap again
+    to undo). Pinned for later: touching the picture itself (dragging a
+    rate, tapping a side) needs its own design work first.
+  - **All pictures in the art style (2026-12-21).** Every scene-kit
+    figure is `.scene.art` (no frame). Redrawn: `yearly-pace` (a staircase
+    of quarters across the year, ghost steps showing where a yearly pace
+    goes); `core` tiles sized to their words; `revision` and `core` wait
+    for the cause to finish before the effect. Nine lessons written the
+    same day, each with a new picture: `pair-price` (always-a-pair: one
+    euro against a stack of ten-cent coins), `shelter` (safe-havens: a
+    cloud rolls in, money hops into the shelter), `unwind`
+    (when-bets-unwind: bets fall like dominoes, the price jumps), `oil`
+    (what-moves-oil: money goes into and out of one world-market barrel),
+    `gold` (what-moves-gold: a balloon, with the interest given up as its
+    ballast), `futures`
+    (futures-basics: a price agreed today against where the market ends),
+    `curve` (the-futures-curve: contracts reprice into a shape), `odds`
+    (reading-market-pricing: news lands, the bar of chances shifts),
+    `full-picture` (seven drivers pull, one comes into focus). No lesson
+    is marked coming any more.
+  - **Wide screens (Rami, 2026-12-21).** At 1180px and up, a lesson
+    section with a picture is two columns: text at a reading width, the
+    picture beside it (`.has-pic`). At 1100px and up, the Learn page has a
+    sticky drawing beside the path (`#learn-stage`, `buildCourseRun`): one
+    ball runs through eight contraptions, one per unit in order, and each
+    reacts as it passes. Pointing at or focusing a unit dims the other
+    parts. It is built only when the column shows, plays only while on
+    screen, and is a still under reduced motion. No words.
+  - **Second pass on the pictures (2026-12-21).** Each picture should be
+    one idea a reader would remember. Redrawn that way: `three-numbers` (a
+    high-jump bar), `revision` (stacked blocks that drop), `rate-gap`
+    (magnets), `ripple` (a stone in a pond), `hawk-dove` (birds on a wire),
+    `vote` (nine people with cards), `pmi` (ten factories and a number
+    line), `priced-in` (a box opens: two coins expected, the surprise is
+    the coin over or missing), `thermostat` (a pot, a flame, a knob),
+    `targets` (bullseyes and hammocks), `core` (food and energy will not
+    sit still in the basket), `base-effect` (the big month falls off a
+    belt), `jobs-mixed` (a stool with two short legs), `timeline` (surveys
+    and jobs by post, GDP by snail).
   - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
     screen, swipe left for the next lesson in course order and right for the
     one before (`initLessonSwipe`; the page follows the finger, then slides
