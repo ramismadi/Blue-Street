@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '171';
+  var ASSET_VERSION = '172';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -5608,7 +5608,44 @@
     hubPath.samples.forEach(function (s) { if (s[1] <= y) L = Math.max(L, s[0]); });
     if (y >= (hubPath.samples[hubPath.samples.length - 1] || [0, 0])[1]) L = hubPath.len;
     hubPath.on.style.strokeDashoffset = String(hubPath.len - L);
-    hubPath.discs.forEach(function (dsc, i) { dsc.classList.toggle('lit', !!hubPath.pts && hubPath.pts[i][1] <= y + 1); });
+    var last = 0;
+    hubPath.discs.forEach(function (dsc, i) {
+      var on = !!hubPath.pts && hubPath.pts[i][1] <= y + 1;
+      dsc.classList.toggle('lit', on);
+      if (on) last = i;
+    });
+    stageShow(last);
+  }
+  /* Wide screens (Rami, 2026-12-21): the empty side of the Learn page holds
+     a large drawing of the unit the line has reached, the same picture as
+     its stop, bigger. It changes as the line lights the next stop. No words. */
+  var stage = { i: -1, cur: null, loops: [] };
+  var stageIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { stage.loops.forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); }); });
+  }) : null;
+  function stageShow(i) {
+    var box = $('#learn-stage .lc-stage-in');
+    if (!box || i === stage.i || !box.offsetParent) return;
+    var u = courseUnits()[i];
+    if (!u) return;
+    stage.i = i;
+    stage.loops.forEach(function (a) { a.cancel(); });
+    var old = stage.cur;
+    var pic = el('div', 'lc-stage-pic');
+    var ic = unitIcon(u.n || i + 1);
+    pic.appendChild(ic.svg);
+    box.appendChild(pic);
+    stage.cur = pic;
+    stage.loops = ic.loops;
+    stage.loops.forEach(function (a) { a.play(); });
+    if (stageIO && !stageIO._on) { stageIO.observe(box); stageIO._on = true; }
+    if (calm() || !pic.animate) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    pic.animate([{ opacity: 0, transform: 'scale(0.82) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1.03)', offset: 0.7 }, { opacity: 1, transform: 'none' }],
+      { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    if (old) {
+      var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.1) rotate(4deg)' }], { duration: 360, easing: 'ease-in' });
+      a.onfinish = function () { if (old.parentNode) old.parentNode.removeChild(old); };
+    }
   }
   function hubScroll() { if (!hubPath.raf) hubPath.raf = requestAnimationFrame(scrollHubPath); }
   var unitIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
@@ -6307,7 +6344,7 @@
      options: [{ t, s }], start, actions: [{ t, run(k) }], intro(k) }. ---- */
   function cssProp(p) { return p.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }); }
   function sceneKit(o) {
-    var fig = el('figure', 'scene scene-' + o.id);
+    var fig = el('figure', 'scene art scene-' + o.id);
     var svg = svgEl('svg', { viewBox: '0 0 ' + o.vb[0] + ' ' + o.vb[1], 'class': 'scene-svg', role: 'img' });
     var k = { svg: svg, fig: fig, live: !calm() && !!svg.animate, instant: true, idle: [], st: {} };
     k.add = function (tag, attrs, parent) { var n = svgEl(tag, attrs || {}); (parent || svg).appendChild(n); return n; };
@@ -6499,10 +6536,10 @@
         k.st.l = l; k.st.sum = (l + 0.7) / 1.35;
         if (k.instant) { k.thisB.style.transform = 'scaleY(0.7)'; }
         k.grow(k.lastB, l, 700);
-        k.grow(k.sumB, k.st.sum, 700, 250);
+        k.grow(k.sumB, k.st.sum, 700, 650);
         k.set(k.ghost, { opacity: s ? '1' : '0' }, 300, s ? 300 : 0);
         k.swap(k.note, s ? 'Revised down' : '', 400);
-        k.swap(k.sumNote, s ? 'Weaker' : '', 800);
+        k.swap(k.sumNote, s ? 'Weaker' : '', 1200);
       },
       end: function (k) { k.thisB.style.transform = 'scaleY(0.7)'; }
     });
@@ -6748,10 +6785,12 @@
       label: 'A basket of what households buy, and two lines for how fast prices rise. Without food and energy, the core line is much smoother.',
       options: [{ t: 'Everything', s: 0 }, { t: 'Without food and energy', s: 1 }],
       build: function (k) {
+        var TW = [46, 60, 46, 54, 70], tx = 2;   // each tile as wide as its word
         k.tiles = TILES.map(function (t, i) {
           var g = k.add('g', { 'class': 'sc-tile' + (i < 2 ? ' swing' : '') });
-          k.add('rect', { x: 2 + i * 60, y: 2, width: 56, height: 30, rx: 8 }, g);
-          k.text(30 + i * 60, 22, t, 'sc-tile-t', 'middle', g);
+          k.add('rect', { x: tx, y: 2, width: TW[i], height: 30, rx: 8 }, g);
+          k.text(tx + TW[i] / 2, 22, t, 'sc-tile-t', 'middle', g);
+          tx += TW[i] + 6.5;
           return g;
         });
         k.add('line', { x1: 8, y1: 134, x2: 292, y2: 134, 'class': 'sc-axis' });
@@ -6771,7 +6810,7 @@
         k.core.setAttribute('class', 'sc-line' + (s ? ' on' : ' faint'));
         k.headT.setAttribute('class', 'sc-lbl' + (s ? '' : ' strong'));
         k.coreT.setAttribute('class', 'sc-lbl' + (s ? ' strong' : ''));
-        k.draw(s ? k.core : k.head, 900, 250);
+        k.draw(s ? k.core : k.head, 900, 650);
       }
     });
   };
@@ -6912,33 +6951,379 @@
 
   /* Unit 3. A quarter's growth and the same thing as a yearly pace: about
      four quarters' worth. */
-  SCENES['yearly-pace'] = function () {
-    var BASE = 118, BH = 24, X = 112, BW = 76;
+  SCENES['yearly-pace'] = function () {   // redrawn 2026-12-21: a staircase across the year
+    var BASE = 92, STEP = 16, X0 = 8, BW = 64, GAP = 8;
     return sceneKit({
-      id: 'pace', vb: [300, 126], start: 0,
-      label: 'Growth of 0.5% in one quarter, and the same growth as a yearly pace: about four quarters\u2019 worth, near 2%.',
+      id: 'pace', vb: [300, 110], start: 0,
+      label: 'Growth of 0.5% in one quarter, and the same growth as a yearly pace: four quarters\u2019 worth stacked up, about 2%.',
       options: [{ t: 'On the quarter', s: 1 }, { t: 'As a yearly pace', s: 4 }],
       build: function (k) {
+        k.add('line', { x1: 0, y1: BASE, x2: 300, y2: BASE, 'class': 'sc-axis' });
         k.blocks = [0, 1, 2, 3].map(function (i) {
-          k.add('rect', { x: X, y: BASE - (i + 1) * BH + 2, width: BW, height: BH - 4, rx: 6, 'class': 'sc-slot' });
-          var b = k.add('rect', { x: X, y: BASE - (i + 1) * BH + 2, width: BW, height: BH - 4, rx: 6, 'class': 'sc-block' });
+          var x = X0 + i * (BW + GAP), h = STEP * (i + 1);
+          k.add('rect', { x: x, y: BASE - h, width: BW, height: h, rx: 6, 'class': 'sc-slot' });
+          k.text(x + BW / 2, 106, 'Q' + (i + 1), 'sc-cap');
+          var b = k.add('rect', { x: x, y: BASE - h, width: BW, height: h, rx: 6, 'class': 'sc-block' });
+          b.style.transformBox = 'fill-box';
+          b.style.transformOrigin = 'bottom';
           return b;
         });
-        k.blockT = k.blocks.map(function (b, i) { return k.text(X + BW / 2, BASE - i * BH - 8, 'Q' + (i + 1), 'sc-block-t'); });
-        k.lbl = k.text(X + BW + 14, 0, '', 'sc-res on', 'start');
-        k.lbl2 = k.text(X + BW + 14, 0, '', 'sc-lbl', 'start');
+        k.q = k.text(X0, BASE - STEP - 8, '0.5% in one quarter', 'sc-res on', 'start');
+        k.y = k.text(300 - 4, 18, 'About 2% a year', 'sc-res on', 'end');
       },
       show: function (k, n) {
         k.blocks.forEach(function (b, i) {
           var on = i < n;
-          k.set(b, { transform: on ? 'none' : 'translateY(-30px)', opacity: on ? '1' : '0' }, 500, on && i ? 120 + (i - 1) * 160 : 0, 'cubic-bezier(.3,1.5,.5,1)');
-          k.set(k.blockT[i], { opacity: on ? '1' : '0' }, 300, on && i ? 300 + (i - 1) * 160 : 0);
+          k.set(b, { transform: on ? 'scaleY(1)' : 'scaleY(0)', opacity: on ? '1' : '0' }, 520, on && i ? 200 + (i - 1) * 260 : 0, 'cubic-bezier(.3,1.4,.5,1)');
         });
-        var top = BASE - n * BH;
-        k.set(k.lbl, { transform: 'translateY(' + (top + 14) + 'px)' }, 600, 0);
-        k.set(k.lbl2, { transform: 'translateY(' + (top + 31) + 'px)' }, 600, 0);
-        k.swap(k.lbl, n > 1 ? 'About 2%' : '0.5%', 350);
-        k.swap(k.lbl2, n > 1 ? 'yearly pace' : 'in one quarter', 350);
+        k.set(k.q, { opacity: n === 1 ? '1' : '0' }, 300, n === 1 ? 200 : 0);
+        k.set(k.y, { opacity: n > 1 ? '1' : '0' }, 400, n > 1 ? 1000 : 0);
+      }
+    });
+  };
+  /* ---- Pictures for the nine lessons written 2026-12-21. Same art rules:
+     no frame, labels on the things, cause first, then the effect. ---- */
+  function kCoin(k, x, y, r, parent) {
+    var g = k.add('g', { 'class': 'ar-coin' }, parent);
+    k.add('circle', { cx: x, cy: y, r: r }, g);
+    k.add('circle', { cx: x, cy: y, r: r * 0.55, 'class': 'ar-coin-in' }, g);
+    g.style.transformBox = 'fill-box';
+    g.style.transformOrigin = 'center';
+    return g;
+  }
+  /* Always a pair: one euro on the left; the dollars it buys stacked on the
+     right, one coin per ten cents. The price is the height of the stack. */
+  SCENES['pair-price'] = function () {
+    var BASE = 128, CH = 8.6;
+    return sceneKit({
+      id: 'pair', vb: [300, 146], start: 1,
+      label: 'One euro on the left. On the right, the dollars it costs, stacked in ten-cent coins.',
+      options: [{ t: 'Euro gains', s: 12 }, { t: 'As it is', s: 11 }, { t: 'Dollar gains', s: 10 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: BASE + 6, x2: 300, y2: BASE + 6, 'class': 'ar-ground' });
+        kCoin(k, 56, BASE - 34, 34);
+        k.text(56, BASE - 28, '\u20ac1', 'ar-big', 'middle');
+        k.text(130, BASE - 28, '=', 'ar-big ink', 'middle');
+        k.stack = [];
+        for (var i = 0; i < 12; i++) {
+          var g = k.add('g', { 'class': 'ar-chip' });
+          k.add('ellipse', { cx: 196, cy: BASE - i * CH, rx: 26, ry: 6 }, g);
+          k.stack.push(g);
+        }
+        k.price = k.text(234, 22, '', 'ar-res', 'start');
+        k.text(234, 40, 'dollars', 'sc-cap', 'start');
+        k.text(234, 58, 'per euro', 'sc-cap', 'start');
+        k.pair = k.text(4, 20, 'EUR/USD', 'ar-name', 'start');
+      },
+      show: function (k, n) {
+        var had = k.st.n || 0;
+        k.stack.forEach(function (g, i) {
+          var on = i < n;
+          var wasOn = i < had;
+          k.set(g, { opacity: on ? '1' : '0', transform: on ? 'none' : 'translateY(-26px)' }, 380, on && !wasOn ? (i - had) * 160 : 0, 'cubic-bezier(.5,0,.6,1.4)');
+        });
+        k.st.n = n;
+        k.swap(k.price, (n / 10).toFixed(2), k.instant ? 0 : 520);
+        k.price.setAttribute('class', 'ar-res' + (n > 11 ? '' : n < 11 ? ' dn' : ' even'));
+      }
+    });
+  };
+  /* Safe havens: a cloud rolls in (the cause), then money hops from the
+     growth currencies to the shelters (the effect). */
+  SCENES['shelter'] = function () {
+    var G = 132, L = [10, 140], R = [160, 290];
+    function slot(side, i) { var x0 = side ? R[0] : L[0]; return [x0 + 16 + (i % 6) * 21, G - 11 - Math.floor(i / 6) * 19]; }
+    return sceneKit({
+      id: 'shelter', vb: [300, 150], start: 0,
+      label: 'Money split between growth currencies on the left and shelter currencies on the right. When markets turn nervous, money moves to the shelters.',
+      options: [{ t: 'Calm markets', s: 0 }, { t: 'Nervous markets', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        k.text(L[0], 74, 'Australian, NZ,', 'sc-lbl strong', 'start');
+        k.text(L[0], 90, 'Canadian dollars', 'sc-lbl strong', 'start');
+        k.add('path', { d: 'M' + R[0] + ' ' + (G) + ' V96 L' + ((R[0] + R[1]) / 2) + ' 66 L' + R[1] + ' 96 V' + G, 'class': 'ar-house' });
+        k.text((R[0] + R[1]) / 2, 56, 'Yen, franc, dollar', 'sc-lbl strong', 'middle');
+        k.sun = k.add('circle', { cx: 96, cy: 26, r: 14, 'class': 'ar-sun' });
+        k.cloud = k.add('path', { d: 'M196 40 a14 14 0 0 1 24 -12 a18 18 0 0 1 34 4 a12 12 0 0 1 2 24 h-56 a10 10 0 0 1 -4 -16 z', 'class': 'ar-cloud' });
+        k.cloud.style.transformBox = 'fill-box';
+        k.coins = [];
+        for (var i = 0; i < 12; i++) {
+          var p = slot(0, i), g = kCoin(k, 0, 0, 7.5);
+          g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
+          k.coins.push({ g: g, at: p, i: i });
+        }
+        for (var h = 0; h < 4; h++) kCoin(k, R[0] + 22 + (h % 5) * 22, G - 11 - Math.floor(h / 5) * 19, 7.5);   // the shelters always hold some
+        k.lres = k.text(L[0], 30, '', 'sc-res dn', 'start');
+        k.rres = k.text(R[1], 30, '', 'sc-res on', 'end');
+      },
+      show: function (k, s) {
+        k.set(k.cloud, { transform: s ? 'translateX(-130px)' : 'none', opacity: s ? '1' : '0' }, 700);   // 1. the mood turns
+        k.set(k.sun, { opacity: s ? '0.25' : '1' }, 500);
+        var movers = k.coins.slice(4);
+        movers.forEach(function (c, j) {   // 2. money moves
+          var to = s ? [R[0] + 22 + ((j + 4) % 5) * 22, G - 11 - Math.floor((j + 4) / 5) * 19] : slot(0, c.i);
+          var from = c.at;
+          c.at = to;
+          c.g.setAttribute('transform', 'translate(' + to[0] + ',' + to[1] + ')');
+          if (!k.motion()) return;
+          var apex = Math.min(from[1], to[1]) - 50, kf = [];
+          for (var q = 0; q <= 10; q++) { var t = q / 10; kf.push({ transform: 'translate(' + (from[0] + (to[0] - from[0]) * t) + 'px,' + ((1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * apex + t * t * to[1]) + 'px)' }); }
+          c.g.animate(kf, { duration: 760, delay: 650 + j * 110, easing: 'linear', fill: 'backwards' });
+        });
+        k.swap(k.lres, s ? 'Fall' : '', k.motion() ? 1700 : 0);   // 3. what it means
+        k.swap(k.rres, s ? 'Rise' : '', k.motion() ? 1700 : 0);
+      }
+    });
+  };
+  /* When bets unwind: a row of bets standing like dominoes while the price
+     drifts; a shock tips the first, the rest follow, and the price jumps. */
+  SCENES['unwind'] = function () {
+    var G = 66, N = 9;
+    return sceneKit({
+      id: 'unwind', vb: [300, 150], start: 0,
+      label: 'A row of bets standing like dominoes above a price line. A shock tips them over one after another, and the price jumps.',
+      options: [{ t: 'Bets build up', s: 0 }, { t: 'A shock', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        k.dom = [];
+        for (var i = 0; i < N; i++) {
+          var r = k.add('rect', { x: 26 + i * 28, y: G - 40, width: 10, height: 40, rx: 3, 'class': 'ar-domino' });
+          r.style.transformBox = 'fill-box';
+          r.style.transformOrigin = 'right bottom';
+          k.dom.push(r);
+        }
+        k.text(4, 16, 'Bets', 'ar-name', 'start');
+        k.text(4, 92, 'Price of the borrowed currency', 'sc-cap', 'start');
+        k.add('line', { x1: 0, y1: 140, x2: 300, y2: 140, 'class': 'ar-base' });
+        k.drift = 'M4 112 C60 116 120 122 190 128';
+        k.line = k.add('path', { d: k.drift + ' L296 130', 'class': 'ar-line' });
+        k.res = k.text(296, 100, '', 'ar-res', 'end');
+        k.bang = k.add('path', { d: 'M14 30 l6 -6 l2 8 l8 -2 l-4 8 l6 4 l-8 2 l0 8 l-6 -6 l-6 4 l0 -8 l-8 -2 l6 -4 l-4 -8 z', 'class': 'ar-bang' });
+        k.bang.style.transformBox = 'fill-box';
+        k.bang.style.transformOrigin = 'center';
+      },
+      show: function (k, s) {
+        k.set(k.bang, { opacity: s ? '1' : '0', transform: s ? 'scale(1)' : 'scale(0.3)' }, 300, 0, 'cubic-bezier(.3,1.6,.5,1)');   // 1. the shock
+        k.dom.forEach(function (r, i) {   // 2. everyone closes at once
+          k.set(r, { transform: s ? 'rotate(62deg)' : 'none' }, 260, s ? 250 + i * 95 : (N - 1 - i) * 40, 'cubic-bezier(.55,0,.9,.5)');
+        });
+        var d = s ? k.drift + ' C214 128 226 96 240 92 C262 88 280 90 296 90' : k.drift + ' L296 130';
+        k.line.setAttribute('d', d);   // 3. the price jumps
+        if (s) k.draw(k.line, 700, 250 + N * 95);
+        k.res.setAttribute('y', s ? 80 : 122);
+        k.swap(k.res, s ? 'Jumps' : 'Drifts', k.motion() ? (s ? 400 + N * 95 + 500 : 200) : 0);
+      }
+    });
+  };
+  /* Oil: the barrel fills as the price rises (the cause); money runs from
+     the buyer to the seller (the effect). */
+  SCENES['oil'] = function () {
+    var G = 130;
+    return sceneKit({
+      id: 'oil', vb: [300, 150], start: 0,
+      label: 'An oil barrel between Japan, which buys oil, and Canada, which sells it. When the price rises, more money flows from Japan to Canada.',
+      options: [{ t: 'Oil cheaper', s: 0 }, { t: 'Oil dearer', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: G, x2: 300, y2: G, 'class': 'ar-ground' });
+        k.add('rect', { x: 4, y: G - 48, width: 96, height: 48, rx: 8, 'class': 'ar-post' });
+        k.text(52, G - 28, 'Japan buys', 'sc-lbl strong', 'middle');
+        k.add('rect', { x: 200, y: G - 48, width: 96, height: 48, rx: 8, 'class': 'ar-post' });
+        k.text(248, G - 28, 'Canada sells', 'sc-lbl strong', 'middle');
+        k.add('rect', { x: 124, y: 46, width: 52, height: 84, rx: 10, 'class': 'ar-barrel' });
+        k.fill = k.add('rect', { x: 128, y: 50, width: 44, height: 76, rx: 7, 'class': 'ar-oil' });
+        k.fill.style.transformBox = 'fill-box';
+        k.fill.style.transformOrigin = 'bottom';
+        k.add('line', { x1: 124, y1: 74, x2: 176, y2: 74, 'class': 'ar-hoop' });
+        k.add('line', { x1: 124, y1: 104, x2: 176, y2: 104, 'class': 'ar-hoop' });
+        k.price = k.text(150, 40, '', 'ar-res', 'middle');
+        k.flow = k.add('path', { d: 'M52 ' + (G - 54) + ' C84 0 216 0 248 ' + (G - 54), 'class': 'ar-arc' });
+        k.coins = [0, 1, 2, 3].map(function () { var g = kCoin(k, 0, 0, 6.5); g.style.opacity = '0'; return g; });
+        k.jT = k.text(52, G - 10, '', 'sc-res dn', 'middle');
+        k.cT = k.text(248, G - 10, '', 'sc-res on', 'middle');
+      },
+      show: function (k, s) {
+        k.set(k.fill, { transform: 'scaleY(' + (s ? 1 : 0.45) + ')' }, 800, 0, 'cubic-bezier(.3,1.2,.5,1)');   // 1. the price
+        k.swap(k.price, s ? 'Price up' : 'Price down', 200);
+        k.flow.setAttribute('class', 'ar-arc' + (s ? ' on' : ''));
+        var n = s ? 4 : 1, len = k.flow.getTotalLength ? k.flow.getTotalLength() : 0;
+        k.coins.forEach(function (c, i) {   // 2. the money
+          c.style.opacity = i < n ? '1' : '0';
+          var p = len ? k.flow.getPointAtLength(len * (0.62 + i * 0.1)) : { x: 200, y: 40 };
+          c.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ')');
+          if (i >= n || !k.motion() || !len) return;
+          var kf = [];
+          for (var q = 0; q <= 10; q++) { var pt = k.flow.getPointAtLength(len * (0.62 + i * 0.1) * q / 10); kf.push({ transform: 'translate(' + pt.x + 'px,' + pt.y + 'px)' }); }
+          c.animate(kf, { duration: 900, delay: 700 + i * 140, easing: 'ease-in-out', fill: 'backwards' });
+        });
+        k.swap(k.jT, s ? 'Pays more' : '', k.motion() ? 1500 : 0);   // 3. what it means
+        k.swap(k.cT, s ? 'Earns more' : '', k.motion() ? 1500 : 0);
+      }
+    });
+  };
+  /* Gold: a seesaw with rates after inflation on one end and gold on the
+     other. The rate weight changes first, then the beam tips. */
+  SCENES['gold'] = function () {
+    var cx = 150, cy = 96;
+    return sceneKit({
+      id: 'gold', vb: [300, 140], start: 0,
+      label: 'A seesaw with interest rates after inflation on one end and gold on the other. When rates fall, gold rises.',
+      options: [{ t: 'Rates fall', s: -1 }, { t: 'Rates rise', s: 1 }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: 132, x2: 300, y2: 132, 'class': 'ar-ground' });
+        k.add('path', { d: 'M' + (cx - 16) + ' 132 L' + cx + ' ' + (cy + 4) + ' L' + (cx + 16) + ' 132 Z', 'class': 'ar-fulcrum' });
+        k.beam = k.add('g', {});
+        k.add('rect', { x: 14, y: cy - 4, width: 272, height: 8, rx: 4, 'class': 'ar-beam' }, k.beam);
+        k.rate = k.add('rect', { x: 30, y: cy - 52, width: 70, height: 48, rx: 8, 'class': 'ar-weight' }, k.beam);
+        k.rate.style.transformBox = 'fill-box';
+        k.rate.style.transformOrigin = 'bottom';
+        k.text(65, cy - 64, 'Rates', 'sc-lbl strong', 'middle', k.beam);
+        k.add('path', { d: 'M206 ' + (cy - 4) + ' L216 ' + (cy - 30) + ' H262 L272 ' + (cy - 4) + ' Z', 'class': 'ar-gold' }, k.beam);
+        k.text(239, cy - 40, 'Gold', 'sc-lbl strong', 'middle', k.beam);
+        k.beam.style.transformOrigin = cx + 'px ' + cy + 'px';
+        k.res = k.text(296, 18, '', 'sc-res', 'end');
+      },
+      show: function (k, s) {
+        k.set(k.rate, { transform: 'scaleY(' + (s < 0 ? 0.45 : 1.2) + ')' }, 600, 0, 'cubic-bezier(.3,1.4,.5,1)');   // 1. the weight
+        k.set(k.beam, { transform: 'rotate(' + (s < 0 ? -9 : 9) + 'deg)' }, 1000, 450, 'cubic-bezier(.3,1.35,.5,1)');   // 2. the tip
+        k.swap(k.res, s < 0 ? 'Gold tends to rise' : 'Gold tends to fall', k.motion() ? 1300 : 0);   // 3. the meaning
+        k.res.setAttribute('class', 'sc-res ' + (s < 0 ? 'on' : 'dn'));
+      }
+    });
+  };
+  /* A futures contract: a price fixed today; the market wanders to the
+     settle date; the gap at the end is one side's gain and the other's loss. */
+  SCENES['futures'] = function () {
+    var Y0 = 80, X0 = 30, X1 = 270, PATHS = {
+      up: 'M30 80 C70 76 90 92 130 82 C170 72 190 60 230 52 C250 48 260 44 270 42',
+      dn: 'M30 80 C70 84 90 70 130 80 C170 90 190 100 230 108 C250 112 260 116 270 118'
+    };
+    return sceneKit({
+      id: 'fut', vb: [300, 150], start: 0,
+      label: 'A price agreed today, shown as a flat line, and the market price wandering until the settle date.',
+      options: [{ t: 'Ends higher', s: 'up' }, { t: 'Ends lower', s: 'dn' }],
+      build: function (k) {
+        k.add('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, 'class': 'ar-agreed' });
+        k.text(X0 + 4, Y0 - 8, 'Agreed today', 'sc-cap', 'start');
+        k.add('line', { x1: X1, y1: 24, x2: X1, y2: 134, 'class': 'sc-tick' });
+        k.text(X0, 146, 'Today', 'sc-cap', 'start');
+        k.text(X1, 146, 'Settle date', 'sc-cap', 'end');
+        k.lock = k.add('g', { 'class': 'ar-lock' });
+        k.add('rect', { x: X0 - 26, y: Y0 - 8, width: 18, height: 15, rx: 3 }, k.lock);
+        k.add('path', { d: 'M' + (X0 - 22) + ' ' + (Y0 - 8) + ' v-5 a5 5 0 0 1 10 0 v5' }, k.lock);
+        k.gap = k.add('rect', { x: X1 - 10, y: Y0, width: 20, height: 1, rx: 4, 'class': 'ar-gap' });
+        k.mk = k.add('path', { d: PATHS.up, 'class': 'ar-line' });
+        k.buy = k.text(X1 - 16, 30, '', 'sc-res', 'end');
+        k.sell = k.text(X1 - 16, 48, '', 'sc-res', 'end');
+      },
+      show: function (k, s) {
+        k.mk.setAttribute('d', PATHS[s]);
+        k.draw(k.mk, 1300);   // 1. time passes
+        var yEnd = s === 'up' ? 42 : 118;
+        k.gap.setAttribute('y', Math.min(Y0, yEnd));
+        k.gap.setAttribute('height', Math.abs(Y0 - yEnd));
+        k.gap.setAttribute('class', 'ar-gap ' + s);
+        k.gap.style.opacity = '1';
+        k.anim(k.gap, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1300, fill: 'backwards' });   // 2. the gap at the end
+        k.buy.setAttribute('y', s === 'up' ? 112 : 40);
+        k.sell.setAttribute('y', s === 'up' ? 130 : 58);
+        k.swap(k.buy, s === 'up' ? 'Buyer gains' : 'Buyer loses', k.motion() ? 1600 : 0);   // 3. who wins
+        k.swap(k.sell, s === 'up' ? 'Seller loses' : 'Seller gains', k.motion() ? 1700 : 0);
+        k.buy.setAttribute('class', 'sc-res ' + (s === 'up' ? 'on' : 'dn'));
+        k.sell.setAttribute('class', 'sc-res ' + (s === 'up' ? 'dn' : 'on'));
+      }
+    });
+  };
+  /* The futures curve: one dot per contract date; the dots move one after
+     another into the shape of the expected path. */
+  SCENES['curve'] = function () {
+    var XS = [24, 86, 148, 210, 272], MON = ['Mar', 'Jun', 'Sep', 'Dec', 'Mar'];
+    var SH = { up: [96, 82, 66, 54, 46], flat: [80, 80, 80, 80, 80], dn: [64, 78, 94, 106, 114] };
+    return sceneKit({
+      id: 'curve', vb: [300, 150], start: 1,
+      label: 'Five futures contracts by date, joined into a curve. Its slope shows the path of rates traders expect.',
+      options: [{ t: 'Rises expected', s: 'up' }, { t: 'No change', s: 'flat' }, { t: 'Cuts expected', s: 'dn' }],
+      build: function (k) {
+        k.add('line', { x1: 0, y1: 128, x2: 300, y2: 128, 'class': 'sc-axis' });
+        MON.forEach(function (m, i) { k.text(XS[i], 144, m, 'sc-cap', 'middle'); });
+        k.text(4, 16, 'Expected rate', 'sc-cap', 'start');
+        k.line = k.add('polyline', { points: '', 'class': 'ar-line' });
+        k.dots = XS.map(function (x) { var c = k.add('circle', { cx: x, cy: 80, r: 7, 'class': 'ar-dot' }); return c; });
+        k.res = k.text(296, 16, '', 'sc-res on', 'end');
+      },
+      show: function (k, s) {
+        var ys = SH[s], from = k.st.ys || SH.flat;
+        k.st.ys = ys;
+        k.dots.forEach(function (c, i) {   // 1. each contract reprices, nearest first
+          c.setAttribute('cy', ys[i]);
+          k.anim(c, [{ transform: 'translateY(' + (from[i] - ys[i]) + 'px)' }, { transform: 'none' }], { duration: 520, delay: i * 120, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+        });
+        k.line.setAttribute('points', XS.map(function (x, i) { return x + ',' + ys[i]; }).join(' '));
+        k.draw(k.line, 700, 600);   // 2. the curve
+        k.swap(k.res, s === 'up' ? 'Slopes up: rises' : s === 'dn' ? 'Slopes down: cuts' : 'Flat: no change', k.motion() ? 1200 : 0);
+      }
+    });
+  };
+  /* Reading market pricing: a news card lands (the cause), then the bar
+     of chances shifts between "No change" and "A cut" (the effect). */
+  SCENES['odds'] = function () {
+    var X0 = 4, W = 292, Y = 70, H = 40;
+    return sceneKit({
+      id: 'odds', vb: [300, 140], start: 0,
+      label: 'A bar split between the chance of no change and the chance of a rate cut. News shifts the split.',
+      options: [{ t: 'Before the news', s: 50 }, { t: 'Weak jobs report', s: 80 }, { t: 'Strong jobs report', s: 20 }],
+      build: function (k) {
+        k.card = k.add('g', { 'class': 'ar-card' });
+        k.add('rect', { x: X0, y: 8, width: 150, height: 26, rx: 8 }, k.card);
+        k.cardT = k.text(X0 + 75, 26, '', '', 'middle', k.card);
+        k.add('rect', { x: X0, y: Y, width: W, height: H, rx: 12, 'class': 'ar-hold' });
+        k.cut = k.add('rect', { x: X0, y: Y, width: W, height: H, rx: 12, 'class': 'ar-cut' });
+        k.cut.style.transformBox = 'fill-box';
+        k.cut.style.transformOrigin = 'left';
+        k.cutT = k.text(X0 + 12, Y + 26, '', 'ar-in', 'start');
+        k.holdT = k.text(X0 + W - 12, Y + 26, '', 'ar-in dark', 'end');
+        k.text(X0, Y + 62, 'Chance of a cut', 'sc-cap', 'start');
+        k.text(X0 + W, Y + 62, 'Chance of no change', 'sc-cap', 'end');
+      },
+      show: function (k, v) {
+        var news = v > 50 ? 'Jobs: weak' : v < 50 ? 'Jobs: strong' : 'Waiting for data';
+        k.swap(k.cardT, news);   // 1. the news
+        if (v !== 50) k.anim(k.card, [{ transform: 'translateY(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+        k.set(k.cut, { transform: 'scaleX(' + (v / 100) + ')' }, 900, 400, 'cubic-bezier(.3,1.2,.5,1)');   // 2. the chances move
+        k.swap(k.cutT, v + '%', k.motion() ? 900 : 0);
+        k.swap(k.holdT, (100 - v) + '%', k.motion() ? 900 : 0);
+      }
+    });
+  };
+  /* The full picture: seven drivers pull at one currency. Putting one in
+     focus makes its pull strong and the dot moves its way. */
+  SCENES['full-picture'] = function () {
+    var C = [150, 88], R = 66;
+    var D = [['Rates', -90], ['Inflation', -38], ['Growth', 14], ['Trade', 66], ['Debt', 114], ['Positioning', 166], ['Mood', 218]];
+    function at(deg, r) { var a = deg * Math.PI / 180; return [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)]; }
+    return sceneKit({
+      id: 'full', vb: [300, 176], start: 0,
+      label: 'A currency in the middle with seven drivers pulling at it: rates, inflation, growth, trade, government debt, positioning and the mood of markets.',
+      options: [{ t: 'All pulling', s: -1 }, { t: 'Rates in focus', s: 0 }, { t: 'Mood in focus', s: 6 }],
+      build: function (k) {
+        k.arms = D.map(function (d) {
+          var p = at(d[1], R), q = at(d[1], R + 14);
+          var ln = k.add('line', { x1: C[0], y1: C[1], x2: p[0], y2: p[1], 'class': 'ar-arm' });
+          var cos = Math.cos(d[1] * Math.PI / 180);
+          var t = k.text(q[0], q[1] + 5, d[0], 'sc-lbl', cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle');
+          return { ln: ln, t: t, d: d };
+        });
+        k.dot = k.add('g', {});
+        k.add('circle', { cx: C[0], cy: C[1], r: 16, 'class': 'ar-dot' }, k.dot);
+      },
+      show: function (k, s) {
+        k.arms.forEach(function (a, i) {   // 1. which driver pulls hardest
+          var on = s === -1 || s === i;
+          k.set(a.ln, { strokeWidth: s === i ? '7' : '3', opacity: on ? '1' : '0.25' }, 500);
+          a.t.setAttribute('class', 'sc-lbl' + (s === i ? ' strong' : ''));
+          k.set(a.t, { opacity: on ? '1' : '0.45' }, 500);
+        });
+        var p = s >= 0 ? at(D[s][1], 26) : C;   // 2. the currency follows it
+        k.set(k.dot, { transform: 'translate(' + (p[0] - C[0]) + 'px,' + (p[1] - C[1]) + 'px)' }, 900, 450, 'cubic-bezier(.3,1.35,.5,1)');
       }
     });
   };
@@ -7271,7 +7656,7 @@
       var sec = el('section', 'learn-sec ls-step');
       sec.appendChild(el(hTag, 'section-label', sx.h));
       sec.appendChild(el('p', 'learn-p', sx.p));
-      if (sx.scene && SCENES[sx.scene]) sec.appendChild(SCENES[sx.scene]());
+      if (sx.scene && SCENES[sx.scene]) { sec.appendChild(SCENES[sx.scene]()); sec.classList.add('has-pic'); }
       box.appendChild(sec);
     });
   }

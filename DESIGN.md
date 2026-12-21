@@ -187,6 +187,28 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     settles); the last frame holds. One button works both ways (tap again
     to undo). Pinned for later: touching the picture itself (dragging a
     rate, tapping a side) needs its own design work first.
+  - **All pictures in the art style (2026-12-21).** Every scene-kit
+    figure is `.scene.art` (no frame). Redrawn: `yearly-pace` (a staircase
+    of quarters across the year, ghost steps showing where a yearly pace
+    goes); `core` tiles sized to their words; `revision` and `core` wait
+    for the cause to finish before the effect. Nine lessons written the
+    same day, each with a new picture: `pair-price` (always-a-pair: one
+    euro against a stack of ten-cent coins), `shelter` (safe-havens: a
+    cloud rolls in, money hops into the shelter), `unwind`
+    (when-bets-unwind: bets fall like dominoes, the price jumps), `oil`
+    (what-moves-oil: the barrel fills, money runs from buyer to seller),
+    `gold` (what-moves-gold: a seesaw of rates and gold), `futures`
+    (futures-basics: a price agreed today against where the market ends),
+    `curve` (the-futures-curve: contracts reprice into a shape), `odds`
+    (reading-market-pricing: news lands, the bar of chances shifts),
+    `full-picture` (seven drivers pull, one comes into focus). No lesson
+    is marked coming any more.
+  - **Wide screens (Rami, 2026-12-21).** At 1180px and up, a lesson
+    section with a picture is two columns: text at a reading width, the
+    picture beside it (`.has-pic`). At 1100px and up, the Learn page has a
+    sticky round stage beside the path (`#learn-stage`, `stageShow`) with a
+    large drawing of the unit the line last lit (`unitIcon`, looping only
+    while on screen); it swaps as the line reaches the next stop. No words.
   - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
     screen, swipe left for the next lesson in course order and right for the
     one before (`initLessonSwipe`; the page follows the finger, then slides

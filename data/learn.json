@@ -10,9 +10,7 @@
      "id": "what-moves-a-currency"
     },
     {
-     "id": "always-a-pair",
-     "title": "Always a pair",
-     "coming": true
+     "id": "always-a-pair"
     },
     {
      "id": "reading-a-release"
@@ -69,14 +67,10 @@
      "id": "driver-risk"
     },
     {
-     "id": "safe-havens",
-     "title": "Safe havens",
-     "coming": true
+     "id": "safe-havens"
     },
     {
-     "id": "when-bets-unwind",
-     "title": "When bets unwind",
-     "coming": true
+     "id": "when-bets-unwind"
     }
    ]
   },
@@ -88,14 +82,10 @@
      "id": "driver-tot"
     },
     {
-     "id": "what-moves-oil",
-     "title": "What moves oil",
-     "coming": true
+     "id": "what-moves-oil"
     },
     {
-     "id": "what-moves-gold",
-     "title": "What moves gold",
-     "coming": true
+     "id": "what-moves-gold"
     }
    ]
   },
@@ -104,19 +94,13 @@
    "title": "Futures and market pricing",
    "lessons": [
     {
-     "id": "futures-basics",
-     "title": "What a futures contract is",
-     "coming": true
+     "id": "futures-basics"
     },
     {
-     "id": "the-futures-curve",
-     "title": "The futures curve",
-     "coming": true
+     "id": "the-futures-curve"
     },
     {
-     "id": "reading-market-pricing",
-     "title": "Reading what markets expect",
-     "coming": true
+     "id": "reading-market-pricing"
     }
    ]
   },
@@ -149,9 +133,7 @@
      "id": "blue-street-pair-picker"
     },
     {
-     "id": "the-full-picture",
-     "title": "The full picture",
-     "coming": true
+     "id": "the-full-picture"
     }
    ]
   }
@@ -1087,6 +1069,239 @@
     {
      "label": "Open Positioning",
      "href": "#positioning"
+    }
+   ]
+  },
+  {
+   "id": "always-a-pair",
+   "title": "Always a pair",
+   "minutes": 3,
+   "lead": "A currency price is always one currency measured in another. EUR/USD is the price of one euro in US dollars.",
+   "sections": [
+    {
+     "h": "Reading a pair",
+     "p": "The first currency is the one being priced. The second is the money you pay with. If EUR/USD reads 1.10, one euro costs 1.10 dollars.",
+     "scene": "pair-price"
+    },
+    {
+     "h": "Up for one is down for the other",
+     "p": "When EUR/USD rises, the euro is gaining and the dollar is losing. The same move can come from news in Europe, news in America, or both."
+    },
+    {
+     "h": "Strong against what",
+     "p": "A currency can rise against one and fall against another on the same day. That is why Blue Street ranks all eight against each other, not against one."
+    }
+   ],
+   "see": [
+    {
+     "label": "Open the currencies",
+     "href": "#fx"
+    }
+   ]
+  },
+  {
+   "id": "safe-havens",
+   "title": "Safe havens",
+   "minutes": 3,
+   "lead": "A safe haven is a currency that money runs to when markets are frightened.",
+   "sections": [
+    {
+     "h": "Who they are",
+     "p": "The Japanese yen, the Swiss franc and the US dollar. They belong to large, stable economies with deep markets, where money can be parked quickly and taken out again.",
+     "scene": "shelter"
+    },
+    {
+     "h": "Why the yen and the franc",
+     "p": "Japan and Switzerland lend far more abroad than they borrow. When fear rises, some of that money comes home, and bringing it back means buying yen and francs."
+    },
+    {
+     "h": "The other side",
+     "p": "Currencies tied to growth and commodities, such as the Australian and New Zealand dollars, tend to fall when fear rises. The mood moves both groups at once."
+    },
+    {
+     "h": "Not a law",
+     "p": "Havens do not always work. If the trouble starts in Japan or Switzerland, or their central bank pushes back, the usual run to safety can pass them by."
+    }
+   ]
+  },
+  {
+   "id": "when-bets-unwind",
+   "title": "When bets unwind",
+   "minutes": 3,
+   "lead": "When many traders hold the same bet and something goes wrong, they rush to close it at once. The currency can jump against the news.",
+   "sections": [
+    {
+     "h": "One-sided bets",
+     "p": "Traders often pile into the same idea, such as borrowing a low-rate currency to hold a high-rate one. While it works, the move builds slowly."
+    },
+    {
+     "h": "The rush for the door",
+     "p": "A shock makes holders close their bets together. Closing means buying back the currency they borrowed, so it can jump sharply within hours.",
+     "scene": "unwind"
+    },
+    {
+     "h": "An example",
+     "p": "In early August 2024, the yen jumped sharply in a few days as traders who had borrowed it rushed to close their bets."
+    },
+    {
+     "h": "Why it matters",
+     "p": "This is why a currency can rise on bad news. The move is about who has to buy, not what the news says. Blue Street's positioning page shows when bets lean heavily one way."
+    }
+   ],
+   "see": [
+    {
+     "label": "Open positioning",
+     "href": "#positioning"
+    }
+   ]
+  },
+  {
+   "id": "what-moves-oil",
+   "title": "What moves oil",
+   "minutes": 3,
+   "lead": "Oil is priced in dollars and traded worldwide. Its price moves the currencies of countries that sell it and of those that buy it.",
+   "sections": [
+    {
+     "h": "Supply and demand",
+     "p": "Oil rises when output is cut or disrupted, and when the world economy grows faster. It falls when supply grows or growth slows. OPEC+, a group of large producers, sets output targets."
+    },
+    {
+     "h": "Who gains",
+     "p": "Canada sells oil abroad, so a higher price brings in more money and tends to help the Canadian dollar. Japan and the euro area buy most of theirs, so for them a higher price is a cost.",
+     "scene": "oil"
+    },
+    {
+     "h": "Through inflation",
+     "p": "Oil feeds into fuel and transport prices, so it shows up in inflation within weeks. That can change what central banks plan to do."
+    },
+    {
+     "h": "Good to know",
+     "p": "The link is loose. An oil move matters most when it lasts for weeks, not hours."
+    }
+   ]
+  },
+  {
+   "id": "what-moves-gold",
+   "title": "What moves gold",
+   "minutes": 3,
+   "lead": "Gold pays no interest. Its price swings with interest rates, the dollar and fear.",
+   "sections": [
+    {
+     "h": "Rates",
+     "p": "Holding gold means giving up the interest you could earn elsewhere. When rates after inflation fall, that cost shrinks and gold tends to rise.",
+     "scene": "gold"
+    },
+    {
+     "h": "The dollar",
+     "p": "Gold is priced in dollars. A weaker dollar makes it cheaper for everyone else, which can lift the price."
+    },
+    {
+     "h": "Fear",
+     "p": "In a crisis, some buyers turn to gold as a store of value that no government controls. Central banks have also been big buyers in recent years."
+    },
+    {
+     "h": "What it means for currencies",
+     "p": "Australia mines a lot of gold, so a higher price can help the Australian dollar a little. For most currencies, gold is a reading of the mood rather than a driver."
+    }
+   ]
+  },
+  {
+   "id": "futures-basics",
+   "title": "What a futures contract is",
+   "minutes": 3,
+   "lead": "A futures contract fixes a price today for something settled later. Traders use them to protect against a move or to bet on one.",
+   "sections": [
+    {
+     "h": "How it works",
+     "p": "Two sides agree on a price now and settle on a set date. If the market price ends higher, the buyer gains and the seller loses the same amount. If it ends lower, the reverse.",
+     "scene": "futures"
+    },
+    {
+     "h": "Why they matter here",
+     "p": "Futures trade on interest rates, currencies, oil and more. Their prices show what traders expect, so they give a live reading of the market's view."
+    },
+    {
+     "h": "Who holds them",
+     "p": "Companies use them to fix costs. Funds use them to bet. Every week a US regulator publishes who holds what, and Blue Street turns that into its positioning page."
+    }
+   ],
+   "see": [
+    {
+     "label": "Open positioning",
+     "href": "#positioning"
+    }
+   ]
+  },
+  {
+   "id": "the-futures-curve",
+   "title": "The futures curve",
+   "minutes": 3,
+   "lead": "Line up futures prices by date and you get a curve. Its shape shows what the market expects over time.",
+   "sections": [
+    {
+     "h": "Reading the shape",
+     "p": "For interest rates, each contract settles on the average rate over a future period. Line them up and you see the path traders expect the central bank to take.",
+     "scene": "curve"
+    },
+    {
+     "h": "Up, down or flat",
+     "p": "A curve that rises means traders expect rate rises. One that falls means they expect cuts. A flat curve means they expect the rate to stay where it is."
+    },
+    {
+     "h": "Why it moves currencies",
+     "p": "When the curve shifts, say more cuts are suddenly expected, the currency usually moves at once. The shift is the news."
+    }
+   ]
+  },
+  {
+   "id": "reading-market-pricing",
+   "title": "Reading what markets expect",
+   "minutes": 3,
+   "lead": "Market pricing is the chance traders put on each possible central bank move. It turns guesses into a number.",
+   "sections": [
+    {
+     "h": "From prices to chances",
+     "p": "If rate futures point halfway between no change and a cut, traders are pricing roughly an even chance of the cut.",
+     "scene": "odds"
+    },
+    {
+     "h": "What moves it",
+     "p": "Data, speeches and events shift the chances every day. A weak jobs report can raise the chance of a cut within minutes."
+    },
+    {
+     "h": "What it tells you",
+     "p": "A decision priced at 90% barely moves the currency when it happens. What moves it is the part the market did not price."
+    }
+   ]
+  },
+  {
+   "id": "the-full-picture",
+   "title": "The full picture",
+   "minutes": 3,
+   "lead": "No single driver decides a currency. The skill is weighing them and noticing which one the market cares about now.",
+   "sections": [
+    {
+     "h": "Seven drivers, one price",
+     "p": "Rates, inflation, growth, the mood of markets, trade, positioning and government debt all pull at once. Most days, one or two matter most.",
+     "scene": "full-picture"
+    },
+    {
+     "h": "The focus shifts",
+     "p": "In a calm year, the gap in interest rates may set the trend. In a panic, the run to safety can swamp it. Ask what the market is reacting to this week."
+    },
+    {
+     "h": "Start from the score",
+     "p": "Blue Street's score adds up the drivers for each currency. Use it as a map, then read the news to see which driver is in charge."
+    },
+    {
+     "h": "Keep it a comparison",
+     "p": "Always weigh both sides of a pair. A strong case for one currency means little if the other side's case is stronger."
+    }
+   ],
+   "see": [
+    {
+     "label": "Open the currencies",
+     "href": "#fx"
     }
    ]
   }
