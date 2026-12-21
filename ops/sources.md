@@ -28,8 +28,8 @@ FXStreet, Investing.com.
 - Compare like with like: month on month against month on month, the same version of
   "core", the same month. US core producer prices means without food and energy;
   another version also leaves out trade services.
-- Forecasts come from the script (ForexFactory). It can miss an event or get a time
-  wrong, so check the high-impact ones against the official schedule.
+- The calendar can miss an event or have a time wrong. Check the high-impact ones
+  against the official schedule.
 - Second-hand feeds such as FinancialJuice often credit the wrong person. Find
   the original.
 
