@@ -2,8 +2,8 @@
 
 One set of steps for all four editions. Find your part first, then follow the steps.
 Read `ops/README.md` → "Rules for every run", `ops/sources.md`, `VISION.md`, and in
-`COLLAB.md`: "How Blue Street explains things", "Written for someone who's been away" and
-"Writing rules added after the site audit". Field shapes are in `DESIGN.md`.
+`COLLAB.md`: "How Blue Street explains things", "Written for someone who's been away",
+"Today's read is one newspaper headline" and "Writing rules added after the site audit". Field shapes are in `DESIGN.md`.
 
 ## Your part
 | | `london` | `newyork` | `close` | `weekend` |
@@ -76,8 +76,9 @@ Read `score.json` (`ranking` and each driver's `why`), `policy.json`, `surprises
 Search for whatever is still missing.
 
 **`data/story.json`**
-- `date`: today. `headline` (Today's read): one or two sentences, 35 words at most, on the one thing
-  that matters most.
+- `date`: today. `headline` (Today's read): one newspaper headline, 8 to 14 words, on the biggest thing and
+  why. Present tense, no date, no parentheses, at most one number, no full stop. Examples in `COLLAB.md` →
+  "Today's read is one newspaper headline".
 - Ten chapters in this order: US Dollar, Euro, British Pound, Japanese Yen, Swiss Franc, Australian
   Dollar, Canadian Dollar, New Zealand Dollar, Oil, Gold. Each has:
   - `teaser`: 1 to 3 sentences, 50 words at most. What happened and why it matters.
