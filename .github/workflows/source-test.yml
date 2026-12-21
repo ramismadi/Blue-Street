@@ -4,7 +4,7 @@ name: Source test
 on:
   workflow_dispatch:
   push:
-    paths: ['tools/source-test.cjs', 'tools/official-build.cjs', '.github/workflows/source-test.yml']
+    paths: ['tools/source-test.cjs', '.github/workflows/source-test.yml']
 permissions:
   contents: read
 jobs:
@@ -17,4 +17,3 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/source-test.cjs
-      - run: node tools/official-build.cjs --dry

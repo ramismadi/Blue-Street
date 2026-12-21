@@ -70,6 +70,11 @@ git pull --rebase origin main
 ```
 If it fails or never starts, go on with the score that's there.
 
+Then compare your results with `data/official.json`: the newest inflation, jobs and growth numbers for the
+US, UK, euro area, Canada and Australia, straight from their statistics offices. Same month and a different
+number? The official one wins: fix `actual` and push again. An older month there only means that office's
+feed hasn't caught up. UK unemployment is named after the middle of its three months.
+
 ## Step 2. Words
 Read `score.json` (`ranking` and each driver's `why`), `policy.json`, `surprises.json`, `rates.json`,
 `cot.json`, `marks.json`, `news.json`, `calendar.json`, `markets.json`, and the edition now on the site.

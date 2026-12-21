@@ -19,6 +19,7 @@ on:
       - 'tools/surprise-build.cjs'
       - 'tools/rates-build.cjs'
       - 'tools/score-build.cjs'
+      - 'tools/official-build.cjs'
       - 'tools/xlsx.cjs'
       - '.github/workflows/rates.yml'
 
@@ -66,11 +67,20 @@ jobs:
           else
             node tools/score-build.cjs --dry
           fi
+      - name: Build data/official.json (newest official numbers, to check results against)
+        continue-on-error: true
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            node tools/official-build.cjs
+          else
+            node tools/official-build.cjs --dry
+          fi
       - name: Commit if changed
         if: github.ref == 'refs/heads/main'
         run: |
           # Timestamps change every run; only commit when a number did.
           git add data/rates.json data/policy.json data/surprises.json data/score.json
+          if [ -f data/official.json ]; then git add data/official.json; fi
           if git diff --cached --quiet -I'"updated"'; then
             echo "Nothing new."
             exit 0
