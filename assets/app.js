@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '178';
+  var ASSET_VERSION = '179';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -2704,7 +2704,7 @@
     var next = null;
     calEvents(dayKeyOf(now), '9999').forEach(function (e) {
       var w = evWhen(e);
-      if (w && e.impact !== 'low' && w.getTime() > now.getTime() && !e.time_tbd && (!next || w < evWhen(next))) next = e;
+      if (w && evImpact(e) !== 'low' && w.getTime() > now.getTime() && !e.time_tbd && (!next || w < evWhen(next))) next = e;
     });
     if (next) {
       var w = evWhen(next);
@@ -2726,6 +2726,34 @@
   function evWords(e) { return (cal.words && cal.words.events && cal.words.events[e.id]) || {}; }
   function evName(e) {
     return evWords(e).name || String(e.title || '').replace(/\s+(?:[mqy]\/[mqy](?:\s+ann\.)?|SAAR)(?=\s|$)/gi, '').replace(/^FOMC Member /, 'Fed official ');
+  }
+  /* Impact, marked like Forex Factory's folders: red high, orange medium,
+     yellow low (Rami, 2026-12-21). calendar.json rates some releases below
+     what traders are used to (UK inflation, US shop sales), so the ones that
+     are normally a red folder are raised here. Never lowers a rating. */
+  var RED_ALL = /\b(?:FOMC|ECB|BoE|BoJ|BoC|RBA|RBNZ|SNB) (?:rate )?(?:decision|press conference)/i;
+  var RED = {
+    USD: /\bCPI\b|\bPPI\b|\bPCE\b|non-?farm (?!productivity)|unemployment rate|hourly earnings|\bADP (?!weekly)|retail sales|\bGDP\b(?! price)|\bISM\b|jobless claims|flash.*PMI|JOLTS|(?:Conference Board|CB) consumer|consumer sentiment.*prelim|prelim.*sentiment|FOMC.*minutes/i,
+    EUR: /(?:France|French|German|Germany).*flash.*PMI|Euro ?zone.*CPI.*flash|Euro ?zone.*flash CPI/i,
+    GBP: /\bCPI\b|\bGDP\b(?!.*final)|unemployment|average earnings|claimant|retail sales|flash.*PMI/i,
+    CAD: /\bCPI\b|employment|\bGDP\b|retail sales/i,
+    AUD: /^Australia.*(?:\bCPI\b|employment|\bGDP\b|wage price)/i,
+    NZD: /\bCPI\b|employment|\bGDP\b/i,
+    CHF: /\bCPI\b/i
+  };
+  function evImpact(e) {
+    var t = String(e.title || '');
+    return e.impact === 'high' || RED_ALL.test(t) || (RED[e.ccy] && RED[e.ccy].test(t)) ? 'high' : e.impact === 'low' ? 'low' : 'medium';
+  }
+  var IMPACT = { high: 'High impact', medium: 'Medium impact', low: 'Low impact' };
+  function folderIcon(level) {
+    var NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    s.setAttribute('viewBox', '0 0 18 14');
+    s.setAttribute('class', 'imp-ico ' + level);
+    s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', 'M1.8 0h4.4c.5 0 .9.2 1.2.6L8.6 2h7.6C17.2 2 18 2.8 18 3.8v8.4c0 1-.8 1.8-1.8 1.8H1.8C.8 14 0 13.2 0 12.2V1.8C0 .8.8 0 1.8 0z');
+    s.appendChild(p);
+    return s;
   }
   function evResult(e) {   // a speech has no figure, and its desk notes never show
     var x = evWords(e), f = plainFig(e.actual);
@@ -2816,6 +2844,13 @@
     if (cal.day && days.indexOf(cal.day) < 0) cal.day = '';
 
     var say = $('#cal-say'), W = cal.words || {}, line = W.weeks && W.weeks[keyAdd(from, 1)];
+    var key = $('#cal-key');
+    if (key && !key.firstChild) ['high', 'medium', 'low'].forEach(function (l) {
+      var x = el('span');
+      x.appendChild(folderIcon(l));
+      x.appendChild(document.createTextNode(IMPACT[l].split(' ')[0]));
+      key.appendChild(x);
+    });
     say.textContent = line || '';
     say.hidden = !line;
 
@@ -2823,18 +2858,24 @@
     strip.textContent = '';
     strip.style.setProperty('--n', days.length);
     days.forEach(function (k) {
-      var d = new Date(k + 'T12:00:00Z'), all = (byDay[k] || []).filter(function (e) { return e.impact !== 'low'; });
-      var big = all.filter(function (e) { return e.impact === 'high'; }).length;
+      var d = new Date(k + 'T12:00:00Z'), all = (byDay[k] || []).filter(function (e) { return evImpact(e) !== 'low'; });
+      var big = all.filter(function (e) { return evImpact(e) === 'high'; }).length;
       var b = el('button', 'cw-day' + (k === todayKey ? ' today' : '') + (k < todayKey ? ' past' : ''));
       b.type = 'button';
       b.setAttribute('data-day', k);
       b.setAttribute('aria-pressed', cal.day === k ? 'true' : 'false');
       b.setAttribute('aria-label', d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }) +
-        (k === todayKey ? ', today' : '') + ', ' + (all.length ? all.length + (all.length === 1 ? ' event' : ' events') + (big ? ', ' + big + ' major' : '') : 'no main events'));
+        (k === todayKey ? ', today' : '') + ', ' + (all.length ? all.length + (all.length === 1 ? ' event' : ' events') + (big ? ', ' + big + ' high impact' : '') : 'no main events'));
       b.appendChild(el('span', null, d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })));
       b.appendChild(el('strong', null, String(d.getUTCDate())));
       var dots = el('span', 'cw-dots');
-      for (var j = 0; j < Math.min(5, all.length); j++) dots.appendChild(el('i', j < big ? 'big' : null));
+      [['high', big], ['medium', all.length - big]].forEach(function (x) {   // a folder and how many
+        if (!x[1]) return;
+        var c = el('span', 'cw-n');
+        c.appendChild(folderIcon(x[0]));
+        c.appendChild(document.createTextNode(x[1]));
+        dots.appendChild(c);
+      });
       b.appendChild(dots);
       strip.appendChild(b);
     });
@@ -2865,7 +2906,7 @@
   function calDay(k, all, now, todayKey) {
     var group = el('section', 'cal-day card' + (k === todayKey ? ' today' : ''));
     group.appendChild(el('h2', 'cal-day-head', keyLabel(k, todayKey)));
-    var big = all.filter(function (e) { return e.impact !== 'low'; }), small = all.length - big.length;
+    var big = all.filter(function (e) { return evImpact(e) !== 'low'; }), small = all.length - big.length;
     var shown = cal.small[k] ? all : big, note = cal.words && cal.words.days && cal.words.days[k];
     if (note) group.appendChild(el('p', 'cr-none', note));
     else if (!shown.length) group.appendChild(el('p', 'cr-none', small ? 'Nothing major.' : 'Nothing scheduled.'));
@@ -2888,7 +2929,7 @@
     });
     if (!nowDrawn) group.appendChild(nowLine(now));
     if (small) {
-      var more = el('button', 'cr-small', cal.small[k] ? 'Hide smaller events' : 'Show ' + small + ' smaller event' + (small === 1 ? '' : 's'));
+      var more = el('button', 'cr-small', cal.small[k] ? 'Hide low-impact events' : 'Show ' + small + ' low-impact event' + (small === 1 ? '' : 's'));
       more.type = 'button';
       more.setAttribute('data-small', k);
       group.appendChild(more);
@@ -2928,7 +2969,7 @@
   /* One event. Its line says what's expected, or how it came out; a tap opens
      the rest in place. The week's major events show their reason right away. */
   function calEvent(e, up) {
-    var major = e.impact === 'high', p = evPlain(e, !up), tag = up ? null : evTag(e);
+    var imp = evImpact(e), major = imp === 'high', p = evPlain(e, !up), tag = up ? null : evTag(e);
     var d = el('details', 'ce' + (major ? ' major' : '') + (up ? '' : ' past'));
     d.setAttribute('data-ev', e.id);
     if (cal.open[e.id]) d.open = true;
@@ -2938,8 +2979,13 @@
     cc.appendChild(el('span', 'mono', e.ccy));
     s.appendChild(cc);
     var body = el('span', 'ce-body');
-    var nm = el('span', 'ce-name', evName(e));
-    if (major) nm.appendChild(el('span', 'sr-only', ', major event'));
+    var nm = el('span', 'ce-name');
+    var fi = el('span', 'ce-imp');
+    fi.title = IMPACT[imp];
+    fi.appendChild(folderIcon(imp));
+    fi.appendChild(el('span', 'sr-only', IMPACT[imp] + ': '));
+    nm.appendChild(fi);
+    nm.appendChild(document.createTextNode(evName(e)));
     body.appendChild(nm);
     var figs = up ? evExpected(e) : evResult(e);
     if (figs || tag) {
@@ -2993,7 +3039,7 @@
     var c = el('article', 'card evp gl-scope');
     var k = evKey(e);
     c.appendChild(el('p', 'kicker', keyLabel(k, todayKey) + (w && !e.time_tbd ? ' · ' + fmtClock(w) + ' ' + tzAbbr(w) : '') +
-      ' · ' + (e.impact === 'high' ? 'Major event' : e.impact === 'low' ? 'Smaller event' : 'Event')));
+      ' · ' + IMPACT[evImpact(e)]));
     var h = el('h1', 'display evp-title');
     if (FLAG_FILE[e.ccy]) h.appendChild(flagEl(e.ccy));
     h.appendChild(document.createTextNode(' ' + evName(e)));
@@ -3261,7 +3307,7 @@
     var now = new Date(), lim = now.getTime() + days * 864e5;
     var todayKey = dayKeyOf(now);
     return ((cal.data && cal.data.events) || []).filter(function (e) {
-      if (e.impact !== 'high' || ccys.indexOf(e.ccy) < 0 || !evUpcoming(e, now, todayKey)) return false;
+      if (evImpact(e) !== 'high' || ccys.indexOf(e.ccy) < 0 || !evUpcoming(e, now, todayKey)) return false;
       var w = evWhen(e);
       return w ? w.getTime() <= lim : true;
     }).sort(function (a, b) { return evSort(a) - evSort(b); });
@@ -7495,7 +7541,7 @@
     if (!cats.length) return [];
     var now = new Date(), lim = now.getTime() + days * 864e5, todayKey = dayKeyOf(now);
     return ((cal.data && cal.data.events) || []).filter(function (e) {
-      if (e.impact !== 'high' || cats.indexOf(e.category) < 0 || !evUpcoming(e, now, todayKey)) return false;
+      if (evImpact(e) !== 'high' || cats.indexOf(e.category) < 0 || !evUpcoming(e, now, todayKey)) return false;
       var w = evWhen(e);
       return w ? w.getTime() <= lim : true;
     }).sort(function (a, b) { return evSort(a) - evSort(b); }).slice(0, n);
