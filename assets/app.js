@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '176';
+  var ASSET_VERSION = '177';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -3432,7 +3432,8 @@
   function momFor(ccy) {
     var cs = momentum.data && momentum.data.currencies;
     var m = cs && cs[ccy];
-    var recent = (m && m.recent) || [];
+    // Growth, jobs and spending releases, the same list the score's growth driver counts.
+    var recent = (m && (m.growth || m.recent)) || [];
     var n = { beat: 0, miss: 0, inline: 0 };
     recent.forEach(function (r) { if (n[r.result] != null) n[r.result]++; });
     return { m: m || null, recent: recent, n: n };
@@ -3984,7 +3985,7 @@
     var ms = momFor(c.ccy);
     if (ms.recent.length) {
       mol.appendChild(metricTile('Data vs forecasts', ms.n.beat + ' beat · ' + ms.n.miss + ' missed',
-        'The last ' + ms.recent.length + ' releases', null, momDots(ms.recent)));
+        'The last ' + ms.recent.length + ' growth and jobs releases', null, momDots(ms.recent)));
     }
     var hist = fxHistory(c);
     if (hist.length > 1) {
