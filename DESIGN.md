@@ -217,8 +217,12 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     high-jump bar), `revision` (stacked blocks that drop), `rate-gap`
     (magnets), `ripple` (a stone in a pond), `hawk-dove` (birds on a wire),
     `vote` (nine people with cards), `pmi` (ten factories and a number
-    line). Only lost their frame: `priced-in`, `thermostat`, `targets`,
-    `core`, `base-effect`, `jobs-mixed`, `timeline`.
+    line), `priced-in` (a box opens: two coins expected, the surprise is
+    the coin over or missing), `thermostat` (a pot, a flame, a knob),
+    `targets` (bullseyes and hammocks), `core` (food and energy will not
+    sit still in the basket), `base-effect` (the big month falls off a
+    belt), `jobs-mixed` (a stool with two short legs), `timeline` (surveys
+    and jobs by post, GDP by snail).
   - **Between lessons without scrolling (Rami, 2026-12-21).** On a touch
     screen, swipe left for the next lesson in course order and right for the
     one before (`initLessonSwipe`; the page follows the finger, then slides
