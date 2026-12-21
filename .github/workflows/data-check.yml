@@ -5,9 +5,9 @@ name: Data check
 on:
   push:
     branches: [main]
-    paths: ['data/**', 'tools/data-check.cjs', '.github/workflows/data-check.yml']
+    paths: ['data/**', 'tools/data-check.cjs', 'tools/score-build.cjs', 'tools/surprise-build.cjs', 'tools/score-checks.cjs', '.github/workflows/data-check.yml']
   pull_request:
-    paths: ['data/**', 'tools/data-check.cjs']
+    paths: ['data/**', 'tools/data-check.cjs', 'tools/score-build.cjs', 'tools/surprise-build.cjs', 'tools/score-checks.cjs']
   workflow_dispatch:
 
 permissions:
@@ -23,3 +23,4 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/data-check.cjs
+      - run: node tools/score-checks.cjs

@@ -70,7 +70,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           # Timestamps change every run; only commit when a number did.
-          git add data/rates.json data/policy.json data/surprises.json data/score.json
+          git add data/rates.json data/policy.json data/surprises.json data/score.json data/score-inputs.json
           if git diff --cached --quiet -I'"updated"'; then
             echo "Nothing new."
             exit 0

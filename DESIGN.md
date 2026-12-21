@@ -536,6 +536,21 @@ only rates, inflation and terms of trade.
   prices (the RBA's commodity index, SDR terms). Inflation goals: 2% for the
   Fed, ECB, Bank of England, Bank of Japan, Bank of Canada and RBNZ; 1% for the
   SNB (middle of 0–2%); 2.5% for the RBA (middle of 2–3%).
+- **Failed downloads (2026-12-21):** every reading has a date and an age limit
+  (`MAX_AGE` in `score-build.cjs`). When a source fails, the last good reading
+  in `data/score-inputs.json` is used. Past the limit the driver is marked
+  `missing`, gets no points, and the others share its weight for the currencies
+  that need it. It never counts as "no effect".
+- **Inflation** uses the newest headline yearly figure from the BIS or the
+  calendar's results, whichever covers the later month. Core, city, single
+  euro-area country and monthly figures are never used.
+- **Positioning** is 0 between the 20th and 80th percentiles, then climbs
+  evenly to full weight at the record, against the bet.
+- **Growth** reads `surprises.json` → `growth`: releases about the economy
+  itself from the last 90 days, not rate decisions or inflation reports.
+- **`tested`** is true only where the price test covered the driver: for trade
+  prices that is oil (CAD, JPY, EUR).
+- `tools/score-checks.cjs` checks all of this in the Data check workflow.
 - History keeps the new score, the tested part and the live score side by
   side, one point per edition date, 180 days, for the comparison Rami asked for.
 
@@ -553,11 +568,13 @@ Built by `tools/surprise-build.cjs` from `calendar.json` in the Rates workflow.
 Same shape as the old `momentum.json` below (`currencies[CCY].recent[]` with
 `id, date, title, result: beat|miss|inline, actual, forecast`, newest first,
 `window` 6). Only medium and high importance releases with a `better`
-direction count. The result compares the first number in `actual` with
-`forecast` (in line within 0.05 or 1%), else reads the calendar `outcome`
-("Beat" / "Miss" / "In line"). The file keeps its own last six, since the
+direction count. The result compares `actual` with `forecast` for the same
+measure (in line within 0.05 or 1%), else reads the calendar `outcome`
+("Beat" / "Miss" / "In line"). A composite PMI is never compared with a
+manufacturing forecast. `growth[]` is a second list, the last twelve releases
+about the economy itself. The file keeps its own last six, since the
 calendar only keeps a few weeks. The first run carried over Hercules' list.
-Read by the site's Data surprises dots and the score's growth driver.
+The site's Data surprises dots read `recent`; the score's growth driver reads `growth`.
 
 ### `data/policy.json` — central bank rates (Claude; script, since 2026-11-17)
 Built by `tools/policy-build.cjs`: each bank's headline rate (`rate`, upper
@@ -569,6 +586,11 @@ the RBA if its table can't be read. `pending: true` when a meeting has ended
 that the series doesn't cover yet. The site, the score and the AI connector
 then keep `banks.json`'s rate. Otherwise this rate and last move are shown
 over `banks.json`'s, which keeps meetings and market odds.
+
+### `data/score-inputs.json` — the score's last good readings (Claude; script, since 2026-12-21)
+Written by `tools/score-build.cjs`: `vix`, `brent` and `ausCom` as
+`{as_of, value, before, source}`, and `cpi[CCY]` as `{period, rate, quarterly,
+source}`. Never edit by hand.
 
 ### `data/marks.json` — judged marks (Claude; the editions, since 2026-11-17)
 The parts of the score with no data feed: `fiscal` for all eight and `tot`

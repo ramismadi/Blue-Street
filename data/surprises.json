@@ -1,6 +1,6 @@
 {
- "_about": "Data surprises, built by tools/surprise-build.cjs from data/calendar.json (Claude). Newest first, last 6 medium or high importance releases per currency.",
- "updated": "2026-12-21T15:34:35.305Z",
+ "_about": "Data surprises, built by tools/surprise-build.cjs from data/calendar.json (Claude). Newest first, last 6 medium or high importance releases per currency; growth: the last 12 about the economy itself.",
+ "updated": "2026-12-21T21:46:07.129Z",
  "window": 6,
  "currencies": {
   "USD": {
@@ -17,7 +17,7 @@
      "id": "us-current-account-2026q3",
      "date": "2026-12-18",
      "title": "US current account (Q3)",
-     "result": "beat",
+     "result": "miss",
      "actual": "-$361.4B",
      "forecast": "-$325B"
     },
@@ -52,6 +52,104 @@
      "result": "miss",
      "actual": "-0.1% m/m",
      "forecast": "+0.1% m/m"
+    }
+   ],
+   "growth": [
+    {
+     "id": "us-uom-20261218",
+     "date": "2026-12-18",
+     "title": "University of Michigan consumer sentiment (Dec, revised)",
+     "result": "beat",
+     "actual": "56.4",
+     "forecast": "55.8"
+    },
+    {
+     "id": "us-philly-20261217",
+     "date": "2026-12-17",
+     "title": "Philly Fed manufacturing index (Dec)",
+     "result": "miss",
+     "actual": "2.3",
+     "forecast": "12.3"
+    },
+    {
+     "id": "us-claims-20261217",
+     "date": "2026-12-17",
+     "title": "US initial jobless claims (w/e Dec 12)",
+     "result": "beat",
+     "actual": "181K",
+     "forecast": "195K"
+    },
+    {
+     "id": "us-pmi-20261216",
+     "date": "2026-12-16",
+     "title": "US flash PMIs (Dec)",
+     "result": "miss",
+     "actual": "51.3 composite",
+     "forecast": "mfg 54.0"
+    },
+    {
+     "id": "us-ip-20261216",
+     "date": "2026-12-16",
+     "title": "US industrial production (Nov) m/m",
+     "result": "miss",
+     "actual": "-0.1% m/m",
+     "forecast": "+0.1% m/m"
+    },
+    {
+     "id": "us-retail-20261216",
+     "date": "2026-12-16",
+     "title": "US retail sales (Nov) m/m",
+     "result": "inline",
+     "actual": "+0.0% m/m",
+     "forecast": "+0.0% m/m"
+    },
+    {
+     "id": "us-claims-20261210",
+     "date": "2026-12-10",
+     "title": "US initial jobless claims (w/e Dec 5)",
+     "result": "inline",
+     "actual": "193K",
+     "forecast": "192K"
+    },
+    {
+     "id": "us-adp-weekly-20261208",
+     "date": "2026-12-08",
+     "title": "US ADP weekly employment change",
+     "result": "miss",
+     "actual": "9.0K/week",
+     "forecast": null
+    },
+    {
+     "id": "us-uom-20261204",
+     "date": "2026-12-04",
+     "title": "US Michigan consumer sentiment (Dec, prelim)",
+     "result": "beat",
+     "actual": "55.7",
+     "forecast": "53.4"
+    },
+    {
+     "id": "us-nfp-20261204",
+     "date": "2026-12-04",
+     "title": "US non-farm employment change (Nov)",
+     "result": "miss",
+     "actual": "-6K",
+     "forecast": "92K"
+    },
+    {
+     "id": "us-unemployment-20261204",
+     "date": "2026-12-04",
+     "title": "US unemployment rate (Nov)",
+     "result": "beat",
+     "actual": "4.0%",
+     "forecast": "4.1%"
+    },
+    {
+     "id": "us-claims-20261203",
+     "date": "2026-12-03",
+     "title": "US initial jobless claims (w/e Nov 28)",
+     "result": "beat",
+     "actual": "181K",
+     "forecast": "192K"
     }
    ]
   },
@@ -105,6 +203,104 @@
      "actual": "2.4% y/y",
      "forecast": "2.6%"
     }
+   ],
+   "growth": [
+    {
+     "id": "eur-consumer-confidence-20261221",
+     "date": "2026-12-21",
+     "title": "Eurozone consumer confidence (Dec, flash)",
+     "result": "beat",
+     "actual": "-16.1",
+     "forecast": "-17.0"
+    },
+    {
+     "id": "fr-flash-pmi-20261216",
+     "date": "2026-12-16",
+     "title": "France flash PMIs (Dec)",
+     "result": "miss",
+     "actual": "46.0 composite",
+     "forecast": "mfg 47.9"
+    },
+    {
+     "id": "de-flash-pmi-20261216",
+     "date": "2026-12-16",
+     "title": "Germany flash PMIs (Dec)",
+     "result": "miss",
+     "actual": "53.1 composite",
+     "forecast": "mfg 54.8"
+    },
+    {
+     "id": "eur-unemployment-20261202",
+     "date": "2026-12-02",
+     "title": "Eurozone unemployment rate (Oct)",
+     "result": "miss",
+     "actual": "6.6%",
+     "forecast": "6.5%"
+    },
+    {
+     "id": "de-unemployment-20261127",
+     "date": "2026-11-27",
+     "title": "German unemployment change (Nov)",
+     "result": "miss",
+     "actual": "+9K",
+     "forecast": "5K"
+    },
+    {
+     "id": "de-gfk-20261126",
+     "date": "2026-11-26",
+     "title": "German GfK consumer climate (Dec)",
+     "result": "miss",
+     "actual": "-30.2",
+     "forecast": "-29.4"
+    },
+    {
+     "id": "de-gdp-20261125",
+     "date": "2026-11-25",
+     "title": "Germany final GDP (Q3) q/q",
+     "result": "miss",
+     "actual": "+0.1% q/q — revised down",
+     "forecast": "0.2%"
+    },
+    {
+     "id": "de-ifo-20261124",
+     "date": "2026-11-24",
+     "title": "German ifo business climate (Nov)",
+     "result": "inline",
+     "actual": "90.6",
+     "forecast": "90.6"
+    },
+    {
+     "id": "ez-pmi-mfg-20261123",
+     "date": "2026-11-23",
+     "title": "Eurozone flash manufacturing PMI (Nov)",
+     "result": "inline",
+     "actual": "52.9",
+     "forecast": "52.7"
+    },
+    {
+     "id": "ez-pmi-services-20261123",
+     "date": "2026-11-23",
+     "title": "Eurozone flash services PMI (Nov)",
+     "result": "miss",
+     "actual": "51.2",
+     "forecast": "51.8"
+    },
+    {
+     "id": "fr-pmi-mfg-20261123",
+     "date": "2026-11-23",
+     "title": "France flash manufacturing PMI (Nov)",
+     "result": "miss",
+     "actual": "47.9",
+     "forecast": "49.8"
+    },
+    {
+     "id": "fr-pmi-services-20261123",
+     "date": "2026-11-23",
+     "title": "France flash services PMI (Nov)",
+     "result": "miss",
+     "actual": "46.6",
+     "forecast": "47.4"
+    }
    ]
   },
   "GBP": {
@@ -156,6 +352,104 @@
      "result": "miss",
      "actual": "+0.0%",
      "forecast": "0.1% m/m"
+    }
+   ],
+   "growth": [
+    {
+     "id": "gb-retail-20261218",
+     "date": "2026-12-18",
+     "title": "UK retail sales (Nov) m/m",
+     "result": "beat",
+     "actual": "+0.3% m/m",
+     "forecast": "-0.3%"
+    },
+    {
+     "id": "gb-flash-pmi-20261216",
+     "date": "2026-12-16",
+     "title": "UK flash PMIs (Dec)",
+     "result": "miss",
+     "actual": "50.5 composite",
+     "forecast": "mfg 52.9"
+    },
+    {
+     "id": "gb-jobs-20261215",
+     "date": "2026-12-15",
+     "title": "UK unemployment rate (Oct)",
+     "result": "miss",
+     "actual": "4.7%",
+     "forecast": "4.6%"
+    },
+    {
+     "id": "gb-gdp-20261211",
+     "date": "2026-12-11",
+     "title": "UK GDP (Oct) m/m",
+     "result": "miss",
+     "actual": "+0.0%",
+     "forecast": "0.1% m/m"
+    },
+    {
+     "id": "gb-pmi-mfg-20261123",
+     "date": "2026-11-23",
+     "title": "UK flash manufacturing PMI (Nov)",
+     "result": "inline",
+     "actual": "52.7",
+     "forecast": "53.0"
+    },
+    {
+     "id": "gb-pmi-services-20261123",
+     "date": "2026-11-23",
+     "title": "UK flash services PMI (Nov)",
+     "result": "miss",
+     "actual": "52.0",
+     "forecast": "53.0"
+    },
+    {
+     "id": "gb-retail-20261120",
+     "date": "2026-11-20",
+     "title": "UK retail sales m/m",
+     "result": "beat",
+     "actual": "+0.7% m/m",
+     "forecast": "0.0%"
+    },
+    {
+     "id": "gb-unemployment-20261117",
+     "date": "2026-11-17",
+     "title": "UK unemployment rate (Jul–Sep)",
+     "result": "beat",
+     "actual": "4.6%",
+     "forecast": "4.7%"
+    },
+    {
+     "id": "gb-gdp-20261112",
+     "date": "2026-11-12",
+     "title": "UK GDP (Q3) first estimate + Sep monthly",
+     "result": "inline",
+     "actual": "Q3 +0.7% q/q",
+     "forecast": "Q3 +0.7% q/q"
+    },
+    {
+     "id": "gb-pmi-20261023",
+     "date": "2026-10-23",
+     "title": "UK flash PMIs (Oct)",
+     "result": "beat",
+     "actual": "Comp 53.1",
+     "forecast": "Mfg 51.8"
+    },
+    {
+     "id": "gb-retail-20261023",
+     "date": "2026-10-23",
+     "title": "UK retail sales m/m (Sep)",
+     "result": "miss",
+     "actual": "-0.4% m/m",
+     "forecast": "-0.2%"
+    },
+    {
+     "id": "uk-data-20261015",
+     "date": "2026-10-15",
+     "title": "UK data dump: GDP, IP, construction, trade",
+     "result": "beat",
+     "actual": "GDP +0.1% m/m",
+     "forecast": "GDP -0.1% m/m"
     }
    ]
   },
@@ -209,6 +503,32 @@
      "actual": "53.7",
      "forecast": "53.5"
     }
+   ],
+   "growth": [
+    {
+     "id": "jpy-gdp-final-20261208",
+     "date": "2026-12-07",
+     "title": "Japan final GDP q/q (Q3)",
+     "result": "miss",
+     "actual": "-0.2% q/q",
+     "forecast": "0.0% q/q"
+    },
+    {
+     "id": "jp-pmi-mfg-20261123",
+     "date": "2026-11-24",
+     "title": "Japan flash manufacturing PMI (Nov)",
+     "result": "inline",
+     "actual": "53.7",
+     "forecast": "53.5"
+    },
+    {
+     "id": "jp-gdp-20261116",
+     "date": "2026-11-15",
+     "title": "Japan Q3 GDP (first preliminary) q/q",
+     "result": "miss",
+     "actual": "-0.1% annualized",
+     "forecast": "+0.1% q/q"
+    }
    ]
   },
   "CHF": {
@@ -260,6 +580,24 @@
      "result": "miss",
      "actual": "+0.3%",
      "forecast": "0.6%"
+    }
+   ],
+   "growth": [
+    {
+     "id": "chf-kof-20261030",
+     "date": "2026-10-30",
+     "title": "KOF economic barometer (Oct)",
+     "result": "miss",
+     "actual": "107.6",
+     "forecast": "108.1"
+    },
+    {
+     "id": "chf-ubs-20261028",
+     "date": "2026-10-28",
+     "title": "UBS economic expectations (Oct)",
+     "result": "miss",
+     "actual": "-15.3",
+     "forecast": null
     }
    ]
   },
@@ -313,6 +651,80 @@
      "actual": "6.4%",
      "forecast": "6.7%"
     }
+   ],
+   "growth": [
+    {
+     "id": "cad-retail-20261218",
+     "date": "2026-12-18",
+     "title": "Canada retail sales (Oct) m/m",
+     "result": "beat",
+     "actual": "-1.0% m/m",
+     "forecast": "-1.5%"
+    },
+    {
+     "id": "cad-employment-20261204",
+     "date": "2026-12-04",
+     "title": "Canada employment change (Nov)",
+     "result": "beat",
+     "actual": "+23.9K",
+     "forecast": "19.2K"
+    },
+    {
+     "id": "cad-ivey-pmi-20261204",
+     "date": "2026-12-04",
+     "title": "Canada Ivey PMI (Nov)",
+     "result": "miss",
+     "actual": "55.8",
+     "forecast": "58.0"
+    },
+    {
+     "id": "cad-unemployment-20261204",
+     "date": "2026-12-04",
+     "title": "Canada unemployment rate (Nov)",
+     "result": "beat",
+     "actual": "6.4%",
+     "forecast": "6.7%"
+    },
+    {
+     "id": "cad-gdp-20261130",
+     "date": "2026-11-30",
+     "title": "Canada GDP (Sep) m/m",
+     "result": "miss",
+     "actual": "-0.3% m/m",
+     "forecast": "-0.1%"
+    },
+    {
+     "id": "cad-employment-20261106",
+     "date": "2026-11-06",
+     "title": "Canada employment change (Oct)",
+     "result": "miss",
+     "actual": "-4.7K",
+     "forecast": "14.6K"
+    },
+    {
+     "id": "cad-ivey-20261106",
+     "date": "2026-11-06",
+     "title": "Canada Ivey PMI (Oct)",
+     "result": "beat",
+     "actual": "58.3",
+     "forecast": "57.7"
+    },
+    {
+     "id": "cad-unemp-20261106",
+     "date": "2026-11-06",
+     "title": "Canada unemployment rate (Oct)",
+     "result": "miss",
+     "actual": "6.7%",
+     "forecast": "6.5%"
+    },
+    {
+     "id": "cad-gdp-20261030",
+     "date": "2026-10-30",
+     "title": "Canada GDP (Aug)",
+     "result": "miss",
+     "actual": "0.0% m/m",
+     "forecast": "0.2%"
+    }
    ]
   },
   "AUD": {
@@ -356,6 +768,40 @@
      "result": "beat",
      "actual": "+4.9% y/y",
      "forecast": "4.7% y/y"
+    },
+    {
+     "id": "aud-jobs-20261119",
+     "date": "2026-11-19",
+     "title": "Australia employment change + unemployment (Oct)",
+     "result": "miss",
+     "actual": "-43.5K",
+     "forecast": "Unemployment 4.7%"
+    }
+   ],
+   "growth": [
+    {
+     "id": "aud-jobs-20261217",
+     "date": "2026-12-17",
+     "title": "Australia employment change (Nov)",
+     "result": "miss",
+     "actual": "+17.9K",
+     "forecast": "+23.0K"
+    },
+    {
+     "id": "aud-gdp-20261202",
+     "date": "2026-12-02",
+     "title": "Australia GDP (Q3) q/q",
+     "result": "miss",
+     "actual": "+0.3%",
+     "forecast": "0.5%"
+    },
+    {
+     "id": "aud-capex-20261125",
+     "date": "2026-11-26",
+     "title": "Australia private capital expenditure (Q3) q/q",
+     "result": "beat",
+     "actual": "+12.2% q/q",
+     "forecast": "4.5%"
     },
     {
      "id": "aud-jobs-20261119",
@@ -416,6 +862,48 @@
      "result": "beat",
      "actual": "GDT index +3.0%",
      "forecast": "n/a"
+    }
+   ],
+   "growth": [
+    {
+     "id": "nzd-gdp-20261216",
+     "date": "2026-12-16",
+     "title": "New Zealand GDP q/q (Q3)",
+     "result": "miss",
+     "actual": "+0.3% q/q",
+     "forecast": "0.5%"
+    },
+    {
+     "id": "nzd-core-retail-sales-20261122",
+     "date": "2026-11-22",
+     "title": "New Zealand core retail sales (Q3) q/q",
+     "result": "beat",
+     "actual": "+1.4% q/q",
+     "forecast": "0.8%"
+    },
+    {
+     "id": "nzd-retail-sales-20261122",
+     "date": "2026-11-22",
+     "title": "New Zealand retail sales (Q3) q/q",
+     "result": "beat",
+     "actual": "+2.2% q/q",
+     "forecast": "0.5%"
+    },
+    {
+     "id": "nzd-employment-20261103",
+     "date": "2026-11-03",
+     "title": "NZ employment change q/q (Q3)",
+     "result": "miss",
+     "actual": "-0.1%",
+     "forecast": "0.4%"
+    },
+    {
+     "id": "nzd-unemp-20261103",
+     "date": "2026-11-03",
+     "title": "NZ unemployment rate (Q3)",
+     "result": "miss",
+     "actual": "5.7%",
+     "forecast": "5.5%"
     }
    ]
   }

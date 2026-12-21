@@ -28,6 +28,12 @@
    counted driver into its share of a score from -10 to +10, so the parts add
    up to the total the site shows.
 
+   Every reading has a date and an age limit (2026-12-21). When a download
+   fails, the last good reading, kept in data/score-inputs.json, is used until
+   it is too old; after that the driver is left out for the currencies that need
+   it and the others share its weight. A failed download never counts as "no
+   effect": in the score's first five weeks that moved it for no reason.
+
    Usage: node tools/score-build.cjs [--dry] [--offline]
    --offline skips the market series fetched online (VIX, Brent, inflation,
    Australian commodity prices). */
@@ -35,7 +41,7 @@
 const fs = require('fs');
 const path = require('path');
 const DIR = path.join(path.resolve(__dirname, '..'), 'data');
-const OUT = path.join(DIR, 'score.json');
+const OUT = path.join(DIR, 'score.json'), INPUTS = path.join(DIR, 'score-inputs.json');
 const DRY = process.argv.includes('--dry'), OFFLINE = process.argv.includes('--offline');
 const CCYS = ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD', 'NZD'];
 const NAME = { USD: 'the dollar', EUR: 'the euro', GBP: 'the pound', JPY: 'the yen', CHF: 'the franc', CAD: 'the Canadian dollar', AUD: 'the Australian dollar', NZD: 'the New Zealand dollar' };
@@ -44,7 +50,13 @@ const BANK_ID = { USD: 'fed', EUR: 'ecb', GBP: 'boe', JPY: 'boj', CHF: 'snb', CA
 const BANK = { USD: 'the Fed', EUR: 'the European Central Bank', GBP: 'the Bank of England', JPY: 'the Bank of Japan', CHF: 'the Swiss National Bank', CAD: 'the Bank of Canada', AUD: 'the Reserve Bank of Australia', NZD: 'the Reserve Bank of New Zealand' };
 /* Weights. risk is 0: shown as context, not counted (failed the price test). */
 const WEIGHTS = { rates: 30, inflation: 10, tot: 10, growth: 15, positioning: 10, fiscal: 10, risk: 0 };
+/* Drivers the price test covered. For trade prices that means oil only, so the
+   judged marks and Australia's export prices are flagged untested. */
 const TESTED = { rates: true, inflation: true, tot: true };
+/* How old a reading may be, in days, before it is left out. Each allows for how
+   often its source publishes: Brent arrives weekly, a monthly inflation figure
+   is dated at its month's end and lasts until the next one is out. */
+const MAX_AGE = { brent: 14, vix: 10, ausCom: 75, cpiM: 90, cpiQ: 160, yield: 14, yieldMonthly: 60, cot: 21, growth: 90 };
 /* Each bank's inflation goal, in percent (the middle where it is a range). */
 const GOAL = { USD: 2, EUR: 2, GBP: 2, JPY: 2, CHF: 1, CAD: 2, AUD: 2.5, NZD: 2 };
 /* How each currency tends to behave when markets turn nervous (+ gains, - loses). */
@@ -135,8 +147,19 @@ function ausWhy(aus) {
 function positioningWhy(c, p) {
   if (p >= 90) return 'Hedge funds are betting on ' + NAME[c] + ' more heavily than at almost any time since 2015. With so many already in, few buyers are left, so bad news could bring a sharp drop.';
   if (p <= 10) return 'Hedge funds are betting against ' + NAME[c] + ' more heavily than at almost any time since 2015. With so many already out, few sellers are left, so good news could bring a sharp rise.';
+  if (p > 80) return 'Hedge funds are betting on ' + NAME[c] + ' more heavily than usual, which leaves fewer buyers and adds a little risk of a drop.';
+  if (p < 20) return 'Hedge funds are betting against ' + NAME[c] + ' more heavily than usual, which leaves fewer sellers and adds a little chance of a rise.';
   return "Hedge funds' bets on " + NAME[c] + ' are not unusually large either way, so there is no sign of a sharp reversal.';
 }
+/* Nothing in the normal range, then a steady climb to full weight at the
+   record, always against the bet. No sudden step at any level (2026-12-21). */
+const positioningValue = p => p > 80 ? r2(-2 * (p - 80) / 20) : p < 20 ? r2(2 * (20 - p) / 20) : 0;
+const LEFT_OUT = {
+  rates: c => 'There is no recent interest rate reading for ' + PLACE[c] + ', so it is left out of the score for now.',
+  inflation: c => 'There is no recent inflation figure for ' + PLACE[c] + ', so it is left out of the score for now.',
+  tot: c => 'There is no recent price reading for what ' + PLACE[c] + ' sells or buys abroad, so it is left out of the score for now.',
+  positioning: c => "There is no recent report on hedge funds' bets on " + NAME[c] + ', so it is left out of the score for now.'
+};
 
 async function fred(id) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
@@ -163,7 +186,7 @@ async function bisCpi() {
     const x = l.split(','), n = x.length, ccy = map[x[a]], per = x[n - (h.length - d)], val = parseFloat(x[n - (h.length - v)]);
     if (!ccy || !isFinite(val)) return;
     const key = per.replace(/-Q(\d)$/, (m, q) => '-' + String(q * 3).padStart(2, '0'));
-    if (!out[ccy] || key > out[ccy].period) out[ccy] = { period: key, rate: val };
+    if (!out[ccy] || key > out[ccy].period) out[ccy] = { period: key, rate: val, quarterly: /-Q\d$/.test(per), source: 'Bank for International Settlements' };
   });
   return out;
 }
@@ -174,23 +197,85 @@ async function rbaCommodities() {
   const head = r.find(x => /^title$/i.test((x[0] || '').trim()));
   const c = head ? head.findIndex(x => /^Commodity prices . SDR$/.test(x.trim())) : -1;
   if (c < 0) throw new Error('no SDR column');
-  return r.filter(x => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test((x[0] || '').trim()) && isFinite(parseFloat(x[c]))).map(x => parseFloat(x[c]));
+  return r.filter(x => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test((x[0] || '').trim()) && isFinite(parseFloat(x[c]))).map(x => { const [dd, mm, yy] = x[0].trim().split('/'); return [yy + '-' + mm.padStart(2, '0') + '-' + dd.padStart(2, '0'), parseFloat(x[c])]; });
 }
 
-(async () => {
-  const banks = load('banks'), rates = load('rates'), mom = load('surprises'), cot = load('cot'), marks = load('marks') || {};
-  const policy = load('policy');
-  if (!banks) { console.error('score-build: banks.json is required'); process.exit(1); }
+const DAY = 864e5;
+const ageDays = (d, now) => (now - Date.parse(d)) / DAY;
+/* The last day of a month given as YYYY-MM. */
+const monthEnd = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).toISOString().slice(0, 10);
+
+/* Headline yearly inflation from the calendar's results, which land weeks before
+   the BIS series does. Only a clearly labelled whole-country headline figure is
+   taken; anything else (core, a city, one euro-area country, a monthly change)
+   returns nothing and the BIS figure stands. */
+const CPI_PLACE = { USD: /^(us\b|cpi\b)/i, EUR: /^euro ?zone\b|^euro area\b/i, GBP: /^uk\b/i, JPY: /^japan national\b/i, CHF: /^swiss\b|^switzerland\b/i, CAD: /^canada\b/i, AUD: /^australia\b/i, NZD: /^(nz|new zealand)\b/i };
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function calendarCpi(e) {
+  const c = String(e.ccy || '').toUpperCase(), title = String(e.title || ''), v = String(e.actual || '').replace(/[−–]/g, '-');
+  if (!CPI_PLACE[c] || !CPI_PLACE[c].test(title) || !/\b(cpi|hicp)\b/i.test(title) || /tokyo|expectations/i.test(title) || !v) return null;
+  let rate = null, m;
+  if ((m = /headline\s*([-+]?\d+(?:\.\d+)?)%(?!\s*[mq]\/[mq])/i.exec(v))) rate = m[1];
+  else if (/\bcore\b/i.test(title.replace(/\+\s*core\b/i, ''))) return null;
+  else if ((m = /^\s*([-+]?\d+(?:\.\d+)?)%\s*y\/y(?!\s*core)/i.exec(v))) rate = m[1];
+  else if ((m = /\by\/y\s*([-+]?\d+(?:\.\d+)?)%/i.exec(v.split(/\bcore\b/i)[0]))) rate = m[1];
+  else if ((m = /;\s*([-+]?\d+(?:\.\d+)?)%\s*y\/y/i.exec(v.split(/\bcore\b/i)[0]))) rate = m[1];
+  if (rate == null) return null;
+  const when = String(e.ts || e.date || '').slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(when)) return null;
+  const q = /\bQ([1-4])\b/.exec(title), mo = /\(([A-Za-z]{3})[a-z]*\b/.exec(title);
+  const n = q ? q[1] * 3 : mo ? MONTHS.indexOf(mo[1].toLowerCase()) + 1 : 0; if (!n) return null;
+  const y = +when.slice(0, 4) - (n > +when.slice(5, 7) ? 1 : 0);
+  return { ccy: c, period: y + '-' + String(n).padStart(2, '0'), rate: parseFloat(rate), quarterly: !!q, source: 'Blue Street calendar: ' + title };
+}
+/* The newest inflation figure for each currency out of the BIS, the calendar
+   and the last good readings. For the same month the BIS wins. A calendar figure
+   more than 2.5 points from the reading it replaces is not trusted. */
+function newestCpi(bis, events, kept) {
+  const out = {};
+  CCYS.forEach(c => {
+    let best = null;
+    [(bis || {})[c], (kept || {})[c]].forEach(x => { if (x && isFinite(x.rate) && (!best || x.period > best.period)) best = x; });
+    (events || []).map(calendarCpi).filter(x => x && x.ccy === c).forEach(x => {
+      if (best && x.period <= best.period) return;
+      if (best && Math.abs(x.rate - best.rate) > 2.5) { console.log('score-build: ' + c + ' inflation ' + x.rate + '% from the calendar is too far from ' + best.rate + '%, not used'); return; }
+      best = { period: x.period, rate: x.rate, quarterly: x.quarterly, source: x.source };
+    });
+    if (best) out[c] = best;
+  });
+  return out;
+}
+
+/* The market series boiled down to what the score needs, each with its date. */
+function readings(vix, brent, ausCom) {
+  const o = {};
+  if (vix && vix.length > 260) {
+    const yr = vix.slice(-252).map(x => x[1]), last = vix[vix.length - 1], med = median(yr);
+    const sd = Math.sqrt(yr.reduce((a, v) => a + (v - med) * (v - med), 0) / yr.length) || 1;
+    o.vix = { as_of: last[0], value: last[1], median: r2(med), spread: r2(sd), source: 'FRED VIXCLS' };
+  }
+  if (brent && brent.length > 30) o.brent = { as_of: brent[brent.length - 1][0], value: brent[brent.length - 1][1], before: brent[brent.length - 22][1], source: 'FRED DCOILBRENTEU' };
+  if (ausCom && ausCom.length > 4) o.ausCom = { as_of: ausCom[ausCom.length - 1][0], value: ausCom[ausCom.length - 1][1], before: ausCom[ausCom.length - 4][1], source: 'Reserve Bank of Australia, table I2' };
+  return o;
+}
+/* This run's reading, or the last good one when a download failed. */
+function withKept(fresh, kept) {
+  const o = {};
+  ['vix', 'brent', 'ausCom'].forEach(k => {
+    const a = fresh[k], b = (kept || {})[k];
+    if (a && !(b && b.as_of > a.as_of)) o[k] = a;
+    else if (b) { o[k] = b; if (!a) console.log('score-build: ' + k + ' kept the last good reading (' + b.as_of + ')'); }
+  });
+  return o;
+}
+
+/* The score itself: no downloads and no clock of its own, so the same inputs
+   always give the same score. */
+function compute(I) {
+  const now = I.now, X = I.readings || {}, cpi = {}, fresh = (r, k) => r && r.as_of && ageDays(r.as_of, now) <= MAX_AGE[k] ? r : null;
+  const { banks, policy, rates, surprises: mom, cot } = I, marks = I.marks || {};
   const mark = (c, k) => { const m = ((marks[k] || {})[c]) || {}; return isFinite(+m.mark) ? +m.mark : 0; };
   const markWhy = (c, k, dflt) => ((marks[k] || {})[c] || {}).why || dflt;
-
-  let vix = null, brent = null, cpi = null, ausCom = null;
-  if (!OFFLINE) {
-    try { vix = await fred('VIXCLS'); } catch (e) { console.log('score-build: VIX unavailable (' + e.message + ')'); }
-    try { brent = await fred('DCOILBRENTEU'); } catch (e) { console.log('score-build: Brent unavailable (' + e.message + ')'); }
-    try { cpi = await bisCpi(); } catch (e) { console.log('score-build: inflation unavailable (' + e.message + ')'); }
-    try { ausCom = await rbaCommodities(); } catch (e) { console.log('score-build: Australian commodity prices unavailable (' + e.message + ')'); }
-  }
+  CCYS.forEach(c => { const x = (I.cpi || {})[c]; if (x && ageDays(monthEnd(x.period), now) <= (x.quarterly ? MAX_AGE.cpiQ : MAX_AGE.cpiM)) cpi[c] = x; });
 
   /* --- rates: where its interest rates sit against the middle of the eight:
          the central bank's policy rate and, where a feed exists, the two-year
@@ -200,28 +285,25 @@ async function rbaCommodities() {
   (banks.banks || []).forEach(b => { const v = rateNum(b.rate); if (v != null) pol[b.ccy] = v; });
   if (policy && policy.rates) CCYS.forEach(c => { const r = policy.rates[c]; if (r && typeof r.rate === 'number' && !r.pending) pol[c] = r.rate; });
   const polMed = median(CCYS.filter(c => pol[c] != null).map(c => pol[c]));
-  const y = (rates && rates.yields) || {}, ym = (rates && rates.monthly) || {};
+  const recent = (o, k) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => fresh(v, k)));
+  const y = recent(rates && rates.yields, 'yield'), ym = recent(rates && rates.monthly, 'yieldMonthly');
   const y2 = {}; CCYS.forEach(c => { const v = (y[c] || ym[c] || {}).y2; if (typeof v === 'number') y2[c] = v; });
   const y2Med = Object.keys(y2).length >= 5 ? median(Object.values(y2)) : null;
   const moves = CCYS.filter(c => y[c] && typeof y[c].chg_1m === 'number').map(c => y[c].chg_1m);
   const moveMed = moves.length >= 4 ? median(moves) : null;
 
   /* --- inflation against each bank's goal, compared with the others. --- */
-  const gap = {}; if (cpi) CCYS.forEach(c => { if (cpi[c]) gap[c] = cpi[c].rate - GOAL[c]; });
+  const gap = {}; CCYS.forEach(c => { if (cpi[c]) gap[c] = cpi[c].rate - GOAL[c]; });
   const gapMed = Object.keys(gap).length >= 6 ? median(Object.values(gap)) : null;
 
   /* --- risk mood from the VIX: its latest level against its own past year. --- */
-  let mood = null;
-  if (vix && vix.length > 260) {
-    const yr = vix.slice(-252).map(x => x[1]), last = vix[vix.length - 1][1], med = median(yr);
-    const sd = Math.sqrt(yr.reduce((a, v) => a + (v - med) * (v - med), 0) / yr.length) || 1;
-    mood = clamp((last - med) / sd, -1.5, 1.5) / 1.5;       // +1 = very nervous, -1 = very calm
-  }
+  const V = fresh(X.vix, 'vix'), B = fresh(X.brent, 'brent'), A = fresh(X.ausCom, 'ausCom');
+  const mood = V ? clamp((V.value - V.median) / (V.spread || 1), -1.5, 1.5) / 1.5 : null;       // +1 = very nervous, -1 = very calm
   /* --- oil: Brent's change over about a month. Australia: its export prices over three months. --- */
-  let oil = null;
-  if (brent && brent.length > 30) { const a = brent[brent.length - 1][1], b = brent[brent.length - 22][1]; oil = clamp((a / b - 1) / 0.10, -1, 1); }
-  let aus = null;
-  if (ausCom && ausCom.length > 4) { const a = ausCom[ausCom.length - 1], b = ausCom[ausCom.length - 4]; aus = clamp((a / b - 1) / 0.10, -1, 1); }
+  const oil = B ? clamp((B.value / B.before - 1) / 0.10, -1, 1) : null;
+  const aus = A ? clamp((A.value / A.before - 1) / 0.10, -1, 1) : null;
+  const cotFresh = cot && cot.report_date && ageDays(cot.report_date, now) <= MAX_AGE.cot;
+  const gone = (c, k) => ({ value: 0, measured: false, missing: true, why: LEFT_OUT[k](c) });
 
   const out = {};
   CCYS.forEach(c => {
@@ -243,15 +325,15 @@ async function rbaCommodities() {
       const value = r2(2 * parts.reduce((a, v) => a + v, 0) / parts.length);
       const why = ratesWhy(c, rank, ranked.length, yCat, value, move);
       P.rates = { value, measured: true, why };
-    }
+    } else P.rates = gone(c, 'rates');
     // inflation
     if (gapMed != null && gap[c] != null) {
       const rel = gap[c] - gapMed, rate = cpi[c].rate;
       P.inflation = { value: r2(2 * clamp(rel / 1.5, -1, 1)), measured: true,
         why: inflationWhy(c, rate, rel) };
-    } else P.inflation = { value: 0, measured: false, why: 'No inflation reading this run, so this counts as neutral.' };
-    // growth: beats against misses in the latest releases (not yet tested)
-    const rec = (((mom || {}).currencies || {})[c] || {}).recent || [];
+    } else P.inflation = gone(c, 'inflation');
+    // growth: beats against misses in the last six releases about the economy itself (not yet tested)
+    const rec = ((((mom || {}).currencies || {})[c] || {}).growth || []).filter(x => ageDays(x.date, now) <= MAX_AGE.growth).slice(0, 6);
     if (rec.length >= 3) {
       const b = rec.filter(x => x.result === 'beat').length, m = rec.filter(x => x.result === 'miss').length;
       P.growth = { value: r2(2 * (b - m) / rec.length), measured: true, why: growthWhy(c, b, m, rec.length) };
@@ -261,29 +343,45 @@ async function rbaCommodities() {
     // terms of trade
     if (oil != null && OIL[c]) P.tot = { value: r2(2 * oil * OIL[c]), measured: true, why: oilWhy(c, oil) };
     else if (aus != null && c === 'AUD') P.tot = { value: r2(2 * aus), measured: true, why: ausWhy(aus) };
+    else if (OIL[c] || c === 'AUD') P.tot = gone(c, 'tot');
     else P.tot = { value: 2 * mark(c, 'tot'), measured: false, why: markWhy(c, 'tot', 'No price feed for what this country sells and buys, so this counts as neutral.') };
-    // positioning: counts against the bet only at an extreme (not yet tested)
-    const m = cot && (cot.markets || []).find(x => x.id === c);
-    if (m && m.hf && isFinite(m.hf.pct)) {
-      const p = m.hf.pct;
-      P.positioning = { value: p >= 90 ? -2 : p <= 10 ? 2 : r2((p - 50) / 50 * 0.5), measured: true, why: positioningWhy(c, p) };
-    } else P.positioning = { value: 0, measured: false, why: 'No positioning reading this week, so this counts as neutral.' };
+    // positioning: counts against the bet, only past the normal range (not yet tested)
+    const m = cotFresh && (cot.markets || []).find(x => x.id === c);
+    if (m && m.hf && isFinite(m.hf.pct)) P.positioning = { value: positioningValue(m.hf.pct), measured: true, why: positioningWhy(c, m.hf.pct) };
+    else P.positioning = gone(c, 'positioning');
     // fiscal: a judged mark (no single number captures it)
     P.fiscal = { value: 2 * mark(c, 'fiscal'), measured: false, why: markWhy(c, 'fiscal', 'Public finances are not a factor right now.') };
 
-    Object.keys(P).forEach(k => { P[k].counted = (WEIGHTS[k] || 0) > 0; P[k].tested = !!TESTED[k]; });
-    const avg = keys => { let s = 0, w = 0; keys.forEach(k => { const p = P[k]; if (!p || !WEIGHTS[k]) return; s += WEIGHTS[k] * clamp(p.value, -2, 2) / 2; w += WEIGHTS[k]; }); return w ? Math.round(s / w * 100) : 0; };
+    Object.keys(P).forEach(k => { P[k].counted = (WEIGHTS[k] || 0) > 0; P[k].tested = !!TESTED[k] && P[k].measured && (k !== 'tot' || !!OIL[c]); });
+    const avg = keys => { let s = 0, w = 0; keys.forEach(k => { const p = P[k]; if (!p || p.missing || !WEIGHTS[k]) return; s += WEIGHTS[k] * clamp(p.value, -2, 2) / 2; w += WEIGHTS[k]; }); return w ? Math.round(s / w * 100) : 0; };
     const counted = Object.keys(WEIGHTS).filter(k => WEIGHTS[k] > 0);
-    let measuredW = 0, totalW = 0; counted.forEach(k => { totalW += WEIGHTS[k]; if (P[k] && P[k].measured) measuredW += WEIGHTS[k]; });
+    let measuredW = 0, totalW = 0; counted.forEach(k => { if (!P[k] || P[k].missing) return; totalW += WEIGHTS[k]; if (P[k] && P[k].measured) measuredW += WEIGHTS[k]; });
     /* Points: each counted driver's share of a -10..+10 score, to one decimal;
        a share under a quarter point shows as 0 ("not moving it"). */
     let sumPts = 0;
     Object.keys(P).forEach(k => {
-      const w = WEIGHTS[k] || 0; let v = w ? Math.round(100 * w * clamp(P[k].value, -2, 2) / 2 / totalW) / 10 : 0;
+      const w = WEIGHTS[k] || 0; let v = w && !P[k].missing ? Math.round(100 * w * clamp(P[k].value, -2, 2) / 2 / totalW) / 10 : 0;
       if (Math.abs(v) < 0.25) v = 0; P[k].points = v; sumPts += v;
     });
-    out[c] = { points: Math.round(sumPts * 10) / 10, score: avg(counted), tested_score: avg(Object.keys(TESTED)), measured_share: Math.round(measuredW / totalW * 100), drivers: P };
+    out[c] = { points: Math.round(sumPts * 10) / 10, score: avg(counted), tested_score: avg(Object.keys(TESTED).filter(k => P[k].tested)), measured_share: Math.round(measuredW / totalW * 100), drivers: P };
   });
+
+  return { currencies: out, used: { vix: !!V, brent: !!B, aus_export_prices: !!A, inflation: Object.keys(cpi), yields: Object.keys(y), yields_monthly: Object.keys(ym), positioning: !!cotFresh } };
+}
+
+async function main() {
+  const kept = load('score-inputs') || {}, banks = load('banks');
+  if (!banks) { console.error('score-build: banks.json is required'); process.exit(1); }
+  const got = {};
+  if (!OFFLINE) {
+    for (const [k, name, fn] of [['vix', 'VIX', () => fred('VIXCLS')], ['brent', 'Brent', () => fred('DCOILBRENTEU')], ['cpi', 'inflation', bisCpi], ['ausCom', 'Australian commodity prices', rbaCommodities]]) {
+      try { got[k] = await fn(); } catch (e) { console.log('score-build: ' + name + ' unavailable (' + e.message + ')'); }
+    }
+  }
+  const X = withKept(readings(got.vix, got.brent, got.ausCom), kept);
+  const cpi = newestCpi(got.cpi, (load('calendar') || {}).events, kept.cpi);
+  const { currencies: out, used } = compute({ now: Date.now(), banks, policy: load('policy'), rates: load('rates'), surprises: load('surprises'), cot: load('cot'), marks: load('marks'), readings: X, cpi });
+  CCYS.forEach(c => Object.entries(out[c].drivers).forEach(([k, p]) => { if (p.missing) console.log('score-build: ' + c + ' ' + k + ' left out, its reading is missing or too old'); }));
 
   const asOf = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   let prev = load('score');
@@ -294,12 +392,17 @@ async function rbaCommodities() {
     updated: new Date().toISOString(), as_of: asOf, scale: 'score -100 to +100; points -10 to +10 (what the site shows)', weights: WEIGHTS,
     names: NAME_FULL, banks: BANK_ID,
     tested: Object.keys(TESTED),
-    inputs: { vix: !!vix, brent: !!brent, inflation: cpi ? Object.keys(cpi) : [], aus_export_prices: !!ausCom, yields: Object.keys(y), yields_monthly: Object.keys(ym) },
+    inputs: used,
     ranking: CCYS.slice().sort((a, b) => out[b].points - out[a].points || out[b].score - out[a].score),
     currencies: out, history: history.slice(-180)
   };
   console.log(CCYS.slice().sort((a, b) => out[b].score - out[a].score).map(c => c + ' ' + out[c].score + ' (tested part ' + out[c].tested_score + ', ' + out[c].measured_share + '% measured)').join('\n'));
-  if (DRY) return;
+  const inputs = { _about: 'The last good reading behind each part of the currency score, with its date and source (Claude; tools/score-build.cjs). Used when a download fails, until it is too old.', updated: new Date().toISOString(), ...X, cpi };
+  if (DRY) { console.log('inputs ' + JSON.stringify(inputs, null, 1)); console.log('points ' + JSON.stringify(Object.fromEntries(CCYS.map(c => [c, Object.assign({ total: out[c].points }, Object.fromEntries(Object.entries(out[c].drivers).map(([k, p]) => [k, p.missing ? 'left out' : p.points])))])))); return; }
+  fs.writeFileSync(INPUTS, JSON.stringify(inputs, null, 1) + '\n');
   fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + '\n');
   console.log('score-build: wrote data/score.json as of ' + asOf);
-})().catch(e => { console.error('score-build: ' + (e && e.stack || e)); process.exit(1); });
+}
+
+module.exports = { compute, calendarCpi, newestCpi, readings, withKept, positioningValue, CCYS, WEIGHTS, MAX_AGE };
+if (require.main === module) main().catch(e => { console.error('score-build: ' + (e && e.stack || e)); process.exit(1); });
