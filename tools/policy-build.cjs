@@ -7,12 +7,13 @@
    data/banks.json, which keeps meeting dates and market odds (Rami, 2026-11-17).
 
    Sources (official, free, answer automated requests):
-   - USD: Federal Reserve target range, upper and lower (FRED DFEDTARU / DFEDTARL)
+   - USD: Federal Reserve target range (New York Fed; FRED DFEDTARU / DFEDTARL if that fails)
    - EUR: ECB deposit facility rate (ECB data portal)
    - GBP: Bank Rate (Bank of England database, IUDBEDR)
    - CAD: target for the overnight rate (Bank of Canada Valet, V39079)
    - AUD: cash rate target (Reserve Bank of Australia, table F1)
-   - JPY, CHF, NZD: Bank for International Settlements policy-rate series,
+   - CHF: SNB policy rate (Swiss National Bank data portal, same day; BIS if that fails)
+   - JPY, NZD: Bank for International Settlements policy-rate series,
      which runs about a week behind.
    When a meeting has ended that a series doesn't cover yet (the official
    series land a day after a decision, the BIS ones about a week), the rate is
@@ -70,7 +71,18 @@ async function bisSeries(area) {
 }
 
 const SRC = {
-  USD: { label: 'Federal Reserve target range (FRED)', fn: async () => { const up = await fred('DFEDTARU'), lo = await fred('DFEDTARL'); const l = lo[lo.length - 1]; return { s: up, display: l[1].toFixed(2) + '–' + up[up.length - 1][1].toFixed(2) + '%' }; } },
+  USD: { label: 'Federal Reserve target range (New York Fed)', fn: async () => {
+    const range = (lo, up) => lo.toFixed(2) + '–' + up.toFixed(2) + '%';
+    try {
+      const j = JSON.parse(await get('https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=' + START + '&endDate=' + new Date().toISOString().slice(0, 10)));
+      const r = (j.refRates || []).filter(x => typeof x.targetRateTo === 'number').sort((a, b) => a.effectiveDate < b.effectiveDate ? -1 : 1), l = r[r.length - 1];
+      const s = series(r.map(x => [x.effectiveDate, x.targetRateTo]));
+      if (s.length < 5) throw new Error('only ' + s.length + ' readings');
+      return { s, display: range(l.targetRateFrom, l.targetRateTo) };
+    } catch (e) { console.log('USD: New York Fed unavailable (' + e.message + '); using FRED'); }
+    const up = await fred('DFEDTARU'), lo = await fred('DFEDTARL');
+    return { s: up, display: range(lo[lo.length - 1][1], up[up.length - 1][1]), label: 'Federal Reserve target range (FRED)' };
+  } },
   EUR: { label: 'ECB deposit facility rate (ECB data portal)', fn: async () => { const r = rows(await get('https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=' + START + '&format=csvdata')); const d = r[0].indexOf('TIME_PERIOD'), v = r[0].indexOf('OBS_VALUE'); return { s: series(r.slice(1).map(x => [x[d], x[v]])) }; } },
   GBP: { label: 'Bank Rate (Bank of England)', fn: async () => { const from = new Date(Date.parse(START)); const f = p2(from.getUTCDate()) + '/' + Object.keys(MON)[from.getUTCMonth()].replace(/^./, c => c.toUpperCase()) + '/' + from.getUTCFullYear(); const r = rows(await get('https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=' + f + '&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N')); return { s: series(r.slice(1).map(x => [x[0], x[1]])) }; } },
   CAD: { label: 'Bank of Canada target for the overnight rate (Valet)', fn: async () => { const j = JSON.parse(await get('https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=' + START)); return { s: series(j.observations.map(o => [o.d, (o.V39079 || {}).v])) }; } },
@@ -84,7 +96,15 @@ const SRC = {
     return { s: await bisSeries('AU'), label: 'RBA cash rate target (BIS, about a week behind)' };
   } },
   JPY: { label: 'Bank of Japan policy rate (BIS, about a week behind)', lag: true, fn: async () => ({ s: await bisSeries('JP') }) },
-  CHF: { label: 'SNB policy rate (BIS, about a week behind)', lag: true, fn: async () => ({ s: await bisSeries('CH') }) },
+  CHF: { label: 'SNB policy rate (Swiss National Bank)', fn: async () => {
+    try {
+      const r = rows(await get('https://data.snb.ch/api/cube/snbgwdzid/data/csv/en?fromDate=' + START), ';');
+      const s = series(r.filter(x => x[1] === '"LZ"').map(x => [x[0], x[2]]));
+      if (s.length < 5) throw new Error('only ' + s.length + ' readings');
+      return { s };
+    } catch (e) { console.log('CHF: Swiss National Bank unavailable (' + e.message + '); using the BIS series'); }
+    return { s: await bisSeries('CH'), label: 'SNB policy rate (BIS, about a week behind)' };
+  } },
   NZD: { label: 'RBNZ official cash rate (BIS, about a week behind)', lag: true, fn: async () => ({ s: await bisSeries('NZ') }) }
 };
 
