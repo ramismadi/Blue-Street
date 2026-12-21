@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '174';
+  var ASSET_VERSION = '175';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -5599,7 +5599,6 @@
     for (var j = 0; j <= 60 && len; j++) hubPath.samples.push([len * j / 60, hubPath.on.getPointAtLength(len * j / 60).y]);
     hubPath.on.style.strokeDasharray = len + ' ' + len;
     scrollHubPath();
-    buildCourseRun();
   }
   function scrollHubPath() {
     hubPath.raf = 0;
@@ -5622,129 +5621,6 @@
       dsc.classList.toggle('lit', on);
     });
   }
-  /* Wide screens (Rami, 2026-12-21): the empty side of the Learn page is one
-     drawing, a ball that runs through all eight units in order: it tips the
-     seesaw, bounces off the dial, down the bars, slides off the umbrella,
-     rides the barrel, rolls along the curve, knocks the stack and drops into
-     the middle of the last picture. Pointing at a unit picks out its part.
-     It plays only while on screen; under reduced motion it is a still. */
-  var courseRun = { box: null, anims: [], seen: false };
-  function buildCourseRun() {
-    var box = $('#learn-stage .lc-stage-in');
-    if (!box || courseRun.box || !box.offsetParent) return;
-    courseRun.box = box;
-    var svg = svgEl('svg', { viewBox: '0 0 360 740', 'class': 'lc-run', focusable: 'false' });
-    var part = {};
-    function add(tag, at, p) { var n = svgEl(tag, at); (p || svg).appendChild(n); return n; }
-    function P(n) { return (part[n] = add('g', { 'class': 'run-part', 'data-u': n })); }
-    var g, i;
-    g = P(1);
-    add('path', { d: 'M88 132 L110 98 L132 132 Z', 'class': 'ui-f2' }, g);
-    var plank = add('rect', { x: 28, y: 91, width: 164, height: 9, rx: 4.5, 'class': 'ui-f' }, g);
-    g = P(2);
-    add('path', { d: 'M212 226 A58 58 0 0 1 328 226 Z', 'class': 'run-wash' }, g);
-    add('path', { d: 'M212 226 A58 58 0 0 1 328 226', 'class': 'ui-s' }, g);
-    [180, 150, 120, 90, 60, 30, 0].forEach(function (d) {
-      var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180);
-      add('line', { x1: 270 + 50 * c, y1: 226 - 50 * s, x2: 270 + 42 * c, y2: 226 - 42 * s, 'class': 'ui-t' }, g);
-    });
-    var needle = add('line', { x1: 270, y1: 226, x2: 270, y2: 190, 'class': 'ui-s' }, g);
-    add('circle', { cx: 270, cy: 226, r: 6, 'class': 'ui-f' }, g);
-    g = P(3);
-    var BAR = [[168, 258], [128, 282], [88, 306], [48, 330]], bars = [];
-    BAR.forEach(function (b, j) { bars.push(add('rect', { x: b[0] - 17, y: b[1], width: 34, height: 362 - b[1], rx: 5, 'class': j ? 'ui-f2' : 'ui-f' }, g)); });
-    add('line', { x1: 24, y1: 364, x2: 192, y2: 364, 'class': 'ui-t' }, g);
-    g = P(4);
-    var um = add('g', {}, g);
-    add('path', { d: 'M96 446 A54 54 0 0 1 204 446 Q190 436 177 446 Q163 436 150 446 Q137 436 123 446 Q110 436 96 446 Z', 'class': 'ui-f' }, um);
-    add('path', { d: 'M150 446 V478 a8 8 0 0 1 -16 0', 'class': 'ui-s' }, um);
-    var drops = [[232, 372], [262, 392], [292, 366], [320, 396]].map(function (d) { return add('line', { x1: d[0], y1: d[1], x2: d[0], y2: d[1] + 11, 'class': 'ui-s run-drop' }, g); });
-    g = P(5);
-    var barrel = add('g', {}, g);
-    add('rect', { x: 226, y: 498, width: 48, height: 40, rx: 8, 'class': 'ui-f' }, barrel);
-    add('path', { d: 'M238 498 V538 M262 498 V538', 'class': 'ui-w' }, barrel);
-    add('path', { d: 'M96 534 q14 -9 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V554 H96 Z', 'class': 'run-sea' }, g);
-    add('path', { d: 'M96 534 q14 -9 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0', 'class': 'ui-s' }, g);
-    g = P(6);
-    add('path', { d: 'M40 572 C110 576 120 628 190 632 C230 634 250 636 268 640', 'class': 'ui-s' }, g);
-    [[40, 572], [102, 594], [160, 627], [214, 634], [268, 640]].forEach(function (p) { add('circle', { cx: p[0], cy: p[1], r: 4.5, 'class': 'ui-o' }, g); });
-    g = P(7);
-    add('rect', { x: 284, y: 716, width: 64, height: 16, rx: 4, 'class': 'ui-f2' }, g);
-    add('rect', { x: 289, y: 698, width: 54, height: 16, rx: 4, 'class': 'ui-f2' }, g);
-    var top = add('rect', { x: 295, y: 680, width: 42, height: 16, rx: 4, 'class': 'ui-f' }, g);
-    g = P(8);
-    var bits = [[118, 672], [198, 672], [118, 724], [198, 724]].map(function (c) {
-      add('line', { x1: c[0], y1: c[1], x2: 158, y2: 698, 'class': 'ui-t' }, g);
-      return { n: add('circle', { cx: c[0], cy: c[1], r: 8, 'class': 'ui-f2' }, g), dx: (158 - c[0]) * 0.42, dy: (698 - c[1]) * 0.42 };
-    });
-    var hub = add('circle', { cx: 158, cy: 698, r: 15, 'class': 'ui-o' }, g);
-    var ball = add('circle', { cx: 0, cy: 0, r: 10, 'class': 'run-ball' });
-    ball.setAttribute('transform', 'translate(74 81)');
-    box.appendChild(svg);
-    Array.prototype.forEach.call(document.querySelectorAll('#learn-units .lc-unit'), function (li, j) {
-      function pick(on) { svg.classList.toggle('pick', on); if (part[j + 1]) part[j + 1].classList.toggle('on', on); }
-      li.addEventListener('mouseenter', function () { pick(true); });
-      li.addEventListener('mouseleave', function () { pick(false); });
-      li.addEventListener('focusin', function () { pick(true); });
-      li.addEventListener('focusout', function () { pick(false); });
-    });
-    if (calm() || !svg.animate) return;
-    ball.removeAttribute('transform');
-    // the ball's journey, as timed points
-    var t = 0, at = [74, -14], pts = [[0, at]], mark = {};
-    function arc(x, y, up, d) {   // thrown or dropped: rises `up` above its start, then falls
-      var a = at, peak = Math.min(a[1], y) - up, r1 = Math.sqrt(a[1] - peak), r2 = Math.sqrt(y - peak), k = r1 + r2;
-      for (var s = 1; s <= 12; s++) { var q = s / 12, v = q * k - r1; pts.push([t + d * q, [a[0] + (x - a[0]) * q, peak + v * v]]); }
-      t += d; at = [x, y];
-    }
-    function roll(list, d) { list.forEach(function (p) { t += d / list.length; pts.push([t, p]); at = p; }); }
-    arc(74, 81, 0, 620); mark.land = t;
-    roll([[92, 82], [110, 81], [130, 86], [152, 95], [174, 106], [192, 114]], 900); mark.off = t;
-    arc(246, 161, 10, 480); mark.dial = t;
-    mark.bar = [];
-    [[168, 248, 26, 620], [128, 272, 22, 480], [88, 296, 22, 480], [48, 320, 22, 480]].forEach(function (b) { arc(b[0], b[1], b[2], b[3]); mark.bar.push(t); });
-    arc(140, 383, 34, 700); mark.um = t;
-    roll([[158, 384], [176, 390], [192, 402], [206, 420], [212, 436]], 560);
-    arc(250, 488, 4, 460); mark.barrel = t;
-    roll([[250, 493], [234, 487], [214, 490], [194, 486], [174, 490], [154, 487], [138, 489]], 1900); mark.shore = t;
-    arc(46, 562, 22, 640);
-    roll([[72, 568], [98, 582], [122, 600], [146, 614], [168, 621], [192, 622], [230, 625], [268, 630]], 1300);
-    arc(312, 670, 10, 420); mark.stack = t;
-    arc(158, 698, 46, 760); mark.home = t;
-    var T = t + 1900;
-    pts.push([T - 500, at]); 
-    function play(node, frames) {   // frames: [ms, style], repeated with the ball
-      var a = node.animate(frames.map(function (f) { var o = { offset: Math.min(1, f[0] / T) }; for (var k in f[1]) o[k] = f[1][k]; return o; }), { duration: T, iterations: Infinity });
-      a.pause();
-      courseRun.anims.push(a);
-    }
-    function R(node, x, y) { node.style.transformBox = 'view-box'; node.style.transformOrigin = x + 'px ' + y + 'px'; }
-    function tr(s) { return { transform: s }; }
-    var last = pts[pts.length - 1][1];
-    play(ball, pts.map(function (p) { return [p[0], { transform: 'translate(' + p[1][0].toFixed(1) + 'px,' + p[1][1].toFixed(1) + 'px)', opacity: 1 }]; })
-      .concat([[T - 200, { transform: 'translate(' + last[0] + 'px,' + last[1] + 'px)', opacity: 0 }], [T, { transform: 'translate(' + last[0] + 'px,' + last[1] + 'px)', opacity: 0 }]]));
-    R(plank, 110, 96);
-    play(plank, [[0, tr('rotate(0deg)')], [mark.land, tr('rotate(0deg)')], [mark.land + 160, tr('rotate(-3deg)')], [mark.land + 330, tr('rotate(0deg)')], [mark.off, tr('rotate(16deg)')], [mark.off + 260, tr('rotate(-7deg)')], [mark.off + 520, tr('rotate(3deg)')], [mark.off + 760, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
-    R(needle, 270, 226);
-    play(needle, [[0, tr('rotate(-55deg)')], [mark.dial, tr('rotate(-55deg)')], [mark.dial + 320, tr('rotate(52deg)')], [mark.dial + 620, tr('rotate(34deg)')], [mark.dial + 900, tr('rotate(42deg)')], [T - 900, tr('rotate(42deg)')], [T, tr('rotate(-55deg)')]]);
-    bars.forEach(function (b, j) { var m = mark.bar[j]; R(b, BAR[j][0], 362); play(b, [[0, tr('scaleY(1)')], [m - 20, tr('scaleY(1)')], [m + 90, tr('scaleY(.88)')], [m + 260, tr('scaleY(1.05)')], [m + 420, tr('scaleY(1)')], [T, tr('scaleY(1)')]]); });
-    R(um, 150, 480);
-    play(um, [[0, tr('rotate(0deg)')], [mark.um, tr('rotate(0deg)')], [mark.um + 560, tr('rotate(9deg)')], [mark.um + 900, tr('rotate(-4deg)')], [mark.um + 1200, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
-    play(barrel, [[0, tr('translate(0,0)')], [mark.barrel, tr('translate(0,0)')], [mark.barrel + 270, tr('translate(0,5px)')], [mark.barrel + 1100, tr('translate(-62px,-1px)')], [mark.shore, tr('translate(-112px,1px)')], [mark.shore + 200, tr('translate(-112px,-3px)')], [T - 300, tr('translate(0,0)')], [T, tr('translate(0,0)')]]);
-    R(top, 316, 696);
-    play(top, [[0, tr('rotate(0deg)')], [mark.stack, tr('rotate(0deg)')], [mark.stack + 150, tr('rotate(9deg)')], [mark.stack + 380, tr('rotate(-6deg)')], [mark.stack + 600, tr('rotate(3deg)')], [mark.stack + 800, tr('rotate(0deg)')], [T, tr('rotate(0deg)')]]);
-    bits.forEach(function (b) { var in2 = tr('translate(' + b.dx + 'px,' + b.dy + 'px)'), o = tr('translate(0px,0px)'); play(b.n, [[0, o], [mark.home, o], [mark.home + 340, in2], [T - 400, in2], [T, o]]); });
-    R(hub, 158, 698);
-    play(hub, [[0, tr('scale(1)')], [mark.home, tr('scale(1)')], [mark.home + 160, tr('scale(1.35)')], [mark.home + 420, tr('scale(1)')], [T, tr('scale(1)')]]);
-    drops.forEach(function (d, j) {
-      var a = d.animate([{ transform: 'translateY(-6px)', opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: 'translateY(46px)', opacity: 0 }], { duration: 1500, delay: -j * 390, iterations: Infinity, easing: 'ease-in' });
-      a.pause(); courseRun.anims.push(a);
-    });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-      es.forEach(function (e) { courseRun.anims.forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); }); });
-    }).observe(svg);
-    else courseRun.anims.forEach(function (a) { a.play(); });
-  }
   function hubScroll() { if (!hubPath.raf) hubPath.raf = requestAnimationFrame(scrollHubPath); }
   var unitIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -5756,7 +5632,7 @@
         var disc = li.querySelector('.lc-disc'), txt = li.querySelector('.lc-txt');
         if (disc && disc.animate) disc.animate([{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }],
           { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-        if (txt && txt.animate) txt.animate([{ transform: 'translateX(-10px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        if (txt && txt.animate) txt.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
           { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
       }
     });
@@ -5784,12 +5660,12 @@
         btn.appendChild(disc);
         hubPath.discs.push(disc);
         var tx = el('span', 'lc-txt');
-        tx.appendChild(el('span', 'lc-k', 'Unit ' + n));
+        var uk = el('span', 'lc-k', 'Unit ' + n), chev = el('span', 'lc-chev');
+        chev.setAttribute('aria-hidden', 'true');
+        uk.appendChild(chev);
+        tx.appendChild(uk);
         tx.appendChild(el('span', 'lc-title', u.title));
         btn.appendChild(tx);
-        var chev = el('span', 'lc-chev');
-        chev.setAttribute('aria-hidden', 'true');
-        btn.appendChild(chev);
         li.appendChild(btn);
         var ls = el('ol', 'lc-lessons');
         ls.id = 'lc-u' + n;
@@ -7614,34 +7490,16 @@
     var key = l.live.key;
     var row = ((learn.engine || {}).rows || []).filter(function (r) { return r.id === key; })[0] || {};
     var name = row.title || driverName(key);
-    var box = el('div', 'drv-hub');
+    var box = el('div', 'drv-hub lesson');
     root.appendChild(box);
     var back = el('a', 'more hub-back learn-back', '← Learn');
     back.href = '#learn';
     box.appendChild(back);
-    var strip = courseStrip(l);
-    if (strip) box.appendChild(strip);
-
-    // 1. Header: icon and name, what it means, today's read.
-    var head = el('header', 'hub-head card drv-head gl-scope');
-    var idb = el('div', 'hh-id');
-    var top = el('div', 'hh-name');
-    var ic = el('span', 'drv-badge drv-badge-lg');
-    ic.appendChild(driverIcon(key));
-    top.appendChild(ic);
-    top.appendChild(el('h1', 'display', l.title || name));   // the course title, as Next lesson names it
-    idb.appendChild(top);
-    idb.appendChild(el('p', 'drv-means', l.lead));
-    head.appendChild(idb);
-    box.appendChild(head);
-
-    // 1b. How it works, the lesson itself, step by step (course, 2026-12-21:
-    // above today's read).
-    var how = hubSection('How it works', 'drv-how-sec');
-    var card = el('div', 'card learn-card gl-scope');
-    lessonSteps(card, l, 'h3');
-    how.appendChild(card);
-    box.appendChild(how);
+    // 1. The lesson, the same as any other; the driver's own icon in the stop.
+    box.appendChild(lessonHead(l, driverIcon(key)));
+    var card = el('div', 'learn-flow gl-scope');
+    lessonSteps(card, l, 'h2');
+    box.appendChild(card);
 
     // 1c. Today's read.
     if (row.read) {
@@ -7855,6 +7713,30 @@
     initStrips();
     setTimeout(updateStripNav, 0);
   }
+  /* The top of every lesson (Rami, 2026-12-21): the same round stop as the
+     path on the main page, then the title and lead down the middle. */
+  function lessonHead(l, icon) {
+    var unit = courseUnitOf(l.id), head = el('header', 'lesson-head gl-scope');
+    if (icon || unit) {
+      var disc = el('span', 'lc-disc lit');
+      disc.setAttribute('aria-hidden', 'true');
+      if (icon) disc.appendChild(icon);
+      else {
+        var ic = unitIcon(unit.n);
+        disc.appendChild(ic.svg);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+          es.forEach(function (e) { ic.loops.forEach(function (a) { if (e.isIntersecting) a.play(); else a.pause(); }); });
+        }).observe(disc);
+      }
+      head.appendChild(disc);
+    }
+    if (unit) head.appendChild(el('p', 'lc-k', 'Unit ' + unit.n + ' \u00b7 ' + unit.title));
+    head.appendChild(el('h1', 'view-title', l.title));
+    var strip = courseStrip(l);
+    if (strip) head.appendChild(strip);
+    head.appendChild(el('p', 'learn-lead', l.lead));
+    return head;
+  }
   function lessonSteps(box, l, hTag) {   // each section is one step of the scroll
     (l.sections || []).forEach(function (sx) {
       var sec = el('section', 'learn-sec ls-step');
@@ -7868,30 +7750,25 @@
      section as a step that rises in, then "Next lesson" in course order. */
   function renderLesson(root, l) {
     if (l.live && l.live.type === 'driver') { renderDriverHub(root, l); revealSteps(root); slideLessonIn(root); return; }
-    var unit = courseUnitOf(l.id);
+    var page = el('div', 'lesson');
+    root.appendChild(page);
     var back = el('a', 'more learn-back', '\u2190 Learn');
     back.href = '#learn';
-    root.appendChild(back);
-    var head = el('div', 'view-head');
-    var strip = courseStrip(l);
-    if (strip) root.appendChild(strip);
-    head.appendChild(el('p', 'kicker', (unit ? 'Unit ' + unit.n + ' \u00b7 ' + unit.title + ' \u00b7 ' : '') + (l.minutes || 3) + ' min read'));
-    head.appendChild(el('h1', 'view-title', l.title));
-    root.appendChild(head);
-    root.appendChild(el('p', 'learn-lead', l.lead));
+    page.appendChild(back);
+    page.appendChild(lessonHead(l));
     var card = el('div', 'learn-flow gl-scope');
     lessonSteps(card, l, 'h2');
     var live = lessonLive(l);
     if (live) { live.classList.add('ls-step'); card.appendChild(live); }
-    root.appendChild(card);
-    root.appendChild(nextLessonCard(l));
+    page.appendChild(card);
+    page.appendChild(nextLessonCard(l));
     var nav = el('div', 'lesson-nav');
     (l.see || []).forEach(function (x) {
       var a = el('a', 'chip', x.label);
       a.href = x.href;
       nav.appendChild(a);
     });
-    if (nav.childNodes.length) root.appendChild(nav);
+    if (nav.childNodes.length) page.appendChild(nav);
     revealSteps(root);
     slideLessonIn(root);
   }
