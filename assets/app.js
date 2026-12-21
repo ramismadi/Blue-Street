@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '177';
+  var ASSET_VERSION = '178';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -138,6 +138,8 @@
       rates.data = d;
       renderFx();
     }).catch(function () { /* not published yet */ });
+    // The calendar's plain names and lines (Claude; words.json → calendar).
+    wordsP.then(function (w) { cal.words = (w && w.calendar) || null; renderCalendar(); renderFx(); });
     fetchJSON('data/calendar.json').then(function (d) {
       cal.data = d;
       if (d.updated) setText('#cal-updated', fmtDateTime(d.updated, true));
@@ -1127,66 +1129,7 @@
       chip.title = s.city + ' ' + hours + ' — ' + status;
       chip.setAttribute('aria-label', s.city + ' session ' + status);
       box.appendChild(chip);
-      renderSessionClock(s, z, open, hours, status);
     });
-  }
-
-  /* Calendar: one analog clock per FX session, showing that city's local time
-     (Rami, 2026-10-19). Out of session = greyed out; in session = lit with a
-     warm light from the top down. Built once, hands updated on every tick. */
-  function renderSessionClock(s, z, open, hours, status) {
-    var box = $('#sess-clocks');
-    if (!box) return;
-    var NS = 'http://www.w3.org/2000/svg';
-    var fig = box.querySelector('[data-sess="' + s.code + '"]');
-    if (!fig) {
-      fig = el('figure', 'sclock');
-      fig.setAttribute('data-sess', s.code);
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.setAttribute('class', 'sclock-face');
-      svg.setAttribute('aria-hidden', 'true');
-      var mk = function (tag, attrs, cls) {
-        var n = document.createElementNS(NS, tag);
-        Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
-        if (cls) n.setAttribute('class', cls);
-        svg.appendChild(n);
-        return n;
-      };
-      var gid = 'glow-' + s.code;
-      var defs = document.createElementNS(NS, 'defs');
-      var lg = document.createElementNS(NS, 'linearGradient');
-      lg.setAttribute('id', gid); lg.setAttribute('x1', '0'); lg.setAttribute('y1', '0'); lg.setAttribute('x2', '0'); lg.setAttribute('y2', '1');
-      [['0', '#ffd48a', '0.95'], ['0.55', '#ffe6bd', '0.35'], ['1', '#fff4e0', '0']].forEach(function (st) {
-        var stop = document.createElementNS(NS, 'stop');
-        stop.setAttribute('offset', st[0]); stop.setAttribute('stop-color', st[1]); stop.setAttribute('stop-opacity', st[2]);
-        lg.appendChild(stop);
-      });
-      defs.appendChild(lg);
-      svg.appendChild(defs);
-      mk('circle', { cx: 50, cy: 50, r: 46 }, 'sc-dial');
-      mk('circle', { cx: 50, cy: 50, r: 46, fill: 'url(#' + gid + ')' }, 'sc-glow');
-      for (var k = 0; k < 12; k++) {
-        var a = k * Math.PI / 6, r1 = k % 3 ? 39 : 35;
-        mk('line', { x1: 50 + r1 * Math.sin(a), y1: 50 - r1 * Math.cos(a), x2: 50 + 42 * Math.sin(a), y2: 50 - 42 * Math.cos(a) }, k % 3 ? 'sc-tick' : 'sc-tick major');
-      }
-      mk('line', { x1: 50, y1: 50, x2: 50, y2: 27 }, 'sc-hour');
-      mk('line', { x1: 50, y1: 50, x2: 50, y2: 15 }, 'sc-min');
-      mk('circle', { cx: 50, cy: 50, r: 3.2 }, 'sc-pin');
-      fig.appendChild(svg);
-      var cap = el('figcaption');
-      cap.appendChild(el('span', 'sc-city', s.code));
-      cap.appendChild(el('span', 'sc-time mono'));
-      fig.appendChild(cap);
-      box.appendChild(fig);
-    }
-    var h = Math.floor(z.mins / 60), m = z.mins % 60;
-    fig.querySelector('.sc-hour').setAttribute('transform', 'rotate(' + ((h % 12) * 30 + m * 0.5) + ' 50 50)');
-    fig.querySelector('.sc-min').setAttribute('transform', 'rotate(' + (m * 6) + ' 50 50)');
-    fig.querySelector('.sc-time').textContent = pad2(h) + ':' + pad2(m);
-    fig.classList.toggle('open', !!open);
-    fig.title = s.city + ' · ' + hours + ' — ' + status;
-    fig.setAttribute('aria-label', s.city + ' ' + pad2(h) + ':' + pad2(m) + ', session ' + status);
   }
 
   /* ---------------- About & help (2026-12-12) ---------------- */
@@ -2082,8 +2025,8 @@
 
   /* ---------------- central banks ----------------
      data/banks.json. Rami, 2026-11-09: no page of its own any more — each
-     bank sits on its currency's page (bankSection), and the Calendar opens
-     with the upcoming decisions across every bank (renderBanks). */
+     bank sits on its currency's page (bankSection), and the Calendar closes
+     with the next decision of every bank (renderBanks). */
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
   function ymd(str) {               // "2026-10-27" -> local Date at midnight
@@ -2123,42 +2066,27 @@
     neutral: ['Neutral', 'mixed', 'is not pushing']
   };
 
+  /* The calendar's closing line: every bank's next decision, soonest first
+     (one line since 2026-12-21; it was a row of tiles). Tap = that currency. */
   function renderBanks(d) {
     var box = $('#cal-banks');
     if (!box) return;
     box.textContent = '';
     var banks = (d.banks || []).map(function (b) {
       var nm = b.next_meeting && b.next_meeting.start ? b.next_meeting : null;
-      return { b: b, nm: nm, days: nm ? daysUntil(nm) : null };
-    }).filter(function (o) { return o.days != null; })
-      .sort(function (x, y) { return x.days - y.days; });
+      return { b: b, day: nm && daysUntil(nm) != null ? ymd(nm.end || nm.start) : null };
+    }).filter(function (o) { return o.day; }).sort(function (x, y) { return x.day - y.day; });
     banks.forEach(function (o) {
-      var b = o.b, li = el('li');
-      var a = el('a', 'cb-tile card');
-      a.href = '#fx/' + b.ccy;
-      /* Badge on its own line up top; flag + bank name on the line below, so the
-         name keeps the full card width and never wraps mid-word (Rami, 2026-11-09). */
-      if (b.bias && BIAS[b.bias]) {
-        var BX = BIAS[b.bias], bp = el('span', 'mt-bias ' + BX[1]);
-        bp.appendChild(trendIcon(BX[1]));
-        bp.appendChild(document.createTextNode(BX[0]));
-        var bw = el('span', 'cb-badge');
-        bw.appendChild(bp);
-        a.appendChild(bw);
-      }
-      var top = el('span', 'cb-top');
-      top.appendChild(flagEl(b.ccy));
-      top.appendChild(el('b', null, b.short));
-      a.appendChild(top);
-      a.appendChild(el('span', 'cb-when', fmtMeeting(o.nm)));
-      a.appendChild(el('span', 'cb-in meta', inDays(o.days)));
+      var li = el('li'), a = el('a');
+      a.href = '#fx/' + o.b.ccy;
+      a.appendChild(flagEl(o.b.ccy));
+      a.appendChild(document.createTextNode((BANK_PLACE[o.b.ccy] || o.b.ccy) + ', ' + MONTHS[o.day.getMonth()] + ' ' + o.day.getDate()));
       li.appendChild(a);
       box.appendChild(li);
     });
     $('#cal-banks-row').hidden = !banks.length;
-    initStrips();
-    updateStripNav();
   }
+  var BANK_PLACE = { USD: 'US', EUR: 'Euro area', GBP: 'UK', JPY: 'Japan', CHF: 'Switzerland', CAD: 'Canada', AUD: 'Australia', NZD: 'New Zealand' };
 
   /* A currency's central bank, on its page (Rami, 2026-11-09): rate, stance,
      last move, next decision with a countdown, what markets expect, the
@@ -2585,24 +2513,20 @@
     data: null,
     banks: {},
     open: {},
-    prefs: { range: 'next', ccy: [], tz: 'local' },
+    words: null,   // words.json → calendar
+    week: 0,       // -1 last week, 0 this week, 1 next week; always opens on this week
+    day: '',       // the day picked in the strip
+    early: false,
+    prefs: { ccy: [], tz: 'local' },
     small: {},   // days whose smaller events are shown (this visit)
     event: '',
     timer: null
   };
 
-  function makePips(level) {
-    var p = el('span', 'pips pips-' + level);
-    for (var i = 0; i < 3; i++) p.appendChild(el('i'));
-    return p;
-  }
-
   function loadCalPrefs() {
     try {
       var p = JSON.parse(localStorage.getItem('bluestreet-cal') || 'null');
       if (p && typeof p === 'object') {
-        // Rami, 2026-11-09: two ranges only, Coming up and Past week.
-        cal.prefs.range = p.range === 'past' ? 'past' : 'next';
         if (Array.isArray(p.ccy)) cal.prefs.ccy = p.ccy;
         if (p.tz) cal.prefs.tz = p.tz;
       }
@@ -2700,14 +2624,30 @@
       sel.value = cal.prefs.tz;
       sel.addEventListener('change', function () { cal.prefs.tz = sel.value; saveCalPrefs(); renderCalendar(); });
     }
-    // Rami, 2026-11-09: few controls. Coming up / Past week, and the
-    // currencies tucked behind one button; smaller events per day on a tap.
-    var range = $('#cal-range');
+    var range = $('#cal-range'), strip = $('#cal-strip'), list = $('#cal-list');
+    /* Each tap redraws, so put the focus back on the button that was tapped. */
+    function pick(attr, v) {
+      renderCalendar();
+      var b = document.querySelector('#view-calendar [' + attr + '="' + v + '"]');
+      if (b) b.focus({ preventScroll: true });
+    }
     if (range) range.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-range]');
-      if (!b) return;
-      cal.prefs.range = b.getAttribute('data-range'); saveCalPrefs(); renderCalendar();
+      var b = e.target.closest('[data-week]');
+      if (b) { cal.week = +b.getAttribute('data-week'); cal.day = ''; pick('data-week', cal.week); }
     });
+    if (strip) strip.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-day]');
+      if (b) { var k = b.getAttribute('data-day'); cal.day = cal.day === k ? '' : k; pick('data-day', k); }
+    });
+    if (list) {
+      list.addEventListener('toggle', function (e) {   // stays open when the list redraws
+        var id = e.target.getAttribute && e.target.getAttribute('data-ev');
+        if (id) cal.open[id] = e.target.open;
+      }, true);
+      list.addEventListener('click', function (e) {
+        if (e.target.closest('[data-early]')) { cal.early = !cal.early; pick('data-early', ''); }
+      });
+    }
     var cbtn = $('#cal-ccy-btn'), cc = $('#cal-ccy');
     if (cbtn && cc) {
       cbtn.addEventListener('click', function () {
@@ -2744,43 +2684,27 @@
     if (!cal.timer) cal.timer = setInterval(tickCalendar, 1000);
   }
 
-  /* Coming up = today and the next six days; Past week = the seven days
-     before today plus today's released events. Currency filter applies. */
-  function filtered(now) {
-    var evs = (cal.data && cal.data.events) || [];
-    var todayKey = dayKeyOf(now);
-    var past = cal.prefs.range === 'past';
-    var lo = past ? keyAdd(todayKey, -7) : todayKey, hi = past ? todayKey : keyAdd(todayKey, 6);
-    return evs.filter(function (e) {
-      var k = evKey(e);
-      if (!k || k < lo || k > hi) return false;
-      if (past && k === todayKey && evUpcoming(e, now, todayKey)) return false;
-      if (cal.prefs.ccy.length && cal.prefs.ccy.indexOf(e.ccy) < 0) return false;
-      return true;
-    }).sort(function (a, b) { return past ? evSort(b) - evSort(a) : evSort(a) - evSort(b); });
-  }
-
   /* Plain figures: the lead number of a forecast or result, with m/m, y/y
      and q/q in words; the rest stays on the event's page. "+0.3% m/m (core
      +0.2%); no y/y published" → "+0.3% on the month". */
   function plainFig(v) {
     if (v == null || v === '') return '';
-    var t = String(v).split(/;|\s\(|\s\/\s|\s·\s|\s—\s/)[0].trim();
+    var t = String(v).split(/;|,\s|\s\(|\s\/\s|\s·\s|\s—\s/)[0].trim();
     t = t.replace(/\bm\/m\b/g, 'on the month').replace(/\by\/y\b/g, 'on the year').replace(/\bq\/q\b/g, 'on the quarter');
+    t = t.replace(/\s+(headline|ann\.)$/i, '');
     return t.length > 42 ? '' : t;
   }
-  var SP_WORD = { good: 'Beat', bad: 'Missed', inline: 'In line' };
 
   /* The red Now line: the clock, then how long until the next event
      (Rami, 2026-12-08). The clock and countdown tick in tickCalendar. */
-  function nowLine(now, evs) {
+  function nowLine(now) {
     var nl = el('div', 'now-line');
     var pill = el('span', 'now-pill');
     pill.appendChild(el('b', 'now-clock', 'Now · ' + fmtClock(now)));
     var next = null;
-    evs.forEach(function (e) {
+    calEvents(dayKeyOf(now), '9999').forEach(function (e) {
       var w = evWhen(e);
-      if (w && w.getTime() > now.getTime() && !e.time_tbd && (!next || w < evWhen(next))) next = e;
+      if (w && e.impact !== 'low' && w.getTime() > now.getTime() && !e.time_tbd && (!next || w < evWhen(next))) next = e;
     });
     if (next) {
       var w = evWhen(next);
@@ -2788,116 +2712,259 @@
       var cd = el('b', 'now-cd', countdown(w - now));
       cd.setAttribute('data-ts', w.getTime());
       pill.appendChild(cd);
-      pill.appendChild(document.createTextNode(' · ' + next.ccy + ' ' + next.title));
+      pill.appendChild(document.createTextNode(' · ' + evName(next)));
     }
     nl.appendChild(pill);
     return nl;
   }
 
+  /* ---- The week view (Rami, 2026-12-21). One week at a time: a sentence on
+     what matters, a day strip, then the events grouped by time. The plain
+     names and lines are Claude's (words.json → calendar); the times and
+     figures stay Hercules'. An event with no plain words yet still shows,
+     with a tidied title and its lead figures. ---- */
+  function evWords(e) { return (cal.words && cal.words.events && cal.words.events[e.id]) || {}; }
+  function evName(e) {
+    return evWords(e).name || String(e.title || '').replace(/\s+(?:[mqy]\/[mqy](?:\s+ann\.)?|SAAR)(?=\s|$)/gi, '').replace(/^FOMC Member /, 'Fed official ');
+  }
+  function evResult(e) {   // a speech has no figure, and its desk notes never show
+    var x = evWords(e), f = plainFig(e.actual);
+    if (x.result != null) return x.result;
+    if (!/^[^a-z]{0,4}\d/i.test(f)) return '';
+    var fc = plainFig(e.forecast);
+    return f + (fc && surprise(e) && surprise(e) !== 'inline' ? ', expected ' + fc : '');
+  }
+  function evExpected(e) {
+    var x = evWords(e), f = plainFig(e.forecast), p = plainFig(e.previous);
+    if (x.expected) return x.expected;
+    return f ? 'Expected ' + f + (p ? ', last ' + p : '') : p ? 'Last ' + p : '';
+  }
+  /* How it came out, in words that fit the kind of event: inflation is hotter
+     or cooler, never "missed"; a rate decision is expected or a surprise.
+     Returns [words, 'good' | 'bad' | 'inline'] — good for the currency = green. */
+  var TONE = { up: 'good', down: 'bad', flat: 'inline' };
+  function evTag(e) {
+    var x = evWords(e), sp = surprise(e);
+    if (x.tag) return [x.tag, TONE[x.tone] || 'inline'];
+    if (!sp) return null;
+    if (sp === 'inline') return ['As expected', sp];
+    if (e.category === 'central-bank') return ['Surprise', sp];
+    // No colour until the edition says what it meant: hot inflation can cut both ways.
+    if (e.category === 'inflation') return [(sp === 'good') === (e.better === 'higher') ? 'Hotter than expected' : 'Cooler than expected', 'inline'];
+    return [sp === 'good' ? 'Better than expected' : 'Weaker than expected', sp];
+  }
+  /* { text, up, down }: what it meant once it's out, why it matters before. */
+  function evPlain(e, out) {
+    var x = evWords(e), ok = function (t, n) { return t && plainText(t, n) ? t : ''; };
+    if (out) return { text: x.meaning || ok(e.outcome, 500) || x.why || ok(e.why, 400), meant: !!(x.meaning || ok(e.outcome, 500)), up: '', down: '' };
+    return { text: x.why || ok(e.why, 400), meant: false, up: x.up || ok(e.if_beat, 400), down: x.down || ok(e.if_miss, 400) };
+  }
+
+  /* Weeks run Sunday to Saturday, because the FX week opens on Sunday evening
+     in the US. On a Saturday the page already shows the week ahead. */
+  function calWeek(todayKey, off) {
+    var dow = keyDow(todayKey);
+    return keyAdd(todayKey, (dow === 6 ? 1 : -dow) + 7 * off);
+  }
+  function calEvents(from, to) {
+    return ((cal.data && cal.data.events) || []).filter(function (e) {
+      var k = evKey(e);
+      return k && k >= from && k <= to && (!cal.prefs.ccy.length || cal.prefs.ccy.indexOf(e.ccy) >= 0);
+    }).sort(function (a, b) { return evSort(a) - evSort(b); });
+  }
+
   function renderCalendar() {
     if (!cal.data) return;
-    var now = new Date();
-    var todayKey = dayKeyOf(now);
+    var now = new Date(), todayKey = dayKeyOf(now);
+    if (cal.dayKey && cal.dayKey !== todayKey) cal.day = '';
     cal.dayKey = todayKey;
+    var weekend = keyDow(todayKey) === 0 || keyDow(todayKey) === 6;
+    var nextFrom = calWeek(todayKey, 1);
+    var hasNext = (cal.data.events || []).some(function (e) { var k = evKey(e); return k >= nextFrom && k <= keyAdd(nextFrom, 6); });
+    if (cal.week > 0 && !hasNext) cal.week = 0;
 
-    Array.prototype.forEach.call(document.querySelectorAll('#cal-range [data-range]'), function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-range') === cal.prefs.range ? 'true' : 'false');
+    var range = $('#cal-range');
+    var weeks = [[-1, 'Last week'], [0, weekend ? 'Week ahead' : 'This week']];
+    if (hasNext) weeks.push([1, weekend ? 'After that' : 'Next week']);
+    range.textContent = '';
+    weeks.forEach(function (x) {
+      var b = el('button', 'seg', x[1]);
+      b.type = 'button';
+      b.setAttribute('data-week', x[0]);
+      b.setAttribute('aria-pressed', x[0] === cal.week ? 'true' : 'false');
+      range.appendChild(b);
     });
     Array.prototype.forEach.call(document.querySelectorAll('#cal-ccy [data-ccy]'), function (b) {
       var c = b.getAttribute('data-ccy');
       var on = c === 'ALL' ? !cal.prefs.ccy.length : cal.prefs.ccy.indexOf(c) >= 0;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var cbtn = $('#cal-ccy-btn');
-    if (cbtn) {
-      var n = cal.prefs.ccy.length;
-      cbtn.textContent = n ? (n === 1 ? cal.prefs.ccy[0] : n + ' currencies') : 'All currencies';
-      cbtn.classList.toggle('on', !!n);
-    }
+    var cbtn = $('#cal-ccy-btn'), n = cal.prefs.ccy.length;
+    cbtn.textContent = n ? (n === 1 ? cal.prefs.ccy[0] : n + ' currencies') : 'All currencies';
+    cbtn.classList.toggle('on', !!n);
     var sel = $('#cal-tz');
     if (sel && sel.options.length) sel.options[0].textContent = 'Local time (' + (tzAbbr() || 'device') + ')';
-
-    renderUpNext(now);
     if (cal.event) renderEvent();
+
+    var from = calWeek(todayKey, cal.week), evs = calEvents(from, keyAdd(from, 6)), byDay = {};
+    evs.forEach(function (e) { var k = evKey(e); (byDay[k] = byDay[k] || []).push(e); });
+    var days = [];
+    for (var i = 0; i < 7; i++) {   // Monday to Friday always; a weekend day only when it has something
+      var dk = keyAdd(from, i);
+      if ((i > 0 && i < 6) || byDay[dk]) days.push(dk);
+    }
+    if (cal.day && days.indexOf(cal.day) < 0) cal.day = '';
+
+    var say = $('#cal-say'), W = cal.words || {}, line = W.weeks && W.weeks[keyAdd(from, 1)];
+    say.textContent = line || '';
+    say.hidden = !line;
+
+    var strip = $('#cal-strip');
+    strip.textContent = '';
+    strip.style.setProperty('--n', days.length);
+    days.forEach(function (k) {
+      var d = new Date(k + 'T12:00:00Z'), all = (byDay[k] || []).filter(function (e) { return e.impact !== 'low'; });
+      var big = all.filter(function (e) { return e.impact === 'high'; }).length;
+      var b = el('button', 'cw-day' + (k === todayKey ? ' today' : '') + (k < todayKey ? ' past' : ''));
+      b.type = 'button';
+      b.setAttribute('data-day', k);
+      b.setAttribute('aria-pressed', cal.day === k ? 'true' : 'false');
+      b.setAttribute('aria-label', d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }) +
+        (k === todayKey ? ', today' : '') + ', ' + (all.length ? all.length + (all.length === 1 ? ' event' : ' events') + (big ? ', ' + big + ' major' : '') : 'no main events'));
+      b.appendChild(el('span', null, d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })));
+      b.appendChild(el('strong', null, String(d.getUTCDate())));
+      var dots = el('span', 'cw-dots');
+      for (var j = 0; j < Math.min(5, all.length); j++) dots.appendChild(el('i', j < big ? 'big' : null));
+      b.appendChild(dots);
+      strip.appendChild(b);
+    });
 
     var list = $('#cal-list');
     list.textContent = '';
-    var evs = filtered(now);
-    if (!evs.length) {
-      var empty = el('div', 'card cal-empty');
-      empty.appendChild(el('p', null, cal.prefs.ccy.length ? 'Nothing for these currencies in this window.' : 'Nothing scheduled in this window.'));
-      list.appendChild(empty);
-      return;
+    var show = cal.day ? [cal.day] : days;
+    if (!cal.day && cal.week === 0) {   // this week opens at today; earlier days wait behind a tap
+      var early = days.filter(function (k) { return k < todayKey && byDay[k]; });
+      show = days.filter(function (k) { return k >= todayKey; });
+      if (early.length) {
+        var eb = el('button', 'cr-small cal-early', cal.early ? 'Hide earlier this week' : 'Show earlier this week');
+        eb.type = 'button';
+        eb.setAttribute('data-early', '');
+        list.appendChild(eb);
+        if (cal.early) show = early.concat(show);
+      }
     }
-    // Group by day; smaller (low-impact) events fold behind a link per day.
-    var days = [], byDay = {};
-    evs.forEach(function (e) {
-      var k = evKey(e);
-      if (!byDay[k]) { byDay[k] = []; days.push(k); }
-      byDay[k].push(e);
-    });
-    days.forEach(function (k) {
-      var all = byDay[k];
-      var big = all.filter(function (e) { return e.impact !== 'low'; });
-      var small = all.length - big.length;
-      var shown = cal.small[k] ? all : big;
-      var group = el('section', 'cal-day card' + (k === todayKey ? ' today' : '') + (k < todayKey ? ' past' : ''));
-      group.appendChild(el('h3', 'cal-day-head', keyLabel(k, todayKey)));
-      var nowDrawn = cal.prefs.range === 'past';
-      if (!shown.length) group.appendChild(el('p', 'meta cr-none', 'No major events.'));
-      shown.forEach(function (e) {
-        if (k === todayKey && !nowDrawn && evUpcoming(e, now, todayKey) && evWhen(e)) {
-          group.appendChild(nowLine(now, evs));
-          nowDrawn = true;
-        }
-        group.appendChild(eventRow(e, now, todayKey));
-      });
-      if (k === todayKey && !nowDrawn && shown.length) {
-        group.appendChild(nowLine(now, evs));
-      }
-      if (small) {
-        var more = el('button', 'cr-small', cal.small[k] ? 'Hide smaller events' : 'Show ' + small + ' smaller event' + (small === 1 ? '' : 's'));
-        more.type = 'button';
-        more.setAttribute('data-small', k);
-        group.appendChild(more);
-      }
-      list.appendChild(group);
-    });
+    if (!cal.day && (n || !evs.length)) show = show.filter(function (k) { return byDay[k]; });
+    if (!show.length) {
+      var empty = el('div', 'card cal-empty');
+      empty.appendChild(el('p', null, n ? 'Nothing for ' + (n === 1 ? 'this currency' : 'these currencies') + ' in this window.' : evs.length ? 'Nothing more scheduled this week.' : 'Nothing on the calendar for this week yet.'));
+      list.appendChild(empty);
+    }
+    show.forEach(function (k) { list.appendChild(calDay(k, byDay[k] || [], now, todayKey)); });
   }
 
-  /* One event row (Rami, 2026-11-09): time, flag, the event, and one plain
-     line — what's expected, or once it's out, Beat / Missed / In line with
-     the actual. A tap opens the event's own page. */
-  function eventRow(e, now, todayKey) {
-    var w = evWhen(e), up = evUpcoming(e, now, todayKey), sp = surprise(e);
-    var a = el('a', 'cr imp-' + e.impact + (up ? '' : ' past'));
-    a.href = '#event/' + encodeURIComponent(e.id);
-    a.appendChild(el('span', 'cr-time mono', w && !e.time_tbd ? fmtClock(w) : 'TBD'));
-    var tag = el('span', 'cr-tag');
-    if (FLAG_FILE[e.ccy]) tag.appendChild(flagEl(e.ccy));
-    tag.appendChild(el('span', 'mono', e.ccy));
-    var pips = makePips(e.impact);
-    pips.title = e.impact.charAt(0).toUpperCase() + e.impact.slice(1) + ' impact';
-    tag.appendChild(pips);
-    a.appendChild(tag);
-    var body = el('span', 'cr-body');
-    body.appendChild(el('span', 'cr-name', e.title));
-    var line = el('span', 'cr-line');
-    var act = plainFig(e.actual), fc = plainFig(e.forecast);
-    if (!up && act) {
-      if (sp) line.appendChild(el('span', 'cr-sp sp-' + sp, SP_WORD[sp]));
-      line.appendChild(document.createTextNode(act + (fc && sp ? ' vs ' + fc + ' expected' : '')));
-    } else if (fc) {
-      line.appendChild(document.createTextNode('Expected ' + fc));
+  function calDay(k, all, now, todayKey) {
+    var group = el('section', 'cal-day card' + (k === todayKey ? ' today' : ''));
+    group.appendChild(el('h2', 'cal-day-head', keyLabel(k, todayKey)));
+    var big = all.filter(function (e) { return e.impact !== 'low'; }), small = all.length - big.length;
+    var shown = cal.small[k] ? all : big, note = cal.words && cal.words.days && cal.words.days[k];
+    if (note) group.appendChild(el('p', 'cr-none', note));
+    else if (!shown.length) group.appendChild(el('p', 'cr-none', small ? 'Nothing major.' : 'Nothing scheduled.'));
+    var nowDrawn = k !== todayKey, slot = null, slotKey = '';
+    shown.forEach(function (e) {
+      var w = evWhen(e), t = w && !e.time_tbd ? fmtClock(w) : 'Time to come';
+      if (!nowDrawn && w && evUpcoming(e, now, todayKey)) {
+        group.appendChild(nowLine(now));
+        nowDrawn = true; slotKey = '';
+      }
+      if (t !== slotKey) {
+        var row = el('div', 'cg');
+        row.appendChild(el('span', 'cg-time', t));
+        slot = el('div', 'cg-evs');
+        row.appendChild(slot);
+        group.appendChild(row);
+        slotKey = t;
+      }
+      slot.appendChild(calEvent(e, evUpcoming(e, now, todayKey)));
+    });
+    if (!nowDrawn) group.appendChild(nowLine(now));
+    if (small) {
+      var more = el('button', 'cr-small', cal.small[k] ? 'Hide smaller events' : 'Show ' + small + ' smaller event' + (small === 1 ? '' : 's'));
+      more.type = 'button';
+      more.setAttribute('data-small', k);
+      group.appendChild(more);
     }
-    if (line.childNodes.length) body.appendChild(line);
-    a.appendChild(body);
-    if (up && w) {
-      var cd = el('span', 'cr-cd mono', countdown(w - now));
-      cd.setAttribute('data-ts', w.getTime());
-      a.appendChild(cd);
-    } else a.appendChild(el('span', 'cr-cd'));
-    return a;
+    return group;
+  }
+
+  /* The "tends to help / weigh on" pair, on the list and on the event's page. */
+  function evForks(p) {
+    if (!p.up && !p.down) return null;
+    var box = el('div', 'ce-forks');
+    [[p.up, 'bull'], [p.down, 'bear']].forEach(function (r) {
+      if (!r[0]) return;
+      var f = el('p', 'ce-fork ' + r[1]);
+      f.appendChild(trendIcon(r[1]));
+      f.appendChild(el('span', null, r[0]));
+      box.appendChild(f);
+    });
+    return box;
+  }
+  function evButtons(e, full) {
+    var links = el('div', 'ev-links');
+    if (CCYS.indexOf(e.ccy) >= 0) {
+      var cl = el('a', full ? 'btn ghost' : 'more', 'The ' + e.ccy + ' page →');
+      cl.href = '#fx/' + e.ccy;
+      links.appendChild(cl);
+    }
+    if (evUpcoming(e, new Date(), dayKeyOf(new Date()))) {
+      var add = el('button', full ? 'btn ghost' : 'ce-btn', 'Add to my calendar');
+      add.type = 'button';
+      add.setAttribute('data-ics', e.id);
+      links.appendChild(add);
+    }
+    return links;
+  }
+
+  /* One event. Its line says what's expected, or how it came out; a tap opens
+     the rest in place. The week's major events show their reason right away. */
+  function calEvent(e, up) {
+    var major = e.impact === 'high', p = evPlain(e, !up), tag = up ? null : evTag(e);
+    var d = el('details', 'ce' + (major ? ' major' : '') + (up ? '' : ' past'));
+    d.setAttribute('data-ev', e.id);
+    if (cal.open[e.id]) d.open = true;
+    var s = el('summary');
+    var cc = el('span', 'ce-ccy');
+    if (FLAG_FILE[e.ccy]) cc.appendChild(flagEl(e.ccy));
+    cc.appendChild(el('span', 'mono', e.ccy));
+    s.appendChild(cc);
+    var body = el('span', 'ce-body');
+    var nm = el('span', 'ce-name', evName(e));
+    if (major) nm.appendChild(el('span', 'sr-only', ', major event'));
+    body.appendChild(nm);
+    var figs = up ? evExpected(e) : evResult(e);
+    if (figs || tag) {
+      var ln = el('span', 'ce-line');
+      if (tag) ln.appendChild(el('span', 'cr-sp sp-' + tag[1], tag[0]));
+      if (figs) ln.appendChild(el('span', null, figs));
+      body.appendChild(ln);
+    }
+    if (major && p.text) body.appendChild(el('span', 'ce-why', p.text));
+    s.appendChild(body);
+    s.appendChild(el('span', 'ce-chev'));
+    d.appendChild(s);
+    var more = el('div', 'ce-more');
+    if (!major && p.text) more.appendChild(el('p', null, p.text));
+    var forks = evForks(p);
+    if (forks) more.appendChild(forks);
+    var links = evButtons(e, false);
+    if ((e.sources || []).length) {
+      var a = el('a', 'more', 'Sources →');
+      a.href = '#event/' + encodeURIComponent(e.id);
+      links.appendChild(a);
+    }
+    more.appendChild(links);
+    d.appendChild(more);
+    return d;
   }
 
   /* An event's own page (#event/<id>; Rami, 2026-11-09). Plain words only:
@@ -2921,15 +2988,15 @@
       box.appendChild(gone);
       return;
     }
-    document.title = e.title + ' — Blue Street';
-    var now = new Date(), todayKey = dayKeyOf(now), w = evWhen(e), up = evUpcoming(e, now, todayKey), sp = surprise(e);
+    document.title = evName(e) + ' — Blue Street';
+    var now = new Date(), todayKey = dayKeyOf(now), w = evWhen(e), up = evUpcoming(e, now, todayKey), tag = up ? null : evTag(e), p = evPlain(e, !up);
     var c = el('article', 'card evp gl-scope');
     var k = evKey(e);
     c.appendChild(el('p', 'kicker', keyLabel(k, todayKey) + (w && !e.time_tbd ? ' · ' + fmtClock(w) + ' ' + tzAbbr(w) : '') +
-      ' · ' + e.impact.charAt(0).toUpperCase() + e.impact.slice(1) + ' impact'));
+      ' · ' + (e.impact === 'high' ? 'Major event' : e.impact === 'low' ? 'Smaller event' : 'Event')));
     var h = el('h1', 'display evp-title');
     if (FLAG_FILE[e.ccy]) h.appendChild(flagEl(e.ccy));
-    h.appendChild(document.createTextNode(' ' + e.title));
+    h.appendChild(document.createTextNode(' ' + evName(e)));
     c.appendChild(h);
 
     var facts = el('div', 'hb-facts');
@@ -2946,45 +3013,26 @@
       cd.setAttribute('data-ts', w.getTime());
       fact('Starts in', cd);
     }
-    var act = plainFig(e.actual), fc = plainFig(e.forecast), pv = plainFig(e.previous);
-    if (!up && act) fact('Result', act, sp ? SP_WORD[sp] + (sp === 'inline' ? '' : sp === 'good' ? ', good for the ' + e.ccy : ', bad for the ' + e.ccy) : '');
-    fact('Expected', fc);
-    fact('Last time', pv);
-    if (facts.childNodes.length) c.appendChild(facts);
-
-    if (e.outcome && !up && plainText(e.outcome, 500)) {
-      var oc = el('section', 'narr');
-      oc.appendChild(el('h2', 'narr-lbl', 'What it meant'));
-      oc.appendChild(el('p', 'narr-p', e.outcome));
-      c.appendChild(oc);
+    if (up) {
+      var ex = evWords(e).expected;
+      if (ex) fact('What is expected', ex);
+      else { fact('Expected', plainFig(e.forecast)); fact('Last time', plainFig(e.previous)); }
+    } else {
+      fact('Result', evResult(e) || (tag && tag[0]), evResult(e) && tag ? tag[0] : '');
+      if (!evWords(e).result) fact('Expected', plainFig(e.forecast));
+      fact('Time before', plainFig(e.previous));
     }
-    if (e.why && plainText(e.why, 400)) {
+    if (facts.childNodes.length) c.appendChild(facts);
+    if (p.text) {
       var wy = el('section', 'narr');
-      wy.appendChild(el('h2', 'narr-lbl', 'Why it matters'));
-      wy.appendChild(el('p', 'narr-p', e.why));
+      wy.appendChild(el('h2', 'narr-lbl', p.meant ? 'What it meant' : 'Why it matters'));
+      wy.appendChild(el('p', 'narr-p', p.text));
       c.appendChild(wy);
     }
-    if (up || !e.outcome) {
-      var cb = e.category === 'central-bank';
-      [[e.if_beat, cb ? 'If it’s more hawkish than expected' : 'If it beats', 'sc-bull'],
-       [e.if_miss, cb ? 'If it’s more dovish than expected' : 'If it misses', 'sc-bear']].forEach(function (r) {
-        if (!r[0] || !plainText(r[0], 400)) return;
-        var b = el('section', 'evp-if ' + r[2]);
-        b.appendChild(el('h2', 'narr-lbl', r[1]));
-        b.appendChild(el('p', 'narr-p', r[0]));
-        c.appendChild(b);
-      });
-    }
-    var links = el('div', 'ev-links evp-links');
-    if (CCYS.indexOf(e.ccy) >= 0) {
-      var cl = el('a', 'btn ghost', 'The ' + e.ccy + ' page →');
-      cl.href = '#fx/' + e.ccy;
-      links.appendChild(cl);
-    }
-    var add = el('button', 'btn ghost', 'Add to my calendar');
-    add.type = 'button';
-    add.setAttribute('data-ics', e.id);
-    links.appendChild(add);
+    var forks = evForks(p);
+    if (forks) c.appendChild(forks);
+    var links = evButtons(e, true);
+    links.classList.add('evp-links');
     c.appendChild(links);
     var srcN = (e.sources || []).length;
     if (srcN) {
@@ -2993,35 +3041,6 @@
       c.appendChild(sd);
     }
     box.appendChild(c);
-  }
-
-  /* "Up next": the next high-impact event, with a live countdown. */
-  function renderUpNext(now) {
-    var box = $('#cal-next');
-    if (!box || !cal.data) return;
-    var todayKey = dayKeyOf(now);
-    var evs = (cal.data.events || []).filter(function (e) {
-      return e.impact === 'high' && evWhen(e) && evUpcoming(e, now, todayKey);
-    }).sort(function (a, b) { return evSort(a) - evSort(b); });
-    var e = evs[0];
-    if (!e) { box.hidden = true; return; }
-    var w = evWhen(e);
-    box.textContent = '';
-    var left = el('div', 'cn-main');
-    left.appendChild(el('span', 'kicker', 'Up next · high impact'));
-    var h = el('p', 'cn-title');
-    h.appendChild(el('span', 'ev-ccy mono', e.ccy));
-    h.appendChild(document.createTextNode(' ' + e.title));
-    left.appendChild(h);
-    var k = dayKeyOf(w);
-    left.appendChild(el('p', 'meta', keyLabel(k, todayKey) + ' · ' + fmtClock(w) + ' ' + tzAbbr() +
-      (plainFig(e.forecast) ? ' · expected ' + plainFig(e.forecast) : '') +
-      (plainFig(e.previous) ? ' · last time ' + plainFig(e.previous) : '')));
-    box.appendChild(left);
-    var cd = el('div', 'cn-count mono', countdown(w - now));
-    cd.setAttribute('data-ts', w.getTime());
-    box.appendChild(cd);
-    box.hidden = false;
   }
 
   /* Live countdowns; full re-render when an event crosses "now". */
@@ -3972,7 +3991,7 @@
       var w = evWhen(ev);
       var cd = el('span', 'mt-val mono', w ? countdown(w - Date.now()) : 'Date to come');
       if (w) cd.setAttribute('data-ts', w.getTime());
-      var t = metricTile('Next big event', '', ev.title + (w ? ' · ' + w.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''), '#calendar');
+      var t = metricTile('Next big event', '', evName(ev) + (w ? ' · ' + w.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''), '#calendar');
       var tv = t.querySelector('.mt-val');
       tv.parentNode.replaceChild(cd, tv);
       mol.appendChild(t);
@@ -7548,7 +7567,7 @@
       var ev = evs[0], ew = evWhen(ev);
       var cd = el('span', 'mt-val mono', ew ? countdown(ew - Date.now()) : 'Date to come');
       if (ew) cd.setAttribute('data-ts', ew.getTime());
-      var et = metricTile('Next big event', '', ev.title + (ev.ccy ? ' (' + ev.ccy + ')' : '') +
+      var et = metricTile('Next big event', '', evName(ev) + (ev.ccy ? ' (' + ev.ccy + ')' : '') +
         (ew ? ' · ' + ew.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''), '#calendar');
       var tv = et.querySelector('.mt-val');
       tv.parentNode.replaceChild(cd, tv);
