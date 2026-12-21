@@ -13,6 +13,12 @@
    Method (matches the public method forexfundamentals.com publishes, so the
    numbers are comparable; extended with real money + commodities):
      flip       = (long − short) / open interest × 100
+     weekly     = one row per week. Since 2026-12-16 the CFTC publishes twice
+                  a week (Monday data out Wednesday, Wednesday data out
+                  Friday). weekly() keeps the newest report and steps back
+                  7 days at a time, taking the report nearest each step, so
+                  "1 week", "4 weeks", "12 weeks" and the 26-week chart stay
+                  real weeks and every week counts once in the history.
      percentile = mid-rank of the current flip vs every weekly flip since
                   2015-01-06 (inclusive of the current week)
      z-scores   = current flip vs the full history, last 520 and last 52 weeks
@@ -84,6 +90,31 @@
   }
   function side(z) {
     return /bullish/.test(z) ? 1 : /bearish/.test(z) ? -1 : 0;
+  }
+
+  /* rows: CFTC rows oldest → newest, each with report_date_as_yyyy_mm_dd.
+     Returns one row per week, oldest → newest: the newest report, then the
+     report nearest each date 7, 14, 21… days earlier (within 3 days, ties
+     go to the earlier one). Before 2026-12-16 every report was a Tuesday,
+     so the old history comes out unchanged. A week with no report is
+     skipped, as before. */
+  var DAY = 864e5;
+  function dayNum(r) { return Date.parse(r.report_date_as_yyyy_mm_dd.slice(0, 10) + 'T00:00:00Z') / DAY; }
+  function weekly(rows) {
+    if (!rows.length) return [];
+    var days = rows.map(dayNum), out = [rows[rows.length - 1]];
+    var i = rows.length - 1, target = days[i];
+    while (i > 0) {
+      target -= 7;
+      if (target + 3 < days[0]) break;
+      var best = -1;
+      for (var j = i - 1; j >= 0 && days[j] >= target - 3; j--) {
+        if (days[j] > target + 3) continue;
+        if (best < 0 || Math.abs(days[j] - target) <= Math.abs(days[best] - target)) best = j;
+      }
+      if (best >= 0) { out.push(rows[best]); i = best; } // else: no report that week
+    }
+    return out.reverse();
   }
 
   /* weeks: [{d, l, s, oi}] oldest → newest */
@@ -189,9 +220,9 @@
       var tff = res[0], dis = res[1];
       var reportDate = null;
       var markets = MARKETS.map(function (def) {
-        var rows = (def.kind === 'fx' ? tff : dis).filter(function (r) {
+        var rows = weekly((def.kind === 'fx' ? tff : dis).filter(function (r) {
           return r.cftc_contract_market_code === def.code && +r.open_interest_all > 0;
-        });
+        }));
         if (!rows.length) return null;
         var hfW = rows.map(function (r) {
           return def.kind === 'fx'
@@ -242,14 +273,18 @@
     });
   }
 
-  /* Tuesday positions are published the following Friday 3:30 PM ET, so the
-     next report is due ~10 days after report_date. True once a newer report
-     should exist (with a few hours' grace for publication). */
+  /* When the next report is out (3:30 PM ET), counted from report_date:
+     Monday data → next is Wednesday data, out that Friday (+4 days);
+     Wednesday data → next is Monday data, out that Wednesday (+7 days);
+     older Tuesday data → next Tuesday's, out that Friday (+10 days).
+     True once a newer report should exist (with a few hours' grace). */
   function isStale(reportDate, now) {
     if (!reportDate) return true;
-    var due = new Date(reportDate + 'T00:00:00Z').getTime() + (10 * 24 + 22) * 3600 * 1000; // Fri ~22:00 UTC
+    var t = new Date(reportDate + 'T00:00:00Z'), dow = t.getUTCDay();
+    var days = dow === 1 ? 4 : dow === 3 ? 7 : 10;
+    var due = t.getTime() + (days * 24 + 22) * 3600 * 1000; // ~22:00 UTC
     return (now || new Date()).getTime() > due + 6 * 3600 * 1000;
   }
 
-  root.BlueStreetCOT = { build: build, isStale: isStale, MARKETS: MARKETS, summarize: summarize, zone: zone, disagree: disagree };
+  root.BlueStreetCOT = { build: build, isStale: isStale, weekly: weekly, MARKETS: MARKETS, summarize: summarize, zone: zone, disagree: disagree };
 })(typeof window !== 'undefined' ? window : this);

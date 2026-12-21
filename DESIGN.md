@@ -683,16 +683,20 @@ update and unthreaded items after 36h.
 Keep the `Numbers:` / `Meaning:` / `FX:` prefixes on bullets — the FX line
 shows by default, the rest sits behind "Full detail".
 
-### `data/cot.json` — Positioning (Claude owns; weekly, automated)
+### `data/cot.json` — Positioning (Claude owns; twice a week, automated)
 Built by **`assets/cot.js`** (the one calculator; the site loads it too) from the
 CFTC's public Commitments of Traders API, by the GitHub Action
-`.github/workflows/cot.yml` → `node tools/cot-build.cjs`. Runs Fri 21:17 UTC
-(after the 3:30 PM ET release), with Sat and Mon catch-ups for holiday weeks;
+`.github/workflows/cot.yml` → `node tools/cot-build.cjs`. Runs Wed and Fri 21:17 UTC
+(after the 3:30 PM ET releases; the CFTC went twice weekly on 2026-12-16, Monday's
+positions out Wednesday, Wednesday's out Friday), with Thu, Sat and Mon catch-ups
+for holiday weeks. Figures stay week-based: `weekly()` keeps the newest report and
+the report nearest each 7-day step back, so 1-week, 4-week, 12-week, the 26-week
+chart and the rank since 2015 count real weeks, not reports;
 commits only when a newer report exists, and refuses to overwrite a good
 snapshot with a bad pull. **Nobody hand-edits this file** — change the
 calculator instead (pushing `assets/cot.js` re-runs the job).
 ```
-{"updated":"<ISO>","report_date":"2026-10-06",      // Tuesday the positions are as of
+{"updated":"<ISO>","report_date":"2026-10-06",      // day the positions are as of (Tuesday until 2026-12-08, then Monday or Wednesday)
  "method":"...","sources":[{"label","url"}],
  "markets":[{"id":"EUR","name":"Euro","ref":"the euro",
    "kind":"fx"|"commodity","report":"TFF"|"Disaggregated",

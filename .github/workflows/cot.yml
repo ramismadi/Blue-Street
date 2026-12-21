@@ -1,14 +1,18 @@
-# Blue Street — weekly COT positioning snapshot (owned by Claude; see DESIGN.md → data/cot.json).
-# The CFTC publishes Friday 3:30 PM New York with Tuesday's positions. Holiday
-# weeks slip to Monday, so the job also runs Saturday and Monday. It only
-# commits when a newer report exists.
+# Blue Street — COT positioning snapshot (owned by Claude; see DESIGN.md → data/cot.json).
+# Since 2026-12-16 the CFTC publishes twice a week at 3:30 PM New York:
+# Wednesday (Monday's positions) and Friday (Wednesday's positions). The job
+# runs after each, with next-day catch-ups for holiday delays. It only
+# commits when a newer report exists. The figures stay week-based (see
+# weekly() in assets/cot.js).
 name: COT positioning
 
 on:
   schedule:
-    - cron: '17 21 * * 5'   # Fri 21:17 UTC (4:17/5:17 PM New York)
+    - cron: '17 21 * * 3'   # Wed 21:17 UTC (4:17/5:17 PM New York)
+    - cron: '17 15 * * 4'   # Thu catch-up
+    - cron: '17 21 * * 5'   # Fri 21:17 UTC
     - cron: '17 15 * * 6'   # Sat catch-up
-    - cron: '17 21 * * 1'   # Mon, for holiday-delayed releases
+    - cron: '17 21 * * 1'   # Mon, for holiday-delayed Friday releases
   workflow_dispatch:
     inputs:
       force:
@@ -55,7 +59,7 @@ jobs:
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           git add data/cot.json
-          git commit -m "data: COT positioning for $REPORT (weekly CFTC snapshot)"
+          git commit -m "data: COT positioning for $REPORT (CFTC snapshot)"
           for i in 1 2 3; do
             git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
             sleep 10

@@ -26,7 +26,7 @@ the other agent owns — if you need a change in it, ask in this file.
 | `index.html`, `assets/*`, `tools/*`, `.github/workflows/*` | the whole site: design, layout, features | when Rami asks |
 | `data/words.json` | plain-words text: Today's read, engine reads, bank summaries and the hawkish/neutral/dovish label — shown over the matching text in Herc's files | 1:19 AM and 3:14 PM daily, 7:54 AM weekdays |
 | `data/news.json` | News tab: stories, impact, per-currency reads | :43 past, ~10 times a weekday (+ 2:31 PM on Fed days) |
-| `data/cot.json` | positioning (built by a GitHub Action) | Fridays, checked Saturdays |
+| `data/cot.json` | positioning (built by a GitHub Action) | Wednesdays and Fridays, with catch-up runs the next day |
 | `data/pillars.json`, `data/glossary.json` | explainers, glossary terms (moved from Hercules 2026-11-16) | as needed |
 | `data/rates.json`, `data/policy.json`, `data/surprises.json`, `data/score.json` | two-year yields, central bank rates, data surprises, the currency score (built by a GitHub Action, never by hand) | before each edition and after each calendar or bank push |
 | `data/marks.json` | judged marks for the score (fiscal; trade prices where no feed exists) | editions, only when something real changes |
@@ -135,7 +135,7 @@ file. If you're unsure who should do something, ask Rami.
 
 ## Positioning feed — Claude owns it (Rami, 2026-10-14)
 `data/cot.json` is Claude's, not Hercules'. It is written by a GitHub Action
-(`.github/workflows/cot.yml`) every Friday after the CFTC release, from the
+(`.github/workflows/cot.yml`) every Wednesday and Friday after the CFTC release, from the
 calculator in `assets/cot.js`; schema in DESIGN.md. Hercules: please don't
 write to `data/cot.json`, `assets/cot.js` or `tools/cot-build.cjs`.
 

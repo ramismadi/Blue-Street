@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '165';
+  var ASSET_VERSION = '166';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -2421,12 +2421,14 @@
         Object.assign({ timeZone: 'UTC', month: 'short', day: 'numeric' }, opts || {}));
     } catch (e) { return ymd; }
   }
-  /* Next CFTC release after this report: the Friday 3 days after the next
-     Tuesday, 3:30 PM New York — shown in the reader's zone. */
+  /* Next CFTC release after this report, 3:30 PM New York, shown in the
+     reader's zone. Twice weekly since 2026-12-16: Monday data → Wednesday
+     data out that Friday (+4 days); Wednesday data → Monday data out that
+     Wednesday (+7); older Tuesday data → out the Friday after next (+10). */
   function cotNextRelease(reportDate) {
-    var t = new Date(reportDate + 'T00:00:00Z');
-    var fri = new Date(t.getTime() + 10 * 864e5);
-    var ymd = fri.toISOString().slice(0, 10);
+    var t = new Date(reportDate + 'T00:00:00Z'), dow = t.getUTCDay();
+    var next = new Date(t.getTime() + (dow === 1 ? 4 : dow === 3 ? 7 : 10) * 864e5);
+    var ymd = next.toISOString().slice(0, 10);
     // 3:30 PM New York = 19:30 UTC (EDT) or 20:30 UTC (EST)
     var probe = new Date(ymd + 'T19:30:00Z');
     var nyH = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(probe);
@@ -2676,8 +2678,8 @@
     var about = el('section', 'card cot-how');
     var ab = drawer('About this data', 'where it comes from');
     [
-      'Every Friday the CFTC publishes what big traders hold in US futures, as of the Tuesday before. Hedge funds are the fast, trend-following money; real money means slower asset managers.',
-      'The dot shows each group’s net position: right of the middle means more of its money is betting the market rises, left means falling. Positioning is context, not a signal, and it runs about three days behind.'
+      'Twice a week the CFTC publishes what big traders hold in US futures: Monday’s positions on Wednesday, and Wednesday’s on Friday. Hedge funds are the fast, trend-following money; real money means slower asset managers.',
+      'The dot shows each group’s net position: right of the middle means more of its money is betting the market rises, left means falling. Changes and charts compare whole weeks, not reports. Positioning is context, not a signal, and it runs about two days behind.'
     ].forEach(function (t) { ab.appendChild(el('p', null, t)); });
     ab.appendChild(sourceChips(d.sources || []));
     about.appendChild(ab);
@@ -4101,7 +4103,7 @@
     var cm = cotMarket(c.ccy);
     if (cm && cm.hf) {
       var st = cotStance(cm.hf);
-      mol.appendChild(metricTile('Hedge funds', st.text + ' ' + c.ccy, 'Their bets on the ' + c.ccy + ', from the weekly positioning report', '#positioning/' + c.ccy));
+      mol.appendChild(metricTile('Hedge funds', st.text + ' ' + c.ccy, 'Their bets on the ' + c.ccy + ', from the positioning report', '#positioning/' + c.ccy));
     }
     var ms = momFor(c.ccy);
     if (ms.recent.length) {
@@ -5701,7 +5703,9 @@
       tv.parentNode.replaceChild(cd, tv);
       mol.appendChild(et);
     } else if (key === 'positioning') {
-      mol.appendChild(metricTile('Next report', 'Friday', 'The weekly positioning report, as of Tuesday', '#positioning'));
+      var nr = cot.data && cot.data.report_date ? cotNextRelease(cot.data.report_date) : null;
+      mol.appendChild(metricTile('Next report', nr ? nr.toLocaleDateString('en-US', { weekday: 'long' }) : 'Wed or Fri',
+        'The positioning report, out every Wednesday and Friday', '#positioning'));
     }
     if (mol.children.length) box.appendChild(mrow);
 
