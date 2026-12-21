@@ -528,6 +528,16 @@ only rates, inflation and terms of trade.
    "drivers":{"rates":{"value":1.24,"measured":true,"counted":true,"tested":true,"why":"plain sentence"}, ...}}},
  "history":[{"date":"YYYY-MM-DD","scores":{...},"tested":{...},"v1":{...}}]}
 ```
+- **Repairs of 2026-12-21** (weights unchanged): the FRED series are tried three
+  times, then the last good reading is used (`last_good`; oil and mood up to 10
+  days, inflation and Australia's export prices up to 45; `inputs.reused` names
+  them), so a refused request never reads as "oil is flat". Inflation is the newest
+  of the BIS series and the country's own release in the calendar (`inflation`
+  shows month, rate and `from`). Growth reads `surprises.json` → `growth`.
+  Positioning is 0 between the 20th and 80th percentile, then builds evenly to
+  the full mark at the 5th and 95th. The history points of December 18 and 20
+  come from runs where FRED refused the oil price (CAD about 1.2 too high, JPY
+  about 1.2 and EUR 0.6 too low).
 - A driver's `value` runs −2…+2. `measured:false` means it rests on the
   hand-judged mark from `currencies.json`.
 - Sources: `banks.json` rates, `rates.json` yields (daily and monthly),
@@ -557,7 +567,13 @@ direction count. The result compares the first number in `actual` with
 `forecast` (in line within 0.05 or 1%), else reads the calendar `outcome`
 ("Beat" / "Miss" / "In line"). The file keeps its own last six, since the
 calendar only keeps a few weeks. The first run carried over Hercules' list.
-Read by the site's Data surprises dots and the score's growth driver.
+Since 2026-12-21 each currency also has `growth` (same row shape: the last six
+growth, jobs and spending releases from the past 60 days, by calendar
+`category`; no wages, prices, trade balances, rate decisions or, for Australia,
+Chinese data; a weekly series counts once) and `inflation` `{period, rate,
+released, id}` (newest headline year-on-year rate). `growth` feeds the site's
+"Data vs forecasts" dots and the score's growth driver; under three releases
+the driver is neutral. Refill from history with `--also file.json`.
 
 ### `data/policy.json` — central bank rates (Claude; script, since 2026-11-17)
 Built by `tools/policy-build.cjs`: each bank's headline rate (`rate`, upper
