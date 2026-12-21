@@ -37,9 +37,9 @@ FXStreet, Investing.com.
 | What | Where to look | Watch out for |
 |---|---|---|
 | Currencies, dollar index | Reuters, Investing.com, CNBC, FXStreet, exchange-rates.org | the time on the quote; a "today" page can be yesterday's |
-| Brent and US crude | the Reuters oil market report; its settlement price is final | sites that quote the next contract (Investing.com, Yahoo `BZ=F`) and the week when contracts roll; FuelDataPortal's "close" isn't the settlement; OilPriceAPI can be hours old |
+| Brent and US crude | the Reuters oil market report; its settlement price is final | sites that quote the next contract (Investing.com, Yahoo `BZ=F`) and the week when contracts roll; FuelDataPortal's "close" isn't the settlement; OilPriceAPI, which also bans showing its prices publicly |
 | Gold | Reuters, Kitco, CNBC (spot, not futures) | futures run above spot |
-| US yields | CNBC, MarketWatch, Reuters; the Treasury's daily table for closes | FRED is a day or more behind |
+| US yields | the US Treasury's daily table for closes (up by about 3 PM Chicago); CNBC, MarketWatch or Reuters during the day | FRED is a day or more behind |
 
 - Read Brent and US crude at the same moment. If the gap between them changes by more
   than $2.50, one is a different contract. The script refuses it until you check.
@@ -49,7 +49,7 @@ FXStreet, Investing.com.
 ## Rate odds
 | Bank | Where |
 |---|---|
-| Fed | CME FedWatch as quoted by Reuters or CNBC; Investing.com's Fed monitor |
+| Fed | CME FedWatch as quoted by Reuters or CNBC; the Atlanta Fed's tracker (free, covers three-month windows, not single meetings) |
 | ECB, Bank of England | LSEG prices as quoted by Reuters; ActionForex |
 | Bank of Japan | Reuters, Nikkei |
 | Bank of Canada | LSEG prices via Reuters |
@@ -59,6 +59,26 @@ FXStreet, Investing.com.
 
 Every set of odds carries the date it was true. Older than 3 days: look again, or
 leave the number out and say it in words.
+
+## News
+**Order of trust.** Use the highest one that has the story, and link that one.
+1. **Official:** the central bank, statistics office or government itself.
+2. **Wires:** Reuters, AP, Bloomberg, AFP, also when another site carries them.
+3. **Specialists:** investingLive, Newsquawk, CNBC, gCaptain.
+4. **Anyone else** never stands alone. Find a second source from the groups above, or leave it out.
+
+State media (Press TV, TASS, Xinhua) is a source for what that government says, never for what
+happened. Say so in the summary: "Iranian state television says".
+
+**Central bank feeds** (open these first; all tested December 21, 2026):
+- Fed: `https://www.federalreserve.gov/feeds/press_monetary.xml`, speeches `https://www.federalreserve.gov/feeds/speeches.xml`
+- European Central Bank: `https://www.ecb.europa.eu/rss/press.html`
+- Bank of England: `https://www.bankofengland.co.uk/rss/news`
+- Swiss National Bank: `https://www.snb.ch/public/en/rss/pressrel`
+- Reserve Bank of Australia: `https://www.rba.gov.au/rss/rss-cb-media-releases.xml`
+- Bank of Canada: `https://www.bankofcanada.ca/content_type/press-releases/feed/`
+- Bank of Japan: `https://www.boj.or.jp/en/rss/whatsnew.xml`
+- New Zealand's refuses automated visits. Use a wire.
 
 ## Old stories that keep coming back
 Don't run any of these again unless a page dated within the last two days reports

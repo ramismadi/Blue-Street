@@ -7,8 +7,9 @@ Blue Street explains things" and "Written for someone who's been away".
 
 1. **Did the last edition land?** See the table in `ops/README.md`. Repair it if it says to.
 2. **Find what's new** since `news.json` → `updated`: central banks, data, oil, gold and world events that
-   move USD, EUR, GBP, JPY, CHF, CAD, AUD or NZD. Search recent news, open each article, check its
-   published date, and mix publishers. Nothing new? Skip to step 5.
+   move USD, EUR, GBP, JPY, CHF, CAD, AUD or NZD. Start with the central banks' own feeds, then
+   search. Rank and credit sources as `ops/sources.md` → "News" says. Open each page and check its
+   published date. Nothing new? Skip to step 5.
    On a Fed decision day the 1:45 PM read always covers it: what was expected, what they did, and what
    the chair has said so far.
 3. **Write each new story** (skip any already there by `id` or `url`):

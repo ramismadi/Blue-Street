@@ -127,11 +127,12 @@ const SRC = {
     return series(r.filter(x => x[1] === '"CHF"' && x[2] === '"2J"').map(x => [x[0], x[3]]));
   }
 };
-/* A reading older than this many days is dropped. The Bank of England stops its curves over
-   Christmas (last one December 18, back January 4 in 2026-27), so its last reading is kept
-   through the break. Dropping it would move the middle of the eight, and with it every score. */
-const MAX_AGE = 9;
-function boeMaxAge() { const md = new Date().toISOString().slice(5, 10); return md >= '12-20' || md <= '01-08' ? 22 : MAX_AGE; }
+/* A reading older than this many days is dropped. Dropping one moves the middle of the eight, and
+   with it every score, so statistics offices closing for Christmas must not cause it: from
+   December 20 to January 8 readings may be older. The Bank of England stops its curves
+   altogether (last one December 18, back January 4 in 2026-27), so it gets longest. */
+const HOLIDAYS = (md => md >= '12-20' || md <= '01-08')((process.env.BS_NOW || new Date().toISOString()).slice(5, 10));
+const MAX_AGE = HOLIDAYS ? 16 : 9, BOE_AGE = HOLIDAYS ? 22 : 9;
 /* `keep`: store recent readings in the file (the source only has this month). */
 const PLAN = {
   USD: [['US Treasury 2-year, constant maturity (US Treasury)', SRC.treasury],
@@ -140,7 +141,7 @@ const PLAN = {
   JPY: [['Japanese government bond 2-year yield (Ministry of Finance)', SRC.mof]],
   CAD: [['Government of Canada 2-year benchmark yield (Bank of Canada)', SRC.boc]],
   AUD: [['Australian government 2-year yield (Reserve Bank of Australia)', SRC.rba]],
-  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true, maxAge: boeMaxAge() }]]
+  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true, maxAge: BOE_AGE }]]
 };
 /* Published once a month: shown apart, never as this month's direction. */
 const MONTHLY = {
