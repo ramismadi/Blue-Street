@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T01:52:00Z",
+  "updated": "2026-12-21T03:52:00Z",
   "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
   "narratives": {
     "USD": {
@@ -19,8 +19,13 @@
     },
     "JPY": {
       "lean": "mixed",
-      "ts": "2026-12-18T13:00:00Z",
-      "text": "The Bank of Japan raised its rate to 1.5% on Friday, December 18, the highest since 1995, but Governor Kazuo Ueda gave no timing for the next rise and two members voted to wait. The yen briefly firmed toward 160.9 per dollar, then slipped back near 161.5, as the gap with much higher US rates stays wide."
+      "ts": "2026-12-21T03:52:00Z",
+      "text": "The Bank of Japan raised its rate to 1.5% on Friday, December 18, the highest since 1995, but Governor Kazuo Ueda gave no timing for the next rise. The yen was near 161.7 per dollar early on Monday, December 21, held back by US 10-year yields just under 5%, higher oil and rising share prices, which reduce demand for safety."
+    },
+    "CHF": {
+      "lean": "bearish",
+      "ts": "2026-12-21T03:52:00Z",
+      "text": "The Swiss franc ended the week of December 18 close to its weakest against the US dollar since April 2025, near 0.87 per dollar. The Swiss National Bank kept its rate at 0% on December 10 while US rates are as high as 4.25%, and that gap has outweighed the franc's usual appeal in times of war."
     },
     "CAD": {
       "lean": "bearish",
@@ -29,8 +34,13 @@
     },
     "AUD": {
       "lean": "bearish",
+      "ts": "2026-12-21T03:52:00Z",
+      "text": "The Australian dollar edged up to about 64.6 US cents early on Monday, December 21 as Asian shares rose, but it is still close to its weakest since mid-2025. Full-time jobs fell in November and markets lean toward Australian rate cuts in 2027, while the Fed keeps raising. Minutes of the Reserve Bank of Australia's December meeting are due on Tuesday, December 22."
+    },
+    "NZD": {
+      "lean": "bearish",
       "ts": "2026-12-21T01:52:00Z",
-      "text": "The Australian dollar was near 64.6 US cents early on Monday, December 21, still close to its weakest since mid-2025. A December business survey showed activity shrinking fast and markets lean toward Australian rate cuts in 2027, while the Fed keeps raising. China, Australia's biggest customer, left its lending rates unchanged. Minutes of the Reserve Bank of Australia's December meeting are due on Tuesday, December 22."
+      "text": "The New Zealand dollar was near 53.5 US cents early on Monday, December 21, close to its lowest since the 2008–2009 financial crisis, as higher US rates keep pulling money toward the US dollar. China, New Zealand's largest export market, left its lending rates unchanged, so there was no new help from there."
     },
     "XAU": {
       "lean": "bearish",
@@ -39,16 +49,83 @@
     },
     "OIL": {
       "lean": "bullish",
-      "ts": "2026-12-21T01:52:00Z",
-      "text": "Brent crude opened the week of December 21 slightly higher, near $90.50 a barrel, after rising about 6% the week before. Over the weekend two ships were hit in the Strait of Hormuz, loading was paused at Iraq's Basra terminals and Yemen's Houthis struck Saudi sites. The small price rise shows traders are waiting for proof of lost supply."
-    },
-    "NZD": {
-      "lean": "bearish",
-      "ts": "2026-12-21T01:52:00Z",
-      "text": "The New Zealand dollar was near 53.5 US cents early on Monday, December 21, close to its lowest since the 2008–2009 financial crisis, as higher US rates keep pulling money toward the US dollar. China, New Zealand's largest export market, left its lending rates unchanged, so there was no new help from there."
+      "ts": "2026-12-21T03:52:00Z",
+      "text": "Brent crude opened the week of December 21 slightly higher, near $90.50 a barrel, after rising about 6% the week before. Two ships were hit in the Strait of Hormuz, Iran claimed more tanker fires there, loading was paused at Iraq's Basra terminals and Yemen's Houthis struck Saudi sites. The small price rise shows traders are waiting for proof of lost supply."
     }
   },
   "items": [
+    {
+      "id": "presstv-iran-two-more-tankers-warship-warning-20261221",
+      "ts": "2026-12-21T02:17:00Z",
+      "source": "Press TV",
+      "url": "https://www.presstv.co.uk/Detail/2026/12/21/783691/four-more-tankers-ablaze-in-strait-of-hormuz-as-iran-warns-ships",
+      "image": null,
+      "headline": "Iran says two more tankers hit mines near Hormuz, and that it will block warships meant for use against it",
+      "story": "hormuz",
+      "story_title": "Hormuz: Iran's mine claims and ship attacks",
+      "pillar": "risk",
+      "summary": "Iran's navy said two tankers caught fire after hitting sea mines east of the Strait of Hormuz on Sunday, December 20 and early on Monday, December 21, Iranian state broadcaster Press TV reported. The claims have not been confirmed by anyone outside Iran.",
+      "beats": {
+        "was": "The Strait of Hormuz carried about a fifth of the world's oil before the US and Israel went to war with Iran in late February. Iran now lets ships use only the routes it approves, while the US Navy blocks Iranian ports.",
+        "happened": "The navy said both tankers had entered a banned area while hiding their position. Iran's Revolutionary Guards separately reported two other tanker fires. No ships were named, and some of these may be the same vessels a UK maritime agency reported hit on December 20. Deputy Foreign Minister Kazem Gharibabadi told India's WION news channel that Iran will not let warships or military equipment pass if they are meant for use against it.",
+        "means": "Iran is showing it wants to decide who uses the strait. Its claims about ships hitting mines are hard to check, and the US military has rejected some earlier ones. The bigger danger would be a direct clash with US warships, which has not been reported here.",
+        "fx": "More danger around Hormuz keeps oil prices supported. That helps the Canadian dollar and weighs on the yen, but without proof of lost supply the effect on currencies is likely to stay small."
+      },
+      "impact": [
+        {
+          "ccy": "OIL",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "More claimed tanker fires near the main Gulf oil route, but no confirmed loss of supply."
+        },
+        {
+          "ccy": "CAD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Canada earns more from oil exports when prices rise."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "Japan imports nearly all its oil, so higher prices raise its import bill."
+        }
+      ],
+      "watch": "Whether shipping firms or the US military confirm the fires, and how US warships respond to Iran's warning."
+    },
+    {
+      "id": "mitrade-fxstreet-aud-6460-jobs-rba-minutes-20261221",
+      "date": "2026-12-21",
+      "source": "FXStreet via Mitrade",
+      "url": "https://www.mitrade.com/insights/forex-analysis/more/fxstreet-AUDUSDUSDOLLARFXAUUSD-202612210922",
+      "image": null,
+      "headline": "Australian dollar edges up to about 64.6 US cents before the Reserve Bank publishes its December minutes",
+      "story": "aud-rates",
+      "story_title": "Australia: will the next rate move be a cut?",
+      "pillar": "policy",
+      "summary": "The Australian dollar made small gains early on Monday, December 21. Traders are waiting for minutes of the Reserve Bank of Australia's December meeting, due on Tuesday, December 22, to see how close it is to changing rates.",
+      "beats": {
+        "was": "The Reserve Bank of Australia kept its rate at 4.85% on December 8, and Governor Michele Bullock said its work on inflation was not finished. Markets disagree with that tone: National Australia Bank says they expect a cut by June 2027 and a second by November.",
+        "happened": "The currency traded near 64.6 US cents. November job figures, published on December 17, were better on the surface than underneath: unemployment slipped to 4.8% from 4.9% and 17,900 jobs were added, but full-time work fell by 41,800 while part-time work grew.",
+        "means": "A job market losing full-time work points to a slowing economy, which is why traders expect cuts. The minutes will show whether the bank is worried about the same thing or still thinks more rises could be needed.",
+        "fx": "Expected cuts in Australia and further rises in the US pull money toward the US dollar. Minutes that stress inflation would ease that pressure on the Australian dollar, and minutes that stress weak growth would add to it."
+      },
+      "impact": [
+        {
+          "ccy": "AUD",
+          "dir": "mixed",
+          "strength": 1,
+          "why": "Small gains, but markets still expect Australian rate cuts in 2027 as full-time jobs fall."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Markets see about an 84% chance of another Federal Reserve rise in January."
+        }
+      ],
+      "watch": "The Reserve Bank's minutes at 6:30 PM CT on Monday, December 21, which is Tuesday, December 22 in Australia."
+    },
     {
       "id": "marketscreener-reuters-oil-rises-asia-open-20261221",
       "ts": "2026-12-21T01:21:14Z",
@@ -120,6 +197,45 @@
         }
       ],
       "watch": "Any sign from Beijing of rate cuts or more government spending in early 2027."
+    },
+    {
+      "id": "whbl-reuters-asia-shares-rise-yields-near-5-20261221",
+      "ts": "2026-12-21T00:51:00Z",
+      "source": "Reuters via WHBL",
+      "url": "https://whbl.com/2026/12/20/shares-rise-in-asia-inflation-and-nvidia-remain-a-risk/",
+      "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/21/2026-12-21T005107Z_1_LYNXMPEMBK01C_RTROPTP_3_GLOBAL-MARKETS.JPG",
+      "headline": "Asian shares rise in thin holiday-week trading, even as US 10-year yields sit just under 5%",
+      "story": "risk-mood",
+      "story_title": "Stock markets and the mood for risk",
+      "pillar": "risk",
+      "summary": "Japan's Nikkei share index rose 1.5% and South Korean shares gained 1.0% early on Monday, December 21, following a strong week on Wall Street. Attacks on ships in the Gulf did not stop investors from buying.",
+      "beats": {
+        "was": "US shares jumped in the week to Friday, December 18, with the S&P 500 index up 3.3%. That came even though the US, the euro area and Japan have all raised interest rates in December, which normally makes shares less attractive.",
+        "happened": "Asian markets followed Wall Street higher. The yield on 10-year US government bonds was 4.99%, after rising almost 0.1 percentage points in a week. Markets put the chance of a Federal Reserve rate rise on January 27 at 83% and fully expect one more by June.",
+        "means": "Investors are comfortable owning riskier assets for now. High US yields are the main threat to that, because safe bonds that pay close to 5% compete with shares. A high US inflation figure would push yields up further.",
+        "fx": "A calm mood usually helps growth-linked currencies such as the Australian dollar and hurts the yen, which investors buy when they are nervous. High US yields support the US dollar at the same time, which limits how far others can rise."
+      },
+      "impact": [
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "US 10-year yields just under 5% reward investors for holding dollars."
+        },
+        {
+          "ccy": "AUD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Rising shares tend to help currencies tied to global growth."
+        },
+        {
+          "ccy": "JPY",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "A calm mood and high US yields both reduce the pull of the low-yielding yen."
+        }
+      ],
+      "watch": "November US PCE inflation on Wednesday, December 23. Analysts expect core prices, which leave out food and energy, to be up about 3.4% from a year earlier."
     },
     {
       "id": "gbaf-reuters-dollar-near-21-month-high-holidays-20261221",
@@ -603,6 +719,39 @@
         }
       ],
       "watch": "Core PCE for November against October's 3.3%, and whether thin holiday trading brings sharp moves in the dollar."
+    },
+    {
+      "id": "fxstreet-franc-near-20-month-low-snb-zero-20261218",
+      "ts": "2026-12-18T23:30:00Z",
+      "source": "FXStreet",
+      "url": "https://www.fxstreet.com/news/with-swiss-rates-still-at-zero-the-franc-is-close-to-a-20-month-low-202612182330",
+      "image": "https://editorial.fxsstatic.com/images/i/usd-chf-002.jpg",
+      "headline": "Swiss franc stays close to a 20-month low against the US dollar, with Swiss rates still at zero",
+      "story": "chf-rate-gap",
+      "story_title": "Swiss franc: zero rates against a rising Fed",
+      "pillar": "rates",
+      "summary": "The US dollar ended Friday, December 18 just below 0.87 francs, its third weekly gain in a row. Swiss rates are at 0% while US rates are as high as 4.25%, the widest gap with the US of any major currency.",
+      "beats": {
+        "was": "The Swiss National Bank kept its rate at 0% on December 10, a day after the Federal Reserve raised its own to 4.00–4.25%. Swiss inflation has picked up to 1.4%, but that is still inside the bank's 0–2% goal.",
+        "happened": "The franc touched its weakest against the US dollar since April 2025 on Wednesday, December 16, near 0.875 per dollar, and recovered only a little. It has lost more than 4% to the dollar since September, but only about 1% against all of Switzerland's trading partners together.",
+        "means": "This is mostly a story of a strong dollar rather than trouble in Switzerland. Since the franc has barely moved against other currencies, the Swiss central bank has little reason to rush. Nomura, a Japanese bank, expects a first rise in March, while US bank Brown Brothers Harriman sees no hurry.",
+        "fx": "Holding francs earns almost nothing while dollars pay more than 4%, so money leans toward the dollar. War in the Middle East would normally send investors to the franc for safety, but so far the rate gap has mattered more."
+      },
+      "impact": [
+        {
+          "ccy": "CHF",
+          "dir": "bearish",
+          "strength": 1,
+          "why": "The widest rate gap with the US of any major currency keeps the franc near a 20-month low."
+        },
+        {
+          "ccy": "USD",
+          "dir": "bullish",
+          "strength": 1,
+          "why": "Much higher US rates draw money out of the zero-rate franc."
+        }
+      ],
+      "watch": "US PCE inflation on Wednesday, December 23, and the next Swiss National Bank decision on March 18, 2027."
     },
     {
       "id": "babypips-weekly-recap-dollar-best-pound-worst-20261218",
