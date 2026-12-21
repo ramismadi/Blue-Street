@@ -166,6 +166,23 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     word for word. Driver lessons keep their hub layout, but How it works
     (the sections, as steps) now sits right under the header, above Today
     (the `engine.json` read), and they end with Next lesson too.
+  - **Never a dead end, never lost (Rami, 2026-12-21, step 2).** Every
+    lesson ends in a card: "Next lesson" (or "Next: Unit N, title" when the
+    unit changes), and the last written lesson's card leads "Back to the
+    course" with its unit open. A dot strip above each lesson shows where it
+    sits in its unit ("Lesson 2 of 3", each written lesson's dot a link,
+    unwritten ones dashed; `courseStrip`). "← Learn" reopens the unit you
+    were in and scrolls to it. Tapping any link in a lesson that leaves it
+    (a currency, a story, the calendar, a lesson out of order, a glossary
+    page) shows a floating "Back to your lesson" pill on the page you land
+    on (`syncReturnPill`); it returns you to the same scroll spot, and × closes
+    it. All of this is held in memory only; a reload forgets it.
+  - **Driver lessons in the course:** header, How it works (as steps, with
+    pictures), Today, Examples, then Next lesson. Everything about today's
+    markets (At a glance, the news, By currency, this week's positioning,
+    Coming up, the other drivers, Keep learning) is folded under Next lesson
+    in "<driver> in today's markets" (`.drv-more`, closed), so the course
+    reads straight through.
   - **Scenes** (`SCENES`, mounted by `mountScene`): small SVG pictures that
     teach by moving; a section with `"scene": "<id>"` shows one under its
     text. Each plays while on screen and pauses off it. First one:
@@ -179,12 +196,11 @@ demand** — every view leads with the takeaway and tucks detail behind a click.
     Touch targets at least 44px; works at 320px.
   - **The map** (`renderLearnMap` and its helpers, built 2026-12-21) is off
     the hub and not called; kept, without its score labels, for Unit 8.
-  - Later steps (own branches, each after Rami's yes): a library of about
-    ten scenes and the pictures for units 1-3, two one-tap questions per
-    lesson (explained at once; missed ones come back at the end of that
-    lesson) and a five-question check at the end of each unit, nothing
-    saved; then the new lessons for units 4-7; then Unit 8 (the map drawn
-    one driver at a time, past-move stories).
+  - Later steps (own branches, each after Rami's yes): questions (two
+    one-tap questions per lesson, a five-question check per unit, nothing
+    saved; Rami, 2026-12-21: not yet); the new lessons and pictures for
+    units 4-7; Unit 8 (the map drawn one driver at a time, past-move
+    stories).
   Lessons live in `data/learn.json` (Claude's words): `paths` (The seven
   drivers, The basics, The releases that matter, Central banks, Reading Blue
   Street; each with `title`, optional `short`, `blurb`) list lesson ids; each
