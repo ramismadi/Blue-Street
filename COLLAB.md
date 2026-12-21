@@ -219,13 +219,26 @@ Today cards, every chapter, engine reads, bank text and News items.
 - **Test before pushing:** would this make sense to someone who's been away
   a week?
 
-## Today's read is 1–2 sentences (Rami, 2026-10-19)
-`story.json` → `headline` must be **one or two sentences, about 35 words max**
-— the single most important development, in plain words. Detail belongs in
-the chapters. The site now shows only the first two sentences (one if two run
-long), so longer headlines get cut mid-thought. Applies to whoever writes the
-edition (Hercules now; Claude after the handover).
-Same for each chapter's `teaser` (the Today card): **1–3 sentences, ~50
+## Today's read is one newspaper headline (Rami, 2026-12-21; was "Today's read is 1–2 sentences")
+It's the first thing a reader sees, so `headline` (in `words.json` → `story` and in
+`story.json`) reads like a journalist wrote it for the front page. **This replaces the
+older "one or two sentences, about 35 words" wording wherever it still appears,
+including in a scheduled task's own instructions.**
+- **One line, 8 to 14 words, no full stop.** One story: the biggest thing, and why.
+- **Present tense, strong verb, subject first.** "Dollar slips", not "The dollar slipped on".
+- **No date** (it's printed right above). A weekday is fine for something coming up.
+- **No parentheses, no acronyms a newcomer wouldn't know** (say "US inflation report", not "PCE").
+- **At most one number,** and only when the number is the story.
+- Plain and accurate: no hype, no puns, no trader clichés, never a call.
+- Everything else (levels, yields, the second story) goes in the cards and chapters.
+
+Good: "Dollar slips as stocks rally ahead of Wednesday's US inflation report" ·
+"Pound drops after Bank of England's surprise decision to hold rates" ·
+"Yen shrugs off Japan's highest interest rate since 1995".
+Not: "The dollar slipped on Monday, December 21 as rising shares reduced demand for
+safety, even with US 10-year yields back above 5%. US inflation (PCE) figures on…"
+
+Each chapter's `teaser` (the Today card) stays short: **1–3 sentences, ~50
 words max**, the delta only. The full chapter (`meaning`/`fx`) keeps the
 detail — "Read the chapter →" takes the reader there. The site trims cards to
 three sentences / ~60 words.

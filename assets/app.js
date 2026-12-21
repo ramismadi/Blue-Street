@@ -7,7 +7,7 @@
   'use strict';
 
   /* Must equal the ?v= on app.js in index.html — bump both together. */
-  var ASSET_VERSION = '175';
+  var ASSET_VERSION = '176';
 
   /* Opened from the iPhone home screen? (No manifest, so the CSS
      display-mode query doesn't fire there.) Lifts the bottom bar clear of
@@ -1461,8 +1461,8 @@
       setText('#edition-date', label);
       setText('#hero-date', '· ' + label);
     }
-    // Rami, 2026-10-19: Today's read is 1–2 sentences, max. The editions are
-    // told so; this keeps the page honest if a long one slips through.
+    // Today's read is one newspaper headline (Rami, 2026-12-21; rules in
+    // COLLAB.md). This only trims a long one that slips through.
     // Rami, 2026-11-09: the whole read, big, rising in word by word.
     var h = $('#today-headline');
     h.textContent = '';

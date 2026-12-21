@@ -40,7 +40,8 @@ It was renamed on 2026-10-19; the project used to have a different name.
 - **Layout changes:** run `tools/overflow-check.py` first; nothing may spill off
   the screen.
 - **Writing:** meaning over numbers; short, plain sentences, no "data slop".
-  Today's read is 1-2 sentences. Never trade recommendations. Never the word
+  Today's read is one newspaper headline: 8-14 words, present tense, no date,
+  no parentheses, no full stop (`COLLAB.md` → "Today's read is one newspaper headline"). Never trade recommendations. Never the word
   "crowded" (use another term for extreme positioning).
 - **Before pushing an edition or a News read:** run `node tools/data-check.cjs`
   and fix what it lists in your files. No semicolons in `words.json` bank and
