@@ -1,42 +1,34 @@
 {
- "updated": "2026-12-22T01:29:00-06:00",
+ "updated": "2026-12-22T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan hike ~85% (CME FedWatch); ECB deposit 2.75%, March ~60%; BoE 4.00%, Feb ~83% before UK growth data; RBA 4.85%, both directions open; BoJ 1.50%; US 2Y 4.854%",
-   "read": "The Fed looks likely to hike again in January, which keeps US rates high and supports the dollar. Australia's central bank says its next move could be up or down, while New Zealand's governor still backs slow hikes. In the UK, weaker growth makes a February hike a little harder to justify.",
+   "figure": "Fed Jan ~85%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%; RBA held 4.85%",
+   "read": "The Fed still looks set to hike in January, while odds of a February Bank of England hike are lower than first thought. Australia's central bank kept both a hike and a cut open for 2027.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 22 London open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 22 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 22): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 22): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Blue Street news read (Dec 21-22): dollar, oil, gold, Iraq, Kuwait, Japan's borrowing, New Zealand's governor",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK Q3 GDP final +0.6% q/q (fcst +0.7%), +1.8% y/y; euro-area consumer confidence Dec −16.1; US consumer confidence Dec fcst 101.6; US Q3 GDP third estimate fcst 4.3%",
-   "read": "The UK economy grew a little less over the summer than first thought, one more soft sign that weighs on the pound. US growth still looks much stronger than most, which helps the dollar. New US and Canadian growth figures come on Wednesday, December 23.",
+   "figure": "UK Q3 GDP +0.6% q/q (fcst +0.7%); RBA minutes: unemployment 4.9% Oct; US Q3 GDP third estimate fcst 4.3%",
+   "read": "UK growth was revised lower for the third quarter, and Australia's central bank flagged rising unemployment. US growth and spending figures come on Wednesday.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 22): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 22): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Reuters via Global Banking & Finance (Dec 22): UK third-quarter growth revised down to 0.6%",
-     "url": "https://www.globalbankingandfinance.com/uk-economic-growth-q3-revised-down-0-6-official-data-shows/"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-22): UK growth, chip export bill, coal tariff, Australian minutes, Gulf attacks",
+     "label": "Blue Street breaking watch (Hercules, Dec 21-22): RBA minutes, UK growth, Gulf attacks, Houthi claims on Saudi sites, gold",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -64,40 +56,28 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "MSCI Asia-Pacific ex-Japan −0.8%, Nikkei −0.4%, Kospi −2%; S&P 500 +0.7% on Monday; USD/CHF 0.8660",
-   "read": "Asian technology shares fell after US lawmakers passed tighter controls on chip exports, which helped the dollar steady and held the Aussie back. There were new strikes in Iraq and Kuwait, but currency markets stayed calm because no oil site was hit. Holiday trading is thin, which can make moves bigger.",
+   "figure": "Ships hit off Faw and Khor Fakkan (UKMTO); Houthi claims on Aramco Riyadh and Uthmaniyah (unconfirmed); Kuwait drone and missile alerts",
+   "read": "Attacks have spread from tankers to a gas carrier off the UAE, and Yemen's Houthis now claim strikes on Saudi oil and gas sites, none yet confirmed. So far the dollar has drawn the money, not gold or the franc.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-22): UK growth, chip export bill, coal tariff, Australian minutes, Gulf attacks",
+     "label": "Blue Street breaking watch (Hercules, Dec 21-22): RBA minutes, UK growth, Gulf attacks, Houthi claims on Saudi sites, gold",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Asia session, Tue Dec 22, 12:40 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Blue Street news read (Dec 21-22): dollar, oil, gold, Iraq, Kuwait, Japan's borrowing, New Zealand's governor",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.73 (+0.1%); WTI $81.69 (flat); gold $3,624 (+0.1%); Saudi exports 6.27 mb/d in October; US emergency stocks 259.4 mb",
-   "read": "Oil is holding near $90 because attacks on ships are balanced by more Saudi oil reaching buyers. That gives the Canadian dollar steady support, and keeps fuel costly for Japan and the euro area, which buy most of theirs abroad. Gold is steady but held down by high US yields.",
+   "figure": "Brent ~$93.93 (+3.7%), WTI ~$84.67 (+2.4%); gold ~$3,590 (−0.8%)",
+   "read": "Oil jumped to its highest since early December, which helps the Canadian dollar and hurts oil buyers like Japan and the euro area. Gold fell below $3,600 as US yields held above 5%.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Asia session, Tue Dec 22, 12:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Tue Dec 22, about 7:35 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "HDFC Sky (Dec 22): oil prices, Saudi exports, US emergency stocks",
-     "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-22-2026-brent-flatlines-at-90-6-wti-edges-down-0-1percent-to-81-6"
-    },
-    {
-     "label": "Blue Street news read (Dec 21-22): dollar, oil, gold, Iraq, Kuwait, Japan's borrowing, New Zealand's governor",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 21-22): RBA minutes, UK growth, Gulf attacks, Houthi claims on Saudi sites, gold",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
