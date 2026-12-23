@@ -1,50 +1,58 @@
 {
- "updated": "2026-12-23T07:56:00-06:00",
+ "updated": "2026-12-23T15:25:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~83%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%, Jan <10%; RBA held 4.85%",
-   "read": "Markets still see another Fed hike in January as very likely, which keeps the dollar close to its highest in 21 months. Notes from Japan's central bank showed its board agrees rates must keep rising but not how fast. That was too vague to help the yen.",
+   "figure": "Fed Jan ~85%, Mar follow-through ~62%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%, Jan <10%; BoC Jan hold; RBA 4.85%",
+   "read": "The Federal Reserve is expected to raise rates again in January, while Canada's central bank has signalled a pause. That gap supports the US dollar and holds back the loonie. Japan and Europe are also raising rates, but too slowly to lift the yen or the euro.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 23 London open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 23 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 22-23): Trump on Iran, tankers, US oil stocks, Bank of Japan minutes, Aussie and kiwi",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Reuters via WHTC (Dec 23): Bank of Canada notes on its December hike",
+     "url": "https://whtc.com/2026/12/23/bank-of-canada-reached-a-clear-consensus-to-cut-interest-rate-to-reduce-inflation-risk-deliberations-show/"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US Q3 GDP 4.3% (unrevised); CB confidence 92.2 (fcst 101.6); durables −1.6% (fcst −0.5%); Canada Oct GDP +0.2%",
-   "read": "US growth was confirmed strong for the third quarter, but consumer confidence fell sharply in December and business equipment orders dropped. Canada's economy grew in October as expected.",
+   "figure": "US Q3 GDP 4.3%; claims 181K; core capital goods −1.5%; new home sales 562K (fcst 655K); Canada Oct GDP +0.2%, Nov est −0.1%",
+   "read": "The US economy grew quickly over the summer and layoffs are still rare, but high borrowing costs are hurting home sales and business orders. Canada grew in October and may have shrunk in November. Growth still favours the dollar, though by less than before.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 23): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 22-23): US inflation, growth and orders, Canada growth, oil slide, China rare earths",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "FXStreet (Dec 23): US jobless claims unchanged at 181,000",
+     "url": "https://www.fxstreet.com/news/us-initial-jobless-claims-were-unchanged-at-181k-last-week-202612231352"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE Nov +0.2% m/m, 3.4% y/y (consensus 3.3%); headline 3.8% y/y; ECB deposit 2.75% effective Dec 23",
-   "read": "US inflation edged up in November once food and energy are left out, the last reading before the Fed's January decision. That backs a January hike and keeps the dollar firm.",
+   "figure": "US core PCE Nov +0.2% m/m, 3.4% y/y (consensus 3.3%); headline 3.8% y/y; German import prices −0.3% m/m",
+   "read": "US inflation is still well above the Federal Reserve's goal and edged up in November once food and energy are left out. That keeps pressure on the Fed to raise rates, which supports the dollar. Cheaper oil could ease some of that pressure if it lasts.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 23): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 22-23): US inflation, growth and orders, Canada growth, oil slide, China rare earths",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -52,28 +60,32 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Houthi Saudi claims unconfirmed; China weighs rare-earth curbs (Reuters sources); fines on two Japanese firms over gallium",
-   "read": "Tanker attacks continue, but oil is falling back as supply keeps flowing and President Trump signals no immediate new action against Iran. China is weighing rare-earth export limits in response to a US chip bill, a new source of trade tension.",
+   "figure": "Three tankers hit off Basra, exports continuing; Iran mine claims unconfirmed; China weighs rare-earth curbs",
+   "read": "Markets were calm even though more tankers were attacked near Iraq, because oil kept flowing and President Trump signalled no immediate action against Iran. The franc and the yen got little demand from people seeking safety. A possible US-China fight over chips and rare earths is the bigger worry for the Aussie.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 22-23): US inflation, growth and orders, Canada growth, oil slide, China rare earths",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street news read (Dec 23): China rare earths, US chip bill, Canada, Gulf",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$90.75 (−3.3%), WTI ~$81.85 (−3.0%); gold ~$3,605",
-   "read": "Oil gave back Tuesday's jump as claims of strikes on Saudi sites went unconfirmed and US stocks rose. That leaves the Canadian dollar with less help, while gold steadied after a three-week low.",
+   "figure": "Brent $90.65 (−3.5%), WTI ~$81.29 (−3.6%); gold ~$3,598",
+   "read": "Oil gave back its latest jump as Gulf exports kept moving and US stocks rose. That takes some support from the Canadian dollar and trims import bills for Japan and Europe. Oil is still dearer than a month ago, so the relief is small.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 23, about 7:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 23, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 22-23): US inflation, growth and orders, Canada growth, oil slide, China rare earths",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters via GV Wire (Dec 23): oil settles 3% lower after Trump rules out immediate action on Iran",
+     "url": "https://gvwire.com/2026/12/23/oil-prices-settle-3-lower-after-trump-rules-out-immediate-military-action-against-iran/"
     }
    ]
   },
@@ -81,7 +93,7 @@
    "id": "positioning",
    "title": "Positioning",
    "figure": "CFTC Dec 16, hedge-fund percentile: EUR 34, GBP 40, CHF 28, CAD 40, NZD 21, AUD 65, JPY 65, USD 55, WTI 2",
-   "read": "Hedge funds lean against the euro, the pound, the franc, the Canadian dollar and the kiwi, and toward the Aussie and the yen, with no strong bet on the dollar. They hold unusually few bets on higher US crude, so oil can jump fast if Gulf supply is lost.",
+   "read": "Hedge funds are betting against the euro, the franc, the Canadian dollar and the kiwi, and leaning toward the US dollar and the Aussie. None of these bets is extreme. Bets on higher US oil prices are unusually low, so oil could jump fast if Gulf supply is lost.",
    "sources": [
     {
      "label": "Blue Street positioning (CFTC report of Dec 16)",
@@ -92,20 +104,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10-year 5.022%; Japan reported to draw ~3.5 trillion yen from government funds for next year's budget",
-   "read": "The US borrows heavily to cover large budget deficits, and long-term yields above 5% make that debt costlier. Japan is preparing a record budget, but its bond market has stayed calm. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
+   "figure": "US 10-year ~5.02%; 5-year inflation-protected auction real yield ~2.7%",
+   "read": "The US borrows heavily to cover large deficits, and long-term yields near 5% make that debt costlier. Japan is preparing a record budget but limiting new borrowing. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, London open, Wed Dec 23, 12:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 23, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Dec 23): Asian shares, chip limits, oil, Canadian dollar, Saudi exports, China's gold buying",
+     "label": "Blue Street news read (Dec 23): China rare earths, US chip bill, Canada, Gulf",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "investingLive wrap, republished (Dec 23): Japan's budget funding, Asian markets",
-     "url": "https://www.louisvelazquez.com/investinglive-asia-pacific-market-news-trump-eases-iran-and-chip-fears/"
     }
    ]
   }
