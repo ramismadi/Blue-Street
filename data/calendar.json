@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T15:00:00-06:00",
+  "updated": "2026-12-23T00:40:00-06:00",
   "events": [
     {
       "id": "rbnz-20261209",
@@ -1770,6 +1770,56 @@
       ]
     },
     {
+      "id": "eur-de-import-prices-20261223",
+      "ts": "2026-12-23T07:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "inflation",
+      "title": "German import prices (Nov) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": "-0.4%",
+      "previous": "+1.8%",
+      "better": "lower",
+      "why": "German import prices Wed 1:00 AM CT — pipeline inflation read after Dec 17 ECB hike to 2.75% deposit; EUR/USD 1.0686 in Asia, Mar hike ~60% priced.",
+      "if_beat": "Hotter: EUR supported at margin.",
+      "if_miss": "Cooler: EUR offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        }
+      ]
+    },
+    {
+      "id": "chf-ubs-expectations-20261223",
+      "ts": "2026-12-23T09:00:00Z",
+      "ccy": "CHF",
+      "impact": "low",
+      "category": "survey",
+      "title": "Swiss UBS economic expectations (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "2.3",
+      "better": null,
+      "why": "UBS expectations Wed 3:00 AM CT — Swiss sentiment check with SNB at 0.00% and Mar hike ~69% last read; USD/CHF ~0.8652 flat.",
+      "if_beat": "Stronger: CHF supported at margin.",
+      "if_miss": "Weaker: CHF offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "snb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        }
+      ]
+    },
+    {
       "id": "us-pce-202611",
       "ts": "2026-12-23T13:30:00Z",
       "ccy": "USD",
@@ -1781,7 +1831,7 @@
       "forecast": "0.0% m/m headline, +3.7% y/y (core +0.2% m/m, +3.3% y/y)",
       "previous": "+0.3% m/m headline, +3.8% y/y; core +0.3% m/m, +3.3% y/y (Oct)",
       "better": "lower",
-      "why": "The Fed's preferred inflation gauge, last big print before Jan 27 — core PCE forecast +0.2% m/m (easing from +0.3%), annual core 3.3% in the Reuters poll (FactSet 3.2%, Bowman estimated 3.4%), which is why ~85% of a January hike is priced (CME FedWatch Dec 22); a hot print hardens it, a cool one is the only near-term dovish lever.",
+      "why": "The Fed's preferred inflation gauge, last big print before Jan 27 — core PCE forecast +0.2% m/m (easing from +0.3%), headline flat/+3.7% y/y; core y/y 3.3% consensus (WSJ/GS) vs 3.4% Reuters poll, which is why 82.7% of a January hike is priced (CME FedWatch via Reuters Dec 23); a hot print hardens it, a cool one is the only near-term dovish lever. Tue CB confidence miss (92.2 vs 101.6) barely dented DXY 106.29.",
       "if_beat": "Hotter: USD bid, Jan hike pricing firms toward fully priced.",
       "if_miss": "Cooler: USD offered, Jan odds slip.",
       "outcome": null,
@@ -1828,7 +1878,7 @@
       "title": "US durable goods orders (Nov) m/m",
       "focus": false,
       "actual": null,
-      "forecast": "-0.5% m/m",
+      "forecast": "-0.5% m/m (consensus; ForexFactory -0.7%, GS -1.0% on aircraft orders)",
       "previous": "+0.2% (Oct)",
       "better": "higher",
       "why": "Advance durables with PCE/GDP — factory orders after Philly Fed stalled at 2.3.",
@@ -1903,12 +1953,37 @@
       "title": "EIA crude inventories",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "-0.9M bbl (ForexFactory; Reuters poll ~-0.3M)",
       "previous": "-2.1M bbl",
-      "better": null,
-      "why": "EIA stocks (Wed 9:30 AM CT) into a holiday week with Brent $93.68 Tue (+3.4%, near three-week high) on claimed Houthi strikes on Saudi energy sites and fresh tanker hits — Reuters poll expects a ~0.3M bbl draw; any draw/build moves the supply side of the premium.",
+      "better": "lower",
+      "why": "EIA stocks (Wed 9:30 AM CT) into a holiday week with Brent $93.18 in Asia (-0.77% vs Tue $93.90 settle +3.6%) after Trump said no plan for new Iran action; API built +2.5M bbl vs draw expected Tue — a confirmed EIA build leans against the tanker-risk premium, a draw supports it.",
       "if_beat": "Big draw: oil supported, CAD/NOK spillover.",
       "if_miss": "Big build: oil offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        }
+      ]
+    },
+    {
+      "id": "us-natgas-20261223",
+      "ts": "2026-12-23T17:00:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "commodities",
+      "title": "EIA natural gas storage",
+      "focus": false,
+      "actual": null,
+      "forecast": "-100B cf",
+      "previous": "-55B cf",
+      "better": "lower",
+      "why": "Natgas storage Wed 11:00 AM CT alongside crude stocks — energy-complex read while Brent holds ~$93 on tanker risk.",
+      "if_beat": "Bigger draw: gas supported.",
+      "if_miss": "Smaller draw/build: gas offered.",
       "outcome": null,
       "chapter": null,
       "bank": null,
@@ -1941,6 +2016,31 @@
         {
           "label": "FXStreet Dec 18 week ahead: BoC deliberations Dec 23 18:30 GMT",
           "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
+        }
+      ]
+    },
+    {
+      "id": "jp-sppi-20261223",
+      "ts": "2026-12-23T23:50:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "inflation",
+      "title": "Japan services PPI (Nov) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+4.0% y/y",
+      "previous": "+4.2% y/y",
+      "better": "higher",
+      "why": "Services PPI Wed 5:50 PM CT, just before Ueda 7:05 PM CT — services-price pressure is the BoJ's underlying-inflation test after Fri hike to 1.50%; USD/JPY 161.65.",
+      "if_beat": "Hotter: JPY supported, pace talk firms.",
+      "if_miss": "Cooler: JPY offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
         }
       ]
     },
@@ -2016,6 +2116,56 @@
         {
           "label": "ForexFactory weekly calendar",
           "url": "https://www.forexfactory.com/calendar?day=dec24.2026"
+        }
+      ]
+    },
+    {
+      "id": "jp-unemployment-20261224",
+      "ts": "2026-12-24T23:30:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "jobs",
+      "title": "Japan unemployment rate (Nov)",
+      "focus": false,
+      "actual": null,
+      "forecast": "2.4%",
+      "previous": "2.4%",
+      "better": "lower",
+      "why": "Japan jobs Thu 5:30 PM CT with Tokyo core CPI (3.2% fcst) — tight labour market is the wage-inflation leg of the BoJ hiking case.",
+      "if_beat": "Lower unemployment: JPY supported at margin.",
+      "if_miss": "Higher: JPY offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        }
+      ]
+    },
+    {
+      "id": "jp-housing-starts-20261225",
+      "ts": "2026-12-25T05:00:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "housing",
+      "title": "Japan housing starts (Nov) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+0.5% y/y",
+      "previous": "-10.0% y/y",
+      "better": "higher",
+      "why": "Housing starts Thu 11:00 PM CT — rate-sensitivity check after BoJ reached 1.50%, a 31-year high.",
+      "if_beat": "Stronger: JPY supported at margin.",
+      "if_miss": "Weaker: JPY offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
         }
       ]
     }
