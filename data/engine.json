@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-22T15:30:00-06:00",
+ "updated": "2026-12-23T01:35:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%; RBA held 4.85%",
-   "read": "A weak US consumer survey did not change minds about the Fed, and another hike in January still looks very likely. That keeps the dollar near its highest in 21 months. Australia's central bank gave little support to hopes for early cuts, which helped the Aussie.",
+   "figure": "Fed Jan ~83%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%, Jan <10%; RBA held 4.85%",
+   "read": "Markets still see another Fed hike in January as very likely, which keeps the dollar close to its highest in 21 months. Notes from Japan's central bank showed its board agrees rates must keep rising but not how fast. That was too vague to help the yen.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 22 New York close)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 23 London open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 22): results, times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 22-23): Trump on Iran, tankers, US oil stocks, Bank of Japan minutes, Aussie and kiwi",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US consumer confidence 92.2 (fcst 101.6); UK Q3 GDP +0.6% q/q (fcst +0.7%); US Q3 GDP third estimate fcst +4.3%; Canada Oct GDP fcst +0.2%",
-   "read": "US households turned much gloomier in December, a warning sign for spending. UK growth over the summer was also a little weaker than first reported. Neither moved currencies much, because markets care more about inflation and interest rates right now.",
+   "figure": "US consumer confidence Dec 92.2 (fcst 101.6); US Q3 GDP third estimate fcst +4.3%; durables Nov fcst −0.5%; Canada Oct GDP fcst +0.2%",
+   "read": "US households turned much gloomier in December, yet the dollar still rose, because markets care more about inflation right now. Canada's growth figures come out on Wednesday, December 23. A second monthly fall would weigh on the Canadian dollar.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 22): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-22): oil, Houthi claims, US consumer confidence, UK growth, Australian minutes",
+     "label": "Blue Street breaking watch (Hercules, Dec 22-23): Trump on Iran, tankers, US oil stocks, Bank of Japan minutes, Aussie and kiwi",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -36,60 +36,60 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE Nov fcst +0.2% m/m, 3.3% y/y; Tokyo core CPI Dec fcst 3.2%; Brent ~$93.90 (+3.6%)",
-   "read": "The Fed's preferred inflation measure comes out on Wednesday, December 23. A firm reading would back a January hike and help the dollar, and a soft one would weigh on it. Oil's jump could also push fuel prices back up if it lasts.",
+   "figure": "US PCE Nov fcst flat m/m, 3.7% y/y; core +0.2% m/m, 3.3% y/y (Reuters poll 3.4%); German import prices −0.3% m/m; Tokyo core CPI Dec fcst 3.2%",
+   "read": "The Fed's preferred inflation measure comes out on Wednesday, December 23, and is expected to stay well above the Fed's goal. A hot reading would back a January hike and help the dollar, and a soft one would weigh on it. Germany's import costs eased slightly in November, but they are still far above last year's.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 22): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-22): oil, Houthi claims, US consumer confidence, UK growth, Australian minutes",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Destatis (Dec 23): German import prices, November",
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_455_614.html"
     },
     {
-     "label": "Global Eye 24 (Dec 22): Brent and US crude settlement prices",
-     "url": "https://globaleye24.com/news/oil-jumps-as-brent-settles-at-93-90-6566"
+     "label": "Blue Street market levels (Hercules, London open, Wed Dec 23, 12:40 AM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "S&P 500 −0.4%, Nasdaq −1.1%; Houthi claims on Aramco Riyadh, Uthmaniyah and Jazan (unconfirmed); Iran claims four tankers on fire (unconfirmed)",
-   "read": "US shares slipped as chip makers fell on new limits on sales to China, and attacks were claimed on Saudi oil sites. Investors stayed fairly calm. The yen and the franc got little demand, and the Aussie and the kiwi even rose.",
+   "figure": "Hong Kong about +2%, Australia about +1%, Nikkei about −1%, Taiwan down nearly 3%; Trump: no immediate plan on Iran",
+   "read": "Asian shares were split, with chip makers falling on possible new US limits on sales to China while other shares rose. President Trump also played down a new attack on Iran. With no clear fear in markets, the yen and the franc got no extra demand.",
    "sources": [
     {
-     "label": "BNN Bloomberg (Dec 22, updated 3:08 PM CT): US shares end a four-day run as chip makers fall",
-     "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/"
+     "label": "Blue Street news read (Dec 23): Asian shares, chip limits, oil, Canadian dollar, Saudi exports, China's gold buying",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-22): oil, Houthi claims, US consumer confidence, UK growth, Australian minutes",
+     "label": "PiQ Markets (Dec 23): Asian shares edge higher as Trump casts doubt on chip limits",
+     "url": "https://piqmarkets.com/story/asia-stocks-edge-higher-as-trump-casts-doubt-on-chip-curbs"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 22-23): Trump on Iran, tankers, US oil stocks, Bank of Japan minutes, Aussie and kiwi",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, New York close, Tue Dec 22, 3:00 PM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent ~$93.90 (+3.6%), WTI ~$84.34 (+3.3%); gold ~$3,595 (−0.7%)",
-   "read": "Oil jumped to its highest in nearly three weeks, which helps the Canadian dollar and hurts oil buyers like Japan and the euro area. No oil has been confirmed lost, so currencies moved far less than oil did.",
+   "figure": "Brent ~$93 (−0.8 to −1.0%), US crude ~$83.80 (−0.5 to −0.7%); gold ~$3,600; industry survey US crude stocks +2.5m bbl",
+   "read": "Oil gave back a small part of its jump as the risk of a wider Gulf war eased and US oil stocks appeared to rise. That takes a little support from the Canadian dollar and slightly eases costs for Japan and the euro area. Prices are still high because tankers are still being attacked.",
    "sources": [
     {
-     "label": "Global Eye 24 (Dec 22): Brent and US crude settlement prices",
-     "url": "https://globaleye24.com/news/oil-jumps-as-brent-settles-at-93-90-6566"
+     "label": "Arab News (Dec 23): oil falls after Trump says no immediate plan on Iran",
+     "url": "https://www.arabnews.com/energy/oil-prices-fall-after-trump-says-no-immediate-plan-on-iran-3017491"
     },
     {
-     "label": "Blue Street market levels (Hercules, New York close, Tue Dec 22, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open, Wed Dec 23, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Reuters via The Korea Times (Dec 22): oil jumps, Saudi government yet to comment",
-     "url": "https://www.koreatimes.co.kr/world/20261223/oil-prices-jump-3-on-escalating-middle-east-attacks"
+     "label": "Blue Street breaking watch (Hercules, Dec 22-23): Trump on Iran, tankers, US oil stocks, Bank of Japan minutes, Aussie and kiwi",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -108,16 +108,20 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10-year 5.011%; US 20-year auction at 5.440%; Japan's fiscal 2027 budget set to pass 150 trillion yen",
-   "read": "The US borrows heavily to cover large budget deficits, and long-term yields above 5% make that debt costlier. Japan plans a record budget, but its bond market stayed calm because tax income is rising too. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
+   "figure": "US 10-year 5.022%; Japan reported to draw ~3.5 trillion yen from government funds for next year's budget",
+   "read": "The US borrows heavily to cover large budget deficits, and long-term yields above 5% make that debt costlier. Japan is preparing a record budget, but its bond market has stayed calm. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close, Tue Dec 22, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open, Wed Dec 23, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Dec 22): dollar, Aussie, loonie, Canada tariffs, Japan's budget, chip limits",
+     "label": "Blue Street news read (Dec 23): Asian shares, chip limits, oil, Canadian dollar, Saudi exports, China's gold buying",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+    },
+    {
+     "label": "investingLive wrap, republished (Dec 23): Japan's budget funding, Asian markets",
+     "url": "https://www.louisvelazquez.com/investinglive-asia-pacific-market-news-trump-eases-iran-and-chip-fears/"
     }
    ]
   }
