@@ -1,6 +1,6 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-24T13:33:35.905Z",
+ "updated": "2026-12-24T14:10:27.121Z",
  "as_of": "2026-12-24",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
@@ -53,11 +53,11 @@
   "aus_export_prices": true,
   "yields": [
    "USD",
+   "EUR",
    "JPY",
    "CAD",
    "AUD",
-   "GBP",
-   "EUR"
+   "GBP"
   ],
   "yields_monthly": [
    "CHF"
@@ -234,18 +234,18 @@
    }
   },
   "EUR": {
-   "points": -2.9,
+   "points": -2.8,
    "score": -29,
-   "tested_score": -9,
+   "tested_score": -8,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.27,
+     "value": -0.24,
      "measured": true,
      "why": "The European Central Bank's interest rate is in the middle of the eight, so the euro has no real edge on interest.",
      "counted": true,
      "tested": true,
-     "points": -0.5
+     "points": -0.4
     },
     "inflation": {
      "value": 0.07,
@@ -298,18 +298,18 @@
    }
   },
   "GBP": {
-   "points": 1.8,
+   "points": 1.9,
    "score": 18,
    "tested_score": 46,
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.55,
+     "value": 1.56,
      "measured": true,
      "why": "The Bank of England's interest rate is among the highest of the eight, so holding the pound pays more than most. That draws money in. UK yields have slipped behind the others this month.",
      "counted": true,
      "tested": true,
-     "points": 2.7
+     "points": 2.8
     },
     "inflation": {
      "value": -0.07,
@@ -362,18 +362,18 @@
    }
   },
   "JPY": {
-   "points": -5.4,
+   "points": -5.3,
    "score": -56,
    "tested_score": -75,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -1.85,
+     "value": -1.84,
      "measured": true,
      "why": "The Bank of Japan's interest rate is among the lowest of the eight, so holding the yen pays less than most. Money tends to go elsewhere.",
      "counted": true,
      "tested": true,
-     "points": -3.3
+     "points": -3.2
     },
     "inflation": {
      "value": -1.53,
@@ -1921,9 +1921,9 @@
    "date": "2026-12-24",
    "points": {
     "USD": 1.9,
-    "EUR": -2.9,
-    "GBP": 1.8,
-    "JPY": -5.4,
+    "EUR": -2.8,
+    "GBP": 1.9,
+    "JPY": -5.3,
     "CHF": -4.5,
     "CAD": -0.7,
     "AUD": 2.3,
@@ -1941,7 +1941,7 @@
    },
    "tested": {
     "USD": 58,
-    "EUR": -9,
+    "EUR": -8,
     "GBP": 46,
     "JPY": -75,
     "CHF": -77,
