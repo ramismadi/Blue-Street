@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-24T16:52:42Z",
+ "updated": "2026-12-24T17:47:50Z",
  "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
  "narratives": {
   "USD": {
    "lean": "mixed",
-   "ts": "2026-12-24T16:52:42Z",
-   "text": "The US dollar is heading for its best year since 2022, up about 8%, but it slipped on Thursday, December 24, as some investors closed their bets before the year ends. US inflation is still high. Core PCE, the measure the Federal Reserve watches most, rose to 3.4% a year in November, and markets see an 85% chance of another rate rise in January. The economy is also sending weaker signs. A closely followed estimate of growth for October to December was cut to 0.8%, companies ordered less equipment and consumers turned gloomier. The Dutch bank Rabobank warns that so many investors already own the dollar that bad news could bring a bigger fall."
+   "ts": "2026-12-24T17:47:50Z",
+   "text": "The US dollar is heading for its best year since 2022, up about 8%, but it slipped on Thursday, December 24, as some investors closed their bets before the year ends. US inflation is still high. Core PCE, the measure the Federal Reserve watches most, rose to 3.4% a year in November, and markets see an 85% chance of another rate rise in January. The economy is also sending weaker signs. A closely followed estimate of growth for October to December was cut to 0.8%, companies ordered less equipment, consumers turned gloomier, and home loans at 7.21% are holding back the housing market. The Dutch bank Rabobank warns that so many investors already own the dollar that bad news could bring a bigger fall."
   },
   "EUR": {
    "lean": "bearish",
-   "ts": "2026-12-24T16:52:42Z",
-   "text": "The euro edged up to about $1.070 on Thursday, December 24, but it is still close to a 21-month low and down almost 9% against the US dollar in 2026. European Central Bank policymaker Yannis Stournaras says the bank will very likely leave rates alone at its next meeting, while the US is expected to raise its rate again in January. Some news helps. European gas is heading for a sixth weekly fall in a row, although storage is at a record low for the date. China has confirmed that its trade truce with the US will run to July 10, 2027, which should keep the metals Europe's factories need coming."
+   "ts": "2026-12-24T17:47:50Z",
+   "text": "The euro edged up to about $1.070 on Thursday, December 24, but it is still close to a 21-month low and down almost 9% against the US dollar in 2026. European Central Bank policymaker Yannis Stournaras says the bank will very likely leave rates alone at its next meeting, while the US is expected to raise its rate again in January. Some news helps. European gas is heading for a sixth weekly fall in a row, although storage is at a record low for the date and Qatar says Iran attacked one of its gas ships. China has confirmed that its trade truce with the US will run to July 10, 2027, which should keep the metals Europe's factories need coming."
   },
   "GBP": {
    "lean": "bearish",
@@ -54,6 +54,33 @@
   }
  },
  "items": [
+  {
+   "id": "yahoo-ap-mortgage-rate-721-20261224",
+   "ts": "2026-12-24T17:00:00Z",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/real-estate/articles/average-us-30-mortgage-rate-170024458.html",
+   "image": "https://s.yimg.com/lo/mysterio/api/baba57bd06e28127482df02b34e3778fa7c0f7c35789a48a6c6adff62b8eab5d/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fap.org%2Fe1369704bc28fe60900950781227a3a9.jpg",
+   "headline": "The average US home loan rate rises to 7.21%, adding to the strain on a weak housing market",
+   "story": "us-housing",
+   "story_title": "High rates and the US housing market",
+   "pillar": "growth",
+   "summary": "The usual 30-year US home loan now costs 7.21% a year, up from 7.15% a week earlier. It has been above 7% for 14 weeks in a row, and home sales are very low.",
+   "beats": {
+    "was": "US home loan rates mostly follow the yield on 10-year US government bonds. That yield fell below 4% in February, then climbed after the war with Iran pushed up oil prices and inflation. The US Federal Reserve has also raised its own rate twice since September.",
+    "happened": "Freddie Mac, a company that backs US home loans, published the new average on Thursday, December 24. A year earlier the rate was 6.18%. Sales of existing homes in November were the slowest in more than 16 years, and builders started the fewest single-family homes since May 2020.",
+    "means": "Housing is one of the first parts of the economy to slow when rates are high. Fewer sales and less building mean less work and less spending. This is a sign that the rate rises are already hurting growth, even though inflation is still too high.",
+    "fx": "High US yields help the dollar because they pay investors more to hold it. A housing slump works the other way, because it could make the Federal Reserve stop raising rates sooner. The question to keep asking is whether weak growth starts to worry the Federal Reserve more than high inflation does."
+   },
+   "impact": [
+    {
+     "ccy": "USD",
+     "dir": "mixed",
+     "strength": 1,
+     "why": "High yields support it, but a weak housing market gives the Federal Reserve a reason to stop raising rates."
+    }
+   ],
+   "watch": "US jobs and inflation figures in January, the 10-year US yield, and the Federal Reserve's decision on January 27, 2027."
+  },
   {
    "id": "fxstreet-pound-above-128-20261224",
    "ts": "2026-12-24T15:30:18Z",
@@ -121,45 +148,6 @@
    "watch": "US jobs and inflation figures in January, and the Federal Reserve's decision on January 27, 2027."
   },
   {
-   "id": "yahoo-reuters-wall-st-opens-higher-truce-20261224",
-   "ts": "2026-12-24T14:37:00Z",
-   "source": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/wall-st-opens-higher-us-143752129.html",
-   "image": "https://s.yimg.com/lo/mysterio/api/bbde874712f643fee1d871a4665d1c9b5686651033a32d1de76eae27ac482f83/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F848a3805a424a2c2f993a904bcd844ed.jpg_up.jpg",
-   "headline": "US shares open higher on Christmas Eve after the trade truce with China is extended",
-   "story": "risk-mood",
-   "story_title": "Stock markets and the mood for risk",
-   "pillar": "risk",
-   "summary": "The S&P 500 rose about 0.2% at the start of trading on Thursday, December 24, and the Nasdaq rose 0.3%. US markets were due to close early for Christmas.",
-   "beats": {
-    "was": "The trade truce between the US and China was due to end on January 10. Both governments have now said it will run to July 10, 2027. Shares in Asia and Europe had already gained on the news.",
-    "happened": "All three main US share indexes started the day higher. The Dow Jones Industrial Average gained about 128 points to 50,235, and the S&P 500 stood near 7,396.",
-    "means": "Investors have one less deadline to worry about in January. The gains were small, and one dispute remains. President Donald Trump has until January 1 to decide on a bill that would limit sales of advanced chips to China, and China has threatened to respond.",
-    "fx": "A good mood in share markets tends to help the Australian and New Zealand dollars. It also reduces the need for safe places such as the US dollar and the Swiss franc. The question to keep asking is whether the mood lasts if the chip bill becomes law."
-   },
-   "impact": [
-    {
-     "ccy": "AUD",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "Calmer trade relations with China and rising shares both tend to help it."
-    },
-    {
-     "ccy": "NZD",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "It tends to rise with share markets, and China is its biggest customer."
-    },
-    {
-     "ccy": "CHF",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Investors have less reason to seek safety when shares rise."
-    }
-   ],
-   "watch": "President Trump's decision on the chip bill by January 1, and how China answers."
-  },
-  {
    "id": "fxstreet-dollar-index-near-21-month-high-20261224",
    "ts": "2026-12-24T13:04:48Z",
    "source": "FXStreet",
@@ -212,132 +200,6 @@
     }
    ],
    "watch": "Weather forecasts for January, and whether gas ships keep sailing from the US and Qatar. The European Union also stops long-term purchases of Russian liquefied gas on January 1."
-  },
-  {
-   "id": "fxstreet-cad-weekly-gain-stalls-20261224",
-   "ts": "2026-12-24T12:35:41Z",
-   "source": "FXStreet",
-   "url": "https://www.fxstreet.com/news/canadian-dollar-recovery-stalls-amid-hot-us-inflation-lower-oil-prices-202612241235",
-   "image": "https://editorial.fxsstatic.com/images/i/USDCAD-neutral-line.png",
-   "headline": "The Canadian dollar's small recovery stalls as oil gets cheaper and US inflation stays high",
-   "story": "cad-week",
-   "story_title": "The Canadian dollar: cheaper oil and higher US rates",
-   "pillar": "tot",
-   "summary": "One US dollar bought about 1.436 Canadian dollars on Thursday, December 24. Canada's currency is still set to end the week almost 0.5% higher.",
-   "beats": {
-    "was": "Oil is Canada's biggest export, so its currency often follows the oil price. The Bank of Canada's rate is 2.75%, well below the US rate of 4% to 4.25%, and that gap pulls money toward the US.",
-    "happened": "The Canadian dollar gave back a little of its weekly gain. Brent crude was more than 4% below its high for the week after President Donald Trump ruled out an immediate attack on Iran. US core inflation, which leaves out food and energy, reached its highest in three years in November.",
-    "means": "Canada earns less when oil falls, and high US inflation makes another US rate rise in January likely. The longer trade truce between the US and China cheered investors but did little for Canada, which has its own trade dispute with Washington.",
-    "fx": "Cheaper oil and a wide rate gap both hold the Canadian dollar back. The move was small, and few people were trading before Christmas. The question to keep asking is whether oil recovers before the US decides on its January 1 car tariff."
-   },
-   "impact": [
-    {
-     "ccy": "CAD",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Cheaper oil and higher US rates are slowing its recovery, though it is still up for the week."
-    }
-   ],
-   "watch": "Whether President Trump signs the 50% tariff on Canadian cars due on January 1, and the oil price."
-  },
-  {
-   "id": "thenational-hormuz-crossings-down-41-20261224",
-   "ts": "2026-12-24T10:23:07Z",
-   "source": "The National",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
-   "image": "https://www.thenationalnews.com/resizer/v2/ANS5YBMBTHK7JBHVB5T43FZEIY.jpg?auth=3e79797cc0b10f63c93318201095df10e8943fece6c1c6d507e3b9ae2b965ad3&focal=2858%2C1638&width=1200&height=630",
-   "headline": "Ship crossings through the Strait of Hormuz fall 41% in a week",
-   "story": "hormuz",
-   "story_title": "Hormuz: Iran's mine claims and ship attacks",
-   "pillar": "risk",
-   "summary": "Ship trackers counted 126 crossings last week, down from 215 the week before. The count was made before the newest attacks on tankers.",
-   "beats": {
-    "was": "The Strait of Hormuz is the narrow sea route that much of the Gulf's oil and gas passes through. Iran has restricted it during its war with the US and Israel. The US Navy has also blocked Iranian ports since July.",
-    "happened": "The figures come from the tracking firms Kpler and MarineTraffic. Attacks have since spread to waters near Fujairah in the United Arab Emirates and Basra in Iraq, two of the region's most important oil centers. A naval information center says more hostile action in Hormuz is highly likely.",
-    "means": "Fewer crossings do not always mean less oil, because some is moved between ships or sent by pipeline. Reuters reports that exports from the Gulf have nearly returned to their level before the war. Still, a drop this large shows that shipowners are being careful.",
-    "fx": "If fewer ships lead to less oil, the price would rise, which helps Canada and hurts Japan and Europe. So far that has not happened. The question to keep asking is whether the oil still arrives, whichever way it travels."
-   },
-   "impact": [
-    {
-     "ccy": "OIL",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "Fewer ships are using the route, although exports have held up so far."
-    },
-    {
-     "ccy": "JPY",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Japan depends on energy shipped from the Gulf."
-    }
-   ],
-   "watch": "The next weekly count of crossings, and export figures from Saudi Arabia, Iraq and the United Arab Emirates."
-  },
-  {
-   "id": "yahoo-reuters-ecb-stournaras-pause-20261224",
-   "ts": "2026-12-24T09:16:00Z",
-   "source": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/ecb-likely-pause-rate-hikes-091635604.html",
-   "image": "https://s.yimg.com/lo/mysterio/api/1bf6bdc9183d6348a4654479e49fbcef45edeea10347cb6e0d8e12c4234eb5ca/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F936165eacefe0729c9e31244ca4c056d.jpg_up.jpg",
-   "headline": "The European Central Bank will probably not raise rates at its next meeting, policymaker Yannis Stournaras says",
-   "story": "ecb-december",
-   "story_title": "The European Central Bank after its rise to 2.75%",
-   "pillar": "policy",
-   "summary": "Stournaras, who runs Greece's central bank, told Reuters that a pause is very likely. He wants prices to cool without a sharp hit to the economy.",
-   "beats": {
-    "was": "The European Central Bank raised its rate to 2.75% on December 17, its third of the year. The bank expects prices to keep rising by about 3% a year in 2027. It still sees inflation a little above its 2% goal in 2028.",
-    "happened": "Stournaras said stronger action is largely off the table unless conditions change a lot. He added that the bank cannot promise in advance what it will do at each meeting. Reuters has reported that some policymakers think the bank's own staff expect too much inflation.",
-    "means": "Markets see about a 60% chance of one more rise by March 2027 and fully expect it by June. His comments fit that slow path.",
-    "fx": "The US Federal Reserve is expected to raise rates again in January, while the euro area waits. Money tends to move to where it earns more, so that gap weighs on the euro. The question to keep asking is how long the European Central Bank stays still while the Fed keeps going."
-   },
-   "impact": [
-    {
-     "ccy": "EUR",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "A pause in Europe while US rates keep rising makes the euro less rewarding to hold, though one more rise is still expected in 2027."
-    }
-   ],
-   "watch": "Euro area inflation figures in January, and the bank's next meeting in February."
-  },
-  {
-   "id": "lufkin-reuters-oil-falls-9021-20261224",
-   "ts": "2026-12-24T09:07:30Z",
-   "source": "Reuters via The Lufkin Daily News",
-   "url": "https://lufkindailynews.com/news_reuters/business/oil-falls-as-trump-rules-out-immediate-iran-action/article_3e796dc9-af7b-5d1e-a57d-7e4f00b4d36c.html",
-   "image": "https://bloximages.chicago2.vip.townnews.com/lufkindailynews.com/content/tncms/assets/v3/editorial/f/d4/fd436159-6327-50ac-983e-4d64bca93e82/6b2c7db8cb8f8.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
-   "headline": "Oil slips to about $90 a barrel as President Trump holds off on new strikes against Iran",
-   "story": "hormuz",
-   "story_title": "Hormuz: Iran's mine claims and ship attacks",
-   "pillar": "risk",
-   "summary": "Brent crude was down 0.5% at $90.21 on the morning of December 24 in London. It had already lost more than 3% the day before.",
-   "beats": {
-    "was": "Oil jumped early in the week when tankers were attacked around the Gulf. It then dropped after President Donald Trump said on Tuesday, December 22 that there was no immediate plan for new action against Iran.",
-    "happened": "US crude also fell, to $81.01. US oil stocks rose by about 0.8 million barrels in the latest weekly count, when a similar fall was expected. Exports from the Gulf have nearly returned to their level before the war.",
-    "means": "Traders are giving more weight to the oil that arrives than to the attacks. Oil is still expensive, with Brent up about 48% in 2026. That is one reason central banks around the world have been raising rates.",
-    "fx": "Cheaper oil takes some support away from the Canadian dollar and makes imports cheaper for Japan and Europe. The question to keep asking is whether supplies keep flowing while ships are being hit."
-   },
-   "impact": [
-    {
-     "ccy": "OIL",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Less fear of a new US strike and steady supplies are pulling the price down."
-    },
-    {
-     "ccy": "CAD",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Oil is one of Canada's biggest exports."
-    },
-    {
-     "ccy": "JPY",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "Japan pays less for the oil it buys abroad."
-    }
-   ],
-   "watch": "Any change in President Trump's plans for Iran, and attacks that stop oil from being shipped. Oil trading is closed on Friday, December 25."
   },
   {
    "id": "gulfnews-al-tarf-two-crew-missing-20261224",
@@ -464,6 +326,105 @@
     }
    ],
    "watch": "The Bank of Canada and Federal Reserve decisions, both on January 27, 2027."
+  },
+  {
+   "id": "thenational-hormuz-crossings-down-41-20261224",
+   "ts": "2026-12-24T10:23:07Z",
+   "source": "The National",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
+   "image": "https://www.thenationalnews.com/resizer/v2/ANS5YBMBTHK7JBHVB5T43FZEIY.jpg?auth=3e79797cc0b10f63c93318201095df10e8943fece6c1c6d507e3b9ae2b965ad3&focal=2858%2C1638&width=1200&height=630",
+   "headline": "Ship crossings through the Strait of Hormuz fall 41% in a week",
+   "story": "hormuz",
+   "story_title": "Hormuz: Iran's mine claims and ship attacks",
+   "pillar": "risk",
+   "summary": "Ship trackers counted 126 crossings last week, down from 215 the week before. The count was made before the newest attacks on tankers.",
+   "beats": {
+    "was": "The Strait of Hormuz is the narrow sea route that much of the Gulf's oil and gas passes through. Iran has restricted it during its war with the US and Israel. The US Navy has also blocked Iranian ports since July.",
+    "happened": "The figures come from the tracking firms Kpler and MarineTraffic. Attacks have since spread to waters near Fujairah in the United Arab Emirates and Basra in Iraq, two of the region's most important oil centers. A naval information center says more hostile action in Hormuz is highly likely.",
+    "means": "Fewer crossings do not always mean less oil, because some is moved between ships or sent by pipeline. Reuters reports that exports from the Gulf have nearly returned to their level before the war. Still, a drop this large shows that shipowners are being careful.",
+    "fx": "If fewer ships lead to less oil, the price would rise, which helps Canada and hurts Japan and Europe. So far that has not happened. The question to keep asking is whether the oil still arrives, whichever way it travels."
+   },
+   "impact": [
+    {
+     "ccy": "OIL",
+     "dir": "bullish",
+     "strength": 1,
+     "why": "Fewer ships are using the route, although exports have held up so far."
+    },
+    {
+     "ccy": "JPY",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Japan depends on energy shipped from the Gulf."
+    }
+   ],
+   "watch": "The next weekly count of crossings, and export figures from Saudi Arabia, Iraq and the United Arab Emirates."
+  },
+  {
+   "id": "yahoo-reuters-ecb-stournaras-pause-20261224",
+   "ts": "2026-12-24T09:16:00Z",
+   "source": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/ecb-likely-pause-rate-hikes-091635604.html",
+   "image": "https://s.yimg.com/lo/mysterio/api/1bf6bdc9183d6348a4654479e49fbcef45edeea10347cb6e0d8e12c4234eb5ca/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F936165eacefe0729c9e31244ca4c056d.jpg_up.jpg",
+   "headline": "The European Central Bank will probably not raise rates at its next meeting, policymaker Yannis Stournaras says",
+   "story": "ecb-december",
+   "story_title": "The European Central Bank after its rise to 2.75%",
+   "pillar": "policy",
+   "summary": "Stournaras, who runs Greece's central bank, told Reuters that a pause is very likely. He wants prices to cool without a sharp hit to the economy.",
+   "beats": {
+    "was": "The European Central Bank raised its rate to 2.75% on December 17, its third of the year. The bank expects prices to keep rising by about 3% a year in 2027. It still sees inflation a little above its 2% goal in 2028.",
+    "happened": "Stournaras said stronger action is largely off the table unless conditions change a lot. He added that the bank cannot promise in advance what it will do at each meeting. Reuters has reported that some policymakers think the bank's own staff expect too much inflation.",
+    "means": "Markets see about a 60% chance of one more rise by March 2027 and fully expect it by June. His comments fit that slow path.",
+    "fx": "The US Federal Reserve is expected to raise rates again in January, while the euro area waits. Money tends to move to where it earns more, so that gap weighs on the euro. The question to keep asking is how long the European Central Bank stays still while the Fed keeps going."
+   },
+   "impact": [
+    {
+     "ccy": "EUR",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "A pause in Europe while US rates keep rising makes the euro less rewarding to hold, though one more rise is still expected in 2027."
+    }
+   ],
+   "watch": "Euro area inflation figures in January, and the bank's next meeting in February."
+  },
+  {
+   "id": "lufkin-reuters-oil-falls-9021-20261224",
+   "ts": "2026-12-24T09:07:30Z",
+   "source": "Reuters via The Lufkin Daily News",
+   "url": "https://lufkindailynews.com/news_reuters/business/oil-falls-as-trump-rules-out-immediate-iran-action/article_3e796dc9-af7b-5d1e-a57d-7e4f00b4d36c.html",
+   "image": "https://bloximages.chicago2.vip.townnews.com/lufkindailynews.com/content/tncms/assets/v3/editorial/f/d4/fd436159-6327-50ac-983e-4d64bca93e82/6b2c7db8cb8f8.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
+   "headline": "Oil slips to about $90 a barrel as President Trump holds off on new strikes against Iran",
+   "story": "hormuz",
+   "story_title": "Hormuz: Iran's mine claims and ship attacks",
+   "pillar": "risk",
+   "summary": "Brent crude was down 0.5% at $90.21 on the morning of December 24 in London. It had already lost more than 3% the day before.",
+   "beats": {
+    "was": "Oil jumped early in the week when tankers were attacked around the Gulf. It then dropped after President Donald Trump said on Tuesday, December 22 that there was no immediate plan for new action against Iran.",
+    "happened": "US crude also fell, to $81.01. US oil stocks rose by about 0.8 million barrels in the latest weekly count, when a similar fall was expected. Exports from the Gulf have nearly returned to their level before the war.",
+    "means": "Traders are giving more weight to the oil that arrives than to the attacks. Oil is still expensive, with Brent up about 48% in 2026. That is one reason central banks around the world have been raising rates.",
+    "fx": "Cheaper oil takes some support away from the Canadian dollar and makes imports cheaper for Japan and Europe. The question to keep asking is whether supplies keep flowing while ships are being hit."
+   },
+   "impact": [
+    {
+     "ccy": "OIL",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Less fear of a new US strike and steady supplies are pulling the price down."
+    },
+    {
+     "ccy": "CAD",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Oil is one of Canada's biggest exports."
+    },
+    {
+     "ccy": "JPY",
+     "dir": "bullish",
+     "strength": 1,
+     "why": "Japan pays less for the oil it buys abroad."
+    }
+   ],
+   "watch": "Any change in President Trump's plans for Iran, and attacks that stop oil from being shipped. Oil trading is closed on Friday, December 25."
   },
   {
    "id": "turkiyetoday-iran-four-tankers-mines-20261224",
@@ -1018,6 +979,72 @@
    "watch": "US consumer prices for December, due in January, and the Fed decision on January 27, 2027."
   },
   {
+   "id": "bluewin-sda-swiss-outlook-98-20261223",
+   "date": "2026-12-23",
+   "source": "Keystone-SDA via blue News",
+   "url": "https://www.bluewin.ch/en/news/economic-outlook-for-switzerland-continues-to-improve-li.3726413",
+   "image": "https://bluewin-prod-sc-images.imgix.net/2026/12/23/faf83ede-6262-48e7-accb-fd5a5fcdc3a8.jpg?w=1024&auto=format&s=18f8c3227dfa4668a68a3dfae671e15c",
+   "headline": "Swiss financial experts grow more hopeful about the economy, and most expect higher rates",
+   "story": "chf-rates",
+   "story_title": "The Swiss franc: safety against a 0% rate",
+   "pillar": "growth",
+   "summary": "A monthly survey by the bank UBS and the CFA Society rose to 9.8 in December from 2.3 in November. In October it was at minus 15.3.",
+   "beats": {
+    "was": "The survey asks financial experts how they see the Swiss economy over the next six months. A figure above zero means more of them expect improvement than decline. The Swiss National Bank kept its rate at 0% on December 10.",
+    "happened": "About 29% expect the economy to improve and 20% expect it to get worse. One in three calls the current situation good, the highest share since early 2022. Just under 69% expect higher short-term Swiss rates, up from about 64% a month earlier.",
+    "means": "The mood has turned around in two months. But this is a small survey of 51 people about what they expect, not a measure of what companies and households are doing. They also expect Swiss inflation to fall, which gives the central bank little reason to hurry.",
+    "fx": "A stronger economy makes a first Swiss rate rise more likely, and that would help the franc. Swiss rates are still far below US ones, which works against it. The question to keep asking is when the Swiss National Bank will leave 0%."
+   },
+   "impact": [
+    {
+     "ccy": "CHF",
+     "dir": "bullish",
+     "strength": 1,
+     "why": "More experts expect growth and higher Swiss rates, though the survey is small and rates are still 0%."
+    }
+   ],
+   "watch": "Swiss inflation figures in January 2027, and any hint from the Swiss National Bank about raising rates."
+  },
+  {
+   "id": "anews-qatar-al-shamal-gas-ship-20261223",
+   "date": "2026-12-23",
+   "source": "A News",
+   "url": "https://www.anews.com.tr/middle-east/2026/12/23/qatar-accuses-iran-of-attacking-lng-tanker-in-gulf",
+   "image": "https://ia.tmgrup.com.tr/3800b9/806/378/0/27/864/432?u=https://i.tmgrup.com.tr/anews/v1/2026/12/23/qatar-accuses-iran-of-attacking-lng-tanker-in-gulf-1798058029432.jpg",
+   "headline": "Qatar accuses Iran of attacking one of its gas ships in the Gulf",
+   "story": "hormuz",
+   "story_title": "Hormuz: Iran's mine claims and ship attacks",
+   "pillar": "risk",
+   "summary": "Qatar says Iran attacked the Al Shamal, a ship built to carry liquefied natural gas. No crew were hurt, and gas prices in Europe kept falling.",
+   "beats": {
+    "was": "Qatar is one of the world's biggest sellers of liquefied natural gas, which is gas cooled so that it can travel by ship. Its ships must pass through the Strait of Hormuz, the narrow way out of the Gulf, where ships have been attacked repeatedly during the war with Iran.",
+    "happened": "The ship's part-owner, Nakilat, said on Tuesday, December 22 that the Al Shamal had been struck. Qatar's foreign ministry blamed Iran on Wednesday, December 23, called it a hostile act and said it reserves the right to respond. Investing.com reports it was the third Nakilat ship hit in December.",
+    "means": "Attacks on gas ships could make shipping slower and more expensive. So far buyers are calm. European gas fell to a four-month low on December 24 because the weather is mild and plenty of gas is arriving from the US. But Europe has much less gas in storage than usual, so a real loss of supply would hurt.",
+    "fx": "Europe and Japan buy most of their energy from abroad. If gas gets more expensive, they pay more to other countries, which tends to weaken the euro and the yen. The question to keep asking is whether Qatar's gas ships keep sailing."
+   },
+   "impact": [
+    {
+     "ccy": "OIL",
+     "dir": "bullish",
+     "strength": 1,
+     "why": "Another attack in the Gulf raises the danger for all energy shipments, although no lost supply is confirmed."
+    },
+    {
+     "ccy": "EUR",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Europe has little gas in storage and would pay more if deliveries from Qatar were cut."
+    },
+    {
+     "ccy": "JPY",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Japan buys nearly all of its gas from abroad."
+    }
+   ],
+   "watch": "Any pause in Qatar's gas shipments, how Qatar and Iran respond, and European gas prices."
+  },
+  {
    "id": "bnnbloomberg-reuters-china-rare-earth-curbs-20261223",
    "ts": "2026-12-23T10:49:51Z",
    "source": "Reuters via BNN Bloomberg",
@@ -1121,33 +1148,6 @@
     }
    ],
    "watch": "The cabinet's approval on Friday, December 25, and how Japanese government bonds trade afterwards."
-  },
-  {
-   "id": "bluewin-sda-swiss-outlook-98-20261223",
-   "date": "2026-12-23",
-   "source": "Keystone-SDA via blue News",
-   "url": "https://www.bluewin.ch/en/news/economic-outlook-for-switzerland-continues-to-improve-li.3726413",
-   "image": "https://bluewin-prod-sc-images.imgix.net/2026/12/23/faf83ede-6262-48e7-accb-fd5a5fcdc3a8.jpg?w=1024&auto=format&s=18f8c3227dfa4668a68a3dfae671e15c",
-   "headline": "Swiss financial experts grow more hopeful about the economy, and most expect higher rates",
-   "story": "chf-rates",
-   "story_title": "The Swiss franc: safety against a 0% rate",
-   "pillar": "growth",
-   "summary": "A monthly survey by the bank UBS and the CFA Society rose to 9.8 in December from 2.3 in November. In October it was at minus 15.3.",
-   "beats": {
-    "was": "The survey asks financial experts how they see the Swiss economy over the next six months. A figure above zero means more of them expect improvement than decline. The Swiss National Bank kept its rate at 0% on December 10.",
-    "happened": "About 29% expect the economy to improve and 20% expect it to get worse. One in three calls the current situation good, the highest share since early 2022. Just under 69% expect higher short-term Swiss rates, up from about 64% a month earlier.",
-    "means": "The mood has turned around in two months. But this is a small survey of 51 people about what they expect, not a measure of what companies and households are doing. They also expect Swiss inflation to fall, which gives the central bank little reason to hurry.",
-    "fx": "A stronger economy makes a first Swiss rate rise more likely, and that would help the franc. Swiss rates are still far below US ones, which works against it. The question to keep asking is when the Swiss National Bank will leave 0%."
-   },
-   "impact": [
-    {
-     "ccy": "CHF",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "More experts expect growth and higher Swiss rates, though the survey is small and rates are still 0%."
-    }
-   ],
-   "watch": "Swiss inflation figures in January 2027, and any hint from the Swiss National Bank about raising rates."
   },
   {
    "id": "fxstreet-china-gold-demand-november-20261223",
