@@ -1,58 +1,58 @@
 {
- "updated": "2026-12-23T15:25:00-06:00",
+ "updated": "2026-12-24T01:35:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
    "figure": "Fed Jan ~85%, Mar follow-through ~62%; BoE Feb ~61%; ECB Mar ~60%; BoJ Mar ~60%, Jan <10%; BoC Jan hold; RBA 4.85%",
-   "read": "The Federal Reserve is expected to raise rates again in January, while Canada's central bank has signalled a pause. That gap supports the US dollar and holds back the loonie. Japan and Europe are also raising rates, but too slowly to lift the yen or the euro.",
+   "read": "The Federal Reserve is expected to raise rates again in January, which keeps the dollar strong. Japan's central bank chief says prices are being pushed up but gave no date for the next hike, so the yen stays weak. Canada's central bank is pausing, which holds back the loonie.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 23 New York close)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 24 London open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): Ueda speech, trade truce, Qatar tanker, Basra exports",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Reuters via WHTC (Dec 23): Bank of Canada notes on its December hike",
-     "url": "https://whtc.com/2026/12/23/bank-of-canada-reached-a-clear-consensus-to-cut-interest-rate-to-reduce-inflation-risk-deliberations-show/"
+     "label": "FX Leaders (Dec 24): dollar near 161.9 yen after Ueda's speech on AI",
+     "url": "https://www.fxleaders.com/news/2026/12/24/usd-jpy-forecast-dollar-tests-161-92-after-uedas-ai-speech/"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US Q3 GDP 4.3%; claims 181K; core capital goods −1.5%; new home sales 562K (fcst 655K); Canada Oct GDP +0.2%, Nov est −0.1%",
-   "read": "The US economy grew quickly over the summer and layoffs are still rare, but high borrowing costs are hurting home sales and business orders. Canada grew in October and may have shrunk in November. Growth still favours the dollar, though by less than before.",
+   "figure": "US Q3 GDP 4.3%; Atlanta Fed Q4 estimate 0.8% (from 1.5%); claims 181K; core capital goods −1.5%; new home sales 562K; Canada Nov est −0.1%",
+   "read": "The US economy grew quickly over the summer but looks much slower at the end of the year, as high borrowing costs hurt home sales and business orders. Few people are losing jobs, so the dollar has not suffered much. Canada, the UK and the euro area are weak too.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 24): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street news read (Dec 23): US growth estimate, iron ore, Japan's borrowing, Gulf",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     },
     {
-     "label": "FXStreet (Dec 23): US jobless claims unchanged at 181,000",
-     "url": "https://www.fxstreet.com/news/us-initial-jobless-claims-were-unchanged-at-181k-last-week-202612231352"
+     "label": "Blue Street breaking watch (Hercules, Dec 23): Ueda speech, trade truce, Qatar tanker, Basra exports",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE Nov +0.2% m/m, 3.4% y/y (consensus 3.3%); headline 3.8% y/y; German import prices −0.3% m/m",
-   "read": "US inflation is still well above the Federal Reserve's goal and edged up in November once food and energy are left out. That keeps pressure on the Fed to raise rates, which supports the dollar. Cheaper oil could ease some of that pressure if it lasts.",
+   "figure": "US core PCE Nov 3.4% y/y; headline 3.8% y/y; Japan services prices 3.7% y/y (fcst 4.0%); Tokyo core CPI fcst 3.2%",
+   "read": "US inflation is still well above the Federal Reserve's goal, which keeps pressure on it to raise rates and supports the dollar. Japan's prices are rising too, helped by demand for artificial intelligence, and Tokyo's figures will show how fast. Cheaper oil could ease the pressure everywhere if it lasts.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 23): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 24): results, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
+     "label": "Blue Street breaking watch (Hercules, Dec 23): Ueda speech, trade truce, Qatar tanker, Basra exports",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -60,32 +60,40 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Three tankers hit off Basra, exports continuing; Iran mine claims unconfirmed; China weighs rare-earth curbs",
-   "read": "Markets were calm even though more tankers were attacked near Iraq, because oil kept flowing and President Trump signalled no immediate action against Iran. The franc and the yen got little demand from people seeking safety. A possible US-China fight over chips and rare earths is the bigger worry for the Aussie.",
+   "figure": "Truce to Jul 10, 2027 (from Jan 10); S&P 500 +0.8% Wed; offshore yuan +0.3%; three tankers hit off Basra, exports continuing",
+   "read": "Investors are calmer after the US said its trade truce with China will last six months longer. That helped the Aussie and the kiwi most, because both countries sell so much to China. The franc and the yen got little demand from people seeking safety, even with more attacks on ships in the Gulf.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 23): US inflation and orders, Bank of Canada notes, Basra tankers, oil settle",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Reuters via Yahoo Finance (Dec 24): US-China trade truce lifts shares",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html"
     },
     {
-     "label": "Blue Street news read (Dec 23): China rare earths, US chip bill, Canada, Gulf",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Reuters via Business Recorder (Dec 24): yuan jumps on the trade truce",
+     "url": "https://www.brecorder.com/news/40455146/yuan-set-for-biggest-jump-in-a-month-on-us-china-trade-truce-extension"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 23): Ueda speech, trade truce, Qatar tanker, Basra exports",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.65 (−3.5%), WTI ~$81.29 (−3.6%); gold ~$3,598",
-   "read": "Oil gave back its latest jump as Gulf exports kept moving and US stocks rose. That takes some support from the Canadian dollar and trims import bills for Japan and Europe. Oil is still dearer than a month ago, so the relief is small.",
+   "figure": "Brent $89.86 (−0.9%), WTI $80.81 (−0.6%); gold ~$3,656; iron ore near a four-year low",
+   "read": "Oil slipped again as Gulf exports kept moving and Libya reopened a pipeline. That takes support from the Canadian dollar and trims import bills for Japan and Europe. Iron ore is near a four-year low, which cuts what Australia earns from its exports.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 23, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open, Thu Dec 24, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Reuters via GV Wire (Dec 23): oil settles 3% lower after Trump rules out immediate action on Iran",
-     "url": "https://gvwire.com/2026/12/23/oil-prices-settle-3-lower-after-trump-rules-out-immediate-military-action-against-iran/"
+     "label": "HDFC Sky (Dec 24): Brent slips as Iran worries ease and Libya reopens a pipeline",
+     "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-24-2026-brent-crude-falls-0-5percent-to-90-2-as-concerns-over-iran-conflict-ease"
+    },
+    {
+     "label": "Blue Street news read (Dec 23): US growth estimate, iron ore, Japan's borrowing, Gulf",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
@@ -104,15 +112,15 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10-year ~5.02%; 5-year inflation-protected auction real yield ~2.7%",
-   "read": "The US borrows heavily to cover large deficits, and long-term yields near 5% make that debt costlier. Japan is preparing a record budget but limiting new borrowing. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
+   "figure": "US 10-year ~5.02%; Japan retail bond target 15.5tn yen (Nikkei report)",
+   "read": "The US borrows heavily to cover large deficits, and long-term yields near 5% make that debt costlier. Japan is preparing a record budget and reportedly plans to borrow much more from its own savers. These are slow weights on the dollar and the yen, and France's debts do the same to the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 23, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, London open, Thu Dec 24, 12:40 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Dec 23): China rare earths, US chip bill, Canada, Gulf",
+     "label": "Blue Street news read (Dec 23): US growth estimate, iron ore, Japan's borrowing, Gulf",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
