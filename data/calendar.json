@@ -1,341 +1,6 @@
 {
-  "updated": "2026-12-21T15:00:00-06:00",
+  "updated": "2026-12-24T07:30:00-06:00",
   "events": [
-    {
-      "id": "rba-20261208",
-      "ts": "2026-12-08T03:30:00Z",
-      "ccy": "AUD",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "RBA decision",
-      "focus": false,
-      "actual": "4.85%",
-      "forecast": "4.85%",
-      "previous": "4.85%",
-      "better": "higher",
-      "why": "RBA Dec 7-8 — hiked to 4.85% Nov 3 (6-3 split); Q3 GDP MISSED +0.3% (vs 0.5% fcst; y/y 1.9% vs 2.1%), net exports a -0.9pp drag — Dec hold ~97% priced (Prime Terminal); February is the live meeting for another hike.",
-      "if_beat": "Surprise hike: AUD bid — February pricing jumps.",
-      "if_miss": "Hold as expected: focus shifts to the February guidance and Q4 CPI.",
-      "outcome": "In line — held at 4.85%, unanimous (9-0) vs Nov's 6-3 split; Bullock: job 'not yet done', 'not sure' 4.85% is restrictive enough — Feb hike stays on the table; inflation back to band late 2027, above 3% most of 2027; next meeting Feb 9, 2027",
-      "chapter": null,
-      "bank": "rba",
-      "sources": []
-    },
-    {
-      "id": "us-adp-weekly-20261208",
-      "ts": "2026-12-08T13:15:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "US ADP weekly employment change",
-      "focus": false,
-      "actual": "9.0K/week (four weeks ending Nov 21)",
-      "forecast": null,
-      "previous": "21.0K",
-      "better": "higher",
-      "why": "ADP's new weekly employment change — last read 21.0K (four weeks ending Nov 7); the last labor input before Wednesday's FOMC.",
-      "if_beat": "Beat: labor firmer — USD supported.",
-      "if_miss": "Miss: labor cooling — USD offered.",
-      "outcome": "Miss — hiring slowed for a third straight week to 9,000/week (four weeks to Nov 21) from 21,000; soft labor read into Wednesday's FOMC. (ADP NER Pulse, Dec 8)",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec8.2026"
-        },
-        {
-          "label": "ADP NER Pulse, four weeks ending Nov 21, 2026 (PR Newswire)",
-          "url": "https://www.prnewswire.com/news-releases/adp-national-employment-report-preliminary-estimate-for-november-21-2026-302959650.html"
-        }
-      ]
-    },
-    {
-      "id": "us-productivity-20261208",
-      "ts": "2026-12-08T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "growth",
-      "title": "US productivity & unit labor costs (Q3, revised)",
-      "focus": false,
-      "actual": "+4.9% (productivity; ULC -2.0%)",
-      "forecast": "4.3% (productivity; ULC -1.4%)",
-      "previous": "3.6% (productivity; ULC -0.7%)",
-      "better": "higher",
-      "why": "Q3 productivity, revised — the second read on output per hour and unit labor costs; feeds the wage-inflation debate into the Dec 9 FOMC.",
-      "if_beat": "Beat: productivity firmer, unit labor costs cooler — USD offered on softer wage pressure.",
-      "if_miss": "Miss: productivity soft, costs hot — USD bid.",
-      "outcome": "Beat — productivity revised up to +4.9% (from 3.6% prelim, vs 4.3% fcst), highest since Q3 2020; ULC -2.0% (vs -1.4% fcst) as hourly comp rose just 2.8% — cooler wage pressure into the Dec 9 FOMC; output +4.9%, hours flat. (BLS, Dec 8)",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "BLS: Schedule of Selected Releases, December 2026",
-          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
-        },
-        {
-          "label": "BLS: Productivity and Costs, Q3 2026 revised",
-          "url": "https://www.bls.gov/news.release/prod2.htm"
-        }
-      ]
-    },
-    {
-      "id": "us-trade-20261208",
-      "ts": "2026-12-08T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "trade",
-      "title": "US international trade balance (Oct)",
-      "focus": false,
-      "actual": "-$120.3B",
-      "forecast": "-$119.4B",
-      "previous": "-$104.5B (revised)",
-      "better": "higher",
-      "why": "October full trade balance — the advance goods deficit widened to -$149.5B (widest since March 2025); the services offset decides the Q4 GDP drag.",
-      "if_beat": "Beat: deficit narrower than the goods advance implied — USD supported.",
-      "if_miss": "Miss: deficit wider — USD offered, Q4 GDP tracking cut.",
-      "outcome": "Miss — deficit widened to -$120.3B (vs -$119.4B fcst; Sept revised to -$104.5B from -$105.0B); imports +5.8% to $451.6B outpaced exports +2.8% to $331.4B; goods gap $150.3B, services surplus ~$30.0B — Q4 GDP trade drag deepens. (BEA/Census FT-900, Dec 8)",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "Exent: US economic calendar, Dec 8 trade (BEA)",
-          "url": "https://www.exent.ai/resources/economic-calendar-explained"
-        },
-        {
-          "label": "BEA/Census: U.S. International Trade in Goods and Services, Oct 2026 (FT-900)",
-          "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026"
-        }
-      ]
-    },
-    {
-      "id": "us-api-20261208",
-      "ts": "2026-12-08T21:30:00Z",
-      "ccy": "USD",
-      "impact": "low",
-      "category": "energy",
-      "title": "API weekly crude stocks",
-      "focus": false,
-      "actual": "+2.231M bbl (week ended Dec 4) — build vs +0.7M WSJ survey (prev -1.191M)",
-      "forecast": null,
-      "previous": "-1.191M (Dec 1)",
-      "better": null,
-      "why": "Weekly crude stocks — EIA printed a +3.3M build Dec 2; oil tape trades the Gulf arc after the Fujairah tanker strikes lifted Brent to ~$93.",
-      "if_beat": null,
-      "if_miss": null,
-      "outcome": "Build: crude +2.231M bbl vs +0.7M expected — swing back to a build after last week's 1.191M draw; EIA Wed 10:30am ET gives the official print.",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "PRO Flash — API crude +2.231M bbl; prior draw -1.191M",
-          "url": "https://www.proai.mn/en/n/1445624"
-        },
-        {
-          "label": "MarketCheese — API crude stock rose from -1.191M to +2.231M",
-          "url": "https://marketcheese.com/news/post/TXpjMU5EWQ-united-states-api-weekly-crude-oil-stock-the-value-of-the-indicator-has-increased-from--1191m-to-2231m-08-12-2026"
-        },
-        {
-          "label": "Bullhorn — API crude +2.231M (exp +1.150M; prev -1.191M)",
-          "url": "https://bsky.app/profile/bullhornwire.bsky.social/post/3n46ston3u22i"
-        },
-        {
-          "label": "WSJ survey — crude +0.7M expected to 422.9M; gasoline +1.9M, distillates +1.3M",
-          "url": "https://www.morningstar.com/news/dow-jones/202612086436/us-crude-oil-inventories-forecast-to-post-small-build"
-        }
-      ]
-    },
-    {
-      "id": "rbnz-20261209",
-      "ts": "2026-12-09T01:00:00Z",
-      "ccy": "NZD",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "RBNZ decision",
-      "focus": false,
-      "actual": "3.00%",
-      "forecast": "3.00%",
-      "previous": "2.75%",
-      "better": "higher",
-      "why": "RBNZ Dec 9 — held 2.75% in Oct (4-3 split); market pricing ~85-90% for a hike, but the FF economist consensus now calls +25bp to 3.00%; Q3 retail sales beat (+2.2% q/q, strongest since Q4 2021); hung parliament (right bloc 65 of 130) leaves the fiscal backdrop unsettled.",
-      "if_beat": "Hike: NZD bid off the 2020 low.",
-      "if_miss": "Hold: NZD stays pinned near the lows.",
-      "outcome": "In line — hiked 25bp to 3.00%, unanimous consensus vs Oct's 4-3 hold; more hikes flagged, rate track lifted (Q4 2027 OCR avg 3.42% vs 3.15% in Sept); inflation seen 4.3% in Dec quarter, back in band mid-2027; next meeting Feb 10, 2027",
-      "chapter": null,
-      "bank": "rbnz",
-      "sources": [
-        {
-          "label": "RBNZ — OCR increased by 25 basis points to 3%",
-          "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
-        },
-        {
-          "label": "Reuters — NZ central bank raises cash rate 25bp to 3.0%, flags further hikes",
-          "url": "https://www.reuters.com/world/asia-pacific/new-zealand-central-bank-raises-cash-rate-25-basis-points-30-flags-further-hikes-2026-12-09/"
-        }
-      ]
-    },
-    {
-      "id": "eur-lagarde-20261209",
-      "ts": "2026-12-09T09:10:00Z",
-      "ccy": "EUR",
-      "impact": "medium",
-      "category": "speech",
-      "title": "ECB President Lagarde speaks",
-      "focus": false,
-      "actual": "Reiterated the ECB is 'well positioned' on rates after the hikes since the Iran war began; measured, data-dependent path, ready to keep raising if needed; ruled out fiscal dominance; Q3 growth 0.4% q/q, Nov CPI 3.7% y/y",
-      "forecast": null,
-      "previous": null,
-      "better": null,
-      "why": "Lagarde speaks the morning of the BoC and Fed decisions — likely her last steer before the Dec 17 ECB meeting; hike ~95-97% priced.",
-      "if_beat": "Hawkish: Dec hike locked in — EUR bid.",
-      "if_miss": "Dovish: hike pricing softens — EUR offered.",
-      "outcome": "In line — no new steer; Dec 17 hike ~97% intact, EUR/USD ~1.086 into the Fed/BoC decisions",
-      "chapter": null,
-      "bank": "ecb",
-      "sources": [
-        {
-          "label": "FXBus — Lagarde says the positioning is good (Dec 9)",
-          "url": "https://www.fxbus.com/en/news/20261209185913670185.html"
-        },
-        {
-          "label": "Cointime — Lagarde: ECB Ready to Keep Raising Rates If Needed (Dec 9)",
-          "url": "https://cointime.cloud/en/news/64717.html"
-        }
-      ]
-    },
-    {
-      "id": "boc-20261209",
-      "ts": "2026-12-09T14:45:00Z",
-      "ccy": "CAD",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "BoC decision",
-      "focus": false,
-      "actual": "2.75%",
-      "forecast": "2.75%",
-      "previous": "2.50%",
-      "better": "higher",
-      "why": "BoC Dec 9 — Macklem's hawkish steer lifted hike odds to ~85-90% after the Oct hold at 2.50%; second-round oil pass-through vs a cooling economy.",
-      "if_beat": "Hike: CAD bid — second hike in two meetings.",
-      "if_miss": "Hold: CAD offered, January becomes the live meeting.",
-      "outcome": "In line — hiked 25bp to 2.75%, second straight hike; statement data-dependent ('future path guided by incoming data'), less slack than assessed, cost pressures still elevated; next meeting Jan 27, 2027 (with MPR)",
-      "chapter": null,
-      "bank": "boc",
-      "sources": [
-        {
-          "label": "Bank of Canada — Bank of Canada raises the policy rate by 25 basis points to 2¾%",
-          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
-        }
-      ]
-    },
-    {
-      "id": "us-eia-20261209",
-      "ts": "2026-12-09T15:30:00Z",
-      "ccy": "USD",
-      "impact": "low",
-      "category": "energy",
-      "title": "EIA crude inventories",
-      "focus": false,
-      "actual": "+2.4M bbl (vs +1.5M fcst; prev +3.3M); gasoline +4.4M; distillates +5.9M; stocks 424.6M, ~1% below 5-yr avg",
-      "forecast": "1.5M (FF consensus)",
-      "previous": "+3.3M (Dec 2)",
-      "better": null,
-      "why": "Weekly crude stocks — API showed a +2.231M build this week (vs +0.7M survey; gasoline +5.146M) ahead of the official print; EIA consensus +1.5M. Oil tape trades the Gulf arc and the Fujairah tanker strikes.",
-      "if_beat": null,
-      "if_miss": null,
-      "outcome": "Bigger build than expected — crude +2.4M vs +1.5M consensus (prior +3.3M); gasoline +4.4M and distillates +5.9M both well above forecasts. Oil looked past the builds, rising on Hormuz shipping risk — Brent $91.34 (+0.65%), WTI $83.03 (+0.96%).",
-      "chapter": null,
-      "bank": null,
-      "sources": [
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec9.2026"
-        }
-      ]
-    },
-    {
-      "id": "fed-20261209",
-      "ts": "2026-12-09T19:00:00Z",
-      "ccy": "USD",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "FOMC decision",
-      "focus": true,
-      "actual": "4.00-4.25%",
-      "forecast": "4.25%",
-      "previous": "4.00%",
-      "better": "higher",
-      "why": "Dec 8-9 FOMC with SEP/dot plot — a ~95%-priced 25bp hike to 4.00-4.25% (CME FedWatch 94.6%; the 50bp tail erased after the NFP miss); the dots and Warsh's tone decide whether the market prices a January follow-through (~65%+ cumulative 50bp).",
-      "if_beat": "Hawkish dots / 50bp: USD bid, 2Y higher — tightening path extends into 2027.",
-      "if_miss": "Dovish hold or soft dots: USD offered, Dec hike pricing unwinds.",
-      "outcome": "In line — hiked 25bp to 4.00-4.25%, unanimous 12-0; dots lift end-2027 median to 4.6% (two more hikes), up from 4.1% in Sept — hawkish end of consensus (one expected); core PCE 2027 2.7% (was 2.5%), GDP 2027 2.5%; Warsh presser 13:30 CT",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "Federal Reserve — FOMC statement, Dec 9, 2026",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-        },
-        {
-          "label": "Federal Reserve — Summary of Economic Projections, Dec 9, 2026",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
-        }
-      ]
-    },
-    {
-      "id": "jpy-ppi-20261209",
-      "ts": "2026-12-09T23:50:00Z",
-      "ccy": "JPY",
-      "impact": "low",
-      "category": "inflation",
-      "title": "Japan PPI y/y (Nov)",
-      "focus": false,
-      "actual": "+7.7% y/y (+0.6% m/m)",
-      "forecast": "7.1% (FF consensus; Oct 7.1%)",
-      "previous": "7.4% (Oct, revised from 7.1%)",
-      "better": "higher",
-      "why": "November PPI ran hot into the Dec 17-18 BoJ meeting — factory-gate inflation at the year's fastest pace, with import prices +28% y/y in yen terms as the weak yen passes energy costs through; firms the ~94%-priced hike case.",
-      "if_beat": "Beat: cost pressure at the year's high — BoJ hike case firms, JPY supported.",
-      "if_miss": "Miss: pipeline pressure easing — hike case softens at the margin.",
-      "outcome": "Beat — PPI +7.7% y/y vs 7.1% fcst (Oct revised up to 7.4%), +0.6% m/m vs 0.4% fcst; import prices +28.0% y/y in yen terms; matches Jul/Aug as the year's fastest pace.",
-      "chapter": null,
-      "bank": "boj",
-      "sources": [
-        {
-          "label": "BoJ Corporate Goods Price Index, Nov 2026 (prelim) — PPI +7.7% y/y, +0.6% m/m",
-          "url": "https://news.marketflux.io/news/japan-november-producer-prices-jump-7-7-year-on-year-far-exceeding-04b42d1a2a7731f273c282cd2200c27d.html"
-        },
-        {
-          "label": "Japan factory-gate inflation 7.7%, import prices +28% y/y in yen",
-          "url": "http://thegoldherald.com/news/gh-news-20261210-japan-ppi-77-energy-boj"
-        }
-      ]
-    },
-    {
-      "id": "jpy-bsi-20261209",
-      "ts": "2026-12-09T23:50:00Z",
-      "ccy": "JPY",
-      "impact": "low",
-      "category": "growth",
-      "title": "Japan BSI large manufacturing index (Q4)",
-      "focus": false,
-      "actual": "7.5",
-      "forecast": "8.2 (FF consensus)",
-      "previous": "7.6 (Q3)",
-      "better": "higher",
-      "why": "MoF Q4 business survey — manufacturing sentiment into the Dec 17-18 BoJ meeting; a soft read against a hot PPI splits the signal.",
-      "if_beat": "Beat: sentiment firming — hike case intact.",
-      "if_miss": "Miss: confidence flat — growth side of the BoJ's case looks softer.",
-      "outcome": "Miss — BSI large manufacturers 7.5 vs 8.2 fcst, roughly flat vs 7.6 in Q3; semis/AI demand holding sentiment up despite cost pressures.",
-      "chapter": null,
-      "bank": "boj",
-      "sources": [
-        {
-          "label": "Q4 BSI large manufacturers 7.5 vs 8.2 fcst, flat vs 7.6 in Q3",
-          "url": "https://news.marketflux.io/news/japan-november-producer-prices-jump-7-7-year-on-year-far-exceeding-04b42d1a2a7731f273c282cd2200c27d.html"
-        }
-      ]
-    },
     {
       "actual": "0.00%",
       "forecast": "0.00%",
@@ -1809,20 +1474,24 @@
       "category": "central-bank",
       "title": "RBA December meeting minutes",
       "focus": false,
-      "actual": null,
+      "actual": "In line — unanimous Dec hold at 4.85%; board sees plausible 2027 scenarios for tighter or looser policy, policy to stay restrictive for a time, inflation above 3% until late 2027 in staff forecasts",
       "forecast": null,
       "previous": null,
       "better": null,
       "why": "Minutes of the Dec 8 unanimous hold at 4.85% (Mon 6:30 PM CT) — how close the board came to hiking sets Feb 9 pricing; Nov private credit rose +0.6% m/m (8.0% y/y, business lending +11.0% y/y) despite five 2026 hikes, arguing patience against soft flash PMIs.",
       "if_beat": "Hawkish: AUD supported, Feb hike odds up.",
       "if_miss": "Dovish: AUD offered.",
-      "outcome": null,
+      "outcome": "In line — minutes keep both a 2027 hike and cuts in play; AUD/USD flat near 0.649 after release, next test Dec-quarter CPI Jan 27 ahead of Feb 9 decision",
       "chapter": null,
       "bank": "rba",
       "sources": [
         {
-          "label": "FXIFY week of Dec 21 brief",
-          "url": "https://fxify.com/blog/trading-desk-brief-21-december/"
+          "label": "FXStreet Dec 22 — RBA minutes: forward-looking stance, prepared to modify policy",
+          "url": "https://www.fxstreet.com/news/rba-minutes-members-to-adopt-forward-looking-stance-prepared-to-modify-policy-if-required-202612220038"
+        },
+        {
+          "label": "investingLive Dec 22 — RBA minutes keep hikes and cuts in play for 2027",
+          "url": "https://investinglive.com/central-banks/rba-minutes-keep-hikes-and-cuts-in-play-for-2027-cooling-hopes-of-early-easing/"
         }
       ]
     },
@@ -1834,20 +1503,24 @@
       "category": "growth",
       "title": "UK GDP (Q3, final) q/q",
       "focus": false,
-      "actual": null,
+      "actual": "+0.6% q/q (+1.8% y/y; revised down 0.1pp from +0.7%/+1.9% first estimate)",
       "forecast": "+0.7% q/q (no revision fcst; +1.9% y/y)",
       "previous": "+0.7% q/q (preliminary; Q2 +0.5%)",
       "better": "higher",
       "why": "Final Q3 GDP after the BoE surprise hold — no revision from +0.7% q/q is forecast; any downgrade feeds the Feb 4 hike debate, with Oct output flat and Dec flash PMI at a six-month low.",
       "if_beat": "Stronger: GBP supported.",
       "if_miss": "Weaker: GBP offered.",
-      "outcome": null,
+      "outcome": "Miss — revised down to +0.6% q/q vs +0.7% forecast (no revision expected), +1.8% y/y vs +1.9%; services +0.8%, production +0.3%, construction -1.3%; real household disposable income per head flat in Q3 after +0.8% in Q2, saving ratio 7.9%.",
       "chapter": null,
       "bank": "boe",
       "sources": [
         {
           "label": "FXStreet Dec 18 week ahead: UK GDP Dec 22, no revision forecast",
           "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
+        },
+        {
+          "label": "ONS Dec 22: GDP quarterly national accounts, Jul-Sep 2026 (+0.6% q/q, revised down)",
+          "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026"
         }
       ]
     },
@@ -1859,20 +1532,20 @@
       "category": "sentiment",
       "title": "US Conference Board consumer confidence (Dec)",
       "focus": false,
-      "actual": null,
+      "actual": "92.2",
       "forecast": "101.6",
       "previous": "103.3",
       "better": "higher",
       "why": "Consumer confidence before PCE/GDP day — forecast to slip to 101.6 from 103.3 (highest since Jan 2025); mood vs the tight-labour, hot-import-prices mix the Fed is hiking into.",
       "if_beat": "Firmer: USD supported.",
       "if_miss": "Softer: USD offered.",
-      "outcome": null,
+      "outcome": "Miss — 92.2 vs 101.6 forecast, down 10.2 points from November revised to 102.4 (first reported 103.3); Present Situation 119.9 (-11.4), Expectations 73.8 (-9.2). Conference Board: confidence nearly reversed November's upswing, probably reflecting equity losses, higher rates signaled by the Fed, persistent inflation and perceptions of weakening employment growth.",
       "chapter": null,
       "bank": null,
       "sources": [
         {
-          "label": "MarketWatch schedule via Democratic Underground Dec 15",
-          "url": "https://democraticunderground.com/1116102619"
+          "label": "The Conference Board via PR Newswire Dec 22 — US Consumer Confidence Retreated in December (92.2)",
+          "url": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html"
         }
       ]
     },
@@ -1884,20 +1557,74 @@
       "category": "central-bank",
       "title": "BoJ October meeting minutes",
       "focus": false,
-      "actual": null,
+      "actual": "In line — board agreed rates must keep rising toward neutral (1.1%-2.5% band); a few wanted steady hikes, one a hike every few months, one warned hikes could weigh on growth/underlying inflation",
       "forecast": null,
       "previous": null,
       "better": null,
       "why": "BoJ October-meeting minutes (Tue 5:50 PM CT) — the pre-hike debate from when the board held, now superseded by Fri +25bp to 1.50% (7-2) and Ueda's no-preset-pace presser; read for how divided the board was on pace into Jan 21-22.",
       "if_beat": "Hawkish dissent detail: JPY supported.",
       "if_miss": "Dovish/cautious tone: JPY offered.",
-      "outcome": null,
+      "outcome": "In line — hawkish October debate, superseded by Dec 18 +25bp to 1.50%; no preset pace signal beyond steady-to-neutral",
       "chapter": null,
       "bank": "boj",
       "sources": [
         {
           "label": "ForexFactory weekly calendar",
           "url": "https://www.forexfactory.com/calendar?day=dec22.2026"
+        },
+        {
+          "label": "Reuters — BoJ board agreed to keep hiking rates, October minutes show",
+          "url": "https://www.reuters.com/markets/us/boj-board-agreed-keep-hiking-rates-october-minutes-show-2026-12-23/"
+        }
+      ]
+    },
+    {
+      "id": "eur-de-import-prices-20261223",
+      "ts": "2026-12-23T07:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "inflation",
+      "title": "German import prices (Nov) m/m",
+      "focus": false,
+      "actual": "-0.3% m/m (+11.3% y/y)",
+      "forecast": "-0.4%",
+      "previous": "+1.8%",
+      "better": "lower",
+      "why": "German import prices Wed 1:00 AM CT — pipeline inflation read after Dec 17 ECB hike to 2.75% deposit; EUR/USD 1.0686 in Asia, Mar hike ~60% priced.",
+      "if_beat": "Hotter: EUR supported at margin.",
+      "if_miss": "Cooler: EUR offered at margin.",
+      "outcome": "In line — slightly hotter than the -0.4% forecast; energy -2.6% m/m drove the fall, ex-energy +0.1% m/m (+5.9% y/y), so pipeline pressure eased only at the headline.",
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "investingLive Dec 23 — German import prices ease in November",
+          "url": "https://investinglive.com/news/german-import-prices-ease-in-november-but-underlying-price-pressures-remain-sticky/"
+        }
+      ]
+    },
+    {
+      "id": "chf-ubs-expectations-20261223",
+      "ts": "2026-12-23T09:00:00Z",
+      "ccy": "CHF",
+      "impact": "low",
+      "category": "survey",
+      "title": "Swiss UBS economic expectations (Dec)",
+      "focus": false,
+      "actual": "9.8",
+      "forecast": null,
+      "previous": "2.3",
+      "better": "higher",
+      "why": "UBS expectations Wed 3:00 AM CT — Swiss sentiment check with SNB at 0.00% and Mar hike ~69% last read; USD/CHF ~0.8652 flat.",
+      "if_beat": "Stronger: CHF supported at margin.",
+      "if_miss": "Weaker: CHF offered at margin.",
+      "outcome": "Beat vs previous — 9.8 in December vs 2.3 in November (no consensus forecast); analysts' six-month outlook firmed, CHF unmoved with SNB at 0.00%.",
+      "chapter": null,
+      "bank": "snb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
         }
       ]
     },
@@ -1909,20 +1636,24 @@
       "category": "inflation",
       "title": "US PCE price index (Nov) m/m",
       "focus": false,
-      "actual": null,
+      "actual": "+0.1% m/m headline, +3.8% y/y (core +0.2% m/m, +3.4% y/y)",
       "forecast": "0.0% m/m headline, +3.7% y/y (core +0.2% m/m, +3.3% y/y)",
       "previous": "+0.3% m/m headline, +3.8% y/y; core +0.3% m/m, +3.3% y/y (Oct)",
       "better": "lower",
-      "why": "The Fed's preferred inflation gauge, last big print before Jan 27 — core PCE forecast +0.2% m/m (easing from +0.3%), annual core 3.3% in the Reuters poll (FactSet 3.2%, Bowman estimated 3.4%), which is why 83.8% of a January hike is priced; a hot print hardens it, a cool one is the only near-term dovish lever.",
+      "why": "The Fed's preferred inflation gauge, last big print before Jan 27 — core PCE forecast +0.2% m/m (easing from +0.3%), headline flat/+3.7% y/y; core y/y 3.3% consensus (WSJ/GS) vs 3.4% Reuters poll, which is why 82.7% of a January hike is priced (CME FedWatch via Reuters Dec 23); a hot print hardens it, a cool one is the only near-term dovish lever. Tue CB confidence miss (92.2 vs 101.6) barely dented DXY 106.29.",
       "if_beat": "Hotter: USD bid, Jan hike pricing firms toward fully priced.",
       "if_miss": "Cooler: USD offered, Jan odds slip.",
-      "outcome": null,
+      "outcome": "Beat — hotter than consensus: headline +0.1% m/m vs 0.0% forecast, +3.8% y/y vs +3.7% (no easing from Oct); core +0.2% m/m in line but +3.4% y/y vs +3.3% consensus (Reuters poll +3.4%), up from +3.3% in Oct. Income +0.3% m/m in line, spending +0.4% vs +0.3% forecast, real PCE +0.3%, saving rate 4.2%; Oct revised income +0.8%, spending +0.2%. Last PCE before Jan 26-27 FOMC; Jan hike ~83% priced pre-print.",
       "chapter": null,
       "bank": "fed",
       "sources": [
         {
-          "label": "BEA release schedule via value.today",
-          "url": "https://www.value.today/economy/usa/calendar"
+          "label": "BEA Dec 23: Personal Income and Outlays, November 2026 (BEA 26-57)",
+          "url": "https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf"
+        },
+        {
+          "label": "Reuters Dec 23: headline fcst +3.7% y/y, core +3.4% y/y, Jan hike 82.7%",
+          "url": "https://www.reuters.com/world/africa/dollar-steadies-near-21-month-high-us-inflation-test-looms-2026-12-23/"
         }
       ]
     },
@@ -1934,20 +1665,20 @@
       "category": "growth",
       "title": "US GDP (Q3, third estimate) q/q ann.",
       "focus": false,
-      "actual": null,
+      "actual": "+4.3% q/q ann.",
       "forecast": "+4.3% q/q ann. (unchanged fcst)",
       "previous": "+4.3% (second estimate)",
       "better": "higher",
       "why": "Third Q3 GDP estimate alongside PCE — growth revision vs the inflation print decides which half of the stagflation mix dominates into year-end.",
       "if_beat": "Stronger: USD supported.",
       "if_miss": "Weaker: USD offered.",
-      "outcome": null,
+      "outcome": "In line — third estimate +4.3% q/q ann., unchanged from second estimate and forecast; upward revisions to investment/exports offset downward consumer spending; real final sales to private domestic purchasers +5.5% (revised down 0.3pp), real GDI +4.6% (up 0.2pp), Q3 core PCE price index +2.6% ann. (up 0.1pp), profits +$200.9B.",
       "chapter": null,
       "bank": null,
       "sources": [
         {
-          "label": "BEA release schedule via value.today",
-          "url": "https://www.value.today/economy/usa/calendar"
+          "label": "BEA Dec 23: GDP (Third Estimate), Q3 2026",
+          "url": "https://bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
         }
       ]
     },
@@ -1959,20 +1690,20 @@
       "category": "growth",
       "title": "US durable goods orders (Nov) m/m",
       "focus": false,
-      "actual": null,
-      "forecast": "-0.5% m/m",
+      "actual": "-1.6% m/m",
+      "forecast": "-0.5% m/m (consensus; ForexFactory -0.7%, GS -1.0% on aircraft orders)",
       "previous": "+0.2% (Oct)",
       "better": "higher",
       "why": "Advance durables with PCE/GDP — factory orders after Philly Fed stalled at 2.3.",
       "if_beat": "Stronger: USD supported.",
       "if_miss": "Weaker: USD offered.",
-      "outcome": null,
+      "outcome": "Miss — durable goods orders -1.6% m/m vs -0.5% consensus forecast (-0.7% ForexFactory), first fall after five rises; ex-transportation -0.2% vs +0.4% forecast, ex-defense -2.1%, transportation -4.3% led; Oct revised to +0.1% (from +0.2%).",
       "chapter": null,
       "bank": null,
       "sources": [
         {
-          "label": "Census schedule via wallstreetlesson",
-          "url": "https://wallstreetlesson.com/economic-calendar"
+          "label": "Census Bureau Dec 23: Advance Report on Durable Goods, November 2026",
+          "url": "https://www.census.gov/manufacturing/m3/adv/current/index.html"
         }
       ]
     },
@@ -1980,24 +1711,57 @@
       "id": "cad-gdp-20261223",
       "ts": "2026-12-23T13:30:00Z",
       "ccy": "CAD",
-      "impact": "medium",
+      "impact": "high",
       "category": "growth",
       "title": "Canada GDP (Oct) m/m",
       "focus": false,
-      "actual": null,
+      "actual": "+0.2% m/m (+1.9% y/y)",
       "forecast": "+0.2% (prev -0.3%)",
       "previous": "-0.3%",
       "better": "higher",
       "why": "Canada October GDP lands with US PCE/GDP Wed — BoC pause vs Fed tightening gap is the USD/CAD driver.",
       "if_beat": "Stronger: CAD supported.",
       "if_miss": "Weaker: BoC hold case firms, CAD offered.",
-      "outcome": null,
+      "outcome": "In line — Canada GDP +0.2% m/m in October vs +0.2% forecast, confirming Statistics Canada's advance estimate after September's -0.3%; +1.9% y/y. Goods-producing industries led (mining, quarrying and oil/gas extraction +3.2%, largest gain since Dec 2020; manufacturing +1.3%), services -0.2% with wholesale trade -1.9%, its biggest drop in 18 months. Advance estimate points to -0.1% in November, leaving Q4 tracking soft ahead of BoC Summary of Deliberations 12:30pm CT.",
       "chapter": null,
       "bank": "boc",
       "sources": [
         {
           "label": "FXStreet Dec 18 week ahead: Canada GDP Dec 23",
           "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
+        },
+        {
+          "label": "Reuters Dec 23: Canada GDP +0.2% in October, in line; November advance -0.1%",
+          "url": "https://www.reuters.com/world/americas/canadas-economy-posts-modest-02-growth-october-matching-expectations-2026-12-23/"
+        }
+      ]
+    },
+    {
+      "id": "us-claims-20261224",
+      "ts": "2026-12-23T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "jobs",
+      "title": "US initial jobless claims (w/e Dec 19)",
+      "focus": false,
+      "actual": "181K (unchanged; 4-wk avg 184.5K; continuing 1.652M)",
+      "forecast": "190K",
+      "previous": "181K",
+      "better": "lower",
+      "why": "Christmas Eve claims in thin trade — last labour read of the year after 181K; any jump gets outsized attention with Jan Fed hike ~85% priced.",
+      "if_beat": "Lower claims: USD supported.",
+      "if_miss": "Higher claims: USD offered.",
+      "outcome": "Beat — below 190K forecast, though state portal cyberattacks may have suppressed filings",
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "WSJ week ahead Dec 18: claims Dec 24",
+          "url": "https://www.wsj.com/articles/week-ahead-for-fx-bonds-low-liquidity-over-festive-period-could-bring-increased-volatility-f8894e10"
+        },
+        {
+          "label": "DOL: Unemployment Insurance Weekly Claims, embargoed Wed Dec 23 8:30 AM ET (181K w/e Dec 19)",
+          "url": "https://www.dol.gov/ui/data.pdf"
         }
       ]
     },
@@ -2009,20 +1773,24 @@
       "category": "housing",
       "title": "US new home sales (Nov)",
       "focus": false,
-      "actual": null,
+      "actual": "562K (-11.1% m/m, -25.8% y/y)",
       "forecast": "655K",
       "previous": "701K",
       "better": "higher",
       "why": "New home sales after the PCE/GDP/durables block — housing vs 10Y near 5%.",
       "if_beat": "Stronger: USD supported at margin.",
       "if_miss": "Weaker: USD offered at margin.",
-      "outcome": null,
+      "outcome": "Miss — new home sales 562K in November vs 655K forecast (Econoday consensus 650K), -11.1% m/m and -25.8% y/y; October revised down to 632K from 701K. Census/HUD: inventory 471K, supply 10.1 months (from 8.9), median price $411,800 (+5.9% m/m). Housing stays soft with mortgage rates high and the 10Y near 5%; no material FX reaction found post-print.",
       "chapter": null,
       "bank": null,
       "sources": [
         {
           "label": "WSJ week ahead Dec 18: new-home sales Dec 23",
           "url": "https://www.wsj.com/articles/week-ahead-for-fx-bonds-low-liquidity-over-festive-period-could-bring-increased-volatility-f8894e10"
+        },
+        {
+          "label": "Census Bureau/HUD, Dec 23: New Residential Sales (Nov)",
+          "url": "https://www.census.gov/construction/nrs/current/"
         }
       ]
     },
@@ -2034,20 +1802,61 @@
       "category": "commodities",
       "title": "EIA crude inventories",
       "focus": false,
-      "actual": null,
-      "forecast": null,
+      "actual": "+0.828M bbl (crude stocks 423.3M bbl; gasoline +0.9M, distillates +1.7M, Cushing +1.2M)",
+      "forecast": "-0.9M bbl (ForexFactory; Reuters poll ~-0.3M)",
       "previous": "-2.1M bbl",
-      "better": null,
-      "why": "EIA stocks (Wed 9:30 AM CT) into a holiday week with Brent settled $90.02 Fri (+6.2% w/w) on tanker attacks and Sat Hormuz explosions — any draw/build moves the supply side of the premium.",
+      "better": "lower",
+      "why": "EIA stocks (Wed 9:30 AM CT) into a holiday week with Brent $93.18 in Asia (-0.77% vs Tue $93.90 settle +3.6%) after Trump said no plan for new Iran action; API built +2.5M bbl vs draw expected Tue — a confirmed EIA build leans against the tanker-risk premium, a draw supports it.",
       "if_beat": "Big draw: oil supported, CAD/NOK spillover.",
       "if_miss": "Big build: oil offered.",
-      "outcome": null,
+      "outcome": "Miss — EIA crude stocks rose 828K bbl in week ended Dec 18 vs -0.9M forecast (Reuters poll -764K); gasoline +0.9M vs +1.9M expected, distillates +1.7M vs +1.1M, Cushing +1.2M. Build confirms API direction (+2.48M) at smaller size and leans against tanker-risk premium; Brent was already down ~3.5% to ~$90.60 this morning.",
       "chapter": null,
       "bank": null,
       "sources": [
         {
           "label": "ForexFactory weekly calendar",
           "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        },
+        {
+          "label": "Reuters, Dec 23: US crude stocks rise, EIA says",
+          "url": "https://www.reuters.com/business/energy/us-crude-stocks-gasoline-distillate-inventories-rise-eia-says-2026-12-23/"
+        },
+        {
+          "label": "Seeking Alpha, Dec 23: Crude inventory rises 0.8M bbl, EIA",
+          "url": "https://seekingalpha.com/news/4686226-crude-inventory-rises-by-08m-barrels-for-the-week-ended-december-18-eia"
+        }
+      ]
+    },
+    {
+      "id": "us-natgas-20261223",
+      "ts": "2026-12-23T17:00:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "commodities",
+      "title": "EIA natural gas storage",
+      "focus": false,
+      "actual": "-101B cf (stocks 3,655 Bcf)",
+      "forecast": "-100B cf",
+      "previous": "-55B cf",
+      "better": "lower",
+      "why": "Natgas storage Wed 11:00 AM CT alongside crude stocks — energy-complex read while Brent holds ~$93 on tanker risk.",
+      "if_beat": "Bigger draw: gas supported.",
+      "if_miss": "Smaller draw/build: gas offered.",
+      "outcome": "In line — EIA natural gas storage fell 101 Bcf in week ended Dec 18 vs -100B cf forecast (-101B cf consensus), after -55B cf prior week; stocks 3,655 Bcf, 227 Bcf (6.6%) above the five-year average, so no new tightening signal for the energy complex.",
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory weekly calendar",
+          "url": "https://www.forexfactory.com/calendar?day=dec23.2026"
+        },
+        {
+          "label": "EIA via ToxicTraders, Dec 23: Natural gas storage -101 Bcf",
+          "url": "https://toxictraders.com/economic-reports/eia-natural-gas"
+        },
+        {
+          "label": "Dec 23: US natural gas inventories fall 101 bcf, in line with forecast",
+          "url": "https://www.mxcrypto.net/en/news/us-natural-gas-inventories-fall-101-bcf-in-line-with-forecast-bc3a999f6f"
         }
       ]
     },
@@ -2059,14 +1868,14 @@
       "category": "central-bank",
       "title": "BoC Summary of Deliberations",
       "focus": false,
-      "actual": null,
+      "actual": "Clear consensus for Dec 9 hike to 2.75%; prepared to assess incoming data before further adjustments",
       "forecast": null,
       "previous": null,
       "better": null,
       "why": "BoC deliberations after Dec 9 hike to 2.75% — how firm the pause signal is vs Fed January pricing.",
       "if_beat": "Hawkish: CAD supported.",
       "if_miss": "Dovish: CAD offered.",
-      "outcome": null,
+      "outcome": "In line — clear consensus hike, pause-leaning forward guidance, loonie unmoved near 1.43",
       "chapter": null,
       "bank": "boc",
       "sources": [
@@ -2077,21 +1886,21 @@
       ]
     },
     {
-      "id": "jp-ueda-20261224",
-      "ts": "2026-12-24T01:05:00Z",
+      "id": "jp-sppi-20261223",
+      "ts": "2026-12-23T23:50:00Z",
       "ccy": "JPY",
-      "impact": "high",
-      "category": "speech",
-      "title": "BoJ Governor Ueda speaks",
+      "impact": "low",
+      "category": "inflation",
+      "title": "Japan services PPI (Nov) y/y",
       "focus": false,
-      "actual": null,
-      "forecast": null,
-      "previous": null,
-      "better": null,
-      "why": "Ueda speaks Wed 7:05 PM CT, first set-piece after Fri +25bp to 1.50% (7-2, 31-year high) and a presser with no preset pace — USD/JPY faded to ~161.70 Fri; any pace signal reprices Mar/Apr next-hike pricing in thin trade.",
-      "if_beat": "Hawkish pace signal: JPY supported.",
-      "if_miss": "No pace signal again: JPY offered.",
-      "outcome": null,
+      "actual": "+3.7% y/y (-0.1% m/m; ex-international transport +3.2% y/y)",
+      "forecast": "+4.0% y/y",
+      "previous": "+4.2% y/y",
+      "better": "higher",
+      "why": "Services PPI Wed 5:50 PM CT, just before Ueda 7:05 PM CT — services-price pressure is the BoJ's underlying-inflation test after Fri hike to 1.50%; USD/JPY 161.65.",
+      "if_beat": "Hotter: JPY supported, pace talk firms.",
+      "if_miss": "Cooler: JPY offered.",
+      "outcome": "Miss — shipping drag; labour-heavy services +2.8% y/y",
       "chapter": null,
       "bank": "boj",
       "sources": [
@@ -2102,27 +1911,31 @@
       ]
     },
     {
-      "id": "us-claims-20261224",
-      "ts": "2026-12-24T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "US initial jobless claims (w/e Dec 19)",
+      "id": "jp-ueda-20261224",
+      "ts": "2026-12-24T03:45:00Z",
+      "ccy": "JPY",
+      "impact": "high",
+      "category": "speech",
+      "title": "BoJ Governor Ueda speaks",
       "focus": false,
-      "actual": null,
-      "forecast": "190K",
-      "previous": "181K",
-      "better": "lower",
-      "why": "Christmas Eve claims in thin trade — last labour read of the year after 181K; any jump gets outsized attention with Jan Fed hike ~85% priced.",
-      "if_beat": "Lower claims: USD supported.",
-      "if_miss": "Higher claims: USD offered.",
-      "outcome": null,
+      "actual": "AI demand pushing inflation up near term; AI a key factor in hike timing/pace; guidance to keep raising rates, no preset pace or timing signal",
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Ueda Keidanren speech Thu Dec 24 (~9:45 PM CT Wed; BoJ listed time undecided, calendars showed 7:05 PM CT) — first set-piece after Dec 18 +25bp to 1.50% (7-2, 31-year high); AI demand lifting inflation near term, AI a key factor in hike pace/timing, no timing signal; USD/JPY 161.91 in Asia, pinned under 162.",
+      "if_beat": "Hawkish pace signal: JPY supported.",
+      "if_miss": "No pace signal again: JPY offered.",
+      "outcome": "In line — hawkish near-term inflation framing (AI + weak yen lifting producer/durable-goods prices) but no pace signal pulled forward; USD/JPY ~161.7-161.8, flat vs ~161.8 pre-speech",
       "chapter": null,
-      "bank": null,
+      "bank": "boj",
       "sources": [
         {
-          "label": "WSJ week ahead Dec 18: claims Dec 24",
-          "url": "https://www.wsj.com/articles/week-ahead-for-fx-bonds-low-liquidity-over-festive-period-could-bring-increased-volatility-f8894e10"
+          "label": "Reuters Dec 24: BOJ chief highlights AI as key factor affecting rate-hike pace, timing",
+          "url": "https://www.reuters.com/markets/asia/boj-chief-highlights-ai-key-factor-affecting-rate-hike-pace-timing-2026-12-24/"
+        },
+        {
+          "label": "investingLive Dec 24: Ueda says AI is now a key factor in how fast the BOJ raises rates",
+          "url": "https://investinglive.com/central-banks/boj-gov-ueda-says-ai-is-now-a-key-factor-in-how-fast-the-boj-raises-rates/"
         }
       ]
     },
@@ -2134,20 +1947,207 @@
       "category": "inflation",
       "title": "Tokyo core CPI (Dec) y/y",
       "focus": false,
-      "actual": null,
+      "actual": "+3.1% y/y (headline +3.1% y/y; core-core ex fresh food & energy +2.6% y/y)",
       "forecast": "3.2% y/y",
       "previous": "2.9% y/y",
       "better": "higher",
-      "why": "Tokyo core CPI Thu 5:30 PM CT, forecast to jump to 3.2% y/y from 2.9% — the last inflation read of the year after the BoJ hiked to 1.50%; a hot print keeps the next-hike debate live into Jan 21-22.",
+      "why": "Tokyo core CPI Thu 5:30 PM CT (Fri 8:30 AM Tokyo), forecast 3.2% y/y from 2.9% — last inflation read of the year, landing in Christmas-thinned trade after Ueda gave no hike-timing signal and services PPI missed (+3.7% vs +4.0% fcst); USD/JPY 161.96 at NY open, pinned under 162, so a hot print tests intervention tolerance with Western markets shut Fri.",
       "if_beat": "Hotter: JPY supported, next-hike pricing pulled forward.",
       "if_miss": "Cooler: JPY offered.",
+      "outcome": "Miss — 0.1pp below 3.2% forecast, still well above BoJ 2% target",
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "Statistics Bureau of Japan via e-Stat (Dec 25 Tokyo)",
+          "url": "https://kabutowire.com/en/news/tokyo-cpi-2026-12"
+        },
+        {
+          "label": "GlobalEye24 — Tokyo CPI accelerates to 3.1% in December (Dec 24)",
+          "url": "https://globaleye24.com/news/tokyo-cpi-accelerates-to-3-1-pct-in-december-6923"
+        }
+      ]
+    },
+    {
+      "id": "jp-unemployment-20261224",
+      "ts": "2026-12-24T23:30:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "jobs",
+      "title": "Japan unemployment rate (Nov)",
+      "focus": false,
+      "actual": "2.5%",
+      "forecast": "2.4%",
+      "previous": "2.4%",
+      "better": "lower",
+      "why": "Japan jobs Thu 5:30 PM CT with Tokyo core CPI (3.2% fcst) — tight labour market is the wage-inflation leg of the BoJ hiking case.",
+      "if_beat": "Lower unemployment: JPY supported at margin.",
+      "if_miss": "Higher: JPY offered at margin.",
+      "outcome": "Miss — up from 2.4%, 0.1pp above forecast",
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "Finobird — Japan unemployment rate Dec 24",
+          "url": "https://finobird.com/calendar/economic/jp-japan-unemployment-rate-2026-12-24/"
+        },
+        {
+          "label": "GlobalEye24 — Tokyo CPI / unemployment (Dec 24)",
+          "url": "https://globaleye24.com/news/tokyo-cpi-accelerates-to-3-1-pct-in-december-6923"
+        }
+      ]
+    },
+    {
+      "id": "jp-housing-starts-20261225",
+      "ts": "2026-12-25T05:00:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "housing",
+      "title": "Japan housing starts (Nov) y/y",
+      "focus": false,
+      "actual": "+4.9% y/y (annualized 750,624 vs 721,000 est.)",
+      "forecast": "+0.5% y/y",
+      "previous": "-10.0% y/y",
+      "better": "higher",
+      "why": "Housing starts Thu 11:00 PM CT — rate-sensitivity check after BoJ reached 1.50%, a 31-year high.",
+      "if_beat": "Stronger: JPY supported at margin.",
+      "if_miss": "Weaker: JPY offered at margin.",
+      "outcome": "Beat — +4.9% y/y vs +0.5% forecast, swinging from -10.0% in October; yen unmoved in Christmas-thin trade",
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "Finobird — Japan housing starts YoY Dec 25, 2026: 4.9% vs 0.5% forecast",
+          "url": "https://finobird.com/calendar/economic/jp-japan-housing-starts-yoy-2026-12-25/"
+        },
+        {
+          "label": "StockMarketWatch — Japan housing starts surge past estimates (Dec 25)",
+          "url": "https://www2.stockmarketwatch.com/stock-market-news/japan-housing-starts-surge-past-estimates-strikes-reported-in-zaporizhzhia/76801/"
+        }
+      ]
+    },
+    {
+      "id": "jp-boj-summary-20261228",
+      "ts": "2026-12-27T23:50:00Z",
+      "ccy": "JPY",
+      "impact": "medium",
+      "category": "central-bank",
+      "title": "BoJ Summary of Opinions (Dec 17-18 meeting)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Summary of Opinions Sun 5:50 PM CT (Mon 8:50 AM Tokyo) — how broad support was for faster hikes after the 7-2 Dec hike to 1.50% and Ueda's no-timing-signal speech; USD/JPY 161.91, Mar hike ~60% / Jan <10% carried into Jan 21-22 meeting.",
+      "if_beat": "Hawkish breadth: JPY supported, Jan pricing firms.",
+      "if_miss": "Dovish split: JPY offered, Mar stays the live meeting.",
       "outcome": null,
       "chapter": null,
       "bank": "boj",
       "sources": [
         {
-          "label": "ForexFactory weekly calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec24.2026"
+          "label": "Bank of Japan release schedule: Summary of Opinions Dec 28 08:50 JST",
+          "url": "https://www.boj.or.jp/en/about/calendar/index.htm"
+        }
+      ]
+    },
+    {
+      "id": "us-eia-20261230",
+      "ts": "2026-12-30T15:30:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "commodities",
+      "title": "EIA crude inventories",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "+0.828M bbl",
+      "better": null,
+      "why": "EIA stocks Wed Dec 30 9:30 AM CT after Wed Dec 23 build (+0.828M bbl vs draw expected) helped unwind the tanker premium — Brent $89.86 in Asia Dec 24, below $90 despite Basra hits.",
+      "if_beat": "Draw: oil supported.",
+      "if_miss": "Another build: oil offered.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "Admiral Markets week ahead Dec 28: EIA inventories Dec 30",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-28-december-2026"
+        }
+      ]
+    },
+    {
+      "id": "us-fomc-minutes-20261230",
+      "ts": "2026-12-30T19:00:00Z",
+      "ccy": "USD",
+      "impact": "high",
+      "category": "central-bank",
+      "title": "FOMC minutes (Dec 8-9 meeting)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "FOMC minutes Wed Dec 30 1:00 PM CT — main scheduled event of the holiday week; how united the board was behind the Dec hike, hawkish dots (end-2027 median 4.6%) and a January follow-through now ~85% priced (CME FedWatch) after core PCE +3.4% y/y.",
+      "if_beat": "Hawkish minutes: USD/yields supported, Jan pricing hardens.",
+      "if_miss": "Dovish split: USD offered, Jan pricing softens from ~85%.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "Admiral Markets week ahead Dec 28: FOMC minutes Dec 30 20:00 CET",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-28-december-2026"
+        }
+      ]
+    },
+    {
+      "id": "cny-pmi-20261231",
+      "ts": "2026-12-31T01:30:00Z",
+      "ccy": "CNY",
+      "impact": "medium",
+      "category": "survey",
+      "title": "China manufacturing PMI (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "49.4",
+      "better": null,
+      "why": "China official PMI Wed Dec 30 7:30 PM CT — first activity read after the US-China Busan truce was extended six months to Jul 10, 2027; Nov manufacturing was 49.4 (contraction).",
+      "if_beat": "Above 50 / beat: AUD/NZD supported at margin.",
+      "if_miss": "Deeper contraction: AUD/NZD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "Admiral Markets week ahead Dec 28: China PMI Dec 31 02:30 CET, Nov 49.4",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-28-december-2026"
+        }
+      ]
+    },
+    {
+      "id": "us-claims-20261231",
+      "ts": "2026-12-31T13:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "jobs",
+      "title": "US initial jobless claims (w/e Dec 26)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "181K",
+      "better": null,
+      "why": "Claims Thu Dec 31 7:30 AM CT — labour-market tightness check after 181K in the week to Dec 19 (4-week average 184.5K, lowest since 1969 per latest feed) with Jan Fed hike ~85% priced; holiday weeks distort the count.",
+      "if_beat": "Lower claims: USD supported, Jan hike case intact.",
+      "if_miss": "Higher claims: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "Admiral Markets week ahead Dec 28: US jobless claims Dec 31",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-28-december-2026"
         }
       ]
     }

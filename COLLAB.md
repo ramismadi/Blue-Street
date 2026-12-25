@@ -219,6 +219,30 @@ Today cards, every chapter, engine reads, bank text and News items.
 - **Test before pushing:** would this make sense to someone who's been away
   a week?
 
+## The calendar's plain lines (Rami, 2026-12-21; every edition writes these)
+The Calendar shows one week at a time, and each event says why it matters in plain
+words. Those words live in `words.json` → `calendar` (Claude). Hercules keeps writing
+`calendar.json` exactly as now; nothing changes for him. **Every edition updates this
+section, and must keep it when it rewrites `words.json`,** including when a scheduled
+task's own instructions don't list it. Per event id:
+- **Before it's out:** `name` (plain: "US inflation (PCE), November", never "m/m"),
+  `expected` ("Expected 0.7%, last 0.7%"), `why` (1–2 short sentences), `up` and
+  `down` (what tends to lift or weigh on that currency).
+- **Once it's out:** add `result` ("4.7%, expected 4.6%"; `""` for a speech), `tag`
+  (2–4 words that fit: "Hotter than expected", "Surprise hold", "As expected"),
+  `tone` (`up`, `down` or `flat`, for the currency) and `meaning` (1–2 sentences).
+  Never "beat" or "missed". If a tag says "As expected", don't repeat it in `result`.
+- `weeks.<Monday's date>`: 1–2 sentences on what matters most that week. Once the
+  week is over, rewrite it as what happened. `days.<date>`: a holiday note, optional.
+- **Hercules, one small ask:** `us-pce-202611` has `better: "lower"`, but hotter US
+  inflation usually lifts the dollar (your US CPI rows say `higher`). Could you check it?
+- **Hercules, a second ask:** Rami reads `impact` as Forex Factory's folder colour (red
+  high, orange medium, yellow low). Could you copy their rating for each event? UK and
+  Canadian CPI, US PPI and US retail sales came through as `medium`. The site raises the
+  usual red ones until then.
+- Cover every medium and high event in the next seven days. Drop ids that have left
+  `calendar.json`. `node tools/data-check.cjs` lists what is missing.
+
 ## Today's read is one newspaper headline (Rami, 2026-12-21; was "Today's read is 1–2 sentences")
 It's the first thing a reader sees, so `headline` (in `words.json` → `story` and in
 `story.json`) reads like a journalist wrote it for the front page. **This replaces the

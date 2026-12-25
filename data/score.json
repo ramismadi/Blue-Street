@@ -1,7 +1,7 @@
 {
  "_about": "Blue Street currency score (since 2026-11-17 the score on the site). Rate levels, inflation and terms of trade passed a price-history test (2016-2026) with a small, steady edge; market mood failed and is shown with no weight; growth, positioning and fiscal are not yet tested. Evidence, not a forecast.",
- "updated": "2026-12-21T21:59:39.724Z",
- "as_of": "2026-12-21",
+ "updated": "2026-12-25T06:34:58.318Z",
+ "as_of": "2026-12-25",
  "scale": "score -100 to +100; points -10 to +10 (what the site shows)",
  "weights": {
   "rates": 30,
@@ -62,7 +62,9 @@
   "yields_monthly": [
    "CHF"
   ],
-  "reused": []
+  "reused": [
+   "inflation"
+  ]
  },
  "inflation": {
   "EUR": {
@@ -141,19 +143,19 @@
      "rate": 1.456053
     }
    },
-   "date": "2026-12-21"
+   "date": "2026-12-23"
   },
   "mood": {
-   "value": -0.0438558162253497,
-   "date": "2026-12-21"
+   "value": -0.3333003282471719,
+   "date": "2026-12-25"
   },
   "oil": {
-   "value": -1,
-   "date": "2026-12-21"
+   "value": 0.20285087719298156,
+   "date": "2026-12-25"
   },
   "aus_export_prices": {
    "value": -0.5141388174807193,
-   "date": "2026-12-21"
+   "date": "2026-12-25"
   }
  },
  "ranking": [
@@ -163,8 +165,8 @@
   "NZD",
   "CAD",
   "EUR",
-  "JPY",
-  "CHF"
+  "CHF",
+  "JPY"
  ],
  "currencies": {
   "USD": {
@@ -198,9 +200,9 @@
      "points": -0.3
     },
     "risk": {
-     "value": -0.04,
+     "value": -0.33,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the dollar either way.",
+     "why": "Markets are calmer than usual. Investors need the dollar less as a safe place, which takes away some support.",
      "counted": false,
      "tested": false,
      "points": 0
@@ -232,18 +234,18 @@
    }
   },
   "EUR": {
-   "points": -2.3,
-   "score": -22,
-   "tested_score": 3,
+   "points": -2.8,
+   "score": -29,
+   "tested_score": -8,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": -0.27,
+     "value": -0.24,
      "measured": true,
      "why": "The European Central Bank's interest rate is in the middle of the eight, so the euro has no real edge on interest.",
      "counted": true,
      "tested": true,
-     "points": -0.5
+     "points": -0.4
     },
     "inflation": {
      "value": 0.07,
@@ -264,18 +266,18 @@
     "risk": {
      "value": 0,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the euro either way.",
+     "why": "Markets are calmer than usual. The euro is neither a safe place nor a bet on global growth, so it is barely affected.",
      "counted": false,
      "tested": false,
      "points": 0
     },
     "tot": {
-     "value": 1,
+     "value": -0.2,
      "measured": true,
-     "why": "Oil has fallen over the past month. The euro area buys most of its oil abroad, so cheaper oil saves it money, which helps the euro.",
+     "why": "Oil has risen over the past month. The euro area buys most of its oil abroad, so dearer oil sends more money out, which weighs on the euro.",
      "counted": true,
      "tested": true,
-     "points": 0.6
+     "points": 0
     },
     "positioning": {
      "value": 0,
@@ -302,7 +304,7 @@
    "measured_share": 76,
    "drivers": {
     "rates": {
-     "value": 1.57,
+     "value": 1.56,
      "measured": true,
      "why": "The Bank of England's interest rate is among the highest of the eight, so holding the pound pays more than most. That draws money in. UK yields have slipped behind the others this month.",
      "counted": true,
@@ -326,9 +328,9 @@
      "points": -0.9
     },
     "risk": {
-     "value": 0.02,
+     "value": 0.17,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the pound either way.",
+     "why": "Markets are calmer than usual. That helps currencies tied to global growth, like the pound.",
      "counted": false,
      "tested": false,
      "points": 0
@@ -360,9 +362,9 @@
    }
   },
   "JPY": {
-   "points": -4.1,
-   "score": -41,
-   "tested_score": -50,
+   "points": -5.3,
+   "score": -56,
+   "tested_score": -75,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -390,20 +392,20 @@
      "points": -1.2
     },
     "risk": {
-     "value": -0.09,
+     "value": -0.67,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the yen either way.",
+     "why": "Markets are calmer than usual. Investors need the yen less as a safe place, which takes away some support.",
      "counted": false,
      "tested": false,
      "points": 0
     },
     "tot": {
-     "value": 2,
+     "value": -0.41,
      "measured": true,
-     "why": "Oil has fallen over the past month. Japan buys most of its oil abroad, so cheaper oil saves it money, which helps the yen.",
+     "why": "Oil has risen over the past month. Japan buys most of its oil abroad, so dearer oil sends more money out, which weighs on the yen.",
      "counted": true,
      "tested": true,
-     "points": 1.2
+     "points": 0
     },
     "positioning": {
      "value": 0,
@@ -454,9 +456,9 @@
      "points": 0
     },
     "risk": {
-     "value": -0.09,
+     "value": -0.67,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the franc either way.",
+     "why": "Markets are calmer than usual. Investors need the franc less as a safe place, which takes away some support.",
      "counted": false,
      "tested": false,
      "points": 0
@@ -488,9 +490,9 @@
    }
   },
   "CAD": {
-   "points": -2.2,
-   "score": -23,
-   "tested_score": -39,
+   "points": -0.7,
+   "score": -6,
+   "tested_score": -15,
    "measured_share": 88,
    "drivers": {
     "rates": {
@@ -510,28 +512,28 @@
      "points": -1
     },
     "growth": {
-     "value": 0,
+     "value": 0.33,
      "measured": true,
-     "why": "Recent Canadian data has been mixed, with 3 of the last 6 releases beating forecasts, so growth gives the Canadian dollar no clear push.",
+     "why": "Canada's economy has been doing slightly better than expected: of its last 6 releases, 3 beat forecasts and 2 missed. That helps the Canadian dollar a little.",
      "counted": true,
      "tested": false,
-     "points": 0
+     "points": 0.3
     },
     "risk": {
-     "value": 0.04,
+     "value": 0.33,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the Canadian dollar either way.",
+     "why": "Markets are calmer than usual. That helps currencies tied to global growth, like the Canadian dollar.",
      "counted": false,
      "tested": false,
      "points": 0
     },
     "tot": {
-     "value": -2,
+     "value": 0.41,
      "measured": true,
-     "why": "Oil has fallen over the past month. Canada sells oil abroad, so cheaper oil brings less money in, which weighs on the Canadian dollar.",
+     "why": "Oil has risen over the past month. Canada sells oil abroad, so dearer oil brings more money in, which supports the Canadian dollar.",
      "counted": true,
      "tested": true,
-     "points": -1.2
+     "points": 0
     },
     "positioning": {
      "value": 0,
@@ -554,11 +556,11 @@
   "AUD": {
    "points": 2.3,
    "score": 23,
-   "tested_score": 54,
+   "tested_score": 53,
    "measured_share": 88,
    "drivers": {
     "rates": {
-     "value": 1.81,
+     "value": 1.79,
      "measured": true,
      "why": "The Reserve Bank of Australia's interest rate is the highest of the eight, so holding the Australian dollar pays more than most. That draws money in.",
      "counted": true,
@@ -582,9 +584,9 @@
      "points": -0.9
     },
     "risk": {
-     "value": 0.09,
+     "value": 0.67,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the Australian dollar either way.",
+     "why": "Markets are calmer than usual. That helps currencies tied to global growth, like the Australian dollar.",
      "counted": false,
      "tested": false,
      "points": 0
@@ -646,9 +648,9 @@
      "points": -0.4
     },
     "risk": {
-     "value": 0.09,
+     "value": 0.67,
      "measured": true,
-     "why": "Market mood is close to normal, so it is not pushing the New Zealand dollar either way.",
+     "why": "Markets are calmer than usual. That helps currencies tied to global growth, like the New Zealand dollar.",
      "counted": false,
      "tested": false,
      "points": 0
@@ -1846,6 +1848,138 @@
     "CHF": -77,
     "CAD": -39,
     "AUD": 54,
+    "NZD": 6
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "points": {
+    "USD": 1.6,
+    "EUR": -2.3,
+    "GBP": 1.8,
+    "JPY": -4.2,
+    "CHF": -4.5,
+    "CAD": -2.2,
+    "AUD": 2.2,
+    "NZD": -0.1
+   },
+   "scores": {
+    "USD": 17,
+    "EUR": -22,
+    "GBP": 18,
+    "JPY": -42,
+    "CHF": -45,
+    "CAD": -23,
+    "AUD": 22,
+    "NZD": 0
+   },
+   "tested": {
+    "USD": 58,
+    "EUR": 2,
+    "GBP": 46,
+    "JPY": -51,
+    "CHF": -77,
+    "CAD": -39,
+    "AUD": 53,
+    "NZD": 6
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "points": {
+    "USD": 1.9,
+    "EUR": -2.9,
+    "GBP": 1.8,
+    "JPY": -5.4,
+    "CHF": -4.5,
+    "CAD": -0.7,
+    "AUD": 2.3,
+    "NZD": -0.1
+   },
+   "scores": {
+    "USD": 20,
+    "EUR": -29,
+    "GBP": 18,
+    "JPY": -56,
+    "CHF": -45,
+    "CAD": -6,
+    "AUD": 23,
+    "NZD": 0
+   },
+   "tested": {
+    "USD": 58,
+    "EUR": -9,
+    "GBP": 46,
+    "JPY": -75,
+    "CHF": -77,
+    "CAD": -15,
+    "AUD": 53,
+    "NZD": 6
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "points": {
+    "USD": 1.9,
+    "EUR": -2.8,
+    "GBP": 1.9,
+    "JPY": -5.3,
+    "CHF": -4.5,
+    "CAD": -0.7,
+    "AUD": 2.3,
+    "NZD": -0.1
+   },
+   "scores": {
+    "USD": 20,
+    "EUR": -29,
+    "GBP": 18,
+    "JPY": -56,
+    "CHF": -45,
+    "CAD": -6,
+    "AUD": 23,
+    "NZD": 0
+   },
+   "tested": {
+    "USD": 58,
+    "EUR": -8,
+    "GBP": 46,
+    "JPY": -75,
+    "CHF": -77,
+    "CAD": -15,
+    "AUD": 53,
+    "NZD": 6
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "points": {
+    "USD": 1.9,
+    "EUR": -2.8,
+    "GBP": 1.9,
+    "JPY": -5.3,
+    "CHF": -4.5,
+    "CAD": -0.7,
+    "AUD": 2.3,
+    "NZD": -0.1
+   },
+   "scores": {
+    "USD": 20,
+    "EUR": -29,
+    "GBP": 18,
+    "JPY": -56,
+    "CHF": -45,
+    "CAD": -6,
+    "AUD": 23,
+    "NZD": 0
+   },
+   "tested": {
+    "USD": 58,
+    "EUR": -8,
+    "GBP": 46,
+    "JPY": -75,
+    "CHF": -77,
+    "CAD": -15,
+    "AUD": 53,
     "NZD": 6
    }
   }
