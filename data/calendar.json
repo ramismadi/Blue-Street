@@ -1,180 +1,6 @@
 {
-  "updated": "2026-12-24T07:30:00-06:00",
+  "updated": "2026-12-25T00:40:00-06:00",
   "events": [
-    {
-      "actual": "0.00%",
-      "forecast": "0.00%",
-      "previous": "0.00%",
-      "better": "higher",
-      "why": "Pinned at 0.00%; Reuters poll Dec 7: 28 of 29 economists expect a hold, one sees a hike to 0.25% — a hold is near-consensus, so the presser (03:00 CT) carries the move. Swiss CPI -0.3% m/m, 1.4% y/y — inside the 0-2% band, no urgency to move.",
-      "if_beat": "Hike: CHF shock bid — first move off zero would be seismic.",
-      "if_miss": "Hold: status quo — franc stays a pure haven play on geopolitics.",
-      "outcome": "In line — held at 0.00%, as expected (28/29 Reuters poll); conditional inflation forecast 0.7% for 2026, 0.9% for 2027, 0.9% for 2028; FX-intervention language unchanged; Schlegel presser 03:00 CT",
-      "chapter": null,
-      "bank": "snb",
-      "sources": [
-        {
-          "label": "SNB — Monetary policy assessment of 10 December 2026",
-          "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210"
-        }
-      ],
-      "id": "snb-20261210",
-      "ts": "2026-12-10T08:30:00Z",
-      "ccy": "CHF",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "SNB decision",
-      "focus": false
-    },
-    {
-      "id": "snb-presser-20261210",
-      "ts": "2026-12-10T09:00:00Z",
-      "ccy": "CHF",
-      "impact": "high",
-      "category": "central-bank",
-      "title": "SNB press conference",
-      "focus": false,
-      "actual": null,
-      "forecast": null,
-      "previous": null,
-      "better": null,
-      "why": "Schlegel's language after the decision — the franc is the transmission channel at 0%; any hint of 2027 hike groundwork, or of intervention tolerance, moves USD/CHF more than the rate itself.",
-      "if_beat": "Hawkish: hike groundwork for 2027 — CHF bid.",
-      "if_miss": "Dovish: no urgency to move off zero — CHF offered.",
-      "outcome": "In line — Schlegel: rate 'currently expansive', ready to act if needed to ensure price stability; FX intervention still on the table; inflation forecasts lifted to 0.9% for 2027/2028; USD/CHF ~0.8572 (+0.5%) during the presser",
-      "chapter": null,
-      "bank": "snb",
-      "sources": [
-        {
-          "label": "FXStreet: SNB's Schlegel — ready to take policy action to ensure price stability",
-          "url": "https://www.fxstreet.com/news/swiss-national-banks-schlegel-ready-to-take-policy-action-to-ensure-price-stability-202612100909"
-        }
-      ]
-    },
-    {
-      "id": "us-cpi-20261210",
-      "ts": "2026-12-10T13:30:00Z",
-      "ccy": "USD",
-      "impact": "high",
-      "category": "inflation",
-      "title": "US CPI (Nov) y/y",
-      "focus": true,
-      "actual": "3.7% y/y (-0.1% m/m; fcst 3.7% y/y, -0.1% m/m)",
-      "forecast": "3.7% y/y (consensus; m/m -0.1%; core 2.9% y/y, +0.2% m/m)",
-      "previous": "3.7% y/y (Sep; Oct y/y not published — Oct 2025 base missing after the shutdown; Oct m/m +0.4%)",
-      "better": "higher",
-      "why": "November CPI — the first inflation read after the Dec 9 FOMC, and a noisy one: no October y/y exists (shutdown base gap), so the print is a two-month lookback; core m/m is the cleanest signal. Lands a day after the hike and sets January pricing.",
-      "if_beat": "Hotter: inflation sticky above 3.7% — USD bid, January hike pricing firms.",
-      "if_miss": "Softer: disinflation resumes — USD offered, January hike repriced lower.",
-      "outcome": "In line — headline 3.7% y/y, -0.1% m/m, exactly as forecast; gasoline -8.6% m/m drove the monthly fall, food +0.5%, shelter +0.4%. First inflation read after the Dec 9 hike; no change to the January pricing debate. First reaction: DXY 104.58 (+0.25% day), 2Y 4.816% (+3.5bp) — modest dollar firming on an in-line print.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "BLS: Consumer Price Index — November 2026",
-          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
-        },
-        {
-          "label": "BLS: Schedule of Selected Releases, December 2026",
-          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
-        },
-        {
-          "label": "StrateG Update, Week 49: Dec 10 consensus — headline 3.8% y/y, core 2.9% y/y",
-          "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
-        },
-        {
-          "label": "ForexFactory: Nov CPI consensus 3.7% y/y, m/m -0.1%; core 2.9% y/y",
-          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
-        }
-      ]
-    },
-    {
-      "id": "us-core-cpi-20261210",
-      "ts": "2026-12-10T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "inflation",
-      "title": "US core CPI (Nov) y/y",
-      "focus": false,
-      "actual": "2.9% y/y (+0.2% m/m; fcst 2.9% y/y, +0.2% m/m)",
-      "forecast": "2.9% y/y (consensus; +0.2% m/m)",
-      "previous": "+0.3% m/m (Oct; Sep +0.3%)",
-      "better": "higher",
-      "why": "Core CPI — the Fed's preferred gauge inside the release; Oct core ran +0.3% m/m for a second month, and the two-month core pace (~0.24%/mo) is what the January pricing debate turns on.",
-      "if_beat": "Hotter: core sticky — USD bid.",
-      "if_miss": "Softer: core cooling — USD offered.",
-      "outcome": "In line — core 2.9% y/y, +0.2% m/m, exactly as forecast; shelter +0.4% m/m, lodging away from home +4.3%, used cars -1.6%; two-month core pace ~0.25%/mo, still above target but no upside surprise for January pricing.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "BLS: Consumer Price Index — November 2026",
-          "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
-        },
-        {
-          "label": "BLS: Schedule of Selected Releases, December 2026",
-          "url": "https://Data.Bls.gov/schedule/2026/12_sched.htm"
-        },
-        {
-          "label": "StrateG Update, Week 49: Dec 10 consensus — core 2.9% y/y, +0.2% m/m",
-          "url": "https://gertvanlagen.substack.com/p/strate-update-week-49-q4-2026"
-        }
-      ]
-    },
-    {
-      "id": "us-claims-20261210",
-      "ts": "2026-12-10T13:30:00Z",
-      "ccy": "USD",
-      "impact": "medium",
-      "category": "jobs",
-      "title": "US initial jobless claims (w/e Dec 5)",
-      "focus": false,
-      "actual": "193K (fcst 192K; prior 181K, unrevised)",
-      "forecast": "192K (FF consensus)",
-      "previous": "181K (w/e Nov 28)",
-      "better": "lower",
-      "why": "Weekly claims — first labor read after the Dec 9 FOMC; a check on whether the labor market is loosening as the Fed hikes into year-end.",
-      "if_beat": "Beat (fewer claims): labor tight — USD supported.",
-      "if_miss": "Miss (more claims): softening — January hike pricing eases.",
-      "outcome": "In line — 193K vs 192K fcst, +12K from the prior week's 181K (unrevised); 4-week average 191,750, down 2,250; continued claims 1,661K, down 51K; insured unemployment rate 1.1%, unchanged. Labor still tight; no challenge to the January hike case.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "DOL: Unemployment Insurance Weekly Claims — Dec 10, 2026",
-          "url": "https://www.dol.gov/newsroom/releases/eta/eta20261210"
-        },
-        {
-          "label": "ForexFactory calendar",
-          "url": "https://www.forexfactory.com/calendar?day=dec10.2026"
-        }
-      ]
-    },
-    {
-      "id": "us-30y-20261210",
-      "ts": "2026-12-10T18:01:00Z",
-      "ccy": "USD",
-      "impact": "low",
-      "category": "rates",
-      "title": "US 30-year bond auction",
-      "focus": false,
-      "actual": "5.300% (bid-to-cover 2.57x; prev 5.441% / 2.36x; tail 1.1bp vs WI 5.289%; indirect 70.8%)",
-      "forecast": null,
-      "previous": "5.44% high yield, 2.4 bid-to-cover (Nov auction)",
-      "better": null,
-      "why": "Long-end supply a day after the hawkish hike — weak demand would push the 30Y toward 5.5%+ and keep the curve's long end under pressure.",
-      "if_beat": null,
-      "if_miss": null,
-      "outcome": "In line — average demand: cleared 5.300% vs 5.289% WI (1.1bp tail), bid-to-cover 2.57x vs 2.36x in November; indirect bidders 70.8%, direct 21.1%, dealers 8.1%.",
-      "chapter": null,
-      "bank": "fed",
-      "sources": [
-        {
-          "label": "Squawk News — US 30 Yr Bond Auction, Dec 10 (high yield 5.300%, bid-to-cover 2.57, tail 1.1bp)",
-          "url": "http://squawknews.com/news/1044987-us-30-year-bond-high-yield-actual-5-3-forecast-previous-5-441"
-        }
-      ]
-    },
     {
       "id": "gb-gdp-20261211",
       "ts": "2026-12-11T07:00:00Z",
@@ -2048,6 +1874,131 @@
         {
           "label": "Bank of Japan release schedule: Summary of Opinions Dec 28 08:50 JST",
           "url": "https://www.boj.or.jp/en/about/calendar/index.htm"
+        }
+      ]
+    },
+    {
+      "id": "us-advance-trade-20261228",
+      "ts": "2026-12-28T13:30:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "trade",
+      "title": "US advance goods trade balance + inventories (Nov)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Advance goods trade/inventories Mon Dec 28 7:30 AM CT at the reopen (London shut Mon) — second-tier, but thin year-end liquidity can exaggerate the dollar reaction with Jan Fed hike ~85% priced.",
+      "if_beat": "Narrower deficit: USD supported at margin.",
+      "if_miss": "Wider deficit: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "TraderInput calendar: Mon Dec 28 08:30 ET advance goods trade and inventories (Nov)",
+          "url": "http://Traderinput.com/terminal/macro/calendar/"
+        }
+      ]
+    },
+    {
+      "id": "us-dallas-fed-20261228",
+      "ts": "2026-12-28T15:30:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "survey",
+      "title": "Dallas Fed Texas manufacturing outlook (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Dallas Fed manufacturing Mon Dec 28 9:30 AM CT — regional activity check in thin reopen trade; no tier-1 US data until FOMC minutes Wed.",
+      "if_beat": "Stronger: USD supported at margin.",
+      "if_miss": "Weaker: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "GoldStockUS evening outlook Dec 24: Dallas Fed Mon Dec 28 10:30 ET",
+          "url": "https://www.goldstockus.com/post/platinum-leads-into-the-christmas-break-as-gold-settles-at-3637-evening-outlook-december-24-2026"
+        }
+      ]
+    },
+    {
+      "id": "us-2y-auction-20261228",
+      "ts": "2026-12-28T16:30:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "auction",
+      "title": "US 2-year Treasury auction ($69B)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "2Y auction Mon Dec 28 10:30 AM CT ($69B, with $70B 5Y at noon CT) — live demand read on yields (2Y 4.86%, 10Y 5.03% carried) into year-end with Jan Fed hike ~85% priced.",
+      "if_beat": "Strong demand: yields/USD softer at margin.",
+      "if_miss": "Weak demand / tail: yields/USD supported.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "QUE Dec 24: Monday Treasury auctions $69B 2-year and $70B 5-year",
+          "url": "https://que.com/santa-claus-rally-window-opens-as-stocks-climb-on-christmas-eve-and-2027-investors-face-a-diversification-test/"
+        }
+      ]
+    },
+    {
+      "id": "us-5y-auction-20261228",
+      "ts": "2026-12-28T18:00:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "auction",
+      "title": "US 5-year Treasury auction ($70B)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "5Y auction Mon Dec 28 noon CT ($70B, after $69B 2Y 10:30 AM CT) — second leg of Monday supply test with 10Y carried at 5.03% and FOMC minutes Wed 1:00 PM CT.",
+      "if_beat": "Strong demand: yields/USD softer at margin.",
+      "if_miss": "Weak demand / tail: yields/USD supported.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "TraderInput calendar: Mon Dec 28 13:00 ET 5-year auction $70B",
+          "url": "http://Traderinput.com/terminal/macro/calendar/"
+        }
+      ]
+    },
+    {
+      "id": "us-chicago-pmi-20261230",
+      "ts": "2026-12-30T14:45:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "survey",
+      "title": "Chicago PMI (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "57.4",
+      "better": null,
+      "why": "Chicago PMI Wed Dec 30 8:45 AM CT ahead of FOMC minutes 1:00 PM CT — activity gauge (prev 57.4) that only matters if it shifts the Jan hike debate at the margin.",
+      "if_beat": "Beat: USD supported at margin.",
+      "if_miss": "Miss: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "GoldStockLive Dec 24: Chicago PMI Wed Dec 30 09:45 ET, previous 57.4",
+          "url": "https://goldstocklive.com/post/platinum-holds-its-christmas-eve-lead-into-the-holiday-break-evening-outlook-december-24-2026"
         }
       ]
     },
