@@ -132,7 +132,7 @@ const SRC = {
    December 20 to January 8 readings may be older. The Bank of England stops its curves
    altogether (last one December 18, back January 4 in 2026-27), so it gets longest. */
 const HOLIDAYS = (md => md >= '12-20' || md <= '01-08')((process.env.BS_NOW || new Date().toISOString()).slice(5, 10));
-const MAX_AGE = HOLIDAYS ? 16 : 9, BOE_AGE = HOLIDAYS ? 22 : 9;
+const MAX_AGE = HOLIDAYS ? 16 : 9, LONG_AGE = HOLIDAYS ? 22 : 9;
 /* `keep`: store recent readings in the file (the source only has this month). */
 const PLAN = {
   USD: [['US Treasury 2-year, constant maturity (US Treasury)', SRC.treasury],
@@ -140,8 +140,8 @@ const PLAN = {
   EUR: [['Euro-area AAA government 2-year spot rate (ECB)', SRC.ecb]],
   JPY: [['Japanese government bond 2-year yield (Ministry of Finance)', SRC.mof]],
   CAD: [['Government of Canada 2-year benchmark yield (Bank of Canada)', SRC.boc]],
-  AUD: [['Australian government 2-year yield (Reserve Bank of Australia)', SRC.rba]],
-  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true, maxAge: BOE_AGE }]]
+  AUD: [['Australian government 2-year yield (Reserve Bank of Australia)', SRC.rba, { maxAge: LONG_AGE }]],
+  GBP: [['UK government 2-year spot yield (Bank of England yield curve)', SRC.boe, { keep: true, maxAge: LONG_AGE }]]
 };
 /* Published once a month: shown apart, never as this month's direction. */
 const MONTHLY = {
