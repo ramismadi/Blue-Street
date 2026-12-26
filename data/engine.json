@@ -1,114 +1,78 @@
 {
- "updated": "2026-12-25T15:32:00-06:00",
+ "updated": "2026-12-26T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%, two hikes priced for 2027; ECB Mar ~60%, Feb pause very likely; BoE Feb ~76% (other readings ~61%); BoJ Mar ~60%, Jan <10%; BoC Jan hold; RBA 4.85%",
-   "read": "The Federal Reserve is still expected to raise rates again in January, which supports the dollar. Europe's next hike looks further away and Canada is pausing, so neither currency gets much help from rates. Tokyo's inflation figures back more hikes in Japan, but not soon enough to lift the yen.",
+   "figure": "Fed Jan ~85%; ECB Mar ~60%; BoE Feb ~61–76%; BoJ Mar ~60%; BoC hold",
+   "read": "The Fed still looks set to hike in January, while Europe, Canada and the UK lean toward waiting. That keeps the dollar's rate edge wide even after this week's small dip.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 25, 3:00 PM CT; odds carried from Dec 24)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 26 weekend read)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
-    },
-    {
-     "label": "Reuters via Investing.com (Dec 24): Tokyo core inflation speeds up",
-     "url": "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US claims 181K, 4-wk avg lowest since 1969; new home sales 562K (fcst 655K); Japan unemployment 2.5% (fcst 2.4%), housing starts +4.9% y/y (fcst +0.5%)",
-   "read": "US layoffs are very low, so the economy still looks strong enough for higher rates, even with a weak housing market. Europe and the UK have been weaker than expected, which weighs on their currencies. Japan is mixed, with a few more people out of work but more homes being built.",
+   "figure": "US claims 181K; CB confidence 92.2; new home sales 562K; UK Q3 +0.6%; Canada Oct +0.2%",
+   "read": "US layoffs stayed very low, but confidence and home sales fell sharply. UK growth was revised lower, while Canada and Japan held up.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 25): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 24–25): tanker hit off Saudi Arabia, chip bill, Tokyo inflation, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Tokyo core CPI Dec 3.1% y/y (fcst 3.2%, prev 2.9%), ex energy 2.6%; US core PCE Nov 3.4% y/y, headline 3.8%",
-   "read": "Prices in Tokyo are rising at their fastest pace in 18 months, which keeps more Japanese rate hikes likely. The figure was a touch below forecasts, so it did not help the yen. US inflation is still well above the Federal Reserve's goal, and that supports the dollar.",
+   "figure": "US core PCE 3.4% y/y; Tokyo core CPI 3.1%",
+   "read": "US inflation edged up in November, the last reading before the Fed's January decision. Tokyo prices rose at their fastest pace in 18 months, which keeps Japanese hikes coming.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 25): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Reuters via Investing.com (Dec 24): Tokyo core inflation speeds up",
-     "url": "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Markets shut Dec 25; S&P 500 +1.8% on the week; tanker hit 66 nm off Jubail; US-China truce to Jul 10, 2027; chip bill unsigned as of Dec 25 afternoon",
-   "read": "Shares rose this week after the US and China extended their trade truce, so fewer investors wanted dollars for safety. Two things could spoil that mood: attacks on ships are spreading in the Gulf, and China promises to answer a US chip bill. Gulf trouble would tend to help the dollar, and a harsh Chinese reply would hurt the Aussie and the kiwi most.",
+   "figure": "Truce to Jul 10, 2027; tanker hit off Jubail Dec 25; Kyiv strikes Dec 26",
+   "read": "The US-China truce calmed markets, but a US chip bill and China's promised reply could revive trade fears. Attacks across the Gulf keep spreading, and Russia struck Kyiv as soon as the Christmas truce ended.",
    "sources": [
     {
-     "label": "Blue Street news read (Dec 25): Jubail tanker, Ras Isa, Kuwait drones, China's warning, yuan, Japan's bond plan",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 24–25): tanker hit off Saudi Arabia, chip bill, Tokyo inflation, Canada's budget",
+     "label": "Blue Street breaking watch (Hercules, Dec 21-26): Gulf attacks, chip bill, Kyiv strikes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Iran International live (Dec 25): tanker hit off Saudi Arabia, Kuwait drones, Iranian lawmaker on talks",
-     "url": "https://www.iranintl.com/en/liveblog/202612223424"
-    },
-    {
-     "label": "AP via BNN Bloomberg (Dec 25): Trump says he will sign the chip bill",
-     "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/25/trump-says-he-will-sign-a-bill-curbing-chinas-access-to-advanced-us-computing-chips/"
-    },
-    {
-     "label": "Gulf News live (Dec 25): Iran's threat on Gulf output, mine claims, Bessent's denial",
-     "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
+     "label": "Blue Street news read (Dec 25-26): Canada tariff deadline, Iran talks claim, Kuwait, China",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent settled $90.80 (+0.9% w/w), WTI $80.93 (−0.4% w/w) on Dec 24; Hormuz flow ~11.9M b/d vs 17.1M prewar; gold ~$3,650",
-   "read": "Oil ended the week only slightly higher, because Gulf exports keep flowing even as attacks on ships spread. Prices are still far higher than a year ago. That helps Canada, which sells oil, and hurts countries that buy it, such as Japan and the euro area.",
+   "figure": "Brent $90.80 (+0.9% w/w), WTI $80.93 (−0.4% w/w); gold ~$3,650",
+   "read": "Oil ended the week a little higher after big daily swings, which gave the Canadian dollar small help. Gold was roughly flat.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Dec 25, 3:00 PM CT; most markets shut for Christmas, so levels are carried from the Dec 24 close; indicative)",
+     "label": "Blue Street market levels (Hercules, Saturday read of Thursday Dec 24 closes; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "The National (Dec 25): oil ends the week almost flat as ship attacks rise",
-     "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
-    },
-    {
-     "label": "Iran International live (Dec 25): tanker hit off Saudi Arabia, Kuwait drones, Iranian lawmaker on talks",
-     "url": "https://www.iranintl.com/en/liveblog/202612223424"
-    },
-    {
-     "label": "Bloomberg via Rigzone (Dec 24): oil wavers as Hormuz flows hold steady",
-     "url": "https://www.rigzone.com/news/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article"
     }
    ]
   },
   {
    "id": "positioning",
    "title": "Positioning",
-   "figure": "CFTC Dec 16, hedge-fund percentile: EUR 34, GBP 40, CHF 28, CAD 40, NZD 21, AUD 65, JPY 65, USD 55, WTI 2",
-   "read": "Hedge funds are betting against the euro, the franc, the Canadian dollar and the kiwi, and leaning toward the US dollar and the Aussie. None of these bets is extreme. Bets on higher US oil prices are unusually low, so oil could jump fast if Gulf supply is lost.",
+   "figure": "CFTC Dec 21, hedge-fund percentile: USD 75, JPY 69, AUD 65, CAD 48, EUR 34, GBP 33, CHF 28, NZD 23, WTI 3",
+   "read": "Hedge funds lean toward the dollar, the yen and the Aussie, and against the euro, the pound, the franc and the kiwi. Their bet against US crude is near its largest since 2015, so oil could jump fast if Gulf supply is lost.",
    "sources": [
     {
-     "label": "Blue Street positioning (CFTC report of Dec 16)",
+     "label": "Blue Street positioning (CFTC report of Dec 21, read Dec 26)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
     }
    ]
