@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T00:40:00-06:00",
+  "updated": "2026-12-27T00:40:00-06:00",
   "events": [
     {
       "id": "jp-tankan-mfg-20261213",
@@ -1724,6 +1724,31 @@
       ]
     },
     {
+      "id": "jp-ip-retail-20261227",
+      "ts": "2026-12-27T23:50:00Z",
+      "ccy": "JPY",
+      "impact": "low",
+      "category": "growth",
+      "title": "Japan prelim industrial production (Nov) m/m + retail sales y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+1.3% m/m IP (retail sales +2.7% y/y fcst)",
+      "previous": "-1.6% m/m IP (retail sales +3.6% y/y)",
+      "better": "higher",
+      "why": "Japan prelim IP/retail Sun Dec 27 5:50 PM CT, same slot as the BoJ Summary of Opinions — activity check after Tokyo core CPI +3.1% vs 3.2% fcst, with USD/JPY carried at 161.90 under 162 and BoJ Mar hike ~60% / Jan <10%.",
+      "if_beat": "Stronger activity: JPY supported at margin.",
+      "if_miss": "Weaker: JPY offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boj",
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
       "id": "us-advance-trade-20261228",
       "ts": "2026-12-28T13:30:00Z",
       "ccy": "USD",
@@ -1732,9 +1757,9 @@
       "title": "US advance goods trade balance + inventories (Nov)",
       "focus": false,
       "actual": null,
-      "forecast": null,
-      "previous": null,
-      "better": null,
+      "forecast": "-145.7B (goods; wholesale inventories +0.5% m/m fcst)",
+      "previous": "-149.5B (wholesale inventories +0.9% m/m)",
+      "better": "higher",
       "why": "Advance goods trade/inventories Mon Dec 28 7:30 AM CT at the reopen (London shut Mon) — second-tier, but thin year-end liquidity can exaggerate the dollar reaction with Jan Fed hike ~85% priced.",
       "if_beat": "Narrower deficit: USD supported at margin.",
       "if_miss": "Wider deficit: USD offered at margin.",
@@ -1824,6 +1849,181 @@
       ]
     },
     {
+      "id": "us-home-prices-20261229",
+      "ts": "2026-12-29T14:00:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "housing",
+      "title": "US Case-Shiller 20-city + FHFA house prices (Oct) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+2.4% y/y Case-Shiller (FHFA +2.3% y/y fcst)",
+      "previous": "+2.6% y/y Case-Shiller",
+      "better": "higher",
+      "why": "US home prices Tue Dec 29 8:00 AM CT — second-tier housing read in thin year-end trade; only matters if it shifts the Jan Fed hike debate (~85% priced) at the margin.",
+      "if_beat": "Firmer prices: USD supported at margin.",
+      "if_miss": "Softer: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
+      "id": "us-consumer-confidence-20261229",
+      "ts": "2026-12-29T15:00:00Z",
+      "ccy": "USD",
+      "impact": "low",
+      "category": "survey",
+      "title": "US Conference Board consumer confidence (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "Conference Board confidence Tue Dec 29 9:00 AM CT ahead of the $44B 7Y auction at noon CT — sentiment gauge in a week whose scheduled tests are supply and Wednesday FOMC minutes.",
+      "if_beat": "Stronger: USD supported at margin.",
+      "if_miss": "Weaker: USD offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": null,
+      "sources": [
+        {
+          "label": "BarFlowX week ahead Dec 28: Conference Board consumer confidence Tue Dec 29 10:00 ET",
+          "url": "https://barflowx.com/blog/week-ahead-dec-28-2026-fed-minutes-note-auctions-and-a-short-holiday-week"
+        }
+      ]
+    },
+    {
+      "id": "us-7y-auction-20261229",
+      "ts": "2026-12-29T18:00:00Z",
+      "ccy": "USD",
+      "impact": "medium",
+      "category": "auction",
+      "title": "US 7-year Treasury auction ($44B)",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": null,
+      "better": null,
+      "why": "7Y auction Tue Dec 29 noon CT ($44B) completes $183B of coupon supply Mon-Tue (2Y $69B + 5Y $70B Mon) with 10Y carried at 5.03% — demand read ahead of FOMC minutes Wed 1:00 PM CT.",
+      "if_beat": "Strong demand: yields/USD softer at margin.",
+      "if_miss": "Weak demand / tail: yields/USD supported.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "fed",
+      "sources": [
+        {
+          "label": "YieldUpdate week ahead: $183B Treasury auctions Mon-Tue, 7Y $44B Tue",
+          "url": "https://www.yieldupdate.com/markets/week-ahead-fed-minutes-183-billion-treasury-auctions-final-four-sessions"
+        }
+      ]
+    },
+    {
+      "id": "gb-nationwide-hpi-20261230",
+      "ts": "2026-12-30T07:00:00Z",
+      "ccy": "GBP",
+      "impact": "low",
+      "category": "housing",
+      "title": "UK Nationwide house prices (Dec) m/m",
+      "focus": false,
+      "actual": null,
+      "forecast": null,
+      "previous": "-0.2% m/m",
+      "better": null,
+      "why": "Nationwide HPI Wed Dec 30 1:00 AM CT — thin UK data week (London shut Mon) with GBP/USD carried at 1.2798 and BoE Feb hike ~76% priced.",
+      "if_beat": "Firmer: GBP supported at margin.",
+      "if_miss": "Softer: GBP offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "boe",
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
+      "id": "ch-kof-20261230",
+      "ts": "2026-12-30T08:00:00Z",
+      "ccy": "CHF",
+      "impact": "low",
+      "category": "survey",
+      "title": "Swiss KOF economic barometer (Dec)",
+      "focus": false,
+      "actual": null,
+      "forecast": "105.6",
+      "previous": "106.1",
+      "better": "higher",
+      "why": "KOF barometer Wed Dec 30 2:00 AM CT — Swiss activity gauge with USD/CHF carried at 0.8626 and SNB Mar 18 next.",
+      "if_beat": "Beat: CHF supported at margin.",
+      "if_miss": "Miss: CHF offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "snb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
+      "id": "es-cpi-20261230",
+      "ts": "2026-12-30T08:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "inflation",
+      "title": "Spain flash CPI (Dec) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+3.7% y/y",
+      "previous": "+4.1% y/y",
+      "better": "lower",
+      "why": "Spain flash CPI Wed Dec 30 2:00 AM CT — first euro-area December inflation read, expected to cool to +3.7% from +4.1%, with ECB Mar hike ~60% priced and EUR/USD carried at 1.0703.",
+      "if_beat": "Hotter: ECB hike case firms, EUR supported.",
+      "if_miss": "Cooler: EUR offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
+      "id": "ez-m3-loans-20261230",
+      "ts": "2026-12-30T09:00:00Z",
+      "ccy": "EUR",
+      "impact": "low",
+      "category": "money",
+      "title": "Euro-area M3 money supply + private loans (Nov) y/y",
+      "focus": false,
+      "actual": null,
+      "forecast": "+3.5% y/y M3 (private loans +3.1% y/y fcst)",
+      "previous": "+3.6% y/y M3 (private loans +3.1% y/y)",
+      "better": "higher",
+      "why": "EZ M3/private loans Wed Dec 30 3:00 AM CT — credit conditions check with ECB at 2.75% deposit, Feb 4 next and Mar 18 the live meeting (~60% hike).",
+      "if_beat": "Stronger credit: EUR supported at margin.",
+      "if_miss": "Weaker: EUR offered at margin.",
+      "outcome": null,
+      "chapter": null,
+      "bank": "ecb",
+      "sources": [
+        {
+          "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        }
+      ]
+    },
+    {
       "id": "us-chicago-pmi-20261230",
       "ts": "2026-12-30T14:45:00Z",
       "ccy": "USD",
@@ -1832,9 +2032,9 @@
       "title": "Chicago PMI (Dec)",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "56.1",
       "previous": "57.4",
-      "better": null,
+      "better": "higher",
       "why": "Chicago PMI Wed Dec 30 8:45 AM CT ahead of FOMC minutes 1:00 PM CT — activity gauge (prev 57.4) that only matters if it shifts the Jan hike debate at the margin.",
       "if_beat": "Beat: USD supported at margin.",
       "if_miss": "Miss: USD offered at margin.",
@@ -1907,9 +2107,9 @@
       "title": "China manufacturing PMI (Dec)",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "49.3 (non-manufacturing 49.7 fcst, prev 49.7)",
       "previous": "49.4",
-      "better": null,
+      "better": "higher",
       "why": "China official PMI Wed Dec 30 7:30 PM CT — first activity read after the US-China Busan truce was extended six months to Jul 10, 2027; Nov manufacturing was 49.4 (contraction).",
       "if_beat": "Above 50 / beat: AUD/NZD supported at margin.",
       "if_miss": "Deeper contraction: AUD/NZD offered at margin.",
@@ -1932,9 +2132,9 @@
       "title": "US initial jobless claims (w/e Dec 26)",
       "focus": false,
       "actual": null,
-      "forecast": null,
+      "forecast": "189K",
       "previous": "181K",
-      "better": null,
+      "better": "lower",
       "why": "Claims Thu Dec 31 7:30 AM CT — labour-market tightness check after 181K in the week to Dec 19 (4-week average 184.5K, lowest since 1969 per latest feed) with Jan Fed hike ~85% priced; holiday weeks distort the count.",
       "if_beat": "Lower claims: USD supported, Jan hike case intact.",
       "if_miss": "Higher claims: USD offered at margin.",
