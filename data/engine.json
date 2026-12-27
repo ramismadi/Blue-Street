@@ -1,66 +1,54 @@
 {
- "updated": "2026-12-24T15:23:00-06:00",
+ "updated": "2026-12-26T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%, two hikes priced for 2027; ECB Mar ~60%, Feb pause very likely; BoE Feb ~76% (other readings ~61%); BoJ Mar ~60%, Jan <10%; BoC Jan hold; RBA 4.85%",
-   "read": "The Federal Reserve is still expected to raise rates again in January, which supports the dollar even after its small Christmas Eve fall. Europe's next hike looks further away, and Canada is pausing, so neither currency gets much help from rates. Japan plans more hikes but has given no date, which keeps the yen weak.",
+   "figure": "Fed Jan ~85%; ECB Mar ~60%; BoE Feb ~61–76%; BoJ Mar ~60%; BoC hold",
+   "read": "The Fed still looks set to hike in January, while Europe, Canada and the UK lean toward waiting. That keeps the dollar's rate edge wide even after this week's small dip.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 24 New York close)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 26 weekend read)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 24): Gulf attacks, oil settlements, pound and euro at the London fix, Stournaras, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US claims 181K, 4-wk avg lowest since 1969; new home sales 562K (fcst 655K); US 30-year home loan rate 7.21%",
-   "read": "US layoffs are very low, so the economy still looks strong enough for higher rates. Housing is the weak spot, with home loans getting dearer and sales slow. Europe, the UK and Japan have been weaker than expected, which weighs on their currencies.",
+   "figure": "US claims 181K; CB confidence 92.2; new home sales 562K; UK Q3 +0.6%; Canada Oct +0.2%",
+   "read": "US layoffs stayed very low, but confidence and home sales fell sharply. UK growth was revised lower, while Canada and Japan held up.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 24): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Blue Street news read (Dec 24): US shares, dollar, pound, Canadian dollar, home loan rate, Hormuz",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE Nov 3.4% y/y; headline 3.8% y/y; Tokyo core CPI Dec fcst 3.2% (prev 2.9%), 5:30 PM CT Dec 24",
-   "read": "US inflation is still well above the Federal Reserve's goal, which keeps pressure on it to raise rates and supports the dollar. Japan's prices are rising too, helped by demand for artificial intelligence, and Tokyo's December figures will show how fast. A hot reading there would bring the next Japanese hike closer.",
+   "figure": "US core PCE 3.4% y/y; Tokyo core CPI 3.1%",
+   "read": "US inflation edged up in November, the last reading before the Fed's January decision. Tokyo prices rose at their fastest pace in 18 months, which keeps Japanese hikes coming.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 24): outcomes, times and forecasts",
+     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 24): Gulf attacks, oil settlements, pound and euro at the London fix, Stournaras, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "S&P 500 +0.7%, +1.8% on the week; US-China truce to Jul 10, 2027; three ship attacks reported off Oman Dec 24; Kuwait intercepts drones",
-   "read": "Investors are calm because the US and China extended their trade truce, and US shares rose before Christmas. That helps the Aussie and the kiwi and leaves less need for the dollar and the yen as safe places. Attacks on ships near Oman go on, so a sudden shock is still possible.",
+   "figure": "Truce to Jul 10, 2027; tanker hit off Jubail Dec 25; Kyiv strikes Dec 26",
+   "read": "The US-China truce calmed markets, but a US chip bill and China's promised reply could revive trade fears. Attacks across the Gulf keep spreading, and Russia struck Kyiv as soon as the Christmas truce ended.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 24): Gulf attacks, oil settlements, pound and euro at the London fix, Stournaras, Canada's budget",
+     "label": "Blue Street breaking watch (Hercules, Dec 21-26): Gulf attacks, chip bill, Kyiv strikes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street news read (Dec 24): US shares, dollar, pound, Canadian dollar, home loan rate, Hormuz",
+     "label": "Blue Street news read (Dec 25-26): Canada tariff deadline, Iran talks claim, Kuwait, China",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
@@ -68,31 +56,23 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent settled $90.80 (+0.2%), WTI $80.93 (−0.4%); gold ~$3,650 (+0.8%)",
-   "read": "Oil barely moved because Gulf exports keep flowing despite the attacks, so it gave the Canadian dollar little extra help. Prices are still far higher than a year ago, which hurts countries that buy their energy abroad, such as Japan and the euro area.",
+   "figure": "Brent $90.80 (+0.9% w/w), WTI $80.93 (−0.4% w/w); gold ~$3,650",
+   "read": "Oil ended the week a little higher after big daily swings, which gave the Canadian dollar small help. Gold was roughly flat.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 24, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, Saturday read of Thursday Dec 24 closes; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Bloomberg via Rigzone (Dec 24): oil wavers as Hormuz flows hold steady",
-     "url": "https://www.rigzone.com/news/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article"
-    },
-    {
-     "label": "Blue Street news read (Dec 24): US shares, dollar, pound, Canadian dollar, home loan rate, Hormuz",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "positioning",
    "title": "Positioning",
-   "figure": "CFTC Dec 16, hedge-fund percentile: EUR 34, GBP 40, CHF 28, CAD 40, NZD 21, AUD 65, JPY 65, USD 55, WTI 2",
-   "read": "Hedge funds are betting against the euro, the franc, the Canadian dollar and the kiwi, and leaning toward the US dollar and the Aussie. None of these bets is extreme. Bets on higher US oil prices are unusually low, so oil could jump fast if Gulf supply is lost.",
+   "figure": "CFTC Dec 21, hedge-fund percentile: USD 75, JPY 69, AUD 65, CAD 48, EUR 34, GBP 33, CHF 28, NZD 23, WTI 3",
+   "read": "Hedge funds lean toward the dollar, the yen and the Aussie, and against the euro, the pound, the franc and the kiwi. Their bet against US crude is near its largest since 2015, so oil could jump fast if Gulf supply is lost.",
    "sources": [
     {
-     "label": "Blue Street positioning (CFTC report of Dec 16)",
+     "label": "Blue Street positioning (CFTC report of Dec 21, read Dec 26)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
     }
    ]
@@ -100,20 +80,20 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10-year 5.03%; Canada budget gap Apr–Oct C$10.97B vs C$18.37B a year earlier",
-   "read": "The US borrows heavily, and long-term yields near 5% make that debt costlier, a slow weight on the dollar. France's debts do the same to the euro, and Japan is preparing a record budget. Canada's budget gap is shrinking, a small plus for its currency.",
+   "figure": "Japan 2027 budget ¥151.7T, new bonds ¥39.5T, regular auctions flat at ¥168.5T; US 10-year 5.03%; Canada budget gap Apr–Oct C$10.97B vs C$18.37B a year earlier",
+   "read": "Japan's cabinet approved a record budget but will not ask big investors to buy more bonds at its regular sales, so the yen did not react. The US borrows heavily, and long-term yields near 5% make that debt costlier, a slow weight on the dollar. France's debts do the same to the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 24, 3:00 PM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 25, 3:00 PM CT; most markets shut for Christmas, so levels are carried from the Dec 24 close; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 24): Gulf attacks, oil settlements, pound and euro at the London fix, Stournaras, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street news read (Dec 25): Jubail tanker, Ras Isa, Kuwait drones, China's warning, yuan, Japan's bond plan",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     },
     {
-     "label": "Blue Street news read (Dec 24): US shares, dollar, pound, Canadian dollar, home loan rate, Hormuz",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 24–25): tanker hit off Saudi Arabia, chip bill, Tokyo inflation, Canada's budget",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   }
