@@ -1,18 +1,22 @@
 {
- "updated": "2026-12-27T07:56:00-06:00",
+ "updated": "2026-12-28T01:35:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%; ECB Mar ~60%; BoE Feb ~61–76%; BoJ Mar ~60%; FOMC minutes Wed 1:00 PM CT",
-   "read": "The Fed's meeting notes on Wednesday will show how much support there is for a January hike, now about 85% priced. Europe, Canada and the UK lean toward waiting, which keeps the dollar's rate edge wide.",
+   "figure": "Fed Jan ~85%; ECB Mar ~60%; BoE Feb ~76%; BoJ Mar ~60%, Jan <10%; FOMC minutes Wed 1:00 PM CT",
+   "read": "Another Fed hike in January looks very likely, which keeps the dollar well supported. Many Bank of Japan officials want more hikes too but gave no date, so the yen still fell. Notes from the Fed's December meeting, out on Wednesday, December 30, will show how united its officials are.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 27 weekend read)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 28; odds mostly carried from before Christmas)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 28-Jan 1): times and forecasts",
+     "label": "Reuters via Business Recorder (Dec 28): Bank of Japan debated the weak yen's effect on prices",
+     "url": "https://www.brecorder.com/news/40455605/bank-of-japan-debated-inflationary-impact-of-weak-yen-december-summary-shows"
+    },
+    {
+     "label": "Blue Street calendar (Hercules, week of Dec 28–Jan 1): times, forecasts, Japan's results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
@@ -20,52 +24,68 @@
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US claims 181K; CB confidence 92.2; new home sales 562K; UK Q3 +0.6%; Canada Oct +0.2%",
-   "read": "US layoffs stayed very low, but confidence and home sales fell sharply. UK growth was revised lower, while Canada and Japan held up.",
+   "figure": "Japan Nov output +0.2% vs +1.3%, retail +2.2% vs +2.7%; US claims 181K; CB confidence 92.2; UK Q3 +0.6%",
+   "read": "Japan's factories and shops both did worse than expected in November, which gives the yen no help. In the US very few people are losing jobs, but shoppers have turned gloomier. UK growth is weak, which holds the pound back.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
+     "label": "Blue Street calendar (Hercules, week of Dec 28–Jan 1): times, forecasts, Japan's results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street news read (Dec 27–28): yen past 162, Asian shares, chip bill, Bank of Japan notes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE 3.4% y/y; Tokyo core CPI 3.1%",
-   "read": "US inflation edged up in November, the last reading before the Fed's January decision. Tokyo prices rose at their fastest pace in 18 months, which keeps Japanese hikes coming.",
+   "figure": "US core PCE 3.4% y/y; Tokyo core CPI 3.1%; BoJ summary flags weak-yen price risk",
+   "read": "US inflation is still well above the Fed's goal, which keeps rates high and helps the dollar. In Japan, officials worry that the weak yen is making imports dearer and pushing prices up. That argues for more Japanese hikes, though not yet for a quick one.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
+     "label": "Blue Street calendar (Hercules, week of Dec 28–Jan 1): times, forecasts, Japan's results",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Reuters via Business Recorder (Dec 28): Bank of Japan debated the weak yen's effect on prices",
+     "url": "https://www.brecorder.com/news/40455605/bank-of-japan-debated-inflationary-impact-of-weak-yen-december-summary-shows"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Tankers hit off Jubail Dec 25 and 26 and in Hormuz Dec 25 (UKMTO); Hezbollah chief killed Dec 26; Saudi shares −0.6% Dec 27",
-   "read": "Attacks on tankers have spread inside the Gulf, Israel killed Hezbollah's military chief near Beirut, and Iraq is on highest alert. More trouble would send money to the dollar, while thin holiday trading can make moves bigger.",
+   "figure": "KOSPI −1.3%, Hang Seng −1%, Nikkei −0.4%; tanker hit off Khasab Dec 27; USD/CHF 0.8629; gold −1.3%",
+   "read": "Asian shares fell because new US limits on chip sales to China are about to become law, and that weighed on the Aussie and the kiwi. Attacks in the Gulf continue, but gold and the franc did not rise. Investors are uneasy about trade, not rushing for safety.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 26-27): tankers off Jubail and in Hormuz, Lebanon, Iraq, Riyadh",
+     "label": "Blue Street news read (Dec 27–28): yen past 162, Asian shares, chip bill, Bank of Japan notes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 27–28): yen, gold, chip bill, tankers, Iran",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street news read (Dec 27): Saudi shares, Iran budget, China factory profits and survey preview",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Blue Street market levels (Hercules, Dec 28, 12:40 AM CT; thin holiday trading, indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.80 (+0.9% w/w), WTI $80.93 (−0.4% w/w); gold ~$3,650",
-   "read": "Oil ended the week a little higher after big daily swings, which gave the Canadian dollar small help. Gold was roughly flat.",
+   "figure": "Brent ~$90.90 (low $89.86), WTI $81.04, gold $3,592.51 (−1.3%)",
+   "read": "Oil is close to where it was before Christmas, so it gives the Canadian dollar no fresh push. It is still dear enough to weigh on the yen and the euro, because Japan and Europe buy most of their oil abroad.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Saturday read of Thursday Dec 24 closes; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 28, 12:40 AM CT; thin holiday trading, indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 27–28): yen, gold, chip bill, tankers, Iran",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
@@ -84,20 +104,20 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "Japan 2027 budget ¥151.7T, new bonds ¥39.5T, regular auctions flat at ¥168.5T; US 10-year 5.03%; Canada budget gap Apr–Oct C$10.97B vs C$18.37B a year earlier",
-   "read": "Japan's cabinet approved a record budget but will not ask big investors to buy more bonds at its regular sales, so the yen did not react. The US borrows heavily, and long-term yields near 5% make that debt costlier, a slow weight on the dollar. France's debts do the same to the euro.",
+   "figure": "US auctions: 2Y $69B + 5Y $70B Mon, 7Y $44B Tue ($183B); US 10-year 5.02%; Japan 2027 budget ¥151.7T",
+   "read": "The US sells a large batch of bonds on Monday and Tuesday, while few people are trading. Weak demand would push yields up, which can lift the dollar for a while but makes US debt costlier over time. France's debts remain a weight on the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Dec 25, 3:00 PM CT; most markets shut for Christmas, so levels are carried from the Dec 24 close; indicative)",
+     "label": "Blue Street calendar (Hercules, week of Dec 28–Jan 1): times, forecasts, Japan's results",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, Dec 28, 12:40 AM CT; thin holiday trading, indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Dec 25): Jubail tanker, Ras Isa, Kuwait drones, China's warning, yuan, Japan's bond plan",
+     "label": "Blue Street news read (Dec 25): Japan's budget and bond plan",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 24–25): tanker hit off Saudi Arabia, chip bill, Tokyo inflation, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   }
