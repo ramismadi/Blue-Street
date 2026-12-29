@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-29T01:35:00-06:00",
+ "updated": "2026-12-29T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed January hike ~83% (from ~85%); ECB March ~60%; BoE February ~76%; BoJ January ~11%, March ~60%; Fed notes Wed Dec 30 1:00 PM CT",
-   "read": "Another Fed hike in January still looks very likely, and that keeps the dollar strong even as fear over Cuba fades. The Bank of Japan also wants higher rates but has given no date, so the yen stays weak. Notes from the Fed's December meeting, out on Wednesday, December 30, will show how united its officials are.",
+   "figure": "Fed Jan ~83%; BoE Feb ~70%; ECB by Mar ~50–60%; BoJ Jan ~11%, Mar ~60%; US 10Y ~5.10%",
+   "read": "Markets expect the Fed to hike in January and at least once more in 2027, and weak demand at US bond sales pushed yields up. That keeps the dollar's rate edge wide, while odds of UK and European hikes edged lower.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 29)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 29 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, Asia read, Tue Dec 29, about 12:55 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Tue Dec 29, about 7:35 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 29): results, times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+     "label": "Blue Street news read (Dec 29): yields, Japan yen buying, oil, Cuba, Canada tariff",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
@@ -60,24 +60,16 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Nikkei +0.8%, Kospi +1.1%, ASX 200 +0.6%; no Cuban retaliation; UN Security Council meets Dec 29; chip law due Jan 1",
-   "read": "Asian shares rose because Cuba has not hit back after the US strike on Havana. The calmer mood did not help the Aussie or the kiwi, as China has yet to answer new US limits on chip sales. The dollar kept its gains, a sign that interest rates matter more than fear right now.",
+   "figure": "Two ships hit near Oman Dec 28 (UKMTO); US destroyed Iranian sea drone; China urges US to halt Cuba action",
+   "read": "Fear over the US strike on Cuba faded as Cuba did not hit back, and European shares rose. Attacks on ships near Hormuz continue, and an Indian sailor died after one on Monday.",
    "sources": [
     {
-     "label": "investingLive (Dec 29): Asian shares shrug off Cuba strikes",
-     "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/"
+     "label": "Blue Street breaking watch (Hercules, Dec 28-29): Hormuz ship hits, Iranian sea drone, oil, yields",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, Asia read, Tue Dec 29, about 12:55 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Blue Street news read (Dec 28): Cuba, Hormuz, China, each with its source",
+     "label": "Blue Street news read (Dec 29): yields, Japan yen buying, oil, Cuba, Canada tariff",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "Security Council Report (Dec 28): emergency meeting on the US strike in Cuba",
-     "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/emergency-meeting-on-us-strikes-in-cuba.php"
     }
    ]
   },
@@ -120,20 +112,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 2Y $69B at 4.864%, bids 2.47x; 5Y $70B at 4.888%, bids 2.26x; 7Y $44B Tue Dec 29 12:00 PM CT; US 10-year 5.03%",
-   "read": "The US sells more bonds on Tuesday, December 29, after two sales the day before drew fewer bids than usual. Weak demand means higher yields, which support the dollar for now but make US debt costlier over time. France's debts remain a weight on the euro.",
+   "figure": "US 10Y ~5.10%; UK 30Y 5.67%; France 10Y ~4.75%, Germany ~3.30%",
+   "read": "Long-term borrowing costs rose in the US, the UK, Germany and France, and France now pays more than Italy to borrow. Heavy government borrowing is a slow weight on the dollar, the pound and the euro alike.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, Dec 29): results, times and forecasts",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Asia read, Tue Dec 29, about 12:55 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Tue Dec 29, about 7:35 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 28): tankers, sea drone, Cuba, bond sales",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street news read (Dec 29): yields, Japan yen buying, oil, Cuba, Canada tariff",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   }
