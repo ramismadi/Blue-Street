@@ -1826,20 +1826,24 @@
       "category": "commodities",
       "title": "API crude inventories",
       "focus": false,
-      "actual": null,
+      "actual": "+8.5M bbl crude (gasoline -2.1M bbl; distillate +1.1M bbl; Cushing -0.4M bbl)",
       "forecast": null,
       "previous": null,
       "better": null,
       "why": "API stocks Tue Dec 29 3:30 PM CT ahead of Wed EIA — Brent $91.27 in Asia (+1.2%) after Monday's two Hormuz tanker hits, with no confirmed supply loss.",
       "if_beat": "Draw: oil supported.",
       "if_miss": "Build: oil offered at margin.",
-      "outcome": null,
+      "outcome": "Miss — large build vs ~-2.1M bbl draw expected; prior week +2.484M bbl",
       "chapter": null,
       "bank": null,
       "sources": [
         {
           "label": "ForexFactory weekly export (week of Dec 27): forecasts/previous as listed",
           "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        },
+        {
+          "label": "OilPrice.com API report Dec 29",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/API-See-US-Crude-Inventories-Surging.html"
         }
       ]
     },
