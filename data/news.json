@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:48:18Z",
+ "updated": "2026-12-30T15:52:30Z",
  "method": "Headlines from the source feed, read by Claude: summary and four beats in Blue Street's own words from each article's headline and public text; impact = which way the headline pushes each market (dir bullish/bearish/mixed, strength 1 mild, 2 clear, 3 strong). Evidence, not a call.",
  "narratives": {
   "USD": {
@@ -29,8 +29,8 @@
   },
   "CAD": {
    "lean": "bearish",
-   "ts": "2026-12-30T12:48:27Z",
-   "text": "The Canadian dollar fell to about 69.3 US cents early on Wednesday, December 30, its lowest in a week. Oil, one of Canada's main exports, dropped more than 2% that morning after an estimate showed a large rise in US oil stocks. US 10-year bonds pay about 1.3 percentage points more than Canada's, and the gap could grow, because most economists expect the Bank of Canada to stay at 2.75% on January 27, 2027 while the Federal Reserve keeps raising. President Trump also threatens a 50% US tariff on Canadian cars and parts from January 1, 2027. No signed order has been reported, and the US ambassador has said the date could move if talks go well."
+   "ts": "2026-12-30T15:52:30Z",
+   "text": "The Canadian dollar fell to about 69.3 US cents early on Wednesday, December 30, its lowest in a week. Oil, one of Canada's main exports, dropped more than 2% that morning, and official figures then confirmed a large rise in US oil stocks. US 10-year bonds pay about 1.3 percentage points more than Canada's, and the gap could grow, because most economists expect the Bank of Canada to stay at 2.75% on January 27, 2027 while the Federal Reserve keeps raising. President Trump also threatens a 50% US tariff on Canadian cars and parts from January 1, 2027. No signed order has been reported, and the US ambassador has said the date could move if talks go well."
   },
   "AUD": {
    "lean": "bearish",
@@ -49,11 +49,44 @@
   },
   "OIL": {
    "lean": "bearish",
-   "ts": "2026-12-30T14:48:18Z",
-   "text": "Oil keeps falling even though attacks in the region are spreading. Brent, the world's main oil price, dropped more than 2% to about $87.40 a barrel on Wednesday, December 30, and US crude fell to about $77.10. An industry estimate showed US oil stocks rose by 8.5 million barrels in a week, when a small fall was expected. Official figures are due that day at 9:30 AM CT. More oil than the world needs is also expected in 2027. The dangers are real. A tanker was hit at Saudi Arabia's Jazan refinery, a ship was hit near the oil port of Fujairah, and Saudi-led forces promised to strike back at Yemen's Houthis after shooting down missiles and drones. The Houthis say a Saudi airstrike then killed 12 people in Yemen, which could bring more attacks. Iraq is testing a small export route through Syria to avoid the Strait of Hormuz. Still, no large loss of supply has been confirmed. The US emergency oil reserve is at its lowest since records began in 1982, so there is less to release if supply is lost."
+   "ts": "2026-12-30T15:52:30Z",
+   "text": "Oil keeps falling even though attacks in the region are spreading. Brent, the world's main oil price, dropped more than 2% to near $87 a barrel on Wednesday, December 30, and US crude fell to about $76.90. Official figures that morning showed US oil stocks rose by nearly 5 million barrels in a week, the most since August, when little change was expected. More oil than the world needs is also expected in 2027. The dangers are real. A tanker was hit at Saudi Arabia's Jazan refinery, a ship was hit near the oil port of Fujairah, and Saudi-led forces promised to strike back at Yemen's Houthis after shooting down missiles and drones. The Houthis say a Saudi airstrike then killed 12 people in Yemen, which could bring more attacks. Iraq is testing a small export route through Syria to avoid the Strait of Hormuz. Still, no large loss of supply has been confirmed. The US emergency oil reserve is at its lowest since records began in 1982, so there is less to release if supply is lost."
   }
  },
  "items": [
+  {
+   "id": "investing-eia-crude-stocks-20261230",
+   "ts": "2026-12-30T15:32:00Z",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/economic-indicators/crude-oil-inventories-surge-exceeding-expectations-93CH-5107541",
+   "image": "https://content-media.investing.com/news/LYNXNPEB6J0AJ_L.jpg",
+   "headline": "Official figures confirm a large rise in US oil stocks, the biggest since August",
+   "story": "us-oil-reserve",
+   "story_title": "US oil stocks and the emergency reserve",
+   "pillar": "tot",
+   "summary": "US crude stocks rose by nearly 5 million barrels in the week that ended on December 25. Forecasters had expected little change.",
+   "beats": {
+    "was": "Each week the US Energy Information Administration, a government agency, counts the oil held in storage. The day before, an industry group, the American Petroleum Institute, had estimated a rise of 8.5 million barrels.",
+    "happened": "The official count on Wednesday, December 30 showed a rise of 4.96 million barrels. That is smaller than the industry estimate but far above forecasts. Stocks of diesel and heating oil rose by 4.4 million barrels, while gasoline fell slightly. The government's emergency reserve gave up another 3.7 million barrels and is at a record low of 255.7 million.",
+    "means": "The US has plenty of oil in storage for now, even while ships are being attacked in the Middle East. Part of the rise is oil moved out of the emergency reserve, so the extra supply is smaller than it looks. That reserve cannot be drawn down forever.",
+    "fx": "More oil in storage holds prices down. That takes some support from the Canadian dollar, because oil is one of Canada's main exports, and it lowers the import bill for countries such as Japan. Prices had already dropped on the industry estimate, so the official count mostly backs up that move. The question to keep asking is whether stocks keep growing once the emergency sales slow."
+   },
+   "impact": [
+    {
+     "ccy": "OIL",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "The official count confirms plenty of supply, though prices had already fallen on the industry estimate."
+    },
+    {
+     "ccy": "CAD",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Canada sells a lot of oil, so lower prices take away some support."
+    }
+   ],
+   "watch": "The next weekly US count, in early January 2027, and any confirmed loss of supply from the Gulf or the Red Sea."
+  },
   {
    "id": "te-chicago-pmi-december-20261230",
    "date": "2026-12-30",
@@ -80,6 +113,87 @@
     }
    ],
    "watch": "The national survey of US factories, due in early January 2027, and the notes from the Federal Reserve's December meeting on December 30 at 1 PM CT."
+  },
+  {
+   "id": "investing-portugal-inflation-december-20261230",
+   "date": "2026-12-30",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/economy-news/portugal-inflation-eases-to-30-in-december-5107218",
+   "image": "https://content-media.investing.com/news/LYNXMPEB2J0XY_L.jpg",
+   "headline": "Portugal's inflation slows to 3.0% in December, a second euro area country to report a fall",
+   "story": "euro-inflation",
+   "story_title": "Euro area inflation and the next rate decision",
+   "pillar": "inflation",
+   "summary": "Prices in Portugal rose 3.0% in the year to December, down from 3.4% in November. The first estimate came out on Wednesday, December 30.",
+   "beats": {
+    "was": "The European Central Bank wants inflation at 2% across the euro area. It raised its rate to 2.75% in December after the war with Iran pushed up energy costs. Spain also reported lower inflation on December 30, at 3.5%.",
+    "happened": "Prices fell 0.3% between November and December. Inflation without food and energy also slowed, to 2.3% from 2.5%.",
+    "means": "The slowdown is not only about energy, because other prices are rising less quickly too. Portugal is a small part of the euro area, so larger countries will decide the overall picture.",
+    "fx": "Slower inflation gives the European Central Bank less reason to raise its rate again, while the US is expected to keep going. That works against the euro. The question to keep asking is whether Germany and France show the same slowdown."
+   },
+   "impact": [
+    {
+     "ccy": "EUR",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Slower price rises weaken the case for another European rate rise."
+    }
+   ],
+   "watch": "December inflation figures from Germany, France and the whole euro area, due in early January 2027."
+  },
+  {
+   "id": "fxco-swiss-kof-december-20261230",
+   "date": "2026-12-30",
+   "source": "FX.co",
+   "url": "https://www.fx.co/en/forex-news/3348758",
+   "image": "https://cdn.fx.co/forex-news/3348758_en.png",
+   "headline": "A closely followed guide to the Swiss economy weakens in December",
+   "story": "swiss-economy",
+   "story_title": "The Swiss economy and the franc",
+   "pillar": "growth",
+   "summary": "The KOF barometer fell to 103.9 in December from 105.4 in November. It came out on Wednesday, December 30.",
+   "beats": {
+    "was": "The barometer is made by the KOF institute in Zurich and points to how the Swiss economy may do in the coming months. A reading above 100 means growth should be better than usual.",
+    "happened": "The drop was larger than expected. The outlook for spending by households improved, but other parts got weaker.",
+    "means": "Switzerland should keep growing, only a little more slowly. This is not a warning of a downturn.",
+    "fx": "Slower growth gives the Swiss National Bank no reason to lift its rate from 0%, while US rates are going up. That gap weighs on the franc. The question to keep asking is whether anything will push Swiss rates higher."
+   },
+   "impact": [
+    {
+     "ccy": "CHF",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Slower growth supports keeping the Swiss rate at 0%."
+    }
+   ],
+   "watch": "The next barometer in January 2027, and any change in tone from the Swiss National Bank."
+  },
+  {
+   "id": "yahoo-reuters-israel-intel-cuba-drones-20261230",
+   "ts": "2026-12-30T13:40:00Z",
+   "source": "Reuters via Yahoo News",
+   "url": "https://www.yahoo.com/news/us/articles/trump-saw-israeli-intelligence-suggesting-134048624.html",
+   "image": "https://s.yimg.com/lo/mysterio/api/cb021ccd2a6926809973279b18096b20c73626691a699f7ebc4ec05826910e2d/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_huffington_post_584%2F3ce4943ba2cea38ef451fa708a9f9640.jpg_up.jpg",
+   "headline": "Israel told President Trump in 2025 that Iran may have sent drones to Cuba, a report says",
+   "story": "us-cuba",
+   "story_title": "The US strike on Cuba",
+   "pillar": "risk",
+   "summary": "Reuters cites three people who know about the report. US intelligence has not confirmed that any drones were delivered.",
+   "beats": {
+    "was": "US jets hit sites in Cuba's capital, Havana, on December 28, 2026. US officials said the sites held attack drones, which Cuba denies. The US has also been at war with Iran since February.",
+    "happened": "President Trump was told about the Israeli report in the summer of 2025. Two of the people said his Florida home, Mar-a-Lago, was named as a possible target. Reuters could not find out whether this played a part in the strike. The office of Israel's prime minister, Benjamin Netanyahu, denied he had spoken to Mr. Trump about a threat from Cuba.",
+    "means": "The report links the two conflicts, but the link is unproven. US intelligence shows only that Cuba tried to get technology from Iran.",
+    "fx": "A proven link would make a wider conflict more likely, which tends to help the dollar as a safe place for money. For now the effect is small, because the US says talks with Cuba are going well. The question to keep asking is whether those talks continue."
+   },
+   "impact": [
+    {
+     "ccy": "USD",
+     "dir": "bullish",
+     "strength": 1,
+     "why": "Fear of a wider conflict can bring some buyers to the dollar."
+    }
+   ],
+   "watch": "Any evidence from the US about where the drones came from, and whether Cuba confirms the talks."
   },
   {
    "id": "devdiscourse-reuters-saudi-strike-dalea-20261230",
@@ -113,60 +227,6 @@
     }
    ],
    "watch": "A Saudi statement on the strike, and any new Houthi attack on Saudi ports or energy sites."
-  },
-  {
-   "id": "investing-portugal-inflation-december-20261230",
-   "date": "2026-12-30",
-   "source": "Investing.com",
-   "url": "https://www.investing.com/news/economy-news/portugal-inflation-eases-to-30-in-december-5107218",
-   "image": "https://content-media.investing.com/news/LYNXMPEB2J0XY_L.jpg",
-   "headline": "Portugal's inflation slows to 3.0% in December, a second euro area country to report a fall",
-   "story": "euro-inflation",
-   "story_title": "Euro area inflation and the next rate decision",
-   "pillar": "inflation",
-   "summary": "Prices in Portugal rose 3.0% in the year to December, down from 3.4% in November. The first estimate came out on Wednesday, December 30.",
-   "beats": {
-    "was": "The European Central Bank wants inflation at 2% across the euro area. It raised its rate to 2.75% in December after the war with Iran pushed up energy costs. Spain also reported lower inflation on December 30, at 3.5%.",
-    "happened": "Prices fell 0.3% between November and December. Inflation without food and energy also slowed, to 2.3% from 2.5%.",
-    "means": "The slowdown is not only about energy, because other prices are rising less quickly too. Portugal is a small part of the euro area, so larger countries will decide the overall picture.",
-    "fx": "Slower inflation gives the European Central Bank less reason to raise its rate again, while the US is expected to keep going. That works against the euro. The question to keep asking is whether Germany and France show the same slowdown."
-   },
-   "impact": [
-    {
-     "ccy": "EUR",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Slower price rises weaken the case for another European rate rise."
-    }
-   ],
-   "watch": "December inflation figures from Germany, France and the whole euro area, due in early January 2027."
-  },
-  {
-   "id": "yahoo-reuters-israel-intel-cuba-drones-20261230",
-   "ts": "2026-12-30T13:40:00Z",
-   "source": "Reuters via Yahoo News",
-   "url": "https://www.yahoo.com/news/us/articles/trump-saw-israeli-intelligence-suggesting-134048624.html",
-   "image": "https://s.yimg.com/lo/mysterio/api/cb021ccd2a6926809973279b18096b20c73626691a699f7ebc4ec05826910e2d/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_huffington_post_584%2F3ce4943ba2cea38ef451fa708a9f9640.jpg_up.jpg",
-   "headline": "Israel told President Trump in 2025 that Iran may have sent drones to Cuba, a report says",
-   "story": "us-cuba",
-   "story_title": "The US strike on Cuba",
-   "pillar": "risk",
-   "summary": "Reuters cites three people who know about the report. US intelligence has not confirmed that any drones were delivered.",
-   "beats": {
-    "was": "US jets hit sites in Cuba's capital, Havana, on December 28, 2026. US officials said the sites held attack drones, which Cuba denies. The US has also been at war with Iran since February.",
-    "happened": "President Trump was told about the Israeli report in the summer of 2025. Two of the people said his Florida home, Mar-a-Lago, was named as a possible target. Reuters could not find out whether this played a part in the strike. The office of Israel's prime minister, Benjamin Netanyahu, denied he had spoken to Mr. Trump about a threat from Cuba.",
-    "means": "The report links the two conflicts, but the link is unproven. US intelligence shows only that Cuba tried to get technology from Iran.",
-    "fx": "A proven link would make a wider conflict more likely, which tends to help the dollar as a safe place for money. For now the effect is small, because the US says talks with Cuba are going well. The question to keep asking is whether those talks continue."
-   },
-   "impact": [
-    {
-     "ccy": "USD",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "Fear of a wider conflict can bring some buyers to the dollar."
-    }
-   ],
-   "watch": "Any evidence from the US about where the drones came from, and whether Cuba confirms the talks."
   },
   {
    "id": "cyprusmail-reuters-ukraine-power-truce-20261230",
@@ -265,7 +325,7 @@
      "why": "Japan pays less for the oil it imports."
     }
    ],
-   "watch": "Official US stock figures on Wednesday, December 30 at 9:30 AM CT. A much smaller rise than 8.5 million barrels could lift prices again."
+   "watch": "Whether US stocks keep rising in the next weekly count, in early January 2027. The official figures on December 30 showed a rise of about 5 million barrels, smaller than the 8.5 million estimate."
   },
   {
    "id": "defensepost-iran-navy-tankers-mines-20261230",
@@ -562,6 +622,33 @@
    "watch": "Any statement from Japan's finance ministry, and sudden moves while Japan is on holiday on December 31 and January 1."
   },
   {
+   "id": "defensepost-iran-south-korea-hormuz-20261230",
+   "ts": "2026-12-30T06:46:09Z",
+   "source": "The Defense Post",
+   "url": "https://thedefensepost.com/2026/12/30/iran-warns-south-korea-over-expanded-naval-mission-near-strait-of-hormuz/",
+   "image": "https://thedefensepost.com/wp-content/uploads/2026/12/iran-south-korea-cheonghae-hormuz.jpg",
+   "headline": "Iran warns South Korea after it lets its navy patrol closer to the Strait of Hormuz",
+   "story": "hormuz",
+   "story_title": "Hormuz: Iran's mine claims and ship attacks",
+   "pillar": "risk",
+   "summary": "South Korea's parliament voted 215 to 14 to widen the area its naval unit covers. Iran says this helps the US military and that Seoul will be held responsible.",
+   "beats": {
+    "was": "The Strait of Hormuz is the narrow sea route out of the Gulf for much of the world's oil. Ships there have been attacked during the war between the US and Iran, which began in February 2026. South Korea already had a naval unit guarding ships from pirates near Somalia.",
+    "happened": "The unit may now sail as far as the waters south of Oman, and its mission runs until the end of 2027. It will get a patrol aircraft and unmanned equipment for finding sea mines. Iran's foreign ministry spokesman, Esmaeil Baghaei, criticized the move. South Korean officials say it protects shipping and does not mean joining the war.",
+    "means": "More countries guarding ships could make the route safer over time. It also gives Iran another country to be angry with, which could put South Korean ships at more risk. South Korea says it would clear mines only when conditions allow, so nothing changes quickly.",
+    "fx": "Safer shipping would push oil prices down, and a clash would push them up. Neither has happened yet, so the effect on markets is small. The question to keep asking is whether more tankers get through the strait safely."
+   },
+   "impact": [
+    {
+     "ccy": "OIL",
+     "dir": "mixed",
+     "strength": 1,
+     "why": "More naval patrols could protect tankers, but Iran's warning adds a new source of tension."
+    }
+   ],
+   "watch": "Whether Iran acts against South Korean ships, and whether other countries send their navies too."
+  },
+  {
    "id": "koreatimes-cuba-talks-airspace-20261230",
    "ts": "2026-12-30T05:23:02Z",
    "source": "The Korea Times",
@@ -733,33 +820,6 @@
    "watch": "China's official factory survey on Wednesday, December 30 at 7:30 PM CT, and Australian inflation figures on January 6, 2027."
   },
   {
-   "id": "fxco-swiss-kof-december-20261230",
-   "date": "2026-12-30",
-   "source": "FX.co",
-   "url": "https://www.fx.co/en/forex-news/3348758",
-   "image": "https://cdn.fx.co/forex-news/3348758_en.png",
-   "headline": "A closely followed guide to the Swiss economy weakens in December",
-   "story": "swiss-economy",
-   "story_title": "The Swiss economy and the franc",
-   "pillar": "growth",
-   "summary": "The KOF barometer fell to 103.9 in December from 105.4 in November. It came out on Wednesday, December 30.",
-   "beats": {
-    "was": "The barometer is made by the KOF institute in Zurich and points to how the Swiss economy may do in the coming months. A reading above 100 means growth should be better than usual.",
-    "happened": "The drop was larger than expected. The outlook for spending by households improved, but other parts got weaker.",
-    "means": "Switzerland should keep growing, only a little more slowly. This is not a warning of a downturn.",
-    "fx": "Slower growth gives the Swiss National Bank no reason to lift its rate from 0%, while US rates are going up. That gap weighs on the franc. The question to keep asking is whether anything will push Swiss rates higher."
-   },
-   "impact": [
-    {
-     "ccy": "CHF",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Slower growth supports keeping the Swiss rate at 0%."
-    }
-   ],
-   "watch": "The next barometer in January 2027, and any change in tone from the Swiss National Bank."
-  },
-  {
    "id": "geo-houthi-saudi-energy-ports-20261229",
    "ts": "2026-12-29T23:58:13Z",
    "source": "Geo News",
@@ -791,72 +851,6 @@
     }
    ],
    "watch": "Any Saudi statement on damage near Yanbu, and whether shipping companies cancel trips to the seven ports."
-  },
-  {
-   "id": "tokenpost-api-crude-stocks-20261229",
-   "ts": "2026-12-29T22:33:42Z",
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/83780",
-   "image": "https://mzwrodgsdjfdyvnraeya.supabase.co/storage/v1/object/public/article-media/articles/2eb613d1b136cdbf0af78e2be4f31e61b442089d20335bd2c6a290d7d5060376.webp",
-   "headline": "US oil stocks jump by about 8.5 million barrels in a week, an industry estimate says",
-   "story": "us-oil-reserve",
-   "story_title": "US oil stocks and the emergency reserve",
-   "pillar": "tot",
-   "summary": "The American Petroleum Institute, an oil industry group, gave the estimate on Tuesday, December 29. It covers the week that ended on December 25.",
-   "beats": {
-    "was": "The group publishes its own count of US oil in storage a day before the official government figures. Stocks had risen by about 2.5 million barrels the week before, and analysts expected a small fall this time.",
-    "happened": "Crude stocks rose far more than that. Gasoline stocks fell by 2.1 million barrels. The government's emergency reserve gave up another 3.7 million barrels and now holds 255.7 million, its lowest since records began in 1982.",
-    "means": "More oil in storage suggests the US has plenty for now, even with ships under attack in the Gulf. Part of the rise came from the emergency reserve, so some of this oil moved from one store to another. The estimate can also differ from the official count.",
-    "fx": "Plentiful oil holds prices down, which gives the Canadian dollar less help because oil is one of Canada's main exports. The question to keep asking is whether the official figures show the same jump."
-   },
-   "impact": [
-    {
-     "ccy": "OIL",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "A big rise in stocks points to plenty of supply, though the official count is still to come."
-    },
-    {
-     "ccy": "CAD",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Canada sells a lot of oil, so lower prices take away some support."
-    }
-   ],
-   "watch": "The official US oil stock figures on Wednesday, December 30 at 9:30 AM CT. A much smaller rise would weaken this message."
-  },
-  {
-   "id": "arabnews-reuters-tanker-inbound-hormuz-20261229",
-   "ts": "2026-12-29T22:20:24Z",
-   "source": "Reuters via Arab News",
-   "url": "https://www.arabnews.com/middle-east/tanker-hit-by-projectile-during-strait-of-hormuz-transit-ukmto-says-3018235",
-   "image": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1798582790043-21844d12b76a3947.jpg",
-   "headline": "Another tanker is hit while entering the Strait of Hormuz, and its crew is safe",
-   "story": "hormuz",
-   "story_title": "Hormuz: Iran's mine claims and ship attacks",
-   "pillar": "risk",
-   "summary": "UKMTO, the British navy agency that tracks threats to ships, reported the hit on Tuesday, December 29. It did not name the ship or say who fired.",
-   "beats": {
-    "was": "The US and Israel have been at war with Iran since February 2026. Ships are often attacked in the Strait of Hormuz, the narrow way in and out of the Gulf for much of the world's oil. Two ships were hit near Oman on Monday, December 28, and one sailor died.",
-    "happened": "An unknown object struck a tanker on its way into the Gulf. The agency said nobody was hurt and no oil spill was reported.",
-    "means": "The attacks have not stopped, even though President Trump says the US fully controls the strait. Each one makes sailing there more costly and more dangerous. No loss of oil supply was reported.",
-    "fx": "Danger in the Gulf usually lifts oil and hurts the yen, because Japan imports nearly all of its oil. Oil still ended lower on December 29, so traders are waiting for a real loss of supply. The question to keep asking is whether ships stop using the route."
-   },
-   "impact": [
-    {
-     "ccy": "OIL",
-     "dir": "bullish",
-     "strength": 1,
-     "why": "Each attack raises the risk of lost supply, but none was reported here."
-    },
-    {
-     "ccy": "JPY",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Japan depends on oil shipped from the Gulf."
-    }
-   ],
-   "watch": "Whether shipping firms start to avoid the strait, or an attack stops oil from leaving the Gulf."
   },
   {
    "id": "investinglive-axios-trump-iran-combat-20261229",
@@ -962,6 +956,45 @@
     }
    ],
    "watch": "The Federal Reserve's meeting notes on Wednesday, December 30 at 1 PM CT, and whether demand improves at the first bond sales of January 2027."
+  },
+  {
+   "id": "aljazeera-chip-law-january-taiwan-20261229",
+   "date": "2026-12-29",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
+   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b33a91eeec2-1798547742.jpg?resize=1920%2C1440",
+   "headline": "China warns again over US chip limits due to start on January 1, and may hold back rare earths",
+   "story": "us-china-chips",
+   "story_title": "US limits on chip sales to China",
+   "pillar": "risk",
+   "summary": "China's foreign ministry says the US bill badly damages relations. It was speaking after President Trump said he would let the bill become law without signing it.",
+   "beats": {
+    "was": "The US Congress passed a bill that stops sales of Nvidia's most advanced AI chips to China. President Trump said on Sunday, December 27 that he disagrees with it but will not block it. The US and China have a trade truce that runs to July 10, 2027.",
+    "happened": "China asked the US not to use the law and warned that it would respond. Reuters reports that China is considering new limits on selling rare earths, possibly a full ban. Trump's post also seemed to call Taiwan part of China, which Taiwan's government rejected.",
+    "means": "Trump's refusal to sign has not calmed China. Rare earths are metals needed for cars, electronics and weapons, and China supplies most of them, so a ban would hurt factories in many countries. For now it is only being considered.",
+    "fx": "A new trade fight would hurt Australia and New Zealand, which sell a lot to China, and Europe's factories. The question to keep asking is whether China answers in a way that breaks the trade truce."
+   },
+   "impact": [
+    {
+     "ccy": "AUD",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "China is Australia's biggest customer, so a new trade dispute would hurt, but nothing has been announced."
+    },
+    {
+     "ccy": "NZD",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "New Zealand also depends on sales to China."
+    },
+    {
+     "ccy": "EUR",
+     "dir": "bearish",
+     "strength": 1,
+     "why": "Europe's factories need Chinese rare earths."
+    }
+   ],
+   "watch": "What China announces once the law takes effect on Friday, January 1, 2027, above all on rare earths."
   },
   {
    "id": "thebostonreport-canada-auto-tariff-20261229",
@@ -1094,45 +1127,6 @@
     }
    ],
    "watch": "Whether Nakilat pauses trips through the strait, and what happens to European gas prices."
-  },
-  {
-   "id": "aljazeera-chip-law-january-taiwan-20261229",
-   "date": "2026-12-29",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
-   "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b33a91eeec2-1798547742.jpg?resize=1920%2C1440",
-   "headline": "China warns again over US chip limits due to start on January 1, and may hold back rare earths",
-   "story": "us-china-chips",
-   "story_title": "US limits on chip sales to China",
-   "pillar": "risk",
-   "summary": "China's foreign ministry says the US bill badly damages relations. It was speaking after President Trump said he would let the bill become law without signing it.",
-   "beats": {
-    "was": "The US Congress passed a bill that stops sales of Nvidia's most advanced AI chips to China. President Trump said on Sunday, December 27 that he disagrees with it but will not block it. The US and China have a trade truce that runs to July 10, 2027.",
-    "happened": "China asked the US not to use the law and warned that it would respond. Reuters reports that China is considering new limits on selling rare earths, possibly a full ban. Trump's post also seemed to call Taiwan part of China, which Taiwan's government rejected.",
-    "means": "Trump's refusal to sign has not calmed China. Rare earths are metals needed for cars, electronics and weapons, and China supplies most of them, so a ban would hurt factories in many countries. For now it is only being considered.",
-    "fx": "A new trade fight would hurt Australia and New Zealand, which sell a lot to China, and Europe's factories. The question to keep asking is whether China answers in a way that breaks the trade truce."
-   },
-   "impact": [
-    {
-     "ccy": "AUD",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "China is Australia's biggest customer, so a new trade dispute would hurt, but nothing has been announced."
-    },
-    {
-     "ccy": "NZD",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "New Zealand also depends on sales to China."
-    },
-    {
-     "ccy": "EUR",
-     "dir": "bearish",
-     "strength": 1,
-     "why": "Europe's factories need Chinese rare earths."
-    }
-   ],
-   "watch": "What China announces once the law takes effect on Friday, January 1, 2027, above all on rare earths."
   },
   {
    "id": "stockanalysis-us-goods-deficit-record-20261228",
