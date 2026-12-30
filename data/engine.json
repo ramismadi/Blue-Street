@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-30T07:56:00-06:00",
+ "updated": "2026-12-30T15:30:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~84%; BoE Feb ~70%; ECB Mar ~60% (carried); BoJ Jan ~11%, Mar ~60% (carried); US 2Y 4.87%, 10Y 5.06%",
-   "read": "Markets see another Fed hike in January as very likely, and that keeps the dollar near its highest since March 2025. Most other central banks are moving more slowly or pausing, and markets now expect Australia to cut later in 2027. The Fed's meeting notes on Wednesday, December 30 will show how many officials want to keep going.",
+   "figure": "Fed Jan ~85% (unchanged after notes), ~60bp priced for 2027; BoE Feb ~75–78%; ECB Mar ~60%, BoJ Mar ~60% (both carried); US 10Y ~5.08%",
+   "read": "Almost all Fed officials expect more rate hikes, notes from their December meeting showed on Wednesday, December 30. Markets had counted on that, so the dollar rose only a little and stays near its highest since March 2025. Most other central banks are moving more slowly or pausing, which keeps the rate gap in the dollar's favour.",
    "sources": [
     {
-     "label": "Reuters via SRN News (Dec 30): dollar near 22-month high before Fed notes, yen firms",
-     "url": "https://srnnews.com/dollar-perched-near-22-month-high-ahead-of-fed-minutes/"
+     "label": "Reuters via KELO (Dec 30): dollar holds gains after Fed meeting minutes",
+     "url": "https://kelo.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/"
     },
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 30 London open)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 30 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street news read (Dec 30, early): dollar, Aussie, Canadian dollar, Saudi ports, each with its source",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Blue Street breaking watch (Hercules, Dec 30): Fed notes, US oil stocks, Gulf attacks",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "UK Nationwide Dec −0.4% (fcst −0.1%); Swiss KOF 103.9 (fcst 105.6); Chicago PMI fcst 56.2, 8:45 AM CT",
-   "read": "Figures in Europe, the UK and Switzerland came in soft, with UK house prices falling and a Swiss survey weakening. That gap with the US helps the dollar.",
+   "figure": "Chicago PMI 53.9 (fcst 56.2); UK Nationwide Dec −0.4% (fcst −0.1%); Swiss KOF 103.9 (fcst 105.6)",
+   "read": "Figures were soft almost everywhere. UK house prices fell, a Swiss survey weakened, and business around Chicago grew more slowly than expected. The US slowdown has not changed what markets expect from the Fed, so the dollar was not hurt.",
    "sources": [
     {
      "label": "Blue Street calendar (Hercules, Dec 30): outcomes, times and forecasts",
@@ -36,15 +36,19 @@
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "Spain flash CPI Dec 3.5% (fcst 3.7%); euro-area M3 Nov +2.9% (fcst +3.5%); US core PCE 3.4%",
-   "read": "Spanish inflation cooled more than expected in December, and euro-area money growth slowed. That makes another European hike a little less certain, while US inflation stays high enough for the Fed to keep hiking.",
+   "figure": "US core PCE Nov 3.4%; Spain flash CPI Dec 3.5% (fcst 3.7%); euro-area M3 Nov +2.9% (fcst +3.5%)",
+   "read": "Most Fed officials think progress on inflation has stalled, and they blame strong spending more than oil or tariffs. That points to more US hikes, which helps the dollar. Spanish inflation cooled more than expected, so another European hike looks a little less certain.",
    "sources": [
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30): Fed notes, US oil stocks, Gulf attacks",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
     {
      "label": "Blue Street calendar (Hercules, Dec 30): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street news read (Dec 30): pound low, oil slide, Spain inflation, Iraq via Syria, Ukraine",
+     "label": "Blue Street news read (Dec 30): Fed notes, oil, yen, Cuba, each with its source",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
@@ -52,36 +56,44 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Kospi ~-1.3%, MSCI Asia ex-Japan -0.55% early; yen spike to 162.05; Houthi threat to seven Saudi Red Sea ports",
-   "read": "Mood is cautious but not fearful. Asian shares fell on worries about cyberattacks and the US chip dispute with China, and Yemen's Houthis threatened Saudi ports. Even so, neither gold nor the franc rose much, and a short jump in the yen looked more like year-end trading than fear.",
+   "figure": "S&P 500 −0.8%, third daily fall; USD/JPY 162.28 (yen +0.28%); gold ~$3,528 (−0.4%); USD/CHF ~0.8691",
+   "read": "US shares fell for a third day, led by big technology companies, but the mood is cautious rather than fearful. The US strike on Cuba and attacks around Saudi Arabia have brought little lasting demand for gold or the franc. The yen rose, but thin holiday trading and worry that Japan could step in explain that better than fear.",
    "sources": [
     {
-     "label": "Reuters via The Star (Dec 30): Asian shares fall, dollar steady before Fed notes",
-     "url": "https://www.thestar.com.my/business/2026/12/30/asia-shares-stumble-dollar-steady-ahead-of-fed-minutes"
+     "label": "BNN Bloomberg (Dec 30, 4:15 PM ET): US stocks fall for third straight day",
+     "url": "https://www.bnnbloomberg.ca/investing/investor-outlook/2026/12/30/wall-streets-losses-mount-in-final-stretch-of-2026-as-us-stocks-fall-for-third-straight-day/"
     },
     {
-     "label": "Zhitong via Longbridge (Dec 30): yen's sharp rise, traders suspect Japan, strategists see profit-taking",
-     "url": "https://longbridge.com/en/news/310043713"
+     "label": "Reuters via KELO (Dec 30): dollar holds gains after Fed meeting minutes",
+     "url": "https://kelo.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/"
     },
     {
-     "label": "Arab Times (Dec 30): Houthis demand evacuation of all Saudi Red Sea ports",
-     "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-demand-evacuation-of-all-saudi-red-sea-ports/"
+     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 30, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street news read (Dec 30): Fed notes, oil, yen, Cuba, each with its source",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $87.36 (−2.3%), WTI $77.13; API +8.5M bbl; gold ~$3,551",
-   "read": "Oil fell more than 2% as US crude stocks rose sharply, outweighing attacks on ships, which takes support from the Canadian dollar. Gold slipped toward a one-month low.",
+   "figure": "Brent $87.03 (−2.6%), WTI $76.36 (−3.3%); EIA crude +4.96M bbl (fcst −2.1M); gold ~$3,528; China PMI fcst 49.4",
+   "read": "Oil fell about 3% after official figures confirmed a large rise in US stocks, outweighing attacks on ships. That takes support from the Canadian dollar and helps importers such as Japan and the euro area. China's factory survey on the evening of Wednesday, December 30 matters most for the Aussie and the kiwi.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, New York open read, Wed Dec 30, about 7:31 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "GlobalEye (Dec 30): oil falls, US crude settles at $76.36",
+     "url": "https://globaleye24.com/news/oil-falls-more-than-3-pct-as-us-crude-settles-at-76-36-7639"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 29-30): euro and pound lows, oil slide, Fujairah ship hit, gold",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "FinScans (Dec 30): oil slips as US crude stocks climb by 5 million barrels",
+     "url": "https://finscans.com/news/2026/12/30/wti-and-brent-slip-as-us-crude-inventories-climb-by-5"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 30, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
      "label": "Blue Street calendar (Hercules, Dec 30): outcomes, times and forecasts",
@@ -104,20 +116,20 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10Y 5.06%, up ~91bp in 2026; 7Y sale Dec 29 bid-to-cover 2.30 (weakest since Dec 2021); UK 30Y 5.67% (Dec 29)",
-   "read": "The US is paying more to borrow after three weak bond sales in two days. For now higher yields help the dollar, but rising debt costs are a slow weight on it. The UK and France face the same worry, and there it gives the pound and the euro no help.",
+   "figure": "US 10Y ~5.08%; 7Y sale Dec 29 bid-to-cover 2.30 (weakest since Dec 2021)",
+   "read": "The US is paying more to borrow, with its 10-year yield above 5% after three weak bond sales this week. For now high yields help the dollar, but rising debt costs are a slow weight on it. The UK and France face the same worry, and there it gives the pound and the euro no help.",
    "sources": [
     {
-     "label": "Reuters via SRN News (Dec 30): dollar near 22-month high before Fed notes, yen firms",
-     "url": "https://srnnews.com/dollar-perched-near-22-month-high-ahead-of-fed-minutes/"
+     "label": "Blue Street market levels (Hercules, New York close, Wed Dec 30, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street calendar (Hercules, Dec 30): results, times and forecasts",
+     "label": "Blue Street calendar (Hercules, Dec 30): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 29 to 30): oil, tankers, Saudi ports, bond sales",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street news read (Dec 30): Fed notes, oil, yen, Cuba, each with its source",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
     }
    ]
   }
