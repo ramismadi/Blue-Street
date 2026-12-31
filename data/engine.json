@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-31T01:40:00-06:00",
+ "updated": "2026-12-31T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%, ~60bp priced for 2027; BoE Feb ~75–78%; ECB Mar ~60%, BoJ Mar ~60% (all carried); US 2Y 4.84%, 10Y ~5.07%",
-   "read": "Almost all Fed officials expect more rate hikes, and markets see one in January as very likely. Most other central banks are moving more slowly or pausing. That gap keeps the dollar near its highest since March 2025 and holds back the yen and the franc most.",
+   "figure": "Fed Jan ~87%; ECB Mar ~60%; BoE Feb ~76–83%; BoJ Mar ~60%",
+   "read": "The Fed's meeting notes showed almost all officials expect more hikes, and markets now price a January hike at about 87%. Other central banks lean toward waiting, which keeps the dollar's rate edge wide into 2027.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 31, 12:40 AM CT)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 31 New York open)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
     },
     {
-     "label": "Blue Street market levels (Hercules, Thu Dec 31, 12:40 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+     "label": "Blue Street calendar (Hercules, Dec 31): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 31): oil, gold, Iran, copper tariff, Fed notes",
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Fed minutes, Iran strike reports, oil, copper tariff, China survey",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -60,23 +60,11 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Brent ~$87.43 (+3.7%); gold ~$3,571 (+1.2%); ASX 200 −1.0%, Hang Seng −0.4%; S&P 500 −0.8% Wed; USD/JPY ~162.30; USD/CHF ~0.8689",
-   "read": "A report that President Trump is weighing new strikes on Iran lifted oil and gold, and shares slipped in quiet year-end trading. Currencies hardly moved, so this is caution rather than fear. The yen and the franc, once the usual safe choices, got no lift.",
+   "figure": "Brent +6%; Houthi strikes on Riyadh; Iran claims 7 tankers hit (unconfirmed)",
+   "read": "Reports that President Trump is weighing new strikes on Iran, and Houthi attacks on Saudi Arabia, pushed oil and the dollar up. The franc did not gain, a sign that fear is going to the dollar.",
    "sources": [
     {
-     "label": "Reuters via WHBL (Dec 31): oil up nearly 4% on report the US is weighing new Iran strikes",
-     "url": "https://whbl.com/2026/12/30/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh/"
-    },
-    {
-     "label": "Associated Press via WSLS (Dec 31): Asian shares mixed, Tokyo closed, oil up",
-     "url": "https://www.wsls.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Thu Dec 31, 12:40 AM CT; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 31): oil, gold, Iran, copper tariff, Fed notes",
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Fed minutes, Iran strike reports, oil, copper tariff, China survey",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
@@ -84,20 +72,16 @@
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "March Brent ~$87.43 (+3.7%), WTI ~$79.28 (+3.8%); copper +8%; US 15% refined copper tariff from Jan 1; gold ~$3,571",
-   "read": "Oil won back Wednesday's losses on worry about Iran, not on any lost supply. That helps the Canadian dollar a little and costs Japan and the euro area, which buy most of their oil abroad. Copper jumped because of a new US import tax, which has done little for the Aussie so far.",
+   "figure": "Brent March $89.46 (+6.1%); copper +8%; gold ~$3,553 (+0.8%)",
+   "read": "Oil jumped about 6% and copper more than 8% after a new US tariff, which helps the Aussie and should help the Canadian dollar, though the car tariff deadline holds the loonie back. Gold rose a little.",
    "sources": [
     {
-     "label": "Reuters via WHBL (Dec 31): oil up nearly 4% on report the US is weighing new Iran strikes",
-     "url": "https://whbl.com/2026/12/30/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh/"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 31): oil, gold, Iran, copper tariff, Fed notes",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Thu Dec 31, 12:40 AM CT; indicative)",
+     "label": "Blue Street market levels (Hercules, New York open read, Thu Dec 31, about 7:35 AM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Fed minutes, Iran strike reports, oil, copper tariff, China survey",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     }
    ]
   },
