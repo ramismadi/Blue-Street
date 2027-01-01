@@ -1,67 +1,107 @@
 {
- "updated": "2026-12-26T07:56:00-06:00",
+ "updated": "2026-12-31T15:25:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~85%; ECB Mar ~60%; BoE Feb ~61–76%; BoJ Mar ~60%; BoC hold",
-   "read": "The Fed still looks set to hike in January, while Europe, Canada and the UK lean toward waiting. That keeps the dollar's rate edge wide even after this week's small dip.",
+   "figure": "Fed Jan ~87%, Mar further hike ~67%; ECB Mar ~58%; BoE Feb ~84%; BoJ Mar ~60%",
+   "read": "The Fed is widely expected to raise rates again in January, and the jump in oil makes it harder to stop there. A UK hike in February also looks more likely, while the euro area and Canada lean toward waiting. That keeps the dollar's rate advantage wide going into 2027.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Dec 26 weekend read)",
+     "label": "Blue Street central banks and pricing (Hercules, Dec 31 New York close)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Iran strike reports, oil settlement, copper tariff, Fed minutes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 31, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "growth",
    "title": "Growth",
-   "figure": "US claims 181K; CB confidence 92.2; new home sales 562K; UK Q3 +0.6%; Canada Oct +0.2%",
-   "read": "US layoffs stayed very low, but confidence and home sales fell sharply. UK growth was revised lower, while Canada and Japan held up.",
+   "figure": "US claims 188K (fcst 188K); China mfg PMI Dec 49.5, non-mfg 50.0; Chicago PMI 53.9 (fcst 56.2)",
+   "read": "Very few Americans are losing their jobs, which lets the Fed keep its attention on inflation. China's factories are still shrinking slightly, so the Aussie and the kiwi get little help from their biggest customer. December's US jobs report on Friday, January 8 is the first big check of 2027.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 31): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Iran strike reports, oil settlement, copper tariff, Fed minutes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "FXStreet (Dec 31): data due in the week of January 4",
+     "url": "https://fxstreet.com/analysis/forecasting-the-upcoming-week-dollars-2026-rally-faces-first-2027-nfp-test-202612311635"
     }
    ]
   },
   {
    "id": "inflation",
    "title": "Inflation",
-   "figure": "US core PCE 3.4% y/y; Tokyo core CPI 3.1%",
-   "read": "US inflation edged up in November, the last reading before the Fed's January decision. Tokyo prices rose at their fastest pace in 18 months, which keeps Japanese hikes coming.",
+   "figure": "US core PCE Nov 3.4%; Spain flash CPI Dec 3.5% (fcst 3.7%); Brent $90.33, +7.1%; US 10Y ~5.21%",
+   "read": "Inflation is still well above target in the US and most of Europe, and oil's jump adds to the worry. If dearer fuel lasts, it feeds into other prices and gives central banks more reason to hike. That has mostly helped the dollar, because the Fed is the one expected to act soonest.",
    "sources": [
     {
-     "label": "Blue Street calendar (Hercules, week of Dec 21-25): outcomes",
+     "label": "Blue Street calendar (Hercules, Dec 31): outcomes, times and forecasts",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Iran strike reports, oil settlement, copper tariff, Fed minutes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 31, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Truce to Jul 10, 2027; tanker hit off Jubail Dec 25; Kyiv strikes Dec 26",
-   "read": "The US-China truce calmed markets, but a US chip bill and China's promised reply could revive trade fears. Attacks across the Gulf keep spreading, and Russia struck Kyiv as soon as the Christmas truce ended.",
+   "figure": "Brent +7.1%; S&P 500 about -1.2% early afternoon; USD/CHF +0.66%; gold +1.8%",
+   "read": "President Trump says he has not decided whether to strike Iran again, and markets ended the year nervous. Shares fell, and money went to the dollar and gold. The franc, usually a safe place, was the weakest major currency because it pays no interest.",
    "sources": [
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 21-26): Gulf attacks, chip bill, Kyiv strikes",
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Iran strike reports, oil settlement, copper tariff, Fed minutes",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street news read (Dec 25-26): Canada tariff deadline, Iran talks claim, Kuwait, China",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Axios (Dec 31): President Trump says no decision yet on Iran strikes",
+     "url": "https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision"
+    },
+    {
+     "label": "Yahoo Finance (Dec 31, early afternoon): US shares fall as oil and yields jump",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    },
+    {
+     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 31, 3:00 PM CT; indicative)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.80 (+0.9% w/w), WTI $80.93 (−0.4% w/w); gold ~$3,650",
-   "read": "Oil ended the week a little higher after big daily swings, which gave the Canadian dollar small help. Gold was roughly flat.",
+   "figure": "Brent $90.33 (+7.1%); WTI $80.87 (+5.9%); copper +8%; gold $3,584.70 (+1.8%)",
+   "read": "Dearer oil costs Japan and the euro area more, because they buy most of their energy abroad. It should help Canada, but the threat of a US car tariff and higher US yields outweighed it. Copper's jump on a new US tariff helped the Aussie hold steady.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Saturday read of Thursday Dec 24 closes; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 31, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
+    },
+    {
+     "label": "Blue Street breaking watch (Hercules, Dec 30-31): Iran strike reports, oil settlement, copper tariff, Fed minutes",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+    },
+    {
+     "label": "Spectrum News (Dec 31): Canada car tariff could double on Jan 1, no order signed",
+     "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/31/canadian-autos-and-auto-parts-tariffs-could-double-jan--1"
     }
    ]
   },
@@ -69,7 +109,7 @@
    "id": "positioning",
    "title": "Positioning",
    "figure": "CFTC Dec 21, hedge-fund percentile: USD 75, JPY 69, AUD 65, CAD 48, EUR 34, GBP 33, CHF 28, NZD 23, WTI 3",
-   "read": "Hedge funds lean toward the dollar, the yen and the Aussie, and against the euro, the pound, the franc and the kiwi. Their bet against US crude is near its largest since 2015, so oil could jump fast if Gulf supply is lost.",
+   "read": "Hedge funds have almost no bet on higher US crude, about as little support as at any time since 2015, the latest official report shows. If worry about Iran keeps pushing oil up, they have plenty of room to buy, which would make the rise bigger. In currencies they lean toward the dollar, the yen and the Aussie, but no bet is extreme.",
    "sources": [
     {
      "label": "Blue Street positioning (CFTC report of Dec 21, read Dec 26)",
@@ -80,20 +120,20 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "Japan 2027 budget ¥151.7T, new bonds ¥39.5T, regular auctions flat at ¥168.5T; US 10-year 5.03%; Canada budget gap Apr–Oct C$10.97B vs C$18.37B a year earlier",
-   "read": "Japan's cabinet approved a record budget but will not ask big investors to buy more bonds at its regular sales, so the yen did not react. The US borrows heavily, and long-term yields near 5% make that debt costlier, a slow weight on the dollar. France's debts do the same to the euro.",
+   "figure": "US 10Y ~5.21%, 2Y ~4.99%; first year-end 10Y above 5% since 2001; 7Y sale Dec 29 bid-to-cover 2.30",
+   "read": "The US ended the year paying more than 5% to borrow for ten years, something not seen at a year-end since 2001. For now those high yields draw money into the dollar, but rising debt costs are a slow weight on it. France's debts are a similar worry for the euro.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Dec 25, 3:00 PM CT; most markets shut for Christmas, so levels are carried from the Dec 24 close; indicative)",
+     "label": "Blue Street market levels (Hercules, New York close, Thu Dec 31, 3:00 PM CT; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Dec 25): Jubail tanker, Ras Isa, Kuwait drones, China's warning, yuan, Japan's bond plan",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Financial Markets (Dec 31): US 10-year yield near 5.21% late in the session",
+     "url": "https://www.financialmarkets.com/article/the-10-year-yield-hit-52-on-the-last-day-of-2026-this-time-the-two-year-went-wit"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 24–25): tanker hit off Saudi Arabia, chip bill, Tokyo inflation, Canada's budget",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
+     "label": "Blue Street calendar (Hercules, Dec 31): outcomes, times and forecasts",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   }
