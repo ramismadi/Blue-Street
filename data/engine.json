@@ -1,23 +1,15 @@
 {
- "updated": "2027-01-01T15:20:00-06:00",
+ "updated": "2027-01-02T07:56:00-06:00",
  "rows": [
   {
    "id": "policy",
    "title": "Monetary Policy",
-   "figure": "Fed Jan ~87%, Mar further hike ~67%; ECB Mar ~58%; BoE Feb ~84%; BoJ Mar ~60% (carried from Dec 31)",
-   "read": "The Fed is widely expected to raise rates again in January, so the dollar starts 2027 paying more than most currencies. A UK hike in February also looks likely, while the euro area and Canada lean toward waiting. If oil stays high, the Fed would have even less reason to stop.",
+   "figure": "Fed Jan ~87%; ECB Mar ~58%; BoE Feb ~84%; BoJ Mar ~60%",
+   "read": "The Fed's notes showed almost all officials expect more hikes, and a January hike is about 87% priced. An oil shock could push inflation up and keep the Fed hiking, which supports the dollar.",
    "sources": [
     {
-     "label": "Blue Street central banks and pricing (Hercules, Jan 1, 3:00 PM CT; carried from Dec 31)",
+     "label": "Blue Street central banks and pricing (Hercules, Jan 2 weekend read)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/banks.json"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 31 and Jan 1): Iran comments, tanker attacks, Red Sea mines, Saudi airstrike in Yemen",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Jan 1, 3:00 PM CT; markets shut for New Year, so levels are carried from the Dec 31 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
@@ -64,63 +56,43 @@
   {
    "id": "risk",
    "title": "Risk Sentiment",
-   "figure": "Markets shut Jan 1; Brent +7.1% and gold +1.8% on Dec 31; 11 reported killed in Yemen strike; Hormuz traffic about 75% below pre-war",
-   "read": "Middle East tension rose while markets were shut, with Britain pulling its staff from Iran and a deadly airstrike reported in Yemen. Iran's talks with its neighbors on Sunday, January 3 could still calm things. When fear rises, money has been going to the dollar and gold more than to the franc.",
+   "figure": "Strikes from Jan 1 5:17 PM CT; IRGC tanker ban from Jan 2 7:30 AM CT; US suspends Hormuz support; Qatar ports suspended",
+   "read": "The US and Israel resumed major strikes on Iran, and Iran answered with missiles and a ban on tankers at Gulf terminals. Markets have not traded since, so the first test comes on Sunday evening, when fear usually lifts the dollar and hurts the Aussie and kiwi.",
    "sources": [
     {
-     "label": "Iran International (Jan 1): UK withdraws embassy staff from Iran",
-     "url": "https://www.iranintl.com/en/202701010593"
-    },
-    {
-     "label": "AP via CP24 (Jan 1): Iran to host regional ministers on Sunday, strikes reported in Yemen",
-     "url": "https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/"
-    },
-    {
-     "label": "Blue Street breaking watch (Hercules, Dec 31 and Jan 1): Iran comments, tanker attacks, Red Sea mines, Saudi airstrike in Yemen",
+     "label": "Blue Street breaking watch (Hercules, Jan 1-2): US-Israeli strikes on Iran, tanker ban, Qatar ports, Hormuz",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
     },
     {
-     "label": "Blue Street news read (Jan 1), each item with its source",
+     "label": "Blue Street news read (Jan 1-2): strikes on Iran, Khamenei, Saudi call for talks, House war bill",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Jan 1, 3:00 PM CT; markets shut for New Year, so levels are carried from the Dec 31 close; indicative)",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     }
    ]
   },
   {
    "id": "tot",
    "title": "Terms of Trade",
-   "figure": "Brent $90.33; WTI $80.87; US tariff on Canadian cars 35% from 25%; US copper tariff 15% from Jan 1",
-   "read": "A higher US tariff on Canadian cars threatens one of Canada's biggest exports, and Canada has not yet said how it will answer. Oil near $90 helps Canada but costs Japan and the euro area, which buy most of their energy abroad. Any attack on Gulf oil supply would widen that gap.",
+   "figure": "Brent $90.33 Dec 31, +48% in 2026; gold $3,584.70, −17% in 2026",
+   "read": "Oil ended 2026 up about 48%, and the weekend's threats to Gulf terminals could send it much higher. That would help the Canadian dollar and hurt oil buyers like Japan and the euro area.",
    "sources": [
     {
-     "label": "Al Jazeera (Jan 1): US raises tariff on Canadian cars to 35%",
-     "url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent"
-    },
-    {
-     "label": "Blue Street market levels (Hercules, Jan 1, 3:00 PM CT; markets shut for New Year, so levels are carried from the Dec 31 close; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 31 closes and Jan 2 weekend read; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street breaking watch (Hercules, Dec 31 and Jan 1): Iran comments, tanker attacks, Red Sea mines, Saudi airstrike in Yemen",
+     "label": "Blue Street breaking watch (Hercules, Jan 1-2): US-Israeli strikes on Iran, tanker ban, Qatar ports, Hormuz",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/latest.json"
-    },
-    {
-     "label": "The Company Chronicle (Jan 1): Carney's response, no US start date yet",
-     "url": "https://thecompanychronicle.com/story/canada-carney-responds-35-percent-auto-tariff-stellantis-january-1-2027"
     }
    ]
   },
   {
    "id": "positioning",
    "title": "Positioning",
-   "figure": "CFTC Dec 21, hedge-fund percentile: USD 75, JPY 69, AUD 65, CAD 48, EUR 34, GBP 33, CHF 28, NZD 23, WTI 3",
-   "read": "Hedge funds have almost no bet on higher US crude, the latest official report shows. If worry about Iran returns and pushes oil up, they have plenty of room to buy, which would make the rise bigger. In currencies they lean toward the dollar, the yen and the Aussie, but no bet is extreme.",
+   "figure": "CFTC Dec 28, hedge-fund percentile: USD 71, AUD 66, JPY 57, CAD 44, EUR 34, GBP 30, NZD 30, CHF 23, WTI 2",
+   "read": "Hedge funds lean toward the dollar, the Aussie and the yen, and against the euro, the pound, the franc and the kiwi. Their bet against US crude is near its largest since 2015, so oil could jump fast if Gulf supply is lost.",
    "sources": [
     {
-     "label": "Blue Street positioning (CFTC report of Dec 21, read Dec 26)",
+     "label": "Blue Street positioning (CFTC report of Dec 28, read Jan 2)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/cot.json"
     }
    ]
@@ -128,16 +100,16 @@
   {
    "id": "fiscal",
    "title": "Fiscal",
-   "figure": "US 10Y 5.21%, 2Y 4.99%; first year-end 10Y above 5% since 2001",
-   "read": "The US enters 2027 paying more than 5% to borrow for ten years, something not seen at the turn of a year since 2001. For now those high yields draw money into the dollar, but rising debt costs are a slow weight on it. France's debts are a similar worry for the euro.",
+   "figure": "US 10Y 5.21%, 2Y 4.99% Dec 31",
+   "read": "US 10-year yields ended 2026 above 5% for the first time since 2001, after three weak bond sales in a week. Heavy borrowing is a slow weight on the dollar, though for now high yields draw money in.",
    "sources": [
     {
-     "label": "Blue Street market levels (Hercules, Jan 1, 3:00 PM CT; markets shut for New Year, so levels are carried from the Dec 31 close; indicative)",
+     "label": "Blue Street market levels (Hercules, Dec 31 closes and Jan 2 weekend read; indicative)",
      "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/markets.json"
     },
     {
-     "label": "Blue Street news read (Jan 1), each item with its source",
-     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/news.json"
+     "label": "Blue Street calendar (Hercules, week of Dec 28-31 and Jan 4-8)",
+     "url": "https://github.com/ramismadi/Blue-Street/blob/main/data/calendar.json"
     }
    ]
   }
